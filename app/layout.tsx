@@ -6,7 +6,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 
 const geistSans = Geist({
-  weight: '400',
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -27,16 +27,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.className} antialiased`}
-      >
-    {/* <div className="w-full"> */}
-      {/* <SidebarProvider className="w-full"> */}
+      <body className={`${geistSans.className} antialiased`}>
+        {/* <div className="w-full"> */}
+        {/* <SidebarProvider className="w-full"> */}
         {/* <AppSidebar /> */}
         {children}
-        <Toaster/>
-      {/* </SidebarProvider> */}
-    {/* </div> */}
+        <Toaster />
+        {/* </SidebarProvider> */}
+        {/* </div> */}
       </body>
     </html>
   );

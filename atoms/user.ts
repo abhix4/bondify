@@ -1,4 +1,4 @@
-import {atom} from 'jotai'
+import { atom } from "jotai";
 
 type UserData = {
   Name: string;
@@ -21,20 +21,20 @@ type UserData = {
 };
 
 export const UserAtom = atom<UserData>({
-    Name:'',
-    DateOfBirth:'',
-    PlaceOfBirth:'',
-    Rashi:'',
-    Nakshatra:'',
-    Complexion:'',
-    Height:'',
-    Education:'',
-    Job:'',
-    FatherName:'',
-    FatherOccupation:'',
-    MotherName:'',
-    MotherOccupation:'',
-    Siblings:'',
-    Address:'',
-    ContactNumber:'',
-})
+  Name: "",
+  DateOfBirth: "",
+  PlaceOfBirth: "",
+  Rashi: "",
+  Nakshatra: "",
+  Complexion: "",
+  Height: "",
+  Education: "",
+  Job: "",
+  FatherName: "",
+  FatherOccupation: "",
+  MotherName: "",
+  MotherOccupation: "",
+  Siblings: "",
+  Address: "",
+  ContactNumber: "",
+});
