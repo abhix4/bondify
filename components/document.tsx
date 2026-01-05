@@ -62,7 +62,7 @@ type UserData = {
   Address: string;
 };
 
-export default function MyDocument({ userData }: { userData: any }) {
+export default function MyDocument({ userData, customData }: { userData: any, customData?: any }) {
   const personalObject: [string, string][] = Object.entries(userData)
     .filter(([key]) => key.startsWith("personal-")) // pick only 'personal-' keys
     .map(([key, value]) => [key.replace("personal-", ""), String(value)]); // remove 'personal-' prefix and ensure value is string
@@ -78,13 +78,13 @@ export default function MyDocument({ userData }: { userData: any }) {
       .filter(([key]) => key.startsWith("contact-")) // pick only 'personal-' keys
       .map(([key, value]) => [key.replace("contact-", ""), value]), // remove 'personal-' prefix
   );
-
+  
   console.log(contactObject);
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.borderedBox} wrap={false}>
-          <Image style={styles.image} src="/ganesha.png" />
+          <Image style={styles.image} src={customData.imageUrl || "/ganesha.png"} />
 
           <View style={styles.section}>
             <Text style={styles.heading}>Personal Details</Text>

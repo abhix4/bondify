@@ -20,6 +20,14 @@ type UserData = {
   [key: string]: string; // 🔥 allows dynamic fields like os, browser, etc.
 };
 
+type PdfBlob = Blob | null;
+
+type custom = {
+  imageUrl: string;
+}
+
+export const PdfBlobAtom = atom<PdfBlob>(null)
+
 export const UserAtom = atom<UserData>({
   Name: "",
   DateOfBirth: "",
@@ -38,3 +46,8 @@ export const UserAtom = atom<UserData>({
   Address: "",
   ContactNumber: "",
 });
+
+
+export const CustomAtom = atom<custom>({
+  imageUrl:""
+})

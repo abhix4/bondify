@@ -1,5 +1,5 @@
 "use client";
-import { UserAtom } from "@/atoms/user";
+import { PdfBlobAtom, UserAtom } from "@/atoms/user";
 import { ContactDetails } from "@/components/contact-details";
 import { FamilyDetails } from "@/components/family-details";
 import HowItWorks from "@/components/how-it-works";
@@ -14,11 +14,14 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 import PdfPreview from "@/components/pdf-viewer";
+import ImageSelector from "@/components/personalize";
+import Footer from "@/components/footer";
 
 export default function CreateBiodata() {
   const { register, handleSubmit, unregister } = useForm();
   const [data, setData] = useState("");
   const setUserData = useSetAtom(UserAtom);
+  const [pdfBlob] = useAtom(PdfBlobAtom)
   const userData = useAtom(UserAtom);
   console.log(data);
   const containerRef = useRef(null);
@@ -29,21 +32,48 @@ export default function CreateBiodata() {
     setSeenOnboarding(onboarding === "true");
   }, []);
 
+    const downloadPdf = () => {
+  if (!pdfBlob) return
+
+  const url = URL.createObjectURL(pdfBlob)
+  const a = document.createElement('a')
+
+  a.href = url
+  a.download = 'biodata.pdf'
+  document.body.appendChild(a)
+  a.click()
+
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
+}
+
   return (
     <div
       className="flex flex-col bg-[#F9F8F8] md:flex-row gap-4 p-4 h-screen w-full"
       ref={containerRef}
     >
-      <div className="md:w-1/2 bg-white  border border-neutral-150 overflow-y-auto  [scrollbar-width:none] relative">
+      <div className="md:w-1/2 bg-white  border border-dashed border-neutral-150 overflow-y-auto  [scrollbar-width:none] relative">
         {/* <SidebarTrigger /> */}
-        <div className="flex flex-col gap-6 px-6 py-8">
+        <div className="flex flex-col pb-8">
+          <ImageSelector/>
+          {/* <Separator/> */}
           <PersonalDetails register={register} unregister={unregister} />
-          <Separator />
+          {/* <Separator /> */}
           <FamilyDetails register={register} unregister={unregister} />
-          <Separator />
+          {/* <Separator /> */}
           <ContactDetails register={register} unregister={unregister} />
+          <Footer/>
         </div>
-        <div className="sticky bottom-0 backdrop-blur-md bg-white/60 flex items-center justify-end h-20 w-full rounded-b-lg px-6">
+        <div className="sticky bottom-0 backdrop-blur-md gap-2 bg-white/60 flex items-center justify-end h-20 w-full rounded-b-lg px-6">
+             <Button
+ 
+  onClick={downloadPdf}
+  className="px-4 py-2  border-dashed bg-yellow-50 border border-neutral-300 hover:bg-yellow-100 active:scale-97 text-black "
+>
+  Download PDF
+</Button>
+          
+          
           <Button
             onClick={handleSubmit((data) => {
               setData(JSON.stringify(data));
@@ -77,7 +107,7 @@ export default function CreateBiodata() {
           </Button>
         </div>
       </div>
-      <div className="md:w-1/2 px-8 py-4 bg-white border border-neutral-150 overflow-y-auto [scrollbar-width:none]">
+      <div className="md:w-1/2 px-8 py-4 bg-white border border-dashed border-neutral-150 overflow-y-auto [scrollbar-width:none]">
         {<PdfPreview />}
       </div>
       {/* {
