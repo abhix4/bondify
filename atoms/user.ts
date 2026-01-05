@@ -37,5 +37,4 @@ export const UserAtom = atom<UserData>({
     Siblings:'',
     Address:'',
     ContactNumber:'',
-   
 })

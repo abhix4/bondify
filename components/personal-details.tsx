@@ -4,7 +4,7 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Button } from "./ui/button";
 import { useState } from "react";
-import { DynamicFields } from "./Dynamic-Input";
+import { DynamicFields } from "./dynamic-input";
 import { Trash2 } from "lucide-react";
 import {
   Accordion,
@@ -75,7 +75,7 @@ export function PersonalDetails({register, unregister}: any) {
       ))
      }
     </form>
-                <Button className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/25" onClick={() => setAdditionalFields(additonalFields => additonalFields + 1)}>Add fields</Button>
+                <Button className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/15" onClick={() => setAdditionalFields(additonalFields => additonalFields + 1)}>Add fields</Button>
 
     </div>
     </AccordionContent>
@@ -98,12 +98,15 @@ function AdditonalFields({register, index, deleteField, unregister}:any){
  
   }
   return (
-  <div className="flex flex-row  items-center "  >
-          <div className="w-9/10">
+  <div className="flex flex-row  items-start justify-between"  >
+          <div className="w-11/12">
           <DynamicFields register={register} formType={"personal"} removeTheField={removeField} unregister={unregister}/>
 
           </div>
-          <Trash2 size={20} className="cursor-pointer w-1/10 text-red-600" onClick={handleDelete} />
+          <button className="cursor-pointer  border p-2 mt-4" onClick={handleDelete}> 
+            <Trash2 size={18} className=" text-red-600"  />
+          </button>
+         
   </div>
   )
 }

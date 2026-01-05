@@ -9,14 +9,15 @@ import {
   Image,
 } from '@react-pdf/renderer';
 
-// Define styles
+
+
 const styles = StyleSheet.create({
   page: { fontFamily: 'Times-Roman', padding: 20 },
   heading: { fontSize: 18, marginBottom: 10 },
-  section: { width: 300, margin: 10, padding: 10 },
+  section: { width: 300, margin: 20, paddingHorizontal: 20 },
   borderedBox: {
     border: '1px solid #f9ec63',
-    padding: 10,
+    padding: 20,
     marginBottom: 10,
     height: '100%',
   },
@@ -116,7 +117,7 @@ export default function MyDocument({ userData }: { userData: any }) {
             </View>
           }
 
-         {  userData.complexion && 
+         {  userData.Complexion && 
             <View style={styles.row}>
               <Text style={styles.label}>Complexion</Text>
               <Text style={styles.value}>{":        " +userData.Complexion}</Text>
@@ -155,7 +156,9 @@ export default function MyDocument({ userData }: { userData: any }) {
           
           </View>
 
-          <View style={styles.section}>
+          {
+            userData.FatherName && (
+              <View style={styles.section}>
             <Text style={styles.heading}>Family Details</Text>
            { userData.FatherName && <View style={styles.row}>
               <Text style={styles.label}>Father's name</Text>
@@ -187,8 +190,12 @@ export default function MyDocument({ userData }: { userData: any }) {
   ))
 }
           </View>
+            )
+          }
 
-          <View style={styles.section}>
+        {
+          userData.Address && (
+              <View style={styles.section}>
             <Text style={styles.heading}>Contact Details</Text>
           {
           userData.ContactNumber &&
@@ -209,6 +216,8 @@ export default function MyDocument({ userData }: { userData: any }) {
   ))
 }
           </View>
+          )
+        }
         </View>
       </Page>
     </Document>

@@ -4,7 +4,7 @@ import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Button } from "./ui/button";
 import { useState } from "react";
-import { DynamicFields } from "./Dynamic-Input";
+import { DynamicFields } from "./dynamic-input";
 import { Trash2 } from "lucide-react";
 import {
   Accordion,
@@ -63,7 +63,7 @@ export function FamilyDetails({register, unregister}: any) {
       ))
      }
     </form>
-                <Button className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/25" onClick={() => setAdditionalFields(additonalFields => additonalFields + 1)}>Add fields</Button>
+                <Button className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/15" onClick={() => setAdditionalFields(additonalFields => additonalFields + 1)}>Add fields</Button>
 
 </div>
     </AccordionContent>
