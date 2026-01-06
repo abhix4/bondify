@@ -23,7 +23,7 @@ export default function Section({
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
-        <AccordionTrigger>{title}</AccordionTrigger>
+        <AccordionTrigger className="tracking-tight">{title}</AccordionTrigger>
         <AccordionContent>
           <div className="flex flex-col gap-2">
             {fields.map((field, index) => (
@@ -31,7 +31,7 @@ export default function Section({
                 <Input
                   {...register(`${name}.${index}.label`)}
                   placeholder="Label"
-                  className="input w-1/2"
+                  className="input w-1/2 bg-neutral-50"
                 />
 
                 <Input
@@ -55,7 +55,7 @@ export default function Section({
               onClick={() => append({ label: "", value: "" })}
               className="mt-4 w-fit border border-dashed border-black/40 bg-black/10 text-black hover:bg-black/15"
             >
-              + Add Field
+              Add Field
             </Button>
           </div>
         </AccordionContent>

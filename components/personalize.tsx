@@ -4,11 +4,21 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 import { useSetAtom } from "jotai";
 import { CustomAtom } from "@/atoms/user";
 import InfoIcon from "./svg/info";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import {
+  Select,
+  SelectItem,
+  SelectContent,
+  SelectGroup,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 export default function ImageSelector() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-
   const setCustom = useSetAtom(CustomAtom);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
@@ -25,46 +35,126 @@ export default function ImageSelector() {
       <AccordionItem value="item-1">
         <AccordionTrigger>Personalize</AccordionTrigger>
         <AccordionContent>
-          <div>
-            <p className="text-base">Select asset</p>
+          <div className="flex items-start gap-16">
+            <div>
+              <p className="text-base">Select top image</p>
 
-            <div className="relative mt-4 flex h-50 w-60 flex-col items-center justify-center border border-dashed text-black/15 transition-colors duration-200 ease-out hover:bg-black/5">
-              {!preview && (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="lucide lucide-image-plus-icon lucide-image-plus"
-                >
-                  <path d="M16 5h6" />
-                  <path d="M19 2v6" />
-                  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
-                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                  <circle cx="9" cy="9" r="2" />
-                </svg>
-              )}
-              <input
-                type="file"
-                accept="image/*"
-                className="absolute inset-0 opacity-0"
-                onChange={handleChange}
-              />
-              {preview && (
-                <img src={preview} alt="preview" className="h-full w-full object-contain" />
-              )}
+              <div className="relative mt-4 flex h-40 w-50 flex-col items-center justify-center border border-dashed text-black/15 transition-colors duration-200 ease-out hover:bg-black/5">
+                {!preview && (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="lucide lucide-image-plus-icon lucide-image-plus"
+                  >
+                    <path d="M16 5h6" />
+                    <path d="M19 2v6" />
+                    <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                    <circle cx="9" cy="9" r="2" />
+                  </svg>
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="absolute inset-0 opacity-0"
+                  onChange={handleChange}
+                />
+                {preview && (
+                  <img src={preview} alt="preview" className="h-full w-full object-contain" />
+                )}
+              </div>
+              <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs text-neutral-400">
+                <InfoIcon /> tap on the image to edit [ png, jpg ]{" "}
+              </p>
             </div>
-            <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs text-neutral-400">
-              <InfoIcon /> tap on the image to edit [ png, jpg ]{" "}
-            </p>
-          </div>
 
-          <div></div>
+            <div>
+              <p className="mb-6 text-base">
+                Quotes <span className="text-xs text-neutral-400">(optional)</span>
+              </p>
+              <Label>Header text</Label>
+              <Input
+                type="text"
+                className="mt-1"
+                onChange={(e) => setCustom((prev) => ({ ...prev, headerText: e.target.value }))}
+              />
+              <Label className="mt-4">Footer text</Label>
+              <Input
+                type="text"
+                className="mt-1"
+                onChange={(e) => setCustom((prev) => ({ ...prev, footerText: e.target.value }))}
+              />
+            </div>
+
+            <div>
+              <p className="mb-6 text-base">Customize </p>
+              <Label>Select Font</Label>
+              {/* <Input type="text" className="mt-1" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
+              <Select onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))}>
+                <SelectTrigger className="mt-1 w-[180px]">
+                  <SelectValue placeholder="Select a font" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Fonts</SelectLabel>
+                    <SelectItem value="Courier">Courier</SelectItem>
+
+                    <SelectItem value="Courier-Oblique">Courier-Oblique</SelectItem>
+                    <SelectItem value="Helvetica">Helvetica</SelectItem>
+
+                    <SelectItem value="Helvetica-Oblique">Helvetica-Oblique</SelectItem>
+                    <SelectItem value="Times-Roman">Times-Roman</SelectItem>
+                    <SelectItem value="Times-Italic">Times-Italic</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+
+              <Label className="mt-4">Header Size</Label>
+              <Select
+                onValueChange={(value) => setCustom((prev) => ({ ...prev, headerSize: value }))}
+              >
+                <SelectTrigger className="mt-1 w-[180px]">
+                  <SelectValue placeholder="Select a font" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Font size</SelectLabel>
+                    <SelectItem value="16">16</SelectItem>
+                    <SelectItem value="18">18</SelectItem>
+                    <SelectItem value="20">20</SelectItem>
+                    <SelectItem value="22">22</SelectItem>
+                    <SelectItem value="24">24</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+
+              <Label className="mt-4">Section size</Label>
+              <Select
+                onValueChange={(value) => setCustom((prev) => ({ ...prev, sectionSize: value }))}
+              >
+                <SelectTrigger className="mt-1 w-[180px]">
+                  <SelectValue placeholder="Select a font" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Font size</SelectLabel>
+                    <SelectItem value="10">10</SelectItem>
+                    <SelectItem value="12">12</SelectItem>
+                    <SelectItem value="14">14</SelectItem>
+                    <SelectItem value="16">16</SelectItem>
+                    <SelectItem value="18">18</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
         </AccordionContent>
       </AccordionItem>
     </Accordion>

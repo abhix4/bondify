@@ -2,40 +2,6 @@
 import React from "react";
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
 
-const styles = StyleSheet.create({
-  page: { fontFamily: "Times-Roman", padding: 20 },
-  heading: { fontSize: 18, marginBottom: 10 },
-  section: { width: 300, margin: 20, paddingHorizontal: 20 },
-  borderedBox: {
-    border: "1px solid #f9ec63",
-    padding: 20,
-    marginBottom: 10,
-    height: "100%",
-  },
-  image: {
-    width: 60,
-    height: 60,
-    marginBottom: 6,
-    alignSelf: "center",
-  },
-  row: {
-    flexDirection: "row",
-    marginBottom: 4,
-    width: 800,
-    justifyContent: "space-between",
-  },
-  label: {
-    width: 170,
-    fontSize: 14,
-    fontWeight: "medium",
-  },
-  value: {
-    minWidth: 100,
-    fontSize: 14,
-    flex: 1,
-  },
-});
-
 export default function MyDocument({
   userData,
   customData,
@@ -43,11 +9,50 @@ export default function MyDocument({
   userData: BiodataForm;
   customData?: any;
 }) {
+  const styles = StyleSheet.create({
+    page: { fontFamily: customData.font, padding: 20 },
+    heading: { fontSize: customData.headerSize, marginBottom: 10 },
+    section: { width: 300, margin: 20, paddingHorizontal: 20 },
+    borderedBox: {
+      border: "1px solid #f9ec63",
+      padding: 20,
+      marginBottom: 10,
+      height: "100%",
+    },
+    image: {
+      width: 60,
+      height: 60,
+      marginBottom: 6,
+      alignSelf: "center",
+    },
+    row: {
+      flexDirection: "row",
+      marginBottom: 4,
+      width: 800,
+      justifyContent: "space-between",
+    },
+    label: {
+      width: 170,
+      fontSize: customData.sectionSize,
+      fontWeight: "medium",
+    },
+    value: {
+      minWidth: 100,
+      fontSize: customData.sectionSize,
+      flex: 1,
+    },
+  });
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.borderedBox} wrap={false}>
           <Image style={styles.image} src={customData.imageUrl || "/ganesha.png"} />
+          {customData.headerText && (
+            <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
+              {customData.headerText}
+            </Text>
+          )}
 
           <View style={styles.section}>
             <Text style={styles.heading}>Personal Details</Text>

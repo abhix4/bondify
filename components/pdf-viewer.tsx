@@ -18,7 +18,6 @@ const PDF_VIEWER_PADDING = 18;
 
 export default function PdfPreview() {
   const [url, setUrl] = useState<string | null>(null);
-  // const [pdfBlob, setPdfBlob] = useState<Blob | null>(null)
   const [userData] = useAtom(UserAtom);
   const setPdfBlob = useSetAtom(PdfBlobAtom);
   const [customData] = useAtom(CustomAtom);

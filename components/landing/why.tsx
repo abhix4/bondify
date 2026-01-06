@@ -2,7 +2,7 @@ export default function Why() {
   return (
     <div className="mx-auto max-w-5xl pb-40">
       <h2 className="border border-y-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
-        Why a Marriage Biodata?
+        Why a Marriage <span className="text-yellow-500">Biodata</span> ?
       </h2>
       <div className="grid grid-cols-3">
         {cards.map((card, index) => (

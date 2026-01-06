@@ -5,7 +5,7 @@ import { useSetAtom } from "jotai";
 import { CustomAtom } from "@/atoms/user";
 import InfoIcon from "./svg/info";
 
-export default function Footer() {
+export default function Templates() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
 
@@ -23,10 +23,10 @@ export default function Footer() {
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
-        <AccordionTrigger>Footer</AccordionTrigger>
+        <AccordionTrigger>Templates</AccordionTrigger>
         <AccordionContent>
           <div>
-            <p className="text-base">Footer</p>
+            <p className="text-base">Coming Soon</p>
           </div>
         </AccordionContent>
       </AccordionItem>

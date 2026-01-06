@@ -15,9 +15,11 @@ export default function CTA() {
         className="mx-auto opacity-90"
         draggable={false}
       />
-      <h2 className="text-center text-2xl tracking-tighter">Begin With the Right Introduction</h2>
+      <h2 className="text-center text-2xl tracking-tighter">
+        Begin With the Right <span className="text-yellow-500">Introduction</span>
+      </h2>
       <div className="flex justify-center">
-        <Button className="mt-6 active:scale-99" onClick={() => router.push("/create")}>
+        <Button className="mt-6 active:scale-98" onClick={() => router.push("/create")}>
           Create Your Biodata
         </Button>
       </div>

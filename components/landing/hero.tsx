@@ -17,8 +17,9 @@ export default function Hero() {
 
       <div className="z-10 mt-50 flex flex-col items-center justify-center gap-4">
         <h1 className="text-center text-3xl tracking-tighter">
-          Create a beautiful, respectful marriage biodata <br />
-          that families understand and trust.
+          Create a beautiful marriage <span className="text-yellow-500">Biodata</span> <br />
+          that families <span className="text-yellow-500">understand</span> and{" "}
+          <span className="text-yellow-500">trust</span>.
         </h1>
         <h2 className="text-center text-sm text-neutral-600">
           Modern. Simple. Culturally thoughtful.
@@ -26,7 +27,7 @@ export default function Hero() {
           Designed for serious marriage conversations.
         </h2>
 
-        <Button className="mt-10 active:scale-99" onClick={() => router.push("/create")}>
+        <Button className="mt-10 active:scale-98" onClick={() => router.push("/create")}>
           Create Your Biodata
         </Button>
       </div>

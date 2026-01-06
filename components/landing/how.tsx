@@ -2,7 +2,7 @@ export default function How() {
   return (
     <div className="mx-auto max-w-5xl pb-40">
       <h2 className="border border-b-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
-        HOW IT WORKS?
+        How it <span className="text-yellow-500">works</span> ?
       </h2>
       <div className="">
         {cards.map((card, index) => (

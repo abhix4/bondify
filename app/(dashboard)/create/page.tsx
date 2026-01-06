@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
 import PdfPreview from "@/components/pdf-viewer";
 import ImageSelector from "@/components/personalize";
-import Footer from "@/components/footer";
+import Footer from "@/components/templates";
 import Section from "@/components/section";
 
 export default function CreateBiodata() {
@@ -134,7 +134,7 @@ export default function CreateBiodata() {
           </Button>
         </div>
       </div>
-      <div className="border-neutral-150 overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:w-1/2">
+      <div className="border-neutral-150 hidden overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:block md:w-1/2">
         {<PdfPreview />}
       </div>
     </div>
