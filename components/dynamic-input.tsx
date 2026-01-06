@@ -4,12 +4,7 @@ import { useEffect, useState } from "react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 
-export function DynamicFields({
-  register,
-  formType,
-  removeTheField,
-  unregister,
-}: any) {
+export function DynamicFields({ register, formType, removeTheField, unregister }: any) {
   const [label, setLabel] = useState("");
   const [confirmed, setConfirmed] = useState<string | null>(null);
 
@@ -32,7 +27,7 @@ export function DynamicFields({
   }, [removeTheField]);
 
   return (
-    <div className="flex flex-col gap-1 mt-4">
+    <div className="mt-4 flex flex-col gap-1">
       {!confirmed ? (
         <>
           <Input
@@ -41,7 +36,7 @@ export function DynamicFields({
             onChange={(e) => setLabel(e.target.value)}
           />
           <Button
-            className="mt-2 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/25"
+            className="mt-2 border border-dashed border-black/40 bg-black/10 text-black hover:bg-black/25"
             onClick={handleConfirm}
           >
             {!confirmed ? "Add label" : "Add value"}
@@ -50,10 +45,7 @@ export function DynamicFields({
       ) : (
         <>
           <label className="text-sm font-medium">{label}</label>
-          <Input
-            {...register(confirmed)}
-            placeholder={`Enter value for ${label}`}
-          />
+          <Input {...register(confirmed)} placeholder={`Enter value for ${label}`} />
         </>
       )}
     </div>

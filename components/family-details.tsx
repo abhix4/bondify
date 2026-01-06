@@ -34,38 +34,23 @@ export function FamilyDetails({ register, unregister }: any) {
             <form className="flex flex-col gap-3">
               <div className="flex flex-col gap-2">
                 <Label htmlFor="fatherName">Father's Name</Label>
-                <Input
-                  {...register("fatherName")}
-                  placeholder="Father's Name"
-                />
+                <Input {...register("fatherName")} placeholder="Father's Name" />
               </div>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="fatherOccupation">Father's occupation</Label>
-                <Input
-                  {...register("fatherOccupation")}
-                  placeholder="Father's Occupation"
-                />
+                <Input {...register("fatherOccupation")} placeholder="Father's Occupation" />
               </div>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="motherName">Mother's name</Label>
-                <Input
-                  {...register("motherName")}
-                  placeholder="Mother's Name"
-                />
+                <Input {...register("motherName")} placeholder="Mother's Name" />
               </div>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="motherOccupation">Mother's occupation</Label>
-                <Input
-                  {...register("motherOccupation")}
-                  placeholder="Mother's Occupation"
-                />
+                <Input {...register("motherOccupation")} placeholder="Mother's Occupation" />
               </div>
               <div className="flex flex-col gap-2">
                 <Label htmlFor="siblings">Siblings</Label>
-                <Input
-                  {...register("siblings")}
-                  placeholder="Number of siblings"
-                />
+                <Input {...register("siblings")} placeholder="Number of siblings" />
               </div>
               {/* <Button className="mt-4">Add fields</Button> */}
               {Array.from({ length: additonalFields }).map((_, index) =>
@@ -81,10 +66,8 @@ export function FamilyDetails({ register, unregister }: any) {
               )}
             </form>
             <Button
-              className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/15"
-              onClick={() =>
-                setAdditionalFields((additonalFields) => additonalFields + 1)
-              }
+              className="mt-4 border border-dashed border-black/40 bg-black/10 text-black hover:bg-black/15"
+              onClick={() => setAdditionalFields((additonalFields) => additonalFields + 1)}
             >
               Add fields
             </Button>
@@ -104,7 +87,7 @@ function AdditonalFields({ register, index, deleteField, unregister }: any) {
     }, 200);
   };
   return (
-    <div className="flex flex-row  items-center ">
+    <div className="flex flex-row items-center">
       <div className="w-9/10">
         <DynamicFields
           register={register}
@@ -113,11 +96,7 @@ function AdditonalFields({ register, index, deleteField, unregister }: any) {
           unregister={unregister}
         />
       </div>
-      <Trash2
-        size={20}
-        className="cursor-pointer w-1/10 text-red-600"
-        onClick={handleDelete}
-      />
+      <Trash2 size={20} className="w-1/10 cursor-pointer text-red-600" onClick={handleDelete} />
     </div>
   );
 }

@@ -63,10 +63,7 @@ export function PersonalDetails({ register, unregister }: any) {
 
               <div className="flex flex-col gap-2">
                 <Label htmlFor="DateOfBirth">Place of Birth</Label>
-                <Input
-                  {...register("PlaceOfBirth")}
-                  placeholder="Place of birth"
-                />
+                <Input {...register("PlaceOfBirth")} placeholder="Place of birth" />
               </div>
               {Array.from({ length: additonalFields }).map((_, index) =>
                 deleteIndex.includes(index) ? null : (
@@ -81,10 +78,8 @@ export function PersonalDetails({ register, unregister }: any) {
               )}
             </form>
             <Button
-              className="mt-4 border border-dashed bg-black/10 text-black border-black/40  hover:bg-black/15"
-              onClick={() =>
-                setAdditionalFields((additonalFields) => additonalFields + 1)
-              }
+              className="mt-4 border border-dashed border-black/40 bg-black/10 text-black hover:bg-black/15"
+              onClick={() => setAdditionalFields((additonalFields) => additonalFields + 1)}
             >
               Add fields
             </Button>
@@ -105,7 +100,7 @@ function AdditonalFields({ register, index, deleteField, unregister }: any) {
     }, 200);
   };
   return (
-    <div className="flex flex-row  items-start justify-between">
+    <div className="flex flex-row items-start justify-between">
       <div className="w-11/12">
         <DynamicFields
           register={register}
@@ -114,11 +109,8 @@ function AdditonalFields({ register, index, deleteField, unregister }: any) {
           unregister={unregister}
         />
       </div>
-      <button
-        className="cursor-pointer  border p-2 mt-4"
-        onClick={handleDelete}
-      >
-        <Trash2 size={18} className=" text-red-600" />
+      <button className="mt-4 cursor-pointer border p-2" onClick={handleDelete}>
+        <Trash2 size={18} className="text-red-600" />
       </button>
     </div>
   );

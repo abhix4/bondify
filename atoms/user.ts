@@ -24,9 +24,9 @@ type PdfBlob = Blob | null;
 
 type custom = {
   imageUrl: string;
-}
+};
 
-export const PdfBlobAtom = atom<PdfBlob>(null)
+export const PdfBlobAtom = atom<PdfBlob>(null);
 
 export const UserAtom = atom<UserData>({
   Name: "",
@@ -47,7 +47,6 @@ export const UserAtom = atom<UserData>({
   ContactNumber: "",
 });
 
-
 export const CustomAtom = atom<custom>({
-  imageUrl:""
-})
+  imageUrl: "",
+});

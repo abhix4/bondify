@@ -1,0 +1,30 @@
+import Image from "next/image";
+import { Button } from "../ui/button";
+
+export default function Hero() {
+  return (
+    <div className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 p-40">
+      <Image
+        src="/garland.png"
+        alt="garland"
+        fill
+        priority
+        className="absolute inset-0 -translate-y-60 opacity-100"
+      />
+
+      <div className="z-10 mt-50 flex flex-col items-center justify-center gap-4">
+        <h1 className="text-center text-3xl tracking-tighter">
+          Create a beautiful, respectful marriage biodata <br />
+          that families understand and trust.
+        </h1>
+        <h2 className="text-center text-sm text-neutral-600">
+          Modern. Simple. Culturally thoughtful.
+          <br />
+          Designed for serious marriage conversations.
+        </h2>
+
+        <Button className="mt-10 active:scale-99">Create Your Biodata</Button>
+      </div>
+    </div>
+  );
+}

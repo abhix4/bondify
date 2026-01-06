@@ -1,13 +1,6 @@
 // MyDocument.tsx
 import React from "react";
-import {
-  Document,
-  Page,
-  Text,
-  View,
-  StyleSheet,
-  Image,
-} from "@react-pdf/renderer";
+import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
 
 const styles = StyleSheet.create({
   page: { fontFamily: "Times-Roman", padding: 20 },
@@ -62,7 +55,7 @@ type UserData = {
   Address: string;
 };
 
-export default function MyDocument({ userData, customData }: { userData: any, customData?: any }) {
+export default function MyDocument({ userData, customData }: { userData: any; customData?: any }) {
   const personalObject: [string, string][] = Object.entries(userData)
     .filter(([key]) => key.startsWith("personal-")) // pick only 'personal-' keys
     .map(([key, value]) => [key.replace("personal-", ""), String(value)]); // remove 'personal-' prefix and ensure value is string
@@ -78,7 +71,7 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
       .filter(([key]) => key.startsWith("contact-")) // pick only 'personal-' keys
       .map(([key, value]) => [key.replace("contact-", ""), value]), // remove 'personal-' prefix
   );
-  
+
   console.log(contactObject);
   return (
     <Document>
@@ -91,16 +84,12 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
             <View style={styles.row}>
               <Text style={styles.label}>Name</Text>
               <Text style={styles.value}>
-                {":        " +
-                  userData.Name.charAt(0).toUpperCase() +
-                  userData.Name.slice(1)}
+                {":        " + userData.Name.charAt(0).toUpperCase() + userData.Name.slice(1)}
               </Text>
             </View>
             <View style={styles.row}>
               <Text style={styles.label}>Date of birth</Text>
-              <Text style={styles.value}>
-                {":        " + userData.DateOfBirth}
-              </Text>
+              <Text style={styles.value}>{":        " + userData.DateOfBirth}</Text>
             </View>
 
             {userData.Rashi && (
@@ -113,33 +102,25 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
             {userData.Nakshatra && (
               <View style={styles.row}>
                 <Text style={styles.label}>Nakshatra</Text>
-                <Text style={styles.value}>
-                  {":        " + userData.Nakshatra}
-                </Text>
+                <Text style={styles.value}>{":        " + userData.Nakshatra}</Text>
               </View>
             )}
 
             {userData.Complexion && (
               <View style={styles.row}>
                 <Text style={styles.label}>Complexion</Text>
-                <Text style={styles.value}>
-                  {":        " + userData.Complexion}
-                </Text>
+                <Text style={styles.value}>{":        " + userData.Complexion}</Text>
               </View>
             )}
             {userData.Height && (
               <View style={styles.row}>
                 <Text style={styles.label}>Height</Text>
-                <Text style={styles.value}>
-                  {":        " + userData.Height}
-                </Text>
+                <Text style={styles.value}>{":        " + userData.Height}</Text>
               </View>
             )}
             <View style={styles.row}>
               <Text style={styles.label}>Education</Text>
-              <Text style={styles.value}>
-                {":        " + userData.Education}
-              </Text>
+              <Text style={styles.value}>{":        " + userData.Education}</Text>
             </View>
 
             {userData.Job && (
@@ -211,20 +192,16 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
               {userData.Siblings && (
                 <View style={styles.row}>
                   <Text style={styles.label}>Siblings</Text>
-                  <Text style={styles.value}>
-                    {":        " + userData.Siblings}
-                  </Text>
+                  <Text style={styles.value}>{":        " + userData.Siblings}</Text>
                 </View>
               )}
 
-              {(Object.entries(familyObject) as [string, string][]).map(
-                ([key, value]) => (
-                  <View style={styles.row} key={key}>
-                    <Text style={styles.label}>{key}</Text>
-                    <Text style={styles.value}>{":        " + value}</Text>
-                  </View>
-                ),
-              )}
+              {(Object.entries(familyObject) as [string, string][]).map(([key, value]) => (
+                <View style={styles.row} key={key}>
+                  <Text style={styles.label}>{key}</Text>
+                  <Text style={styles.value}>{":        " + value}</Text>
+                </View>
+              ))}
             </View>
           )}
 
@@ -234,9 +211,7 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
               {userData.ContactNumber && (
                 <View style={styles.row}>
                   <Text style={styles.label}>Contact number</Text>
-                  <Text style={styles.value}>
-                    {":        " + userData.ContactNumber}
-                  </Text>
+                  <Text style={styles.value}>{":        " + userData.ContactNumber}</Text>
                 </View>
               )}
               {userData.Address && (
@@ -249,14 +224,12 @@ export default function MyDocument({ userData, customData }: { userData: any, cu
                   </Text>
                 </View>
               )}
-              {(Object.entries(contactObject) as [string, string][]).map(
-                ([key, value]) => (
-                  <View style={styles.row} key={key}>
-                    <Text style={styles.label}>{key}</Text>
-                    <Text style={styles.value}>{":        " + value}</Text>
-                  </View>
-                ),
-              )}
+              {(Object.entries(contactObject) as [string, string][]).map(([key, value]) => (
+                <View style={styles.row} key={key}>
+                  <Text style={styles.label}>{key}</Text>
+                  <Text style={styles.value}>{":        " + value}</Text>
+                </View>
+              ))}
             </View>
           )}
         </View>
