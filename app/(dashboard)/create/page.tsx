@@ -16,15 +16,43 @@ import { Separator } from "@/components/ui/separator";
 import PdfPreview from "@/components/pdf-viewer";
 import ImageSelector from "@/components/personalize";
 import Footer from "@/components/footer";
+import Section from "@/components/section";
 
 export default function CreateBiodata() {
-  const { register, handleSubmit, unregister } = useForm();
+  // const { register, handleSubmit, unregister } = useForm();
   const [data, setData] = useState("");
   const setUserData = useSetAtom(UserAtom);
   const [pdfBlob] = useAtom(PdfBlobAtom);
   const userData = useAtom(UserAtom);
   console.log(data);
   const containerRef = useRef(null);
+
+  const { control, register, handleSubmit } = useForm<BiodataForm>({
+    defaultValues: {
+      personalDetails: [
+        { label: "Full Name", value: "" },
+        { label: "Date of Birth", value: "" },
+        { label: "Place of Birth", value: "" },
+        { label: "Rashi", value: "" },
+        { label: "Nakshatra", value: "" },
+        { label: "Complexion", value: "" },
+        { label: "Height", value: "" },
+        { label: "Rashi", value: "" },
+      ],
+      familyDetails: [
+        { label: "Father Name", value: "" },
+        { label: "Father Occupation", value: "" },
+        { label: "Mother Name", value: "" },
+        { label: "Mother Occupation", value: "" },
+        { label: "Siblings", value: "" },
+      ],
+      contactDetails: [
+        { label: "Phone Number", value: "" },
+        { label: "Resident Address", value: "" },
+        { label: "Permanent Address", value: "" },
+      ],
+    },
+  });
 
   const [seenOnboarding, setSeenOnboarding] = useState(true);
   useEffect(() => {
@@ -47,21 +75,40 @@ export default function CreateBiodata() {
     URL.revokeObjectURL(url);
   };
 
+  const onSubmit = (data: BiodataForm) => {
+    // console.log(data);
+  };
+
   return (
     <div
       className="flex h-screen w-full flex-col gap-4 bg-[#F9F8F8] p-4 md:flex-row"
       ref={containerRef}
     >
       <div className="border-neutral-150 relative overflow-y-auto border border-dashed bg-white [scrollbar-width:none] md:w-1/2">
-        {/* <SidebarTrigger /> */}
         <div className="flex flex-col pb-8">
           <ImageSelector />
-          {/* <Separator/> */}
-          <PersonalDetails register={register} unregister={unregister} />
-          {/* <Separator /> */}
-          <FamilyDetails register={register} unregister={unregister} />
-          {/* <Separator /> */}
-          <ContactDetails register={register} unregister={unregister} />
+          <form onSubmit={handleSubmit(onSubmit)} className="">
+            <Section
+              title="Personal Details"
+              name="personalDetails"
+              control={control}
+              register={register}
+            />
+
+            <Section
+              title="Family Details"
+              name="familyDetails"
+              control={control}
+              register={register}
+            />
+
+            <Section
+              title="Contact Details"
+              name="contactDetails"
+              control={control}
+              register={register}
+            />
+          </form>
           <Footer />
         </div>
         <div className="sticky bottom-0 flex h-20 w-full items-center justify-end gap-2 rounded-b-lg bg-white/60 px-6 backdrop-blur-md">
@@ -76,23 +123,7 @@ export default function CreateBiodata() {
             onClick={handleSubmit((data) => {
               setData(JSON.stringify(data));
               setUserData({
-                Name: data.Name,
-                DateOfBirth: data.DateOfBirth,
-                PlaceOfBirth: data.PlaceOfBirth,
-                Rashi: data.Rashi,
-                Nakshatra: data.Nakshatra,
-                Complexion: data.Complexion,
-                Height: data.Height,
-                Education: data.Education,
-                Job: data.Job,
-                FatherName: data.fatherName,
-                FatherOccupation: data.fatherOccupation,
-                MotherName: data.motherName,
-                MotherOccupation: data.motherOccupation,
-                Siblings: data.siblings,
-                Address: data.residentialAddress,
-                ContactNumber: data.contactNumber,
-                ...data, // This will include any extra fields not listed above
+                ...data,
               });
               console.log("jotai", userData);
               toast.success("Data submitted successfully! You can now view the PDF.");
@@ -106,11 +137,6 @@ export default function CreateBiodata() {
       <div className="border-neutral-150 overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:w-1/2">
         {<PdfPreview />}
       </div>
-      {/* {
-      seenOnboarding ? null : <div className="w-full h-screen absolute top-0 left-0 bg-black/50 z-10 flex items-center justify-center">
-      <HowItWorks setSeenOnboarding={setSeenOnboarding}/>
-     </div>
-     } */}
     </div>
   );
 }

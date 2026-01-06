@@ -1,7 +1,10 @@
+"use client";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
   return (
     <div className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 p-40">
       <Image
@@ -23,7 +26,9 @@ export default function Hero() {
           Designed for serious marriage conversations.
         </h2>
 
-        <Button className="mt-10 active:scale-99">Create Your Biodata</Button>
+        <Button className="mt-10 active:scale-99" onClick={() => router.push("/create")}>
+          Create Your Biodata
+        </Button>
       </div>
     </div>
   );

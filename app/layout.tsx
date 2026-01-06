@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
 
-const geistSans = Geist({
+const inter = Inter({
   weight: "400",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -27,14 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.className} antialiased`}>
-        {/* <div className="w-full"> */}
-        {/* <SidebarProvider className="w-full"> */}
-        {/* <AppSidebar /> */}
+      <body className={`${inter.className} antialiased`}>
         {children}
         <Toaster />
-        {/* </SidebarProvider> */}
-        {/* </div> */}
       </body>
     </html>
   );
