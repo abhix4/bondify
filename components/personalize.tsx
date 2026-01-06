@@ -71,7 +71,7 @@ export default function ImageSelector() {
                 )}
               </div>
               <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs text-neutral-400">
-                <InfoIcon /> tap on the image to edit [ png, jpg ]{" "}
+                <InfoIcon /> tap to edit [ supports png, jpg ]{" "}
               </p>
             </div>
 
@@ -121,11 +121,11 @@ export default function ImageSelector() {
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, headerSize: value }))}
               >
                 <SelectTrigger className="mt-1 w-[180px]">
-                  <SelectValue placeholder="Select a font" />
+                  <SelectValue placeholder="Select size" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Font size</SelectLabel>
+                    <SelectLabel>Text size</SelectLabel>
                     <SelectItem value="16">16</SelectItem>
                     <SelectItem value="18">18</SelectItem>
                     <SelectItem value="20">20</SelectItem>
@@ -140,11 +140,11 @@ export default function ImageSelector() {
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, sectionSize: value }))}
               >
                 <SelectTrigger className="mt-1 w-[180px]">
-                  <SelectValue placeholder="Select a font" />
+                  <SelectValue placeholder="Select size" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectLabel>Font size</SelectLabel>
+                    <SelectLabel>Text size</SelectLabel>
                     <SelectItem value="10">10</SelectItem>
                     <SelectItem value="12">12</SelectItem>
                     <SelectItem value="14">14</SelectItem>

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({
   weight: "400",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
