@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function CTA() {
   const router = useRouter();
   return (
-    <div className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 py-20">
+    <div className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 bg-white py-20">
       <Image
         src="/d.png"
         width={150}
@@ -19,7 +19,7 @@ export default function CTA() {
         Begin With the Right <span className="text-yellow-500">Introduction</span>
       </h2>
       <div className="flex justify-center">
-        <Button className="mt-6 active:scale-98" onClick={() => router.push("/create")}>
+        <Button className="mt-6 active:scale-96" onClick={() => router.push("/create")}>
           Create Your Biodata
         </Button>
       </div>

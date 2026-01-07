@@ -6,12 +6,13 @@ import { useRouter } from "next/navigation";
 export default function Hero() {
   const router = useRouter();
   return (
-    <div className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 p-40">
+    <div className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 bg-white p-40">
       <Image
         src="/garland.png"
         alt="garland"
         fill
         priority
+        draggable={false}
         className="absolute inset-0 -translate-y-60 opacity-100"
       />
 
@@ -27,7 +28,7 @@ export default function Hero() {
           Designed for serious marriage conversations.
         </h2>
 
-        <Button className="mt-10 active:scale-98" onClick={() => router.push("/create")}>
+        <Button className="mt-10 active:scale-96" onClick={() => router.push("/create")}>
           Create Your Biodata
         </Button>
       </div>

@@ -1,13 +1,17 @@
 "use client";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
-import { useSetAtom } from "jotai";
-import { CustomAtom } from "@/atoms/user";
-import InfoIcon from "./svg/info";
+import { useAtom, useSetAtom } from "jotai";
+import { CustomAtom, TemplateAtom } from "@/atoms/user";
+
+import Image from "next/image";
+import { templates } from "@/lib/templates";
 
 export default function Templates() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [template] = useAtom(TemplateAtom);
+  const setTemplate = useSetAtom(TemplateAtom);
 
   const setCustom = useSetAtom(CustomAtom);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,8 +29,20 @@ export default function Templates() {
       <AccordionItem value="item-1">
         <AccordionTrigger>Templates</AccordionTrigger>
         <AccordionContent>
-          <div>
-            <p className="text-base">Coming Soon</p>
+          <div className="grid grid-cols-5 gap-2">
+            {templates.map((temp, index) => (
+              <div
+                key={index}
+                className={`flex items-center justify-center overflow-hidden border p-1 ${temp.name === template.name && "border-2 border-solid border-yellow-300"} cursor-pointer border-dashed`}
+                onClick={() =>
+                  setTemplate({
+                    name: temp.name,
+                  })
+                }
+              >
+                <Image src={temp.image} width={140} height={400} alt={temp.name} />
+              </div>
+            ))}
           </div>
         </AccordionContent>
       </AccordionItem>

@@ -1,8 +1,7 @@
-// MyDocument.tsx
 import React from "react";
 import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
 
-export default function MyDocument({
+export default function BasicTemplate({
   userData,
   customData,
 }: {
@@ -57,7 +56,7 @@ export default function MyDocument({
           <View style={styles.section}>
             <Text style={styles.heading}>Personal Details</Text>
             {userData.personalDetails.map((row, index) => (
-              <View style={styles.row}>
+              <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
                 <Text style={styles.value}>{":        " + row.value}</Text>
               </View>
@@ -67,7 +66,7 @@ export default function MyDocument({
           <View style={styles.section}>
             <Text style={styles.heading}>Family Details</Text>
             {userData.familyDetails.map((row, index) => (
-              <View style={styles.row}>
+              <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
                 <Text style={styles.value}>{":        " + row.value}</Text>
               </View>
@@ -77,7 +76,7 @@ export default function MyDocument({
           <View style={styles.section}>
             <Text style={styles.heading}>Contact Details</Text>
             {userData.contactDetails.map((row, index) => (
-              <View style={styles.row}>
+              <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
                 <Text style={styles.value}>{":        " + row.value}</Text>
               </View>

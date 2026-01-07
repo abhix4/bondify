@@ -11,6 +11,10 @@ type custom = {
   sectionSize?: string;
 };
 
+type Template = {
+  name: string;
+};
+
 export const PdfBlobAtom = atom<PdfBlob>(null);
 
 export const UserAtom = atom<BiodataForm>({
@@ -23,7 +27,11 @@ export const CustomAtom = atom<custom>({
   imageUrl: "",
   headerText: "",
   footerText: "",
-  font: "Helvetica",
+  font: "Times-Italic",
   headerSize: "18",
   sectionSize: "14",
+});
+
+export const TemplateAtom = atom<Template>({
+  name: "basic",
 });

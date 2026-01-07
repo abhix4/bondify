@@ -13,10 +13,14 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Separator } from "@/components/ui/separator";
-import PdfPreview from "@/components/pdf-viewer";
+
 import ImageSelector from "@/components/personalize";
 import Footer from "@/components/templates";
 import Section from "@/components/section";
+import dynamic from "next/dynamic";
+const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
+  ssr: false,
+});
 
 export default function CreateBiodata() {
   // const { register, handleSubmit, unregister } = useForm();
@@ -116,6 +120,22 @@ export default function CreateBiodata() {
             onClick={downloadPdf}
             className="border border-dashed border-neutral-300 bg-yellow-50 px-4 py-2 text-black hover:bg-yellow-100 active:scale-97"
           >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-download-icon lucide-download"
+            >
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
             Download PDF
           </Button>
 
@@ -128,9 +148,26 @@ export default function CreateBiodata() {
               console.log("jotai", userData);
               toast.success("Data submitted successfully! You can now view the PDF.");
             })}
-            className="w-20 cursor-pointer border border-yellow-500 bg-yellow-300 font-medium text-black transition-colors duration-150 ease-out hover:bg-yellow-200 active:scale-98"
+            className="w-24 cursor-pointer border border-yellow-500 bg-yellow-300 font-medium text-black transition-colors duration-150 ease-out hover:bg-yellow-200 active:scale-98"
           >
-            Submit
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="lucide lucide-refresh-ccw-icon lucide-refresh-ccw"
+            >
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            Refresh
           </Button>
         </div>
       </div>

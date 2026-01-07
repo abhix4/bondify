@@ -1,6 +1,6 @@
 export default function Why() {
   return (
-    <div className="mx-auto max-w-5xl pb-40">
+    <div className="mx-auto mb-40 max-w-5xl bg-white">
       <h2 className="border border-y-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
         Why a Marriage <span className="text-yellow-500">Biodata</span> ?
       </h2>
