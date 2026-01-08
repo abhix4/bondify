@@ -29,7 +29,7 @@ export const CustomAtom = atom<custom>({
   footerText: "",
   font: "Times-Italic",
   headerSize: "18",
-  sectionSize: "14",
+  sectionSize: "12",
 });
 
 export const TemplateAtom = atom<Template>({

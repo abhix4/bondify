@@ -97,7 +97,7 @@ export default function ImageSelector() {
               <p className="mb-6 text-base">Customize </p>
               <Label>Select Font</Label>
               {/* <Input type="text" className="mt-1" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
-              <Select onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))}>
+              <Select onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))} value="Times-Italic">
                 <SelectTrigger className="mt-1 w-[180px]">
                   <SelectValue placeholder="Select a font" />
                 </SelectTrigger>
@@ -119,6 +119,7 @@ export default function ImageSelector() {
               <Label className="mt-4">Header Size</Label>
               <Select
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, headerSize: value }))}
+                value="18"
               >
                 <SelectTrigger className="mt-1 w-[180px]">
                   <SelectValue placeholder="Select size" />
@@ -138,6 +139,7 @@ export default function ImageSelector() {
               <Label className="mt-4">Section size</Label>
               <Select
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, sectionSize: value }))}
+                value="12"
               >
                 <SelectTrigger className="mt-1 w-[180px]">
                   <SelectValue placeholder="Select size" />

@@ -9,7 +9,7 @@ export default function FloralTemplate({
   customData?: any;
 }) {
   const styles = StyleSheet.create({
-    page: { fontFamily: customData.font, padding: 20 },
+    page: { fontFamily: customData.font },
     heading: { fontSize: customData.headerSize, marginBottom: 10 },
     section: { width: 300, margin: 20, paddingHorizontal: 20 },
     borderedBox: {
@@ -55,7 +55,7 @@ export default function FloralTemplate({
       <Page size="A4" style={styles.page}>
         <View style={styles.borderedBox} wrap={false}>
           {/* <Image style={styles.image} src={customData.imageUrl || "/ganesha.png"} /> */}
-          <Image style={styles.borderStyle} src="/temp-floral.png" />
+          <Image style={styles.borderStyle} src="/border2.png" />
           {customData.headerText && (
             <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
               {customData.headerText}

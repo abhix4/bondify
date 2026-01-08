@@ -17,6 +17,7 @@ import ChristmasTemplate from "./templates/floral/christmas";
 import MinimalFlowerTemplate from "./templates/floral/minimal-flower";
 import FlowersBorder2Template from "./templates/floral/flowers-border2";
 import { useIsMobile } from "@/hooks/use-mobile";
+import Border3Template from "./templates/floral/border3";
 
 if (typeof window !== "undefined" && !pdfjs.GlobalWorkerOptions.workerSrc) {
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -44,6 +45,9 @@ export default function PdfPreview() {
 
       case "floral-border":
         return <FloralTemplate userData={userData} customData={customData} />;
+
+      case "border3":
+        return <Border3Template userData={userData} customData={customData} />;
 
       case "floral-lily":
         return <FloralLilyTemplate userData={userData} customData={customData} />;

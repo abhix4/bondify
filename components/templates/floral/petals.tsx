@@ -15,7 +15,7 @@ export default function PetalsTemplate({
     borderedBox: {
       position: "relative",
       padding: 60,
-
+      paddingTop:120,
       height: "100%",
     },
     borderStyle: {
