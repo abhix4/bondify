@@ -17,6 +17,7 @@ export default function BasicTemplate({
       padding: 20,
       marginBottom: 10,
       height: "100%",
+      backgroundColor: customData.backgroundColor,
     },
     image: {
       width: 60,
@@ -34,10 +35,12 @@ export default function BasicTemplate({
       width: 170,
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+      color: customData.labelColor,
     },
     value: {
       minWidth: 100,
       fontSize: customData.sectionSize,
+      color: customData.valueColor,
       flex: 1,
     },
   });

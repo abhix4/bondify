@@ -185,14 +185,16 @@ export default function CreateBiodata() {
       </div>
       {isMobile ? (
         <Drawer>
-          <DrawerTrigger className="w-full bg-white py-4 border border-dashed">Preview</DrawerTrigger>
+          <DrawerTrigger className="w-full border border-dashed bg-white py-4">
+            Preview
+          </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Preview</DrawerTitle>
             </DrawerHeader>
             <div className="border-neutral-150 overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none]">
-          {<PdfPreview />}
-        </div>
+              {<PdfPreview />}
+            </div>
           </DrawerContent>
         </Drawer>
       ) : (

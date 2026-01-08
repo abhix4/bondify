@@ -11,7 +11,7 @@ export const templates = [
     name: "floral-border",
     image: "/border2.png",
   },
-   {
+  {
     name: "border3",
     image: "/border3.png",
   },

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
-import { useSetAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 import { CustomAtom } from "@/atoms/user";
 import InfoIcon from "./svg/info";
 import { Input } from "./ui/input";
@@ -15,11 +15,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
+import { Color } from "./color-picker";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Button } from "./ui/button";
 
 export default function ImageSelector() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const setCustom = useSetAtom(CustomAtom);
+  const [customData] = useAtom(CustomAtom);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
     if (!selected) return;
@@ -97,7 +101,10 @@ export default function ImageSelector() {
               <p className="mb-6 text-base">Customize </p>
               <Label>Select Font</Label>
               {/* <Input type="text" className="mt-1" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
-              <Select onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))} value="Times-Italic">
+              <Select
+                onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))}
+                value="Times-Italic"
+              >
                 <SelectTrigger className="mt-1 w-[180px]">
                   <SelectValue placeholder="Select a font" />
                 </SelectTrigger>
@@ -155,6 +162,70 @@ export default function ImageSelector() {
                   </SelectGroup>
                 </SelectContent>
               </Select>
+            </div>
+          </div>
+
+          <div className="flex gap-4">
+            <div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">
+                    Background Color{" "}
+                    <span
+                      className="h-6 w-6 border"
+                      style={{ backgroundColor: customData.backgroundColor }}
+                    ></span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                  <Color
+                    updateColor={(color) =>
+                      setCustom((prev) => ({ ...prev, backgroundColor: color }))
+                    }
+                    defaultColor={customData.backgroundColor || ""}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            <div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">
+                    Label Color
+                    <span
+                      className="h-6 w-6 border"
+                      style={{ backgroundColor: customData.labelColor }}
+                    ></span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                  <Color
+                    updateColor={(color) => setCustom((prev) => ({ ...prev, labelColor: color }))}
+                    defaultColor={customData.labelColor || ""}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            <div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">
+                    Value Color
+                    <span
+                      className="h-6 w-6 border"
+                      style={{ backgroundColor: customData.valueColor }}
+                    ></span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                  <Color
+                    updateColor={(color) => setCustom((prev) => ({ ...prev, valueColor: color }))}
+                    defaultColor={customData.valueColor || ""}
+                  />
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
         </AccordionContent>

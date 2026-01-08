@@ -34,7 +34,7 @@ export default function PdfPreview() {
   const setPdfBlob = useSetAtom(PdfBlobAtom);
   const [customData] = useAtom(CustomAtom);
   const [template] = useAtom(TemplateAtom);
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile();
   const getTemplate = (name: string) => {
     switch (name) {
       case "basic":
@@ -101,22 +101,23 @@ export default function PdfPreview() {
   return (
     <div className="flex items-center justify-center p-2">
       <Document file={url}>
-      {
-        isMobile ?   <Page
-          pageNumber={1}
-          width={400}
-          renderTextLayer={false}
-          renderAnnotationLayer={false}
-          loading="please wait"
-        />:
+        {isMobile ? (
           <Page
-          pageNumber={1}
-          width={600}
-          renderTextLayer={false}
-          renderAnnotationLayer={false}
-          loading="please wait"
-        />
-      }
+            pageNumber={1}
+            width={400}
+            renderTextLayer={false}
+            renderAnnotationLayer={false}
+            loading="please wait"
+          />
+        ) : (
+          <Page
+            pageNumber={1}
+            width={600}
+            renderTextLayer={false}
+            renderAnnotationLayer={false}
+            loading="please wait"
+          />
+        )}
       </Document>
     </div>
   );

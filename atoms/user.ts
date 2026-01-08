@@ -9,6 +9,9 @@ type custom = {
   font?: string;
   headerSize?: string;
   sectionSize?: string;
+  backgroundColor?: string;
+  labelColor?: string;
+  valueColor?: string;
 };
 
 type Template = {
@@ -30,6 +33,9 @@ export const CustomAtom = atom<custom>({
   font: "Times-Italic",
   headerSize: "18",
   sectionSize: "12",
+  backgroundColor: "",
+  labelColor: "",
+  valueColor: "",
 });
 
 export const TemplateAtom = atom<Template>({
