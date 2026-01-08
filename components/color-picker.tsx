@@ -4,7 +4,7 @@ import "react-color-palette/css";
 
 interface ColorProps {
   updateColor: (color: string) => void;
-  defaultColor?: string;
+  defaultColor: string;
 }
 
 export function Color({ updateColor, defaultColor }: ColorProps) {
