@@ -11,6 +11,11 @@ import FloralTemplate from "./templates/floral/floral-border";
 import FloralLilyTemplate from "./templates/floral/floral-lily";
 import FloralLily2Template from "./templates/floral/floral-lily-2";
 import BottomFlowerTemplate from "./templates/floral/bottom-flower";
+import PetalsTemplate from "./templates/floral/petals";
+import FlowersBorderTemplate from "./templates/floral/flowers-border";
+import ChristmasTemplate from "./templates/floral/christmas";
+import MinimalFlowerTemplate from "./templates/floral/minimal-flower";
+import FlowersBorder2Template from "./templates/floral/flowers-border2";
 
 if (typeof window !== "undefined" && !pdfjs.GlobalWorkerOptions.workerSrc) {
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -48,6 +53,21 @@ export default function PdfPreview() {
       case "bottom-flower":
         return <BottomFlowerTemplate userData={userData} customData={customData} />;
 
+      case "petals":
+        return <PetalsTemplate userData={userData} customData={customData} />;
+
+      case "flowers-border":
+        return <FlowersBorderTemplate userData={userData} customData={customData} />;
+
+      case "flowers-border2":
+        return <FlowersBorder2Template userData={userData} customData={customData} />;
+
+      case "christmas":
+        return <ChristmasTemplate userData={userData} customData={customData} />;
+
+      case "minimal-flower":
+        return <MinimalFlowerTemplate userData={userData} customData={customData} />;
+
       default:
         return <BasicTemplate userData={userData} customData={customData} />;
     }
@@ -76,8 +96,18 @@ export default function PdfPreview() {
   return (
     <div className="flex items-center justify-center p-2">
       <Document file={url}>
-        <Page pageNumber={1} width={600} renderTextLayer={false} renderAnnotationLayer={false} />
+        <Page
+          pageNumber={1}
+          width={600}
+          renderTextLayer={false}
+          renderAnnotationLayer={false}
+          loading="please wait"
+        />
       </Document>
     </div>
   );
+}
+
+export function LoadingPdf() {
+  return <div>Loading</div>;
 }

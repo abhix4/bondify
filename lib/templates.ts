@@ -23,4 +23,24 @@ export const templates = [
     name: "bottom-flower",
     image: "/bottomflower.png",
   },
+  {
+    name: "petals",
+    image: "/petals.png",
+  },
+  {
+    name: "flowers-border",
+    image: "/flowers-border.png",
+  },
+  {
+    name: "flowers-border2",
+    image: "/flowers-border2.png",
+  },
+  {
+    name: "christmas",
+    image: "/christmas.png",
+  },
+  {
+    name: "minimal-flower",
+    image: "/minimal-flower.png",
+  },
 ];

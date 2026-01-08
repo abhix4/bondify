@@ -54,7 +54,7 @@ export default function BasicTemplate({
           )}
 
           <View style={styles.section}>
-            <Text style={styles.heading}>Personal Details</Text>
+            <Text style={styles.heading}>PERSONAL DETAILS</Text>
             {userData.personalDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
@@ -64,7 +64,7 @@ export default function BasicTemplate({
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.heading}>Family Details</Text>
+            <Text style={styles.heading}>FAMILY DETAILS</Text>
             {userData.familyDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
@@ -74,7 +74,7 @@ export default function BasicTemplate({
           </View>
 
           <View style={styles.section}>
-            <Text style={styles.heading}>Contact Details</Text>
+            <Text style={styles.heading}>CONTACT DETAILS</Text>
             {userData.contactDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
