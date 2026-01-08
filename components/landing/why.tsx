@@ -4,7 +4,7 @@ export default function Why() {
       <h2 className="border border-y-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
         Why a Marriage <span className="text-yellow-500">Biodata</span> ?
       </h2>
-      <div className="grid grid-cols-3">
+      <div className="grid grid-cols-1 md:grid-cols-3">
         {cards.map((card, index) => (
           <CardBox index={index} key={index} title={card.title} desc={card.desc} />
         ))}
