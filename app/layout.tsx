@@ -8,10 +8,15 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Bio data",
-  description: "A free and minimal bio data generator",
+export const metadata = {
+  title: "Free Marriage Biodata Maker | Biodata PDF Generator",
+  description:
+    "Create marriage biodata online for free. Simple, respectful templates with instant PDF download.",
+  alternates: {
+    canonical: "https://biodata.abhiifour.xyz",
+  },
 };
+
 
 export default function RootLayout({
   children,

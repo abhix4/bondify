@@ -1,40 +1,69 @@
 export default function Why() {
   return (
-    <div className="mx-auto mb-40 max-w-5xl bg-white">
-      <h2 className="border border-y-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
-        Why a Marriage <span className="text-yellow-500">Biodata</span> ?
+    <section
+      className="mx-auto mb-40 max-w-5xl bg-white"
+      aria-labelledby="why-marriage-biodata"
+    >
+      <h2
+        id="why-marriage-biodata"
+        className="border border-y-0 border-dashed border-neutral-300 pt-8 text-center text-3xl tracking-tighter"
+      >
+        Why a Marriage <span className="text-yellow-500">Biodata</span> Is Important
       </h2>
+
+      {/* SEO support paragraph */}
+      <p className="mx-auto max-w-3xl px-6 pt-4 pb-8 text-center text-sm text-neutral-600">
+        A marriage biodata acts as the first introduction between families in an
+        arranged marriage. <br /> It presents personal, educational, and family details
+        in a respectful and easy-to-understand format.
+      </p>
+
       <div className="grid grid-cols-1 md:grid-cols-3">
         {cards.map((card, index) => (
-          <CardBox index={index} key={index} title={card.title} desc={card.desc} />
+          <CardBox
+            index={index}
+            key={index}
+            title={card.title}
+            desc={card.desc}
+          />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
-const CardBox = ({ title, desc, index }: { title: string; desc: string; index: number }) => {
+const CardBox = ({
+  title,
+  desc,
+  index,
+}: {
+  title: string;
+  desc: string;
+  index: number;
+}) => {
   return (
-    <div
-      className={`border ${index === 1 ? "border-x-0" : ""} flex flex-col gap-6 border-dashed border-neutral-300 px-8 py-6`}
+    <article
+      className={`border ${
+        index === 1 ? "border-x-0" : ""
+      } flex flex-col gap-2 border-dashed border-neutral-300 px-8 py-6`}
     >
       <h3 className="text-center text-xl tracking-tighter">{title}</h3>
-      <p className="text-center tracking-tight text-neutral-500">{desc}</p>
-    </div>
+      <p className="text-center text-sm tracking-tight text-neutral-500">{desc}</p>
+    </article>
   );
 };
 
 const cards = [
   {
-    title: "First Impression",
-    desc: "A clear and respectful introduction before meetings.",
+    title: "Strong First Impression",
+    desc: "A clear and respectful introduction for arranged marriage discussions before meetings.",
   },
   {
-    title: "Compatibility Check",
-    desc: "Education, family, values — all in one place.",
+    title: "Better Compatibility Check",
+    desc: "View education, profession, family background, and values in one structured marriage biodata.",
   },
   {
-    title: "Family Friendly",
-    desc: "Structured so elders can understand easily.",
+    title: "Family Friendly Format",
+    desc: "Designed so parents and elders can easily read and understand marriage details.",
   },
 ];

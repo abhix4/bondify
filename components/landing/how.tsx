@@ -1,43 +1,77 @@
 export default function How() {
   return (
-    <div className="mx-auto mb-40 max-w-5xl bg-white">
-      <h2 className="border border-b-0 border-dashed border-neutral-300 py-4 text-center text-2xl tracking-tighter">
-        How it <span className="text-yellow-500">works</span> ?
+    <section
+      className="mx-auto mb-40 max-w-5xl bg-white"
+      aria-labelledby="how-marriage-biodata-works"
+    >
+      <h2
+        id="how-marriage-biodata-works"
+        className="border border-b-0 border-dashed border-neutral-300 pt-8 text-center text-3xl tracking-tighter"
+      >
+        How to Create <span className="text-yellow-500">Marriage Biodata</span> Online
       </h2>
-      <div className="">
+
+      {/* Supporting SEO paragraph */}
+      <p className="mx-auto max-w-3xl px-6 pt-4 pb-8 text-center text-sm text-neutral-600">
+        Creating a marriage biodata online is simple and quick. <br /> Follow these
+        steps to generate a professional marriage biodata PDF <br /> that families can
+        easily review and share.
+      </p>
+
+      <ol>
         {cards.map((card, index) => (
-          <CardBox index={index + 1} key={index} title={card.title} desc={card.desc} />
+          <CardBox
+            index={index + 1}
+            key={index}
+            title={card.title}
+            desc={card.desc}
+          />
         ))}
-      </div>
-    </div>
+      </ol>
+    </section>
   );
 }
 
-const CardBox = ({ title, desc, index }: { title: string; desc: string; index: number }) => {
+const CardBox = ({
+  title,
+  desc,
+  index,
+}: {
+  title: string;
+  desc: string;
+  index: number;
+}) => {
   return (
-    <div
-      className={`border ${index === 2 ? "border-y-0" : ""} flex gap-8 border-dashed border-neutral-300 px-8 py-6`}
+    <li
+      className={`border ${
+        index === 2 ? "border-y-0" : ""
+      } flex gap-8 border-dashed border-neutral-300 px-8 py-6`}
     >
-      <p className="h-fit w-fit border border-dashed bg-neutral-50 px-5 py-3">{index}</p>
-      <div className="">
+      <p
+        className="h-fit w-fit border border-dashed bg-neutral-50 px-5 py-3"
+        aria-hidden="true"
+      >
+        {index}
+      </p>
+      <div>
         <h3 className="text-xl tracking-tighter">{title}</h3>
         <p className="tracking-tight text-neutral-500">{desc}</p>
       </div>
-    </div>
+    </li>
   );
 };
 
 const cards = [
   {
-    title: "Enter Details",
-    desc: "Personal, family, education, horoscope",
+    title: "Enter Your Details",
+    desc: "Fill in personal, family, education, profession, and horoscope details for your marriage biodata.",
   },
   {
-    title: "Choose a Design",
-    desc: "Minimal, traditional, or modern",
+    title: "Choose a Biodata Design",
+    desc: "Select from minimal, traditional, or modern marriage biodata templates.",
   },
   {
-    title: "Share Securely",
-    desc: "PDF or private link",
+    title: "Download or Share Securely",
+    desc: "Download your marriage biodata PDF or share it privately with families.",
   },
 ];

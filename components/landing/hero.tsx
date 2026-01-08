@@ -1,15 +1,17 @@
 "use client";
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function Hero() {
-  const router = useRouter();
   return (
-    <div className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 bg-white p-10 md:p-40">
+    <section
+      className="relative mx-auto flex max-w-5xl flex-col gap-32 border border-t-0 border-dashed border-neutral-300 bg-white p-10 md:p-40"
+      aria-labelledby="hero-heading"
+    >
       <Image
         src="/garland.png"
-        alt="garland"
+        alt="Traditional Indian wedding garland used in marriage ceremonies"
         fill
         priority
         draggable={false}
@@ -17,21 +19,34 @@ export default function Hero() {
       />
 
       <div className="z-10 mx-auto mt-50 flex w-[300px] flex-col items-center justify-center gap-4 md:w-2xl">
-        <h1 className="text-center text-3xl tracking-tighter">
-          Create a beautiful marriage <span className="text-yellow-500">Biodata</span> <br />
-          that families <span className="text-yellow-500">understand</span> and{" "}
-          <span className="text-yellow-500">trust</span>.
-        </h1>
-        <h2 className="text-center text-sm text-neutral-600">
-          Modern. Simple. Culturally thoughtful.
+        
+        {/* Hero heading should be H2, not H1 */}
+        <h2
+          id="hero-heading"
+          className="text-center text-4xl tracking-tighter"
+        >
+          Create a beautiful marriage{" "}
+          <span className="text-yellow-500">biodata</span>
           <br />
-          Designed for serious marriage conversations.
+          that families{" "}
+          <span className="text-yellow-500">understand</span> and{" "}
+          <span className="text-yellow-500">trust</span>.
         </h2>
 
-        <Button className="mt-10 active:scale-96" onClick={() => router.push("/create")}>
-          Create Your Biodata
+        {/* SEO-friendly intro paragraph */}
+        <p className="text-center text-sm text-neutral-600">
+          Our marriage biodata maker helps you create a professional biodata for
+          arranged marriage. <br /> Choose a modern, culturally thoughtful template and
+          download your marriage biodata PDF instantly.
+        </p>
+
+        {/* Proper CTA link */}
+        <Button asChild className="mt-10 active:scale-96">
+          <Link href="/create">
+            Create Marriage Biodata
+          </Link>
         </Button>
       </div>
-    </div>
+    </section>
   );
 }

@@ -29,8 +29,10 @@ const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
   ssr: false,
 });
 
+
+
+
 export default function CreateBiodata() {
-  // const { register, handleSubmit, unregister } = useForm();
   const [data, setData] = useState("");
   const setUserData = useSetAtom(UserAtom);
   const [pdfBlob] = useAtom(PdfBlobAtom);
@@ -92,7 +94,7 @@ export default function CreateBiodata() {
   };
 
   return (
-    <div
+    <main
       className="flex h-screen w-full flex-col gap-4 bg-[#F9F8F8] p-4 md:flex-row"
       ref={containerRef}
     >
@@ -198,6 +200,6 @@ export default function CreateBiodata() {
           {<PdfPreview />}
         </div>
       )}
-    </div>
+    </main>
   );
 }

@@ -1,28 +1,44 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { Button } from "../ui/button";
 import Image from "next/image";
+import Link from "next/link";
+import { Button } from "../ui/button";
 
 export default function CTA() {
-  const router = useRouter();
   return (
-    <div className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 bg-white py-20">
+    <section
+      className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 bg-white py-20"
+      aria-labelledby="cta-heading"
+    >
       <Image
         src="/d.png"
         width={150}
         height={300}
-        alt="decor"
+        alt="Traditional Indian wedding decorative element"
         className="mx-auto opacity-90"
         draggable={false}
       />
-      <h2 className="text-center text-2xl tracking-tighter">
-        Begin With the Right <span className="text-yellow-500">Introduction</span>
+
+      <h2
+        id="cta-heading"
+        className="text-center text-3xl tracking-tighter"
+      >
+        Begin With the Right{" "}
+        <span className="text-yellow-500">Marriage Biodata</span>
       </h2>
+
+      {/* SEO support text */}
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-neutral-600">
+        Create a clear and respectful marriage biodata online to <br /> introduce
+        yourself to families with confidence and trust.
+      </p>
+
       <div className="flex justify-center">
-        <Button className="mt-6 active:scale-96" onClick={() => router.push("/create")}>
-          Create Your Biodata
+        <Button asChild className="mt-6 active:scale-96">
+          <Link href="/create">
+            Create Free Marriage Biodata
+          </Link>
         </Button>
       </div>
-    </div>
+    </section>
   );
 }
