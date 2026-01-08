@@ -35,7 +35,7 @@ export default function ImageSelector() {
       <AccordionItem value="item-1">
         <AccordionTrigger>Personalize</AccordionTrigger>
         <AccordionContent>
-          <div className="flex items-start gap-16">
+          <div className="flex flex-col items-start gap-16 md:flex-row">
             <div>
               <p className="text-base">Select top image</p>
 

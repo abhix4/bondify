@@ -29,7 +29,7 @@ export default function Templates() {
       <AccordionItem value="item-1">
         <AccordionTrigger>Templates</AccordionTrigger>
         <AccordionContent>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-3 gap-2 md:grid-cols-5">
             {templates.map((temp, index) => (
               <div
                 key={index}

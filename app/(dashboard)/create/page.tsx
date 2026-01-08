@@ -18,6 +18,17 @@ import ImageSelector from "@/components/personalize";
 import Footer from "@/components/templates";
 import Section from "@/components/section";
 import dynamic from "next/dynamic";
+import { useIsMobile } from "@/hooks/use-mobile";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
 const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
   ssr: false,
 });
@@ -28,6 +39,7 @@ export default function CreateBiodata() {
   const setUserData = useSetAtom(UserAtom);
   const [pdfBlob] = useAtom(PdfBlobAtom);
   const userData = useAtom(UserAtom);
+  const isMobile = useIsMobile();
   console.log(data);
   const containerRef = useRef(null);
 
@@ -171,9 +183,23 @@ export default function CreateBiodata() {
           </Button>
         </div>
       </div>
-      <div className="border-neutral-150 hidden overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:block md:w-1/2">
-        {<PdfPreview />}
-      </div>
+      {isMobile ? (
+        <Drawer>
+          <DrawerTrigger>Preview</DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>Preview</DrawerTitle>
+            </DrawerHeader>
+            <div className="border-neutral-150 overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none]">
+          {<PdfPreview />}
+        </div>
+          </DrawerContent>
+        </Drawer>
+      ) : (
+        <div className="border-neutral-150 hidden overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:block md:w-1/2">
+          {<PdfPreview />}
+        </div>
+      )}
     </div>
   );
 }

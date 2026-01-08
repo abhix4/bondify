@@ -13,10 +13,10 @@ export default function Hero() {
         fill
         priority
         draggable={false}
-        className="absolute inset-0 -translate-y-50 md:-translate-y-60 opacity-100 object-scale-down md:object-cover"
+        className="absolute inset-0 -translate-y-50 object-scale-down opacity-100 md:-translate-y-60 md:object-cover"
       />
 
-      <div className="z-10 mt-50 flex flex-col items-center justify-center mx-auto gap-4 w-[300px] md:w-2xl ">
+      <div className="z-10 mx-auto mt-50 flex w-[300px] flex-col items-center justify-center gap-4 md:w-2xl">
         <h1 className="text-center text-3xl tracking-tighter">
           Create a beautiful marriage <span className="text-yellow-500">Biodata</span> <br />
           that families <span className="text-yellow-500">understand</span> and{" "}
