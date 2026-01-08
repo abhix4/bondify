@@ -33,7 +33,7 @@ export default function Templates() {
             {templates.map((temp, index) => (
               <div
                 key={index}
-                className={`flex items-center justify-center overflow-hidden border p-1 active:scale-98 ${temp.name === template.name && "border-2 border-solid border-yellow-300"} cursor-pointer border-dashed`}
+                className={`flex items-center max-h-60 justify-center overflow-hidden border p-1 active:scale-98 ${temp.name === template.name && "border-2 border-solid border-yellow-300"} cursor-pointer border-dashed`}
                 onClick={() =>
                   setTemplate({
                     name: temp.name,
