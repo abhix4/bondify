@@ -23,7 +23,7 @@ export default function Hero() {
         {/* Hero heading should be H2, not H1 */}
         <h2
           id="hero-heading"
-          className="text-center text-4xl tracking-tighter"
+          className="text-center text-3xl md:text-4xl tracking-tighter"
         >
           Create a beautiful marriage{" "}
           <span className="text-yellow-500">biodata</span>

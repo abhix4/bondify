@@ -1,12 +1,12 @@
 export default function Why() {
   return (
     <section
-      className="mx-auto mb-40 max-w-5xl bg-white"
+      className="mx-auto mb-40 max-w-5xl bg-white border border-y-0 border-dashed border-neutral-300"
       aria-labelledby="why-marriage-biodata"
     >
       <h2
         id="why-marriage-biodata"
-        className="border border-y-0 border-dashed border-neutral-300 pt-8 text-center text-3xl tracking-tighter"
+        className=" pt-8 text-center text-3xl tracking-tighter"
       >
         Why a Marriage <span className="text-yellow-500">Biodata</span> Is Important
       </h2>
@@ -44,8 +44,8 @@ const CardBox = ({
   return (
     <article
       className={`border ${
-        index === 1 ? "border-x-0" : ""
-      } flex flex-col gap-2 border-dashed border-neutral-300 px-8 py-6`}
+        index === 1 ? "border-x-0 border-r-1 border-l-1" : ""
+      } flex flex-col gap-2 border-dashed border-neutral-300 border-r-0 border-l-0 px-8 py-6`}
     >
       <h3 className="text-center text-xl tracking-tighter">{title}</h3>
       <p className="text-center text-sm tracking-tight text-neutral-500">{desc}</p>

@@ -1,12 +1,12 @@
 export default function How() {
   return (
     <section
-      className="mx-auto mb-40 max-w-5xl bg-white"
+      className="mx-auto mb-40 max-w-5xl bg-white border border-b-0 border-dashed border-neutral-300"
       aria-labelledby="how-marriage-biodata-works"
     >
       <h2
         id="how-marriage-biodata-works"
-        className="border border-b-0 border-dashed border-neutral-300 pt-8 text-center text-3xl tracking-tighter"
+        className=" pt-8 text-center text-3xl tracking-tighter"
       >
         How to Create <span className="text-yellow-500">Marriage Biodata</span> Online
       </h2>
@@ -45,7 +45,7 @@ const CardBox = ({
     <li
       className={`border ${
         index === 2 ? "border-y-0" : ""
-      } flex gap-8 border-dashed border-neutral-300 px-8 py-6`}
+      } flex gap-8 border-dashed border-neutral-300 border-r-0 border-l-0 px-8 py-6`}
     >
       <p
         className="h-fit w-fit border border-dashed bg-neutral-50 px-5 py-3"

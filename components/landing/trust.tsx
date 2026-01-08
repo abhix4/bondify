@@ -1,7 +1,7 @@
 export default function Trust() {
   return (
     <section
-      className="mx-auto mb-40 max-w-5xl bg-white border border-dashed border-neutral-300 py-10"
+      className="mx-auto mb-40 max-w-5xl bg-white border border-dashed border-neutral-300 px-2 py-10"
       aria-labelledby="brand-moto"
     >
       <h2

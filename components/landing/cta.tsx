@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 export default function CTA() {
   return (
     <section
-      className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 bg-white py-20"
+      className="relative mx-auto max-w-5xl border border-dashed border-neutral-300 bg-white px-2 py-20"
       aria-labelledby="cta-heading"
     >
       <Image
