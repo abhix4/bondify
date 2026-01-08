@@ -13,7 +13,7 @@ export default function BasicTemplate({
     heading: { fontSize: customData.headerSize, marginBottom: 10 },
     section: { width: 300, margin: 20, paddingHorizontal: 20 },
     borderedBox: {
-      border: "1px solid #f9ec63",
+      border: `1px solid ${customData.borderColor}`,
       padding: 20,
       marginBottom: 10,
       height: "100%",

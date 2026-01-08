@@ -164,15 +164,16 @@ export default function ImageSelector() {
               </Select>
             </div>
           </div>
-
-          <div className="flex gap-4">
+          
+          <p className="mt-6 text-base">Customize colors</p>
+          <div className="flex flex-col md:flex-row gap-4 mt-4">
             <div>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button variant="outline">
                     Background Color{" "}
                     <span
-                      className="h-6 w-6 border"
+                      className="h-6 w-6 border border-dashed"
                       style={{ backgroundColor: customData.backgroundColor }}
                     ></span>
                   </Button>
@@ -194,7 +195,7 @@ export default function ImageSelector() {
                   <Button variant="outline">
                     Label Color
                     <span
-                      className="h-6 w-6 border"
+                      className="h-6 w-6 border border-dashed"
                       style={{ backgroundColor: customData.labelColor }}
                     ></span>
                   </Button>
@@ -214,7 +215,7 @@ export default function ImageSelector() {
                   <Button variant="outline">
                     Value Color
                     <span
-                      className="h-6 w-6 border"
+                      className="h-6 w-6 border border-dashed"
                       style={{ backgroundColor: customData.valueColor }}
                     ></span>
                   </Button>
@@ -223,6 +224,26 @@ export default function ImageSelector() {
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, valueColor: color }))}
                     defaultColor={customData.valueColor || ""}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            <div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">
+                    Border Color
+                    <span
+                      className="h-6 w-6 border border-dashed"
+                      style={{ backgroundColor: customData.borderColor }}
+                    ></span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                  <Color
+                    updateColor={(color) => setCustom((prev) => ({ ...prev, borderColor: color }))}
+                    defaultColor={customData.borderColor || ""}
                   />
                 </PopoverContent>
               </Popover>
