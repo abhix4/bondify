@@ -10,7 +10,12 @@ export default function BottomFlowerTemplate({
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign: "left" },
+    heading: {
+      fontSize: customData.headerSize,
+      marginBottom: 10,
+      textAlign: "left",
+      color: customData.headerColor,
+    },
     section: { minWidth: 400, margin: 10, paddingHorizontal: 10 },
     borderedBox: {
       border: `1px solid ${customData.borderColor}`,
@@ -18,6 +23,7 @@ export default function BottomFlowerTemplate({
       padding: 60,
 
       height: "100%",
+      backgroundColor: customData.backgroundColor,
     },
     borderStyle: {
       position: "absolute",
@@ -45,16 +51,19 @@ export default function BottomFlowerTemplate({
       width: 190,
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+      color: customData.labelColor,
     },
     equal: {
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+      color: customData.labelColor,
     },
     value: {
       width: 190,
       marginLeft: 10,
       fontSize: customData.sectionSize,
       flex: 1,
+      color: customData.valueColor,
     },
   });
 
@@ -65,7 +74,15 @@ export default function BottomFlowerTemplate({
           <Image style={styles.image} src={customData.imageUrl} />
           <Image style={styles.borderStyle} src="/bottomflower.png" />
           {customData.headerText && (
-            <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
+            <Text
+              style={{
+                textAlign: "center",
+                marginTop: 10,
+                marginBottom: 10,
+                fontSize: 12,
+                color: customData.headerColor,
+              }}
+            >
               {customData.headerText}
             </Text>
           )}

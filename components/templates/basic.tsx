@@ -10,13 +10,18 @@ export default function BasicTemplate({
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign: "left" },
+    heading: {
+      fontSize: customData.headerSize,
+      marginBottom: 10,
+      textAlign: "left",
+      color: customData.headerColor,
+    },
     section: { minWidth: 400, margin: 10, paddingHorizontal: 10 },
     borderedBox: {
       border: `1px solid ${customData.borderColor}`,
       position: "relative",
       padding: 60,
-
+      backgroundColor: customData.backgroundColor,
       height: "100%",
     },
     borderStyle: {
@@ -45,16 +50,20 @@ export default function BasicTemplate({
       width: 190,
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+
+      color: customData.labelColor,
     },
     equal: {
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+      color: customData.labelColor,
     },
     value: {
       width: 190,
       marginLeft: 10,
       fontSize: customData.sectionSize,
       flex: 1,
+      color: customData.valueColor,
     },
   });
 
@@ -64,7 +73,15 @@ export default function BasicTemplate({
         <View style={styles.borderedBox} wrap={false}>
           <Image style={styles.image} src={customData.imageUrl || "/ganesha.png"} />
           {customData.headerText && (
-            <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
+            <Text
+              style={{
+                textAlign: "center",
+                marginTop: 10,
+                marginBottom: 10,
+                fontSize: 12,
+                color: customData.headerColor,
+              }}
+            >
               {customData.headerText}
             </Text>
           )}

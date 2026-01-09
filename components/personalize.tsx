@@ -166,7 +166,7 @@ export default function ImageSelector() {
           </div>
 
           <p className="mt-6 text-base">Customize colors</p>
-          <div className="mt-4 flex flex-col gap-4 md:flex-row">
+          <div className="mt-4 flex flex-col flex-wrap gap-4 md:flex-row">
             <div>
               <Popover>
                 <PopoverTrigger asChild>
@@ -224,6 +224,26 @@ export default function ImageSelector() {
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, valueColor: color }))}
                     defaultColor={customData.valueColor || ""}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            <div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline">
+                    Heading Color
+                    <span
+                      className="h-6 w-6 border border-dashed"
+                      style={{ backgroundColor: customData.headerColor }}
+                    ></span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                  <Color
+                    updateColor={(color) => setCustom((prev) => ({ ...prev, headerColor: color }))}
+                    defaultColor={customData.headerColor || ""}
                   />
                 </PopoverContent>
               </Popover>

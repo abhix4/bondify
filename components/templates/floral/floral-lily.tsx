@@ -10,10 +10,16 @@ export default function FloralLilyTemplate({
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign: "left" },
+    heading: {
+      fontSize: customData.headerSize,
+      marginBottom: 10,
+      textAlign: "left",
+      color: customData.headerColor,
+    },
     section: { minWidth: 400, margin: 10, paddingHorizontal: 10 },
     borderedBox: {
       border: `1px solid ${customData.borderColor}`,
+      backgroundColor: customData.backgroundColor,
       position: "relative",
       padding: 60,
 
@@ -44,16 +50,19 @@ export default function FloralLilyTemplate({
       textAlign: "left",
       width: 190,
       fontSize: customData.sectionSize,
+      color: customData.labelColor,
       fontWeight: "medium",
     },
     equal: {
       fontSize: customData.sectionSize,
       fontWeight: "medium",
+      color: customData.labelColor,
     },
     value: {
       width: 190,
       marginLeft: 10,
       fontSize: customData.sectionSize,
+      color: customData.valueColor,
       flex: 1,
     },
   });
@@ -65,7 +74,15 @@ export default function FloralLilyTemplate({
           <Image style={styles.image} src={customData.imageUrl} />
           <Image style={styles.borderStyle} src="/floral2.png" />
           {customData.headerText && (
-            <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
+            <Text
+              style={{
+                textAlign: "center",
+                marginTop: 10,
+                marginBottom: 10,
+                fontSize: 12,
+                color: customData.headerColor,
+              }}
+            >
               {customData.headerText}
             </Text>
           )}

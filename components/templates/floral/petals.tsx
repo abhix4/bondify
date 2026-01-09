@@ -11,13 +11,19 @@ export default function PetalsTemplate({
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign: "left" },
+    heading: {
+      fontSize: customData.headerSize,
+      marginBottom: 10,
+      textAlign: "left",
+      color: customData.headerColor,
+    },
     section: { minWidth: 400, margin: 10, paddingHorizontal: 10 },
     borderedBox: {
       border: `1px solid ${customData.borderColor}`,
       position: "relative",
       padding: 60,
       paddingTop: 120,
+      backgroundColor: customData.backgroundColor,
       height: "100%",
     },
     borderStyle: {
@@ -45,15 +51,18 @@ export default function PetalsTemplate({
       textAlign: "left",
       width: 190,
       fontSize: customData.sectionSize,
+      color: customData.labelColor,
       fontWeight: "medium",
     },
     equal: {
       fontSize: customData.sectionSize,
+      color: customData.labelColor,
       fontWeight: "medium",
     },
     value: {
       width: 190,
       marginLeft: 10,
+      color: customData.valueColor,
       fontSize: customData.sectionSize,
       flex: 1,
     },
@@ -66,7 +75,15 @@ export default function PetalsTemplate({
           {/* <Image style={styles.image} src={customData.imageUrl || "/ganesha.png"} /> */}
           <Image style={styles.borderStyle} src="/petals.png" />
           {customData.headerText && (
-            <Text style={{ textAlign: "center", marginTop: 10, marginBottom: 10, fontSize: 12 }}>
+            <Text
+              style={{
+                textAlign: "center",
+                marginTop: 10,
+                marginBottom: 10,
+                fontSize: 12,
+                color: customData.headerColor,
+              }}
+            >
               {customData.headerText}
             </Text>
           )}

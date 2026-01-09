@@ -31,7 +31,7 @@ export default function Templates() {
           <div>
             {" "}
             Templates{" "}
-            <span className="border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs">
+            <span className="border border-yellow-400 bg-yellow-200 px-2 py-0.5 text-[10px]">
               New
             </span>
           </div>

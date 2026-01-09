@@ -13,6 +13,7 @@ type custom = {
   labelColor?: string;
   valueColor?: string;
   borderColor?: string;
+  headerColor?: string;
 };
 
 type Template = {
@@ -38,6 +39,7 @@ export const CustomAtom = atom<custom>({
   labelColor: "#000000",
   valueColor: "#000000",
   borderColor: "#FEFEFF",
+  headerColor: "#000000",
 });
 
 export const TemplateAtom = atom<Template>({
