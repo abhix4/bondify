@@ -37,7 +37,7 @@ export const CustomAtom = atom<custom>({
   backgroundColor: "#FEFEFF",
   labelColor: "#000000",
   valueColor: "#000000",
-  borderColor:"#f9ec63"
+  borderColor:"#FEFEFF"
 });
 
 export const TemplateAtom = atom<Template>({

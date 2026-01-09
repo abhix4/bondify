@@ -1,6 +1,6 @@
 import React from "react";
-import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
-
+import { Document, Page, Text, View, StyleSheet, Image, Font } from "@react-pdf/renderer";
+Font.registerHyphenationCallback((word) => [word]);
 export default function Border3Template({
   userData,
   customData,
@@ -9,46 +9,54 @@ export default function Border3Template({
   customData?: any;
 }) {
   const styles = StyleSheet.create({
-    page: { fontFamily: customData.font },
-    heading: { fontSize: customData.headerSize, marginBottom: 10 },
-    section: { width: 300, margin: 20, paddingHorizontal: 20 },
-    borderedBox: {
-      position: "relative",
-      padding: 60,
-      paddingTop: 120,
-      height: "100%",
-    },
-    borderStyle: {
-      position: "absolute",
-      opacity: 80,
-      top: 0,
-      left: 0,
-      height: "100%",
-      width: "100%",
-    },
-    image: {
-      width: 60,
-      height: 60,
-      marginBottom: 6,
-      alignSelf: "center",
-    },
-    row: {
-      flexDirection: "row",
-      marginBottom: 4,
-      width: 800,
-      justifyContent: "space-between",
-    },
-    label: {
-      width: 170,
-      fontSize: customData.sectionSize,
-      fontWeight: "medium",
-    },
-    value: {
-      minWidth: 100,
-      fontSize: customData.sectionSize,
-      flex: 1,
-    },
-  });
+     page: { fontFamily: customData.font, padding: 20 },
+     heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign:"left" },
+     section: { minWidth: 400, margin: 10, paddingHorizontal: 10, },
+     borderedBox: {
+
+       position: "relative",
+       padding: 60,
+       paddingTop: 120,
+       height: "100%",
+     },
+     borderStyle: {
+       position: "absolute",
+       opacity: 80,
+       top: 0,
+       left: 0,
+       height: "100%",
+       width: "100%",
+     },
+     image: {
+       width: 60,
+       height: 60,
+       marginBottom: 6,
+       alignSelf: "center",
+     },
+     row: {
+       flexDirection: "row",
+  
+       marginBottom: 4,
+       maxWidth: 800,
+       justifyContent: "center",
+     },
+     label: {
+       textAlign:"left",
+       width: 190,
+       fontSize: customData.sectionSize,
+       fontWeight: "medium",
+     },
+     equal:{
+       fontSize: customData.sectionSize,
+       fontWeight: "medium",
+     },
+     value: {
+       width:190,
+       marginLeft: 10,
+       fontSize: customData.sectionSize,
+       flex: 1,
+     },
+   });
 
   return (
     <Document>
@@ -62,35 +70,38 @@ export default function Border3Template({
             </Text>
           )}
 
-          <View style={styles.section}>
-            <Text style={styles.heading}>Personal Details</Text>
-            {userData.personalDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.heading}>Family Details</Text>
-            {userData.familyDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.heading}>Contact Details</Text>
-            {userData.contactDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
+         <View style={styles.section}>
+                     <Text style={styles.heading}>Personal Details</Text>
+                     {userData.personalDetails.map((row, index) => (
+                       <View style={styles.row} key={index}>
+                         <Text style={styles.label}>{row.label}</Text>
+                         <Text style={styles.equal}>{":" }</Text>
+                         <Text style={styles.value}>{ row.value}</Text>
+                       </View>
+                     ))}
+                   </View>
+         
+                   <View style={styles.section}>
+                     <Text style={styles.heading}>Family Details</Text>
+                     {userData.familyDetails.map((row, index) => (
+                       <View style={styles.row} key={index}>
+                         <Text style={styles.label}>{row.label}</Text>
+                         <Text style={styles.equal}>{":" }</Text>
+                         <Text style={styles.value}>{ row.value}</Text>
+                       </View>
+                     ))}
+                   </View>
+         
+                   <View style={styles.section}>
+                     <Text style={styles.heading}>Contact Details</Text>
+                     {userData.contactDetails.map((row, index) => (
+                       <View style={styles.row} key={index}>
+                         <Text style={styles.label}>{row.label}</Text>
+                         <Text style={styles.equal}>{":" }</Text>
+                         <Text style={styles.value}>{row.value}</Text>
+                       </View>
+                     ))}
+                   </View>
         </View>
       </Page>
     </Document>

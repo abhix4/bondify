@@ -1,6 +1,6 @@
 import React from "react";
-import { Document, Page, Text, View, StyleSheet, Image } from "@react-pdf/renderer";
-
+import { Document, Page, Text, View, StyleSheet, Image, Font } from "@react-pdf/renderer";
+Font.registerHyphenationCallback((word) => [word]);
 export default function FloralLily2Template({
   userData,
   customData,
@@ -8,13 +8,15 @@ export default function FloralLily2Template({
   userData: BiodataForm;
   customData?: any;
 }) {
-  const styles = StyleSheet.create({
+ const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10 },
-    section: { width: 300, margin: 20, paddingHorizontal: 20 },
+    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign:"left" },
+    section: { minWidth: 400, margin: 10, paddingHorizontal: 10, },
     borderedBox: {
+      border: `1px solid ${customData.borderColor}`,
       position: "relative",
       padding: 60,
+   
       height: "100%",
     },
     borderStyle: {
@@ -33,21 +35,29 @@ export default function FloralLily2Template({
     },
     row: {
       flexDirection: "row",
+ 
       marginBottom: 4,
-      width: 800,
-      justifyContent: "space-between",
+      maxWidth: 800,
+      justifyContent: "center",
     },
     label: {
-      width: 170,
+      textAlign:"left",
+      width: 190,
+      fontSize: customData.sectionSize,
+      fontWeight: "medium",
+    },
+    equal:{
       fontSize: customData.sectionSize,
       fontWeight: "medium",
     },
     value: {
-      minWidth: 100,
+      width:190,
+      marginLeft: 10,
       fontSize: customData.sectionSize,
       flex: 1,
     },
   });
+
 
   return (
     <Document>
@@ -61,35 +71,38 @@ export default function FloralLily2Template({
             </Text>
           )}
 
-          <View style={styles.section}>
-            <Text style={styles.heading}>Personal Details</Text>
-            {userData.personalDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.heading}>Family Details</Text>
-            {userData.familyDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.heading}>Contact Details</Text>
-            {userData.contactDetails.map((row, index) => (
-              <View style={styles.row} key={index}>
-                <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.value}>{":        " + row.value}</Text>
-              </View>
-            ))}
-          </View>
+        <View style={styles.section}>
+                    <Text style={styles.heading}>Personal Details</Text>
+                    {userData.personalDetails.map((row, index) => (
+                      <View style={styles.row} key={index}>
+                        <Text style={styles.label}>{row.label}</Text>
+                        <Text style={styles.equal}>{":" }</Text>
+                        <Text style={styles.value}>{ row.value}</Text>
+                      </View>
+                    ))}
+                  </View>
+        
+                  <View style={styles.section}>
+                    <Text style={styles.heading}>Family Details</Text>
+                    {userData.familyDetails.map((row, index) => (
+                      <View style={styles.row} key={index}>
+                        <Text style={styles.label}>{row.label}</Text>
+                        <Text style={styles.equal}>{":" }</Text>
+                        <Text style={styles.value}>{ row.value}</Text>
+                      </View>
+                    ))}
+                  </View>
+        
+                  <View style={styles.section}>
+                    <Text style={styles.heading}>Contact Details</Text>
+                    {userData.contactDetails.map((row, index) => (
+                      <View style={styles.row} key={index}>
+                        <Text style={styles.label}>{row.label}</Text>
+                        <Text style={styles.equal}>{":" }</Text>
+                        <Text style={styles.value}>{row.value}</Text>
+                      </View>
+                    ))}
+                  </View>
         </View>
       </Page>
     </Document>
