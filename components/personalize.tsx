@@ -37,7 +37,14 @@ export default function ImageSelector() {
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
-        <AccordionTrigger>Personalize</AccordionTrigger>
+        <AccordionTrigger>
+          <div className="">
+            Personalize
+            <span className="ml-1 border border-yellow-400 bg-yellow-200 px-2 py-0.5 text-[10px]">
+              Editor
+            </span>
+          </div>
+        </AccordionTrigger>
         <AccordionContent>
           <div className="flex flex-col items-start gap-16 md:flex-row">
             <div>
