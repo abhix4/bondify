@@ -11,8 +11,8 @@ export default function PetalsTemplate({
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
-    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign:"left" },
-    section: { minWidth: 400, margin: 10, paddingHorizontal: 10, },
+    heading: { fontSize: customData.headerSize, marginBottom: 10, textAlign: "left" },
+    section: { minWidth: 400, margin: 10, paddingHorizontal: 10 },
     borderedBox: {
       border: `1px solid ${customData.borderColor}`,
       position: "relative",
@@ -36,23 +36,23 @@ export default function PetalsTemplate({
     },
     row: {
       flexDirection: "row",
- 
+
       marginBottom: 4,
       maxWidth: 800,
       justifyContent: "center",
     },
     label: {
-      textAlign:"left",
+      textAlign: "left",
       width: 190,
       fontSize: customData.sectionSize,
       fontWeight: "medium",
     },
-    equal:{
+    equal: {
       fontSize: customData.sectionSize,
       fontWeight: "medium",
     },
     value: {
-      width:190,
+      width: 190,
       marginLeft: 10,
       fontSize: customData.sectionSize,
       flex: 1,
@@ -76,8 +76,8 @@ export default function PetalsTemplate({
             {userData.personalDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.equal}>{":" }</Text>
-                <Text style={styles.value}>{ row.value}</Text>
+                <Text style={styles.equal}>{":"}</Text>
+                <Text style={styles.value}>{row.value}</Text>
               </View>
             ))}
           </View>
@@ -87,8 +87,8 @@ export default function PetalsTemplate({
             {userData.familyDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.equal}>{":" }</Text>
-                <Text style={styles.value}>{ row.value}</Text>
+                <Text style={styles.equal}>{":"}</Text>
+                <Text style={styles.value}>{row.value}</Text>
               </View>
             ))}
           </View>
@@ -98,7 +98,7 @@ export default function PetalsTemplate({
             {userData.contactDetails.map((row, index) => (
               <View style={styles.row} key={index}>
                 <Text style={styles.label}>{row.label}</Text>
-                <Text style={styles.equal}>{":" }</Text>
+                <Text style={styles.equal}>{":"}</Text>
                 <Text style={styles.value}>{row.value}</Text>
               </View>
             ))}

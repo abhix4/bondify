@@ -18,25 +18,19 @@ export default function CTA() {
         draggable={false}
       />
 
-      <h2
-        id="cta-heading"
-        className="text-center text-3xl tracking-tighter"
-      >
-        Begin With the Right{" "}
-        <span className="text-yellow-500">Marriage Biodata</span>
+      <h2 id="cta-heading" className="text-center text-3xl tracking-tighter">
+        Begin With the Right <span className="text-yellow-500">Marriage Biodata</span>
       </h2>
 
       {/* SEO support text */}
       <p className="mx-auto mt-4 max-w-xl text-center text-sm text-neutral-500">
-        Create a clear and respectful marriage biodata online to <br className="hidden md:block"/> introduce
-        yourself to families with confidence and trust.
+        Create a clear and respectful marriage biodata online to <br className="hidden md:block" />{" "}
+        introduce yourself to families with confidence and trust.
       </p>
 
       <div className="flex justify-center">
         <Button asChild className="mt-6 active:scale-96">
-          <Link href="/create">
-            Create Free Marriage Biodata
-          </Link>
+          <Link href="/create">Create Free Marriage Biodata</Link>
         </Button>
       </div>
     </section>

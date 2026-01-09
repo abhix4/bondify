@@ -1,16 +1,11 @@
-
-
 export default function Faq() {
   return (
     <section
-      className="mx-auto mb-40 max-w-5xl bg-white border border-b-0 border-dashed border-neutral-300"
+      className="mx-auto mb-40 max-w-5xl border border-b-0 border-dashed border-neutral-300 bg-white"
       aria-labelledby="how-marriage-biodata-works"
     >
-      <h2
-        id="how-marriage-biodata-works"
-        className=" py-8 text-center text-3xl tracking-tighter"
-      >
-       Frequently Asked <span className="text-yellow-500">Questions</span> 
+      <h2 id="how-marriage-biodata-works" className="py-8 text-center text-3xl tracking-tighter">
+        Frequently Asked <span className="text-yellow-500">Questions</span>
       </h2>
 
       {/* Supporting SEO paragraph */}
@@ -22,34 +17,19 @@ export default function Faq() {
 
       <ol>
         {cards.map((card, index) => (
-          <CardBox
-            index={index + 1}
-            key={index}
-            title={card.title}
-            desc={card.desc}
-          />
+          <CardBox index={index + 1} key={index} title={card.title} desc={card.desc} />
         ))}
       </ol>
     </section>
   );
 }
 
-const CardBox = ({
-  title,
-  desc,
-  index,
-}: {
-  title: string;
-  desc: string;
-  index: number;
-}) => {
-
-
+const CardBox = ({ title, desc, index }: { title: string; desc: string; index: number }) => {
   return (
     <li
       className={`border ${
         index === 2 ? "border-y-0" : ""
-      } flex gap-8 border-dashed border-neutral-300 border-r-0 border-l-0 px-8 py-6`}
+      } flex gap-8 border-r-0 border-l-0 border-dashed border-neutral-300 px-8 py-6`}
     >
       {/* <p
         className="h-fit w-fit border border-dashed bg-neutral-50 px-5 py-3"

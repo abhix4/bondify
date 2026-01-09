@@ -1,4 +1,3 @@
-
 import CTA from "@/components/landing/cta";
 import Faq from "@/components/landing/faq";
 import Hero from "@/components/landing/hero";

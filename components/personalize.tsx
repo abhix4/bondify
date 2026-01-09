@@ -164,9 +164,9 @@ export default function ImageSelector() {
               </Select>
             </div>
           </div>
-          
+
           <p className="mt-6 text-base">Customize colors</p>
-          <div className="flex flex-col md:flex-row gap-4 mt-4">
+          <div className="mt-4 flex flex-col gap-4 md:flex-row">
             <div>
               <Popover>
                 <PopoverTrigger asChild>

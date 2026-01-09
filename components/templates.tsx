@@ -27,13 +27,21 @@ export default function Templates() {
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
-        <AccordionTrigger><div> Templates <span className="bg-neutral-100 px-2 py-0.5 text-xs border border-neutral-200 ">New</span></div></AccordionTrigger>
+        <AccordionTrigger>
+          <div>
+            {" "}
+            Templates{" "}
+            <span className="border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs">
+              New
+            </span>
+          </div>
+        </AccordionTrigger>
         <AccordionContent>
           <div className="grid grid-cols-3 gap-2 md:grid-cols-5">
             {templates.map((temp, index) => (
               <div
                 key={index}
-                className={`flex items-center max-h-60 justify-center overflow-hidden border p-1 active:scale-98 ${temp.name === template.name && "border-2 border-solid border-yellow-300"} cursor-pointer border-dashed`}
+                className={`flex max-h-60 items-center justify-center overflow-hidden border p-1 active:scale-98 ${temp.name === template.name && "border-2 border-solid border-yellow-300"} cursor-pointer border-dashed`}
                 onClick={() =>
                   setTemplate({
                     name: temp.name,

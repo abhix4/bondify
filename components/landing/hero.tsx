@@ -18,33 +18,25 @@ export default function Hero() {
         className="absolute inset-0 -translate-y-55 object-scale-down opacity-100 md:-translate-y-60 md:object-cover"
       />
 
-      <div className="z-10 mx-auto mt-30 md:mt-50 flex w-76 flex-col items-center justify-center gap-4 md:w-2xl">
-        
+      <div className="z-10 mx-auto mt-30 flex w-76 flex-col items-center justify-center gap-4 md:mt-50 md:w-2xl">
         {/* Hero heading should be H2, not H1 */}
-        <h2
-          id="hero-heading"
-          className="text-center text-3xl md:text-4xl tracking-tighter mt-8"
-        >
-          Create a beautiful marriage{" "}
-          <span className="text-yellow-500">biodata</span>
+        <h2 id="hero-heading" className="mt-8 text-center text-3xl tracking-tighter md:text-4xl">
+          Create a beautiful marriage <span className="text-yellow-500">biodata</span>
           <br />
-          that families{" "}
-          <span className="text-yellow-500">understand</span> and{" "}
+          that families <span className="text-yellow-500">understand</span> and{" "}
           <span className="text-yellow-500">trust</span>.
         </h2>
 
         {/* SEO-friendly intro paragraph */}
         <p className="text-center text-sm text-neutral-500">
-          Our marriage biodata maker helps you create a professional biodata for
-          arranged marriage. <br /> Choose a modern, culturally thoughtful template and
-          download your marriage biodata PDF instantly.
+          Our marriage biodata maker helps you create a professional biodata for arranged marriage.{" "}
+          <br /> Choose a modern, culturally thoughtful template and download your marriage biodata
+          PDF instantly.
         </p>
 
         {/* Proper CTA link */}
         <Button asChild className="mt-10 active:scale-96">
-          <Link href="/create">
-            Create Marriage Biodata
-          </Link>
+          <Link href="/create">Create Marriage Biodata</Link>
         </Button>
       </div>
     </section>
