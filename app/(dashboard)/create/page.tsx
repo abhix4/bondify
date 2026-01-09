@@ -40,26 +40,26 @@ export default function CreateBiodata() {
   const { control, register, handleSubmit } = useForm<BiodataForm>({
     defaultValues: {
       personalDetails: [
-        { label: "Full Name", value: "Abhishek Singh" },
-        { label: "Date of Birth", value: "4 Aug 2002" },
-        { label: "Place of Birth", value: "Motihari" },
-        { label: "Rashi", value: "Leo" },
-        { label: "Nakshatra", value: "NA" },
-        { label: "Complexion", value: "White" },
-        { label: "Height", value: "5 ft 11 inch" },
-        { label: "Weight", value: "54 Kgs" },
+        { label: "Full Name", value: "" },
+        { label: "Date of Birth", value: "" },
+        { label: "Place of Birth", value: "" },
+        { label: "Rashi", value: "" },
+        { label: "Nakshatra", value: "" },
+        { label: "Complexion", value: "" },
+        { label: "Height", value: "" },
+        { label: "Weight", value: "" },
       ],
       familyDetails: [
-        { label: "Father Name", value: "Vishwajeet Bahadur Singh Vishwajeet Bahadur Singh" },
-        { label: "Father Occupation", value: "Business" },
-        { label: "Mother Name", value: "Sunita Singh" },
-        { label: "Mother Occupation", value: "House wife" },
-        { label: "Siblings", value: "2" },
+        { label: "Father Name", value: "" },
+        { label: "Father Occupation", value: "" },
+        { label: "Mother Name", value: "" },
+        { label: "Mother Occupation", value: "" },
+        { label: "Siblings", value: "" },
       ],
       contactDetails: [
-        { label: "Phone Number", value: "912828927466" },
-        { label: "Resident Address", value: "Vastu Vihar phase 1, Motihari" },
-        { label: "Permanent Address", value: "Mokhlispur" },
+        { label: "Phone Number", value: "" },
+        { label: "Resident Address", value: "" },
+        { label: "Permanent Address", value: "" },
       ],
     },
   });
@@ -214,3 +214,29 @@ export default function CreateBiodata() {
     </main>
   );
 }
+
+
+//  defaultValues: {
+//       personalDetails: [
+//         { label: "Full Name", value: "Abhishek Singh" },
+//         { label: "Date of Birth", value: "4 Aug 2002" },
+//         { label: "Place of Birth", value: "Motihari" },
+//         { label: "Rashi", value: "Leo" },
+//         { label: "Nakshatra", value: "NA" },
+//         { label: "Complexion", value: "White" },
+//         { label: "Height", value: "5 ft 11 inch" },
+//         { label: "Weight", value: "54 Kgs" },
+//       ],
+//       familyDetails: [
+//         { label: "Father Name", value: "Vishwajeet Bahadur Singh Vishwajeet Bahadur Singh" },
+//         { label: "Father Occupation", value: "Business" },
+//         { label: "Mother Name", value: "Sunita Singh" },
+//         { label: "Mother Occupation", value: "House wife" },
+//         { label: "Siblings", value: "2" },
+//       ],
+//       contactDetails: [
+//         { label: "Phone Number", value: "912828927466" },
+//         { label: "Resident Address", value: "Vastu Vihar phase 1, Motihari" },
+//         { label: "Permanent Address", value: "Mokhlispur" },
+//       ],
+//     },
