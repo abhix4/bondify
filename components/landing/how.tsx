@@ -12,9 +12,9 @@ export default function How() {
       </h2>
 
       {/* Supporting SEO paragraph */}
-      <p className="mx-auto max-w-3xl px-6 pt-4 pb-8 text-center text-sm text-neutral-600">
-        Creating a marriage biodata online is simple and quick. <br /> Follow these
-        steps to generate a professional marriage biodata PDF <br /> that families can
+      <p className="mx-auto max-w-3xl px-8 pt-4 pb-8 text-center text-sm text-neutral-500">
+        Creating a marriage biodata online is simple and quick. <br className="hidden md:block" /> Follow these
+        steps to generate a professional marriage biodata PDF <br className="hidden md:block" /> that families can
         easily review and share.
       </p>
 
@@ -54,8 +54,8 @@ const CardBox = ({
         {index}
       </p>
       <div>
-        <h3 className="text-xl tracking-tighter">{title}</h3>
-        <p className="tracking-tight text-neutral-500">{desc}</p>
+        <h3 className="text-lg md:text-xl tracking-tighter">{title}</h3>
+        <p className="tracking-tight text-sm text-neutral-500">{desc}</p>
       </div>
     </li>
   );

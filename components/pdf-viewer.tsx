@@ -100,7 +100,7 @@ export default function PdfPreview() {
 
   return (
     <div className="flex items-center justify-center p-2">
-      <Document file={url}>
+      <Document file={url} loading={null}>
         {isMobile ? (
           <Page
             pageNumber={1}
@@ -123,6 +123,3 @@ export default function PdfPreview() {
   );
 }
 
-export function LoadingPdf() {
-  return <div>Loading</div>;
-}

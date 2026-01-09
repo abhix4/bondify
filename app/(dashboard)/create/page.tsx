@@ -156,7 +156,7 @@ export default function CreateBiodata() {
                 ...data,
               });
               console.log("jotai", userData);
-              toast.success("Data submitted successfully! You can now view the PDF.");
+              toast.success("Data submitted successfully!");
             })}
             className="w-24 cursor-pointer border border-yellow-500 bg-yellow-300 font-medium text-black transition-colors duration-150 ease-out hover:bg-yellow-200 active:scale-98"
           >

@@ -8,11 +8,11 @@ export default function Why() {
         id="why-marriage-biodata"
         className=" pt-8 text-center text-3xl tracking-tighter"
       >
-        Why a Marriage <span className="text-yellow-500">Biodata</span> Is Important
+        Why a Marriage <span className="text-yellow-500">Biodata</span> Is Important?
       </h2>
 
       {/* SEO support paragraph */}
-      <p className="mx-auto max-w-3xl px-6 pt-4 pb-8 text-center text-sm text-neutral-600">
+      <p className="mx-auto max-w-3xl px-6 pt-4 pb-8 text-center text-sm text-neutral-500">
         A marriage biodata acts as the first introduction between families in an
         arranged marriage. <br /> It presents personal, educational, and family details
         in a respectful and easy-to-understand format.
