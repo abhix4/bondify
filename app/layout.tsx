@@ -13,7 +13,7 @@ export const metadata = {
   description:
     "Create marriage biodata online for free. Simple, respectful templates with instant PDF download.",
   alternates: {
-    canonical: "https://biodata.abhiifour.xyz",
+    canonical: "https://bondify.art",
   },
 };
 
