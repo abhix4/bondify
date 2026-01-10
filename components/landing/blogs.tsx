@@ -94,7 +94,7 @@ const cards = [
     url: "https://bondify.art/free-vs-paid-biodata-templates",
   },
   {
-    title: "Free Marriage Biodata Templates — Download, Print-Ready PDFs",
+    title: "Marriage Biodata Format– What to Include and How to Structure It",
     desc: "Access clean, respectful marriage biodata templates that are easy to fill, easy to share, and ready for print.",
     url: "https://bondify.art/biodata-for-marriage-format",
   },
