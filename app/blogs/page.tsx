@@ -4,10 +4,10 @@ export default function Page() {
       className="mx-auto mb-40 max-w-5xl border border-dashed border-neutral-300 bg-white"
       aria-labelledby="marriage-biodata-blogs"
     >
-      <h2 id="marriage-biodata-blogs" className="px-6 pt-8 text-left text-3xl tracking-tighter">
+      <h1 id="marriage-biodata-blogs" className="px-6 pt-8 text-left text-3xl tracking-tighter">
         <span className="text-yellow-500">Blogs</span> and{" "}
         <span className="text-yellow-500">Resources</span>
-      </h2>
+      </h1>
 
       {/* SEO support paragraph */}
       <p className="px-6 pt-4 pb-8 text-left text-sm text-neutral-500">

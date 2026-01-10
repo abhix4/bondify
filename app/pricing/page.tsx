@@ -24,7 +24,7 @@ export default function PricingPage() {
           <p>Back</p>
         </a>
         <h1 className="text-3xl font-medium tracking-tight md:text-4xl">
-          Simple, Thoughtful <span className="text-yellow-500">Pricing</span>
+          Marriage Biodata Pricing – Free and Premium Templates
         </h1>
 
         <p className="text-lg text-neutral-700">

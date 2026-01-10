@@ -27,7 +27,7 @@ export default function Home() {
       <Why />
       <How />
       <Blogs />
-      <ComparisonSection/>
+      <ComparisonSection />
       <Trust />
       <CTA />
       <Footer />

@@ -1,10 +1,12 @@
 import CTA from "@/components/landing/cta";
 
 export const metadata = {
-  title: "Free Marriage Biodata Templates — Download Print-Ready PDF | Bondify",
+  title: "Biodata for Marriage – Format & Examples | Bondify",
   description:
-    "Download free marriage biodata templates (traditional, modern, photo-focused) and create print-ready PDF biodata. Handcrafted templates + deep customization.",
-  alternates: { canonical: "https://bondify.art/free-marriage-biodata-templates" },
+    "Learn the correct format for marriage biodata, what sections to include, and how to present information clearly for families.",
+  alternates: {
+    canonical: "https://bondify.art/biodata-for-marriage-format",
+  },
 };
 
 export default function Page() {
@@ -159,6 +161,52 @@ export default function Page() {
       </p>
 
       <CTA />
+
+      <h2 className="mt-10 text-2xl">Similar Resources</h2>
+
+      <a
+        className="group mt-4 flex w-fit cursor-pointer items-center gap-0.5 text-sm hover:text-yellow-600"
+        href="https://bondify.art/free-vs-paid-biodata-templates"
+      >
+        Free vs Paid Biodata Templates – Which One Should You Choose?
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-arrow-up-right-icon lucide-arrow-up-right hidden group-hover:block"
+        >
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </a>
+
+      <a
+        className="group mt-2 flex w-fit cursor-pointer items-center gap-0.5 text-sm hover:text-yellow-600"
+        href="https://bondify.art/how-to-create-marriage-biodata"
+      >
+        How to Create Your Marriage Biodata – Step-by-Step Guide (PDF)
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-arrow-up-right-icon lucide-arrow-up-right hidden group-hover:block"
+        >
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </a>
     </section>
   );
 }

@@ -71,36 +71,36 @@ const cards = [
   {
     title: "Why Is It Important to Have a Good Marriage Biodata?",
     desc: "A marriage biodata is often the first introduction between families. Learn why clarity, tone, and presentation matter more than decoration.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/why-good-marriage-biodata-matters",
   },
   {
     title: "Biodata for Marriage – Meaning, Importance, and Modern Formats",
     desc: "Understand what a marriage biodata represents, how it is used in Indian culture, and how modern formats have evolved with time.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/biodata-for-marriage",
   },
   {
     title: "Marriage Biodata as a Piece of Art",
     desc: "Explore how thoughtful design, cultural aesthetics, and balance can turn a simple biodata into a meaningful first impression.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/marriage-biodata-as-art",
   },
   {
     title: "How to Create Your Marriage Biodata – Step-by-Step Guide (PDF)",
     desc: "A simple, practical guide to creating a clear and well-structured marriage biodata using online tools and ready-to-share PDFs.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/how-to-create-marriage-biodata",
   },
   {
     title: "Free vs Paid Biodata Templates – Which One Should You Choose?",
     desc: "Learn the difference between free and premium biodata templates and when each option makes sense for families.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/free-vs-paid-biodata-templates",
   },
   {
     title: "Free Marriage Biodata Templates — Download, Print-Ready PDFs",
     desc: "Access clean, respectful marriage biodata templates that are easy to fill, easy to share, and ready for print.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/biodata-for-marriage-format",
   },
   {
     title: "Do’s and Don’ts of Marriage Biodata",
     desc: "Practical guidance on what to include, what to avoid, and how to keep your biodata clear, honest, and family-friendly.",
-    url: "http://bondify.art/free-marriage-biodata-templates",
+    url: "https://bondify.art/dos-and-donts-of-marriage-biodata",
   },
 ];
