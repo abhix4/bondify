@@ -28,8 +28,6 @@ const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
   ssr: false,
 });
 
-
-
 export default function CreateBiodata() {
   const [data, setData] = useState("");
   const setUserData = useSetAtom(UserAtom);
@@ -216,7 +214,6 @@ export default function CreateBiodata() {
     </main>
   );
 }
-
 
 //  defaultValues: {
 //       personalDetails: [

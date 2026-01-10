@@ -1,5 +1,7 @@
+import Blogs from "@/components/landing/blogs";
 import CTA from "@/components/landing/cta";
 import Faq from "@/components/landing/faq";
+import Footer from "@/components/landing/footer";
 import Hero from "@/components/landing/hero";
 import How from "@/components/landing/how";
 import Trust from "@/components/landing/trust";
@@ -17,12 +19,16 @@ export const metadata = {
 export default function Home() {
   return (
     <main className="bg-[#F9F8F8]">
-      <h1 className="max-w-5xl mx-auto text-center tracking-tighter bg-neutral-50 border border-dashed border-t-0 border-neutral-300 text-sm md:text-lg text-yellow-500 z-20">Free Marriage Biodata Maker</h1>
+      <h1 className="z-20 mx-auto max-w-5xl border border-t-0 border-dashed border-neutral-300 bg-linear-to-b from-yellow-100 to-neutral-50 text-center text-sm tracking-tighter text-black md:text-lg">
+        Free Marriage Biodata Maker
+      </h1>
       <Hero />
       <Why />
       <How />
+      <Blogs />
       <Trust />
       <CTA />
+      <Footer />
     </main>
   );
 }
