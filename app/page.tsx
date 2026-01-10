@@ -1,4 +1,5 @@
 import Blogs from "@/components/landing/blogs";
+import ComparisonSection from "@/components/landing/comparison";
 import CTA from "@/components/landing/cta";
 import Faq from "@/components/landing/faq";
 import Footer from "@/components/landing/footer";
@@ -26,6 +27,7 @@ export default function Home() {
       <Why />
       <How />
       <Blogs />
+      <ComparisonSection/>
       <Trust />
       <CTA />
       <Footer />
