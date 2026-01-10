@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function RefundPolicy() {
   return (
-    <article className="mx-auto max-w-5xl space-y-12 border border-dashed border-neutral-300 px-32 py-8 leading-relaxed md:py-16">
+    <article className="mx-auto max-w-5xl space-y-12 border border-dashed border-neutral-300 px-6 md:px-32 py-8 leading-relaxed md:py-16">
       <a
         className="flex cursor-pointer items-center gap-1 text-neutral-600"
         href="https://bondify.art/"
