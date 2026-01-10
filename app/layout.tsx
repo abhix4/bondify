@@ -12,9 +12,6 @@ export const metadata = {
   title: "Free Marriage Biodata Maker | Biodata PDF Generator",
   description:
     "Create marriage biodata online for free. Simple, respectful templates with instant PDF download.",
-  alternates: {
-    canonical: "https://bondify.art",
-  },
 };
 
 export default function RootLayout({
