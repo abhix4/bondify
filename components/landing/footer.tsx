@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <section
-      className="mx-auto mt-40 max-w-5xl border border-dashed border-neutral-300 bg-white px-16"
+      className="mx-auto mt-40 max-w-5xl border border-dashed border-neutral-300 bg-white px-6 md:px-12"
       aria-labelledby="bondify-biodata-footer"
     >
       <h2 id="bondify-biodata-footer" className="pt-8 text-left text-3xl tracking-tighter">
