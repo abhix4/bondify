@@ -20,6 +20,10 @@ type Template = {
   name: string;
 };
 
+type UserImages = {
+  url: string[];
+};
+
 export const PdfBlobAtom = atom<PdfBlob>(null);
 
 export const UserAtom = atom<BiodataForm>({
@@ -44,4 +48,8 @@ export const CustomAtom = atom<custom>({
 
 export const TemplateAtom = atom<Template>({
   name: "basic",
+});
+
+export const UserImagesAtom = atom<UserImages>({
+  url: [],
 });

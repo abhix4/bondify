@@ -4,9 +4,11 @@ Font.registerHyphenationCallback((word) => [word]);
 export default function BasicTemplate({
   userData,
   customData,
+  userImages,
 }: {
   userData: BiodataForm;
   customData?: any;
+  userImages?: any;
 }) {
   const styles = StyleSheet.create({
     page: { fontFamily: customData.font, padding: 20 },
@@ -24,6 +26,18 @@ export default function BasicTemplate({
       backgroundColor: customData.backgroundColor,
       height: "100%",
     },
+    imageBox: {
+      border: `1px solid ${customData.borderColor}`,
+      padding: 28,
+      backgroundColor: customData.backgroundColor,
+      flexDirection: "row",
+      justifyContent: "center",
+      gap: 12,
+      flexWrap: "wrap",
+      height: "100%",
+      // ❌ remove height: "100%"
+    },
+
     borderStyle: {
       position: "absolute",
       opacity: 80,
@@ -38,6 +52,13 @@ export default function BasicTemplate({
       marginBottom: 6,
       alignSelf: "center",
     },
+    userImage: {
+      width: "47%", // ⭐ grid column width
+      height: 400, // fixed height = stable layout
+      marginBottom: 12, // grid gap
+      objectFit: "cover",
+    },
+
     row: {
       flexDirection: "row",
 
@@ -120,6 +141,27 @@ export default function BasicTemplate({
           </View>
         </View>
       </Page>
+
+      {userImages.url.length > 0 && (
+        <Page size="A4" style={styles.page}>
+          <Text
+            style={{
+              textAlign: "center",
+              marginTop: 10,
+              marginBottom: 10,
+              fontSize: 14,
+              color: customData.headerColor,
+            }}
+          >
+            Photographs
+          </Text>
+          <View style={styles.imageBox} wrap={false}>
+            {userImages.url.map((url: string, index: number) => (
+              <Image style={styles.userImage} key={index} src={url} />
+            ))}
+          </View>
+        </Page>
+      )}
     </Document>
   );
 }

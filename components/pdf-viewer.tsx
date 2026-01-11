@@ -4,7 +4,8 @@ import { Document, Page, pdfjs } from "react-pdf";
 import { useEffect, useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import { useAtom, useSetAtom } from "jotai";
-import { CustomAtom, PdfBlobAtom, TemplateAtom, UserAtom } from "@/atoms/user";
+import { CustomAtom, PdfBlobAtom, TemplateAtom, UserAtom, UserImagesAtom } from "@/atoms/user";
+
 import BasicTemplate from "./templates/basic";
 import GothTemplate from "./templates/goth-border";
 import FloralTemplate from "./templates/floral/floral-border";
@@ -13,11 +14,12 @@ import FloralLily2Template from "./templates/floral/floral-lily-2";
 import BottomFlowerTemplate from "./templates/floral/bottom-flower";
 import PetalsTemplate from "./templates/floral/petals";
 import FlowersBorderTemplate from "./templates/floral/flowers-border";
+import FlowersBorder2Template from "./templates/floral/flowers-border2";
 import ChristmasTemplate from "./templates/floral/christmas";
 import MinimalFlowerTemplate from "./templates/floral/minimal-flower";
-import FlowersBorder2Template from "./templates/floral/flowers-border2";
-import { useIsMobile } from "@/hooks/use-mobile";
 import Border3Template from "./templates/floral/border3";
+
+import { useIsMobile } from "@/hooks/use-mobile";
 
 if (typeof window !== "undefined" && !pdfjs.GlobalWorkerOptions.workerSrc) {
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -26,19 +28,22 @@ if (typeof window !== "undefined" && !pdfjs.GlobalWorkerOptions.workerSrc) {
   ).toString();
 }
 
-const PDF_VIEWER_PADDING = 18;
-
 export default function PdfPreview() {
   const [url, setUrl] = useState<string | null>(null);
+  const [numPages, setNumPages] = useState(0);
+
   const [userData] = useAtom(UserAtom);
-  const setPdfBlob = useSetAtom(PdfBlobAtom);
   const [customData] = useAtom(CustomAtom);
   const [template] = useAtom(TemplateAtom);
+  const [userImage] = useAtom(UserImagesAtom);
+
+  const setPdfBlob = useSetAtom(PdfBlobAtom);
   const isMobile = useIsMobile();
+
   const getTemplate = (name: string) => {
     switch (name) {
       case "basic":
-        return <BasicTemplate userData={userData} customData={customData} />;
+        return <BasicTemplate userData={userData} customData={customData} userImages={userImage} />;
 
       case "goth-border":
         return <GothTemplate userData={userData} customData={customData} />;
@@ -74,12 +79,12 @@ export default function PdfPreview() {
         return <MinimalFlowerTemplate userData={userData} customData={customData} />;
 
       default:
-        return <BasicTemplate userData={userData} customData={customData} />;
+        return <BasicTemplate userData={userData} customData={customData} userImages={userImage} />;
     }
   };
 
   useEffect(() => {
-    let objectUrl: string;
+    let objectUrl: string | undefined;
 
     const run = async () => {
       const blob = await pdf(getTemplate(template.name)).toBlob();
@@ -94,30 +99,23 @@ export default function PdfPreview() {
     return () => {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [userData, template]);
+  }, [userData, customData, template, userImage]);
 
   if (!url) return null;
 
   return (
     <div className="flex items-center justify-center p-2">
-      <Document file={url} loading={null}>
-        {isMobile ? (
+      <Document file={url} loading={null} onLoadSuccess={({ numPages }) => setNumPages(numPages)}>
+        {Array.from({ length: numPages }, (_, index) => (
           <Page
-            pageNumber={1}
-            width={400}
+            key={index}
+            pageNumber={index + 1}
+            width={isMobile ? 400 : 600}
             renderTextLayer={false}
             renderAnnotationLayer={false}
             loading="please wait"
           />
-        ) : (
-          <Page
-            pageNumber={1}
-            width={600}
-            renderTextLayer={false}
-            renderAnnotationLayer={false}
-            loading="please wait"
-          />
-        )}
+        ))}
       </Document>
     </div>
   );

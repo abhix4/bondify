@@ -8,22 +8,9 @@ import Image from "next/image";
 import { templates } from "@/lib/templates";
 
 export default function Templates() {
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
   const [template] = useAtom(TemplateAtom);
   const setTemplate = useSetAtom(TemplateAtom);
 
-  const setCustom = useSetAtom(CustomAtom);
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files?.[0];
-    if (!selected) return;
-
-    setFile(selected);
-    setPreview(URL.createObjectURL(selected));
-    setCustom({
-      imageUrl: URL.createObjectURL(selected),
-    });
-  };
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">

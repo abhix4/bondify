@@ -24,6 +24,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import ImageLayout from "@/components/images";
 const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
   ssr: false,
 });
@@ -119,6 +120,7 @@ export default function CreateBiodata() {
               register={register}
             />
           </form>
+          <ImageLayout />
           <Footer />
         </div>
         <div className="sticky bottom-0 flex h-20 w-full items-center justify-end gap-2 rounded-b-lg bg-white/60 px-6 backdrop-blur-md">
