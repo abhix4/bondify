@@ -1,14 +1,11 @@
+type BiodataField = {
+  editorId?: string;
+  label: string;
+  value: string;
+};
+
 type BiodataForm = {
-  personalDetails: {
-    label: string;
-    value: string;
-  }[];
-  familyDetails: {
-    label: string;
-    value: string;
-  }[];
-  contactDetails: {
-    label: string;
-    value: string;
-  }[];
+  personalDetails: BiodataField[];
+  familyDetails: BiodataField[];
+  contactDetails: BiodataField[];
 };

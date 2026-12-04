@@ -1,20 +1,12 @@
 import { atom } from "jotai";
+import { buildScene, type SceneEdits, type Customization } from "@/lib/editor-scene";
 
-type PdfBlob = Blob | null;
+type EditorHistory = { present: SceneEdits; past: SceneEdits[]; future: SceneEdits[] };
+export const LayoutEditingAtom = atom(false);
+export const SelectedLayerAtom = atom<string | null>(null);
+export const EditorLayoutsAtom = atom<Record<string, EditorHistory>>({});
 
-type custom = {
-  imageUrl: string;
-  headerText?: string;
-  footerText?: string;
-  font?: string;
-  headerSize?: string;
-  sectionSize?: string;
-  backgroundColor?: string;
-  labelColor?: string;
-  valueColor?: string;
-  borderColor?: string;
-  headerColor?: string;
-};
+type custom = Customization;
 
 type Template = {
   name: string;
@@ -23,8 +15,6 @@ type Template = {
 type UserImages = {
   url: string[];
 };
-
-export const PdfBlobAtom = atom<PdfBlob>(null);
 
 export const UserAtom = atom<BiodataForm>({
   personalDetails: [],
@@ -53,3 +43,48 @@ export const TemplateAtom = atom<Template>({
 export const UserImagesAtom = atom<UserImages>({
   url: [],
 });
+
+export const EditorSceneAtom = atom((get) => {
+  const template = get(TemplateAtom).name;
+  return buildScene(
+    get(UserAtom),
+    get(CustomAtom),
+    template,
+    get(UserImagesAtom).url,
+    get(EditorLayoutsAtom)[template]?.present,
+  );
+});
+
+export const EditLayoutAtom = atom(
+  null,
+  (
+    get,
+    set,
+    action: { type: "change"; edits: SceneEdits } | { type: "undo" | "redo" | "reset" },
+  ) => {
+    const name = get(TemplateAtom).name;
+    const layouts = get(EditorLayoutsAtom);
+    const current = layouts[name] || { present: {}, past: [], future: [] };
+    let next: EditorHistory;
+    if (action.type === "undo") {
+      if (!current.past.length) return;
+      next = {
+        present: current.past[current.past.length - 1],
+        past: current.past.slice(0, -1),
+        future: [current.present, ...current.future],
+      };
+    } else if (action.type === "redo") {
+      if (!current.future.length) return;
+      next = {
+        present: current.future[0],
+        past: [...current.past, current.present],
+        future: current.future.slice(1),
+      };
+    } else {
+      const present = action.type === "change" ? { ...current.present, ...action.edits } : {};
+      if (JSON.stringify(present) === JSON.stringify(current.present)) return;
+      next = { present, past: [...current.past.slice(-49), current.present], future: [] };
+    }
+    set(EditorLayoutsAtom, { ...layouts, [name]: next });
+  },
+);

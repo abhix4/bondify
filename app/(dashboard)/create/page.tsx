@@ -1,44 +1,78 @@
 "use client";
-import { PdfBlobAtom, UserAtom } from "@/atoms/user";
+import { EditorSceneAtom, LayoutEditingAtom, UserAtom } from "@/atoms/user";
 
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import styles from "@/components/editor-workspace.module.css";
+import {
+  ArrowLeft,
+  Download,
+  Eye,
+  ImagePlus,
+  LoaderCircle,
+  Layers,
+  Palette,
+  X,
+} from "lucide-react";
 
-import { useAtom, useSetAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import ImageSelector from "@/components/personalize";
-import Footer from "@/components/templates";
+import Templates from "@/components/templates";
 import Section from "@/components/section";
 import dynamic from "next/dynamic";
+import { useBiodataDraft } from "@/hooks/use-biodata-draft";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
   Drawer,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import EditorLayers from "@/components/editor-layers";
 import ImageLayout from "@/components/images";
-const PdfPreview = dynamic(() => import("@/components/pdf-viewer"), {
+import BiodataPdfImport from "@/components/biodata-pdf-import";
+import { mergeBiodataFields } from "@/lib/biodata-import";
+const BiodataEditor = dynamic(() => import("@/components/biodata-editor"), {
   ssr: false,
 });
 
-export default function CreateBiodata() {
-  const [data, setData] = useState("");
-  const setUserData = useSetAtom(UserAtom);
-  const [pdfBlob] = useAtom(PdfBlobAtom);
-  const userData = useAtom(UserAtom);
-  const isMobile = useIsMobile();
-  console.log(data);
-  const containerRef = useRef(null);
+const detailSections = [
+  { name: "personalDetails", label: "Personal", title: "Personal details" },
+  { name: "familyDetails", label: "Family", title: "Family details" },
+  { name: "contactDetails", label: "Contact", title: "Contact details" },
+] as const;
 
-  const { control, register, handleSubmit } = useForm<BiodataForm>({
+export default function CreateBiodata() {
+  const [sectionIndex, setSectionIndex] = useState(0);
+  const sidebarScroll = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
+  const [requestedPanel, setPanel] = useState<"details" | "templates" | "photos" | "layers">(
+    "details",
+  );
+  const setUserData = useSetAtom(UserAtom);
+  const scene = useAtomValue(EditorSceneAtom);
+  const isMobile = useIsMobile();
+  const editingLayout = useAtomValue(LayoutEditingAtom);
+  const setEditingLayout = useSetAtom(LayoutEditingAtom);
+  const panel = requestedPanel === "layers" && !editingLayout ? "details" : requestedPanel;
+
+  useEffect(() => {
+    if (!editingLayout && requestedPanel === "layers") setPanel("details");
+  }, [editingLayout, requestedPanel]);
+
+  useEffect(() => {
+    sidebarScroll.current?.scrollTo({ top: 0 });
+  }, [panel, sectionIndex]);
+
+  const { control, register, handleSubmit, watch, getValues, reset } = useForm<BiodataForm>({
     defaultValues: {
       personalDetails: [
         { label: "Full Name", value: "" },
@@ -49,195 +83,239 @@ export default function CreateBiodata() {
         { label: "Complexion", value: "" },
         { label: "Height", value: "" },
         { label: "Weight", value: "" },
-      ],
+      ].map((row, index) => ({ ...row, editorId: String(index) })),
       familyDetails: [
         { label: "Father Name", value: "" },
         { label: "Father Occupation", value: "" },
         { label: "Mother Name", value: "" },
         { label: "Mother Occupation", value: "" },
         { label: "Siblings", value: "" },
-      ],
+      ].map((row, index) => ({ ...row, editorId: String(index) })),
       contactDetails: [
         { label: "Phone Number", value: "" },
         { label: "Resident Address", value: "" },
         { label: "Permanent Address", value: "" },
-      ],
+      ].map((row, index) => ({ ...row, editorId: String(index) })),
     },
   });
 
-  const [seenOnboarding, setSeenOnboarding] = useState(true);
-  useEffect(() => {
-    const onboarding = localStorage.getItem("seenHowItWorks");
-    setSeenOnboarding(onboarding === "true");
-  }, []);
+  const draftStatus = useBiodataDraft(reset, getValues, watch);
 
-  const downloadPdf = () => {
-    if (!pdfBlob) return;
-
-    const url = URL.createObjectURL(pdfBlob);
-    const a = document.createElement("a");
-
-    a.href = url;
-    a.download = "biodata.pdf";
-    document.body.appendChild(a);
-    a.click();
-
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  const downloadPdf = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      const { exportBiodata } = await import("@/lib/export-biodata");
+      const blob = await exportBiodata(scene);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "biodata.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Unable to export PDF. Please try again.",
+      );
+    } finally {
+      setDownloading(false);
+    }
   };
 
-  const onSubmit = (data: BiodataForm) => {
-    // console.log(data);
-  };
+  const onSubmit = (data: BiodataForm) => setUserData(data);
 
   return (
-    <main
-      className="flex h-screen w-full flex-col gap-4 bg-[#F9F8F8] p-4 md:flex-row"
-      ref={containerRef}
-    >
-      <div className="border-neutral-150 relative overflow-y-auto border border-dashed bg-white [scrollbar-width:none] md:w-1/2">
-        <div className="flex flex-col pb-8">
-          <ImageSelector />
-          <form onSubmit={handleSubmit(onSubmit)} className="">
-            <Section
-              title="Personal Details"
-              name="personalDetails"
-              control={control}
-              register={register}
-            />
-
-            <Section
-              title="Family Details"
-              name="familyDetails"
-              control={control}
-              register={register}
-            />
-
-            <Section
-              title="Contact Details"
-              name="contactDetails"
-              control={control}
-              register={register}
-            />
-          </form>
-          <ImageLayout />
-          <Footer />
+    <main className="flex h-dvh w-full flex-col overflow-hidden bg-white text-neutral-900">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-white px-3 sm:gap-3 sm:px-5">
+        <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+          <Link
+            href="/"
+            aria-label="Back to Bondify"
+            className="flex h-9 items-center gap-2 rounded-none px-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-100"
+          >
+            <ArrowLeft size={16} />
+            <span className="hidden sm:inline">Bondify</span>
+          </Link>
+          <div aria-hidden="true" className="hidden h-5 w-px bg-neutral-200 sm:block" />
+          <div className="min-w-0">
+            <h1 className="truncate text-sm font-semibold">
+              <span className="sm:hidden">Biodata</span>
+              <span className="hidden sm:inline">Marriage biodata</span>
+            </h1>
+            <p role="status" className="truncate text-[11px] text-neutral-600">
+              {draftStatus === "saving"
+                ? "Saving draft…"
+                : draftStatus === "saved"
+                  ? "Draft saved on this device"
+                  : ""}
+            </p>
+          </div>
         </div>
-        <div className="sticky bottom-0 flex h-20 w-full items-center justify-end gap-2 rounded-b-lg bg-white/60 px-6 backdrop-blur-md">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <BiodataPdfImport
+            getValues={getValues}
+            onImport={(fields) => {
+              reset(mergeBiodataFields(getValues(), fields, () => crypto.randomUUID()));
+              toast.success(
+                `Imported ${fields.length} ${fields.length === 1 ? "field" : "fields"}.`,
+              );
+            }}
+          />
           <Button
             onClick={downloadPdf}
-            className="border border-dashed border-neutral-300 bg-yellow-50 px-4 py-2 text-black hover:bg-yellow-100 active:scale-97"
+            disabled={downloading}
+            className="h-9 shrink-0 gap-2 rounded-none border border-yellow-400 bg-yellow-300 px-2.5 text-xs text-neutral-950 shadow-none hover:bg-yellow-400 sm:px-3 sm:text-sm"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-download-icon lucide-download"
-            >
-              <path d="M12 15V3" />
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <path d="m7 10 5 5 5-5" />
-            </svg>
-            Download PDF
+            {downloading ? (
+              <LoaderCircle size={15} className="animate-spin" />
+            ) : (
+              <Download size={15} />
+            )}
+            <span>{downloading ? "Preparing…" : "Download PDF"}</span>
           </Button>
+        </div>
+      </header>
 
-          <Button
-            onClick={handleSubmit((data) => {
-              setData(JSON.stringify(data));
-              setUserData({
-                ...data,
-              });
-              console.log("jotai", userData);
-              toast.message("🎉 Data Refreshed!");
-            })}
-            className="w-24 cursor-pointer border border-yellow-500 bg-yellow-300 font-medium text-black transition-colors duration-150 ease-out hover:bg-yellow-200 active:scale-98"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-refresh-ccw-icon lucide-refresh-ccw"
-            >
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-              <path d="M16 16h5v5" />
-            </svg>
-            Refresh
-          </Button>
-        </div>
-      </div>
-      {isMobile ? (
-        <Drawer>
-          <DrawerTrigger className="flex w-full items-center justify-center gap-2 border border-dashed bg-white py-4">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="lucide lucide-eye-icon lucide-eye"
-            >
-              <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>{" "}
-            Preview
-          </DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Preview</DrawerTitle>
-            </DrawerHeader>
-            <div className="border-neutral-150 overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none]">
-              {<PdfPreview />}
-            </div>
-          </DrawerContent>
-        </Drawer>
-      ) : (
-        <div className="border-neutral-150 hidden overflow-y-auto border border-dashed bg-white px-8 py-4 [scrollbar-width:none] md:block md:w-1/2">
-          {<PdfPreview />}
-        </div>
+      {draftStatus === "error" && (
+        <p
+          role="status"
+          className="shrink-0 border-b border-yellow-200 bg-yellow-50 px-4 py-2 text-xs"
+        >
+          Draft could not be saved or restored. Check browser storage or remove large photos, then
+          edit again to retry.
+        </p>
       )}
+      <div className="flex min-h-0 flex-1">
+        <aside
+          aria-label="Biodata settings"
+          className="flex w-full min-w-0 shrink-0 flex-col md:w-[300px] md:border-r md:border-neutral-200 xl:w-[340px]"
+        >
+          {panel === "details" ? (
+            <nav
+              aria-label="Biodata sections"
+              className="grid shrink-0 grid-cols-3 border-b border-neutral-200 px-3"
+            >
+              {detailSections.map(({ name, label }, index) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-current={sectionIndex === index ? "step" : undefined}
+                  onClick={() => setSectionIndex(index)}
+                  className={`h-12 border-b-2 px-1 text-sm font-medium ${sectionIndex === index ? "border-yellow-400 text-neutral-950" : "border-transparent text-neutral-600 hover:bg-neutral-100"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+          ) : (
+            <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-neutral-200 px-4">
+              <button
+                type="button"
+                aria-label="Back to biodata details"
+                onClick={() => setPanel("details")}
+                className="p-2 text-neutral-700 hover:bg-yellow-50"
+              >
+                <ArrowLeft size={16} />
+              </button>
+              <h2 className="text-sm font-semibold">
+                {panel === "templates" ? "Templates" : panel === "photos" ? "Photos" : "Layers"}
+              </h2>
+            </div>
+          )}
+
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+            <div
+              ref={sidebarScroll}
+              className={`${styles.panel} min-h-0 flex-1 overflow-y-auto overscroll-contain`}
+            >
+              <form
+                hidden={panel !== "details"}
+                onSubmit={handleSubmit(onSubmit)}
+                aria-label={detailSections[sectionIndex].title}
+                className="px-4 py-3"
+              >
+                {detailSections.map(({ name }, index) => (
+                  <div key={name} hidden={sectionIndex !== index}>
+                    <Section name={name} control={control} register={register} />
+                  </div>
+                ))}
+              </form>
+              <div hidden={panel !== "templates"}>
+                <Templates />
+                <ImageSelector />
+              </div>
+              {panel === "photos" && <ImageLayout />}
+              {panel === "layers" && <EditorLayers />}
+            </div>
+
+            {panel === "details" && (
+              <div className="flex shrink-0 items-center gap-1 border-t border-neutral-200 bg-white px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+                <button
+                  type="button"
+                  onClick={() => setPanel("templates")}
+                  className="flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
+                >
+                  <Palette size={14} /> Templates
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPanel("photos")}
+                  className="flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
+                >
+                  <ImagePlus size={14} /> Photos
+                </button>
+                {!isMobile && editingLayout && (
+                  <button
+                    type="button"
+                    onClick={() => setPanel("layers")}
+                    className="ml-auto flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
+                  >
+                    <Layers size={14} /> Edit layers
+                  </button>
+                )}
+                {isMobile && (
+                  <Drawer
+                    onOpenChange={(open) => {
+                      if (!open) setEditingLayout(false);
+                    }}
+                  >
+                    <DrawerTrigger
+                      aria-label="Preview biodata"
+                      className="ml-auto flex min-h-9 items-center gap-1.5 bg-yellow-100 px-2.5 text-xs font-medium hover:bg-yellow-200"
+                    >
+                      <Eye size={14} /> Preview
+                    </DrawerTrigger>
+                    <DrawerContent className="h-[94dvh] !max-h-[94dvh] rounded-none [&>div:first-child]:rounded-none">
+                      <DrawerHeader className="relative shrink-0 px-12 py-3">
+                        <DrawerTitle>Biodata canvas</DrawerTitle>
+                        <DrawerDescription className="sr-only">
+                          Preview your biodata or open the layout tools.
+                        </DrawerDescription>
+                        <DrawerClose
+                          aria-label="Close canvas"
+                          className="absolute top-2 right-3 rounded-none p-2 text-neutral-600 hover:bg-neutral-100"
+                        >
+                          <X size={18} />
+                        </DrawerClose>
+                      </DrawerHeader>
+                      <div className="min-h-0 flex-1 overflow-hidden">
+                        <BiodataEditor />
+                      </div>
+                    </DrawerContent>
+                  </Drawer>
+                )}
+              </div>
+            )}
+          </div>
+        </aside>
+        {!isMobile && (
+          <section className="min-h-0 min-w-0 flex-1" aria-label="Design workspace">
+            <BiodataEditor />
+          </section>
+        )}
+      </div>
     </main>
   );
 }
-
-//  defaultValues: {
-//       personalDetails: [
-//         { label: "Full Name", value: "Abhishek Singh" },
-//         { label: "Date of Birth", value: "4 Aug 2002" },
-//         { label: "Place of Birth", value: "Motihari" },
-//         { label: "Rashi", value: "Leo" },
-//         { label: "Nakshatra", value: "NA" },
-//         { label: "Complexion", value: "White" },
-//         { label: "Height", value: "5 ft 11 inch" },
-//         { label: "Weight", value: "54 Kgs" },
-//       ],
-//       familyDetails: [
-//         { label: "Father Name", value: "Vishwajeet Bahadur Singh Vishwajeet Bahadur Singh" },
-//         { label: "Father Occupation", value: "Business" },
-//         { label: "Mother Name", value: "Sunita Singh" },
-//         { label: "Mother Occupation", value: "House wife" },
-//         { label: "Siblings", value: "2" },
-//       ],
-//       contactDetails: [
-//         { label: "Phone Number", value: "912828927466" },
-//         { label: "Resident Address", value: "Vastu Vihar phase 1, Motihari" },
-//         { label: "Permanent Address", value: "Mokhlispur" },
-//       ],
-//     },

@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { toast } from "sonner";
+import { readDraftImage } from "@/lib/draft-image";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { useAtom, useSetAtom } from "jotai";
 import { CustomAtom } from "@/atoms/user";
@@ -20,33 +21,26 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 
 export default function ImageSelector() {
-  const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
   const setCustom = useSetAtom(CustomAtom);
   const [customData] = useAtom(CustomAtom);
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files?.[0];
+  const preview = customData.imageUrl;
+  const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = event.currentTarget.files?.[0];
     if (!selected) return;
-
-    setFile(selected);
-    setPreview(URL.createObjectURL(selected));
-    setCustom({
-      imageUrl: URL.createObjectURL(selected),
-    });
+    event.currentTarget.value = "";
+    try {
+      const imageUrl = await readDraftImage(selected);
+      setCustom((previous) => ({ ...previous, imageUrl }));
+    } catch {
+      toast.error("Could not read the image.");
+    }
   };
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value="item-1">
-        <AccordionTrigger>
-          <div className="">
-            Personalize
-            <span className="ml-1 border border-yellow-400 bg-yellow-200 px-2 py-0.5 text-[10px]">
-              Editor
-            </span>
-          </div>
-        </AccordionTrigger>
+        <AccordionTrigger>Document settings</AccordionTrigger>
         <AccordionContent>
-          <div className="flex flex-col items-start gap-16 md:flex-row">
+          <div className="flex flex-col items-stretch gap-6">
             <div>
               <p className="text-base">Select top image</p>
 
@@ -93,13 +87,15 @@ export default function ImageSelector() {
               <Label>Header text</Label>
               <Input
                 type="text"
-                className="mt-1"
+                className="mt-1 rounded-none"
+                value={customData.headerText ?? ""}
                 onChange={(e) => setCustom((prev) => ({ ...prev, headerText: e.target.value }))}
               />
               <Label className="mt-4">Footer text</Label>
               <Input
                 type="text"
-                className="mt-1"
+                className="mt-1 rounded-none"
+                value={customData.footerText ?? ""}
                 onChange={(e) => setCustom((prev) => ({ ...prev, footerText: e.target.value }))}
               />
             </div>
@@ -107,15 +103,15 @@ export default function ImageSelector() {
             <div>
               <p className="mb-6 text-base">Customize </p>
               <Label>Select Font</Label>
-              {/* <Input type="text" className="mt-1" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
+              {/* <Input type="text" className="mt-1 rounded-none" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
               <Select
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))}
                 value={customData.font}
               >
-                <SelectTrigger className="mt-1 w-[180px]">
+                <SelectTrigger className="mt-1 w-[180px] rounded-none">
                   <SelectValue placeholder="Select a font" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
                   <SelectGroup>
                     <SelectLabel>Fonts</SelectLabel>
                     <SelectItem value="Courier">Courier</SelectItem>
@@ -135,10 +131,10 @@ export default function ImageSelector() {
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, headerSize: value }))}
                 value={customData.headerSize}
               >
-                <SelectTrigger className="mt-1 w-[180px]">
+                <SelectTrigger className="mt-1 w-[180px] rounded-none">
                   <SelectValue placeholder="Select size" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
                   <SelectGroup>
                     <SelectLabel>Text size</SelectLabel>
                     <SelectItem value="16">16</SelectItem>
@@ -155,10 +151,10 @@ export default function ImageSelector() {
                 onValueChange={(value) => setCustom((prev) => ({ ...prev, sectionSize: value }))}
                 value={customData.sectionSize}
               >
-                <SelectTrigger className="mt-1 w-[180px]">
+                <SelectTrigger className="mt-1 w-[180px] rounded-none">
                   <SelectValue placeholder="Select size" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
                   <SelectGroup>
                     <SelectLabel>Text size</SelectLabel>
                     <SelectItem value="10">10</SelectItem>
@@ -173,11 +169,11 @@ export default function ImageSelector() {
           </div>
 
           <p className="mt-6 text-base">Customize colors</p>
-          <div className="mt-4 flex flex-col flex-wrap gap-4 md:flex-row">
+          <div className="mt-4 grid grid-cols-1 gap-2">
             <div>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" className="rounded-none">
                     Background Color{" "}
                     <span
                       className="h-6 w-6 border border-dashed"
@@ -185,7 +181,7 @@ export default function ImageSelector() {
                     ></span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
                   <Color
                     updateColor={(color) =>
                       setCustom((prev) => ({ ...prev, backgroundColor: color }))
@@ -199,7 +195,7 @@ export default function ImageSelector() {
             <div>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" className="rounded-none">
                     Label Color
                     <span
                       className="h-6 w-6 border border-dashed"
@@ -207,7 +203,7 @@ export default function ImageSelector() {
                     ></span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, labelColor: color }))}
                     defaultColor={customData.labelColor || ""}
@@ -219,7 +215,7 @@ export default function ImageSelector() {
             <div>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" className="rounded-none">
                     Value Color
                     <span
                       className="h-6 w-6 border border-dashed"
@@ -227,7 +223,7 @@ export default function ImageSelector() {
                     ></span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, valueColor: color }))}
                     defaultColor={customData.valueColor || ""}
@@ -239,7 +235,7 @@ export default function ImageSelector() {
             <div>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" className="rounded-none">
                     Heading Color
                     <span
                       className="h-6 w-6 border border-dashed"
@@ -247,7 +243,7 @@ export default function ImageSelector() {
                     ></span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, headerColor: color }))}
                     defaultColor={customData.headerColor || ""}
@@ -259,7 +255,7 @@ export default function ImageSelector() {
             <div>
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="outline">
+                  <Button variant="outline" className="rounded-none">
                     Border Color
                     <span
                       className="h-6 w-6 border border-dashed"
@@ -267,7 +263,7 @@ export default function ImageSelector() {
                     ></span>
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-80">
+                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
                   <Color
                     updateColor={(color) => setCustom((prev) => ({ ...prev, borderColor: color }))}
                     defaultColor={customData.borderColor || ""}

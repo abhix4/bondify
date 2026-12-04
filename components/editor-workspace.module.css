@@ -1,0 +1,47 @@
+.panel [data-slot="accordion-item"] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.panel [data-slot="accordion-item"] > h3 {
+  border: 0;
+  padding: 0;
+}
+
+.panel [data-slot="accordion-trigger"] {
+  height: auto;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.panel [data-slot="accordion-trigger"]:focus-visible {
+  outline: 2px solid #a16207;
+  outline-offset: -2px;
+}
+
+.panel [data-slot="accordion-trigger"] > svg {
+  width: 14px;
+  height: 14px;
+  color: #737373;
+}
+
+.panel [data-slot="accordion-content"] {
+  margin-top: 0;
+  padding: 0 16px;
+}
+
+.panel [data-slot="accordion-content"] [data-slot="select-trigger"] {
+  width: 100%;
+}
+
+.panel [data-slot="accordion-content"] button[data-slot="popover-trigger"] {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.surface {
+  background: #f5f5f5;
+}

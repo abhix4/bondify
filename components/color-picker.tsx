@@ -15,7 +15,7 @@ export function Color({ updateColor, defaultColor }: ColorProps) {
   }, [color]);
 
   return (
-    <div className="mt-2 w-full overflow-hidden rounded-lg">
+    <div className="mt-2 w-full overflow-hidden rounded-none">
       <ColorPicker
         color={color}
         onChange={setColor}
