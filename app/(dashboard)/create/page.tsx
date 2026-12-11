@@ -6,6 +6,8 @@ import Link from "next/link";
 import styles from "@/components/editor-workspace.module.css";
 import {
   ArrowLeft,
+  Check,
+  SlidersHorizontal,
   Download,
   Eye,
   ImagePlus,
@@ -127,24 +129,29 @@ export default function CreateBiodata() {
   const onSubmit = (data: BiodataForm) => setUserData(data);
 
   return (
-    <main className="flex h-dvh w-full flex-col overflow-hidden bg-white text-neutral-900">
-      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-white px-3 sm:gap-3 sm:px-5">
+    <main className={`${styles.workspace} flex h-dvh w-full flex-col overflow-hidden`}>
+      <header
+        className={`${styles.header} flex shrink-0 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5`}
+      >
         <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           <Link
             href="/"
-            aria-label="Back to Bondify"
-            className="flex h-9 items-center gap-2 rounded-none px-2 text-sm font-semibold text-neutral-700 hover:bg-neutral-100"
+            aria-label="Back to home"
+            className={`${styles.backLink} flex size-9 shrink-0 items-center justify-center`}
           >
             <ArrowLeft size={16} />
-            <span className="hidden sm:inline">Bondify</span>
           </Link>
-          <div aria-hidden="true" className="hidden h-5 w-px bg-neutral-200 sm:block" />
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold">
               <span className="sm:hidden">Biodata</span>
               <span className="hidden sm:inline">Marriage biodata</span>
             </h1>
-            <p role="status" className="truncate text-[11px] text-neutral-600">
+            <p
+              role="status"
+              className={`${styles.draftStatus} truncate text-[11px]`}
+              data-saved={draftStatus === "saved"}
+            >
+              {draftStatus === "saved" && <Check size={11} aria-hidden="true" />}
               {draftStatus === "saving"
                 ? "Saving draft…"
                 : draftStatus === "saved"
@@ -153,7 +160,7 @@ export default function CreateBiodata() {
             </p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className={`${styles.headerActions} flex shrink-0 items-center gap-1.5 sm:gap-2`}>
           <BiodataPdfImport
             getValues={getValues}
             onImport={(fields) => {
@@ -166,7 +173,7 @@ export default function CreateBiodata() {
           <Button
             onClick={downloadPdf}
             disabled={downloading}
-            className="h-9 shrink-0 gap-2 rounded-none border border-yellow-400 bg-yellow-300 px-2.5 text-xs text-neutral-950 shadow-none hover:bg-yellow-400 sm:px-3 sm:text-sm"
+            className={`${styles.primaryButton} h-9 shrink-0 gap-2 px-3 text-xs sm:px-4 sm:text-sm`}
           >
             {downloading ? (
               <LoaderCircle size={15} className="animate-spin" />
@@ -187,15 +194,42 @@ export default function CreateBiodata() {
           edit again to retry.
         </p>
       )}
-      <div className="flex min-h-0 flex-1">
+      <div className={`${styles.body} flex min-h-0 flex-1`}>
         <aside
           aria-label="Biodata settings"
-          className="flex w-full min-w-0 shrink-0 flex-col md:w-[300px] md:border-r md:border-neutral-200 xl:w-[340px]"
+          className={`${styles.settings} flex w-full min-w-0 shrink-0 flex-col md:w-[300px] xl:w-[340px]`}
         >
-          {panel === "details" ? (
+          <div className={styles.settingsIntro}>
+            <span className={styles.eyebrow}>YOUR BIODATA STUDIO</span>
+            <h2>
+              Make it yours<span>.</span>
+            </h2>
+            <p>A thoughtful introduction starts here.</p>
+          </div>
+          <nav aria-label="Editor tools" className={styles.toolNav}>
+            {[
+              { id: "details", label: "Details", icon: SlidersHorizontal },
+              { id: "templates", label: "Design", icon: Palette },
+              { id: "photos", label: "Photos", icon: ImagePlus },
+              ...(!isMobile && editingLayout
+                ? [{ id: "layers", label: "Layers", icon: Layers }]
+                : []),
+            ].map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={panel === id}
+                onClick={() => setPanel(id as typeof requestedPanel)}
+              >
+                <Icon size={17} strokeWidth={1.6} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </nav>
+          {panel === "details" && (
             <nav
               aria-label="Biodata sections"
-              className="grid shrink-0 grid-cols-3 border-b border-neutral-200 px-3"
+              className={`${styles.sectionTabs} grid shrink-0 grid-cols-3`}
             >
               {detailSections.map(({ name, label }, index) => (
                 <button
@@ -203,26 +237,12 @@ export default function CreateBiodata() {
                   type="button"
                   aria-current={sectionIndex === index ? "step" : undefined}
                   onClick={() => setSectionIndex(index)}
-                  className={`h-12 border-b-2 px-1 text-sm font-medium ${sectionIndex === index ? "border-yellow-400 text-neutral-950" : "border-transparent text-neutral-600 hover:bg-neutral-100"}`}
+                  className={styles.sectionTab}
                 >
                   {label}
                 </button>
               ))}
             </nav>
-          ) : (
-            <div className="flex min-h-12 shrink-0 items-center gap-2 border-b border-neutral-200 px-4">
-              <button
-                type="button"
-                aria-label="Back to biodata details"
-                onClick={() => setPanel("details")}
-                className="p-2 text-neutral-700 hover:bg-yellow-50"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <h2 className="text-sm font-semibold">
-                {panel === "templates" ? "Templates" : panel === "photos" ? "Photos" : "Layers"}
-              </h2>
-            </div>
           )}
 
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -234,8 +254,18 @@ export default function CreateBiodata() {
                 hidden={panel !== "details"}
                 onSubmit={handleSubmit(onSubmit)}
                 aria-label={detailSections[sectionIndex].title}
-                className="px-4 py-3"
+                className="px-5 pt-2 pb-5"
               >
+                <div className={styles.panelHeading}>
+                  <h2>{detailSections[sectionIndex].title}</h2>
+                  <p>
+                    {sectionIndex === 0
+                      ? "A little about you, beautifully presented."
+                      : sectionIndex === 1
+                        ? "The people who make your story."
+                        : "Make it easy to get in touch."}
+                  </p>
+                </div>
                 {detailSections.map(({ name }, index) => (
                   <div key={name} hidden={sectionIndex !== index}>
                     <Section name={name} control={control} register={register} />
@@ -243,75 +273,79 @@ export default function CreateBiodata() {
                 ))}
               </form>
               <div hidden={panel !== "templates"}>
+                <div className={styles.panelHeading}>
+                  <h2>Find your style</h2>
+                  <p>A frame for your story. Choose a design below.</p>
+                </div>
                 <Templates />
                 <ImageSelector />
               </div>
-              {panel === "photos" && <ImageLayout />}
-              {panel === "layers" && <EditorLayers />}
+              {panel === "photos" && (
+                <>
+                  <div className={styles.panelHeading}>
+                    <h2>Your photographs</h2>
+                    <p>Bring a little more of you to the page.</p>
+                  </div>
+                  <ImageLayout />
+                </>
+              )}
+              {panel === "layers" && (
+                <>
+                  <div className={styles.panelHeading}>
+                    <h2>Document layers</h2>
+                    <p>Select an element to make it your own.</p>
+                  </div>
+                  <EditorLayers />
+                </>
+              )}
             </div>
 
-            {panel === "details" && (
-              <div className="flex shrink-0 items-center gap-1 border-t border-neutral-200 bg-white px-3 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
-                <button
-                  type="button"
-                  onClick={() => setPanel("templates")}
-                  className="flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
+            <div className={styles.panelDock}>
+              <span className={styles.previewHint}>
+                <span aria-hidden="true" />
+                {isMobile ? "Ready for a look?" : "Your preview updates as you go"}
+              </span>
+              {isMobile && (
+                <Drawer
+                  onOpenChange={(open) => {
+                    if (!open) setEditingLayout(false);
+                  }}
                 >
-                  <Palette size={14} /> Templates
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPanel("photos")}
-                  className="flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
-                >
-                  <ImagePlus size={14} /> Photos
-                </button>
-                {!isMobile && editingLayout && (
-                  <button
-                    type="button"
-                    onClick={() => setPanel("layers")}
-                    className="ml-auto flex min-h-9 items-center gap-1.5 px-2 text-xs font-medium hover:bg-yellow-50"
+                  <DrawerTrigger
+                    aria-label="Preview biodata"
+                    className="ml-auto flex min-h-9 items-center gap-1.5 bg-yellow-100 px-2.5 text-xs font-medium hover:bg-yellow-200"
                   >
-                    <Layers size={14} /> Edit layers
-                  </button>
-                )}
-                {isMobile && (
-                  <Drawer
-                    onOpenChange={(open) => {
-                      if (!open) setEditingLayout(false);
-                    }}
+                    <Eye size={14} /> Preview
+                  </DrawerTrigger>
+                  <DrawerContent
+                    className={`${styles.workspace} ${styles.drawer} h-[94dvh] !max-h-[94dvh]`}
                   >
-                    <DrawerTrigger
-                      aria-label="Preview biodata"
-                      className="ml-auto flex min-h-9 items-center gap-1.5 bg-yellow-100 px-2.5 text-xs font-medium hover:bg-yellow-200"
-                    >
-                      <Eye size={14} /> Preview
-                    </DrawerTrigger>
-                    <DrawerContent className="h-[94dvh] !max-h-[94dvh] rounded-none [&>div:first-child]:rounded-none">
-                      <DrawerHeader className="relative shrink-0 px-12 py-3">
-                        <DrawerTitle>Biodata canvas</DrawerTitle>
-                        <DrawerDescription className="sr-only">
-                          Preview your biodata or open the layout tools.
-                        </DrawerDescription>
-                        <DrawerClose
-                          aria-label="Close canvas"
-                          className="absolute top-2 right-3 rounded-none p-2 text-neutral-600 hover:bg-neutral-100"
-                        >
-                          <X size={18} />
-                        </DrawerClose>
-                      </DrawerHeader>
-                      <div className="min-h-0 flex-1 overflow-hidden">
-                        <BiodataEditor />
-                      </div>
-                    </DrawerContent>
-                  </Drawer>
-                )}
-              </div>
-            )}
+                    <DrawerHeader className="relative shrink-0 px-12 py-3">
+                      <DrawerTitle>Biodata canvas</DrawerTitle>
+                      <DrawerDescription className="sr-only">
+                        Preview your biodata or open the layout tools.
+                      </DrawerDescription>
+                      <DrawerClose
+                        aria-label="Close canvas"
+                        className="absolute top-2 right-3 rounded-none p-2 text-neutral-600 hover:bg-neutral-100"
+                      >
+                        <X size={18} />
+                      </DrawerClose>
+                    </DrawerHeader>
+                    <div className="min-h-0 flex-1 overflow-hidden">
+                      <BiodataEditor />
+                    </div>
+                  </DrawerContent>
+                </Drawer>
+              )}
+            </div>
           </div>
         </aside>
         {!isMobile && (
-          <section className="min-h-0 min-w-0 flex-1" aria-label="Design workspace">
+          <section
+            className={`${styles.canvasFrame} min-h-0 min-w-0 flex-1`}
+            aria-label="Design workspace"
+          >
             <BiodataEditor />
           </section>
         )}

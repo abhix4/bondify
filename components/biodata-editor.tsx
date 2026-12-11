@@ -18,7 +18,7 @@ import {
   PanelsTopLeft,
   SlidersHorizontal,
 } from "lucide-react";
-import { Stage, Layer, Rect, Text, Image as CanvasImage, Transformer } from "react-konva";
+import { Stage, Layer, Line, Rect, Text, Image as CanvasImage, Transformer } from "react-konva";
 import {
   EditLayoutAtom,
   EditorLayoutsAtom,
@@ -60,60 +60,115 @@ function CanvasPage({
 }) {
   const stage = useRef<Konva.Stage>(null);
   const transformer = useRef<Konva.Transformer>(null);
+  const activeAnchor = useRef<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [centerGuide, setCenterGuide] = useState(false);
+  const [textDraft, setTextDraft] = useState<{ id: string; value: string } | null>(null);
+  const textSession = useRef<typeof textDraft>(null);
+  const textInput = useRef<HTMLTextAreaElement>(null);
+  const selectedNode = page.nodes.find(
+    (node) => node.id === selected && !node.hidden && !node.locked,
+  );
+  const hoveredNode = page.nodes.find(
+    (node) => node.id === hovered && !node.hidden && !node.locked,
+  );
+  const editingNode = editing && page.nodes.find((node) => node.id === textDraft?.id);
+
   useLayoutEffect(() => {
     const shape = stage.current?.findOne(
       (node: Konva.Node) => node.id() === selected && node.isVisible() && node.draggable(),
     );
     transformer.current?.nodes(shape ? [shape] : []);
     transformer.current?.getLayer()?.batchDraw();
-  }, [selected, page, zoom, assets]);
+  }, [selected, page, zoom, assets, textDraft?.id]);
 
+  useEffect(() => {
+    if (textDraft) {
+      textInput.current?.focus({ preventScroll: true });
+      textInput.current?.select();
+    }
+  }, [textDraft?.id]);
+
+  const finishText = (save: boolean) => {
+    const session = textSession.current;
+    textSession.current = null;
+    setTextDraft(null);
+    const node = page.nodes.find((node) => node.id === session?.id);
+    if (save && session && node && session.value !== (node.text ?? "")) {
+      onEdit(node, { text: session.value });
+    }
+  };
+  const startText = (node: SceneNode) => {
+    if (node.kind !== "text" || node.locked) return;
+    onSelect(node.id);
+    const session = { id: node.id, value: node.text ?? "" };
+    textSession.current = session;
+    setTextDraft(session);
+    setHovered(null);
+  };
   const renderNode = (node: SceneNode) => {
     const attrs = nodeAttributes(node, node.src ? assets.get(node.src) : undefined);
-    const interactions =
-      node.locked || !editing
-        ? { listening: false, draggable: false }
-        : {
-            draggable: true,
-            onClick: () => onSelect(node.id),
-            onTap: () => onSelect(node.id),
-            onDragStart: () => onSelect(node.id),
-            onDragMove: (event: Konva.KonvaEventObject<DragEvent>) => {
-              const target = event.target;
-              const x = Math.max(0, Math.min(PAGE_WIDTH - node.width, target.x()));
-              const y = Math.max(0, Math.min(PAGE_HEIGHT - node.height, target.y()));
-              target.position({
-                x:
-                  Math.abs(x + node.width / 2 - PAGE_WIDTH / 2) < 4
-                    ? (PAGE_WIDTH - node.width) / 2
-                    : x,
-                y,
-              });
-            },
-            onDragEnd: (event: Konva.KonvaEventObject<DragEvent>) =>
-              onEdit(node, { x: event.target.x(), y: event.target.y() }),
-            onTransformEnd: (event: Konva.KonvaEventObject<Event>) => {
-              const target = event.target;
-              const scaleX = target.scaleX(),
-                scaleY = target.scaleY();
-              const edit = {
-                x: target.x(),
-                y: target.y(),
-                width: node.width * scaleX,
-                height: node.height * scaleY,
-                ...(node.kind === "text" ? { fontSize: (node.fontSize || 12) * scaleX } : {}),
-              };
-              target.scale({ x: 1, y: 1 });
-              onEdit(node, edit);
-            },
-            onMouseEnter: (event: Konva.KonvaEventObject<MouseEvent>) => {
-              event.target.getStage()!.container().style.cursor = "move";
-            },
-            onMouseLeave: (event: Konva.KonvaEventObject<MouseEvent>) => {
-              event.target.getStage()!.container().style.cursor = "default";
-            },
-          };
-    if (node.kind === "text") return <Text key={node.id} {...attrs} {...interactions} />;
+    const interactions = node.locked
+      ? { listening: false, draggable: false }
+      : {
+          draggable: editing && textDraft?.id !== node.id,
+          onClick: () => onSelect(node.id),
+          onTap: () => onSelect(node.id),
+          onDblClick: () => startText(node),
+          onDblTap: () => startText(node),
+          onDragStart: () => {
+            onSelect(node.id);
+            setHovered(null);
+          },
+          onDragMove: (event: Konva.KonvaEventObject<DragEvent>) => {
+            const target = event.target;
+            const x = Math.max(0, Math.min(PAGE_WIDTH - node.width, target.x()));
+            const y = Math.max(0, Math.min(PAGE_HEIGHT - node.height, target.y()));
+            const centered = Math.abs(x + node.width / 2 - PAGE_WIDTH / 2) < 4 / zoom;
+            setCenterGuide(centered);
+            target.position({ x: centered ? (PAGE_WIDTH - node.width) / 2 : x, y });
+          },
+          onDragEnd: (event: Konva.KonvaEventObject<DragEvent>) => {
+            setCenterGuide(false);
+            onEdit(node, { x: event.target.x(), y: event.target.y() });
+          },
+          onTransformStart: () => {
+            activeAnchor.current = transformer.current?.getActiveAnchor() ?? null;
+            setHovered(null);
+          },
+          onTransformEnd: (event: Konva.KonvaEventObject<Event>) => {
+            const target = event.target;
+            const scaleX = target.scaleX(),
+              scaleY = target.scaleY();
+            const widthOnly =
+              activeAnchor.current === "middle-left" || activeAnchor.current === "middle-right";
+            const edit = {
+              x: target.x(),
+              y: target.y(),
+              width: node.width * scaleX,
+              height: node.height * scaleY,
+              ...(node.kind === "text" && !widthOnly
+                ? { fontSize: (node.fontSize || 12) * scaleX }
+                : {}),
+            };
+            target.scale({ x: 1, y: 1 });
+            onEdit(node, edit);
+          },
+          onMouseEnter: (event: Konva.KonvaEventObject<MouseEvent>) => {
+            setHovered(node.id);
+            event.target.getStage()!.container().style.cursor = "default";
+          },
+          onMouseLeave: () => setHovered(null),
+        };
+    if (node.kind === "text")
+      return (
+        <Text
+          key={node.id}
+          {...attrs}
+          {...interactions}
+          visible={!node.hidden && textDraft?.id !== node.id}
+        />
+      );
     if (node.kind === "image")
       return (
         <CanvasImage
@@ -126,45 +181,158 @@ function CanvasPage({
     return <Rect key={node.id} {...attrs} {...interactions} />;
   };
   return (
-    <Stage
-      ref={stage}
-      width={PAGE_WIDTH * zoom}
-      height={PAGE_HEIGHT * zoom}
-      scaleX={zoom}
-      scaleY={zoom}
-      onMouseDown={(event) => {
-        if (editing && event.target === event.target.getStage()) onSelect(null);
-      }}
-      onTouchStart={(event) => {
-        if (editing && event.target === event.target.getStage()) onSelect(null);
-      }}
-    >
-      <Layer listening={false}>{page.nodes.filter((node) => node.locked).map(renderNode)}</Layer>
-      <Layer>
-        {page.nodes.filter((node) => !node.locked).map(renderNode)}
-        <Transformer
-          ref={transformer}
-          rotateEnabled={false}
-          flipEnabled={false}
-          keepRatio
-          enabledAnchors={["top-left", "top-right", "bottom-left", "bottom-right"]}
-          anchorSize={10}
-          borderStroke="#a16207"
-          anchorStroke="#a16207"
-          padding={1}
-          boundBoxFunc={(oldBox, nextBox) =>
-            nextBox.width < 8 * zoom ||
-            nextBox.height < 8 * zoom ||
-            nextBox.x < 0 ||
-            nextBox.y < 0 ||
-            nextBox.x + nextBox.width > PAGE_WIDTH * zoom ||
-            nextBox.y + nextBox.height > PAGE_HEIGHT * zoom
-              ? oldBox
-              : nextBox
+    <div className={styles.canvasPage}>
+      <Stage
+        ref={stage}
+        width={PAGE_WIDTH * zoom}
+        height={PAGE_HEIGHT * zoom}
+        scaleX={zoom}
+        scaleY={zoom}
+        onMouseDown={(event) => {
+          if (event.target === event.target.getStage()) {
+            finishText(true);
+            onSelect(null);
           }
+        }}
+        onTouchStart={(event) => {
+          if (event.target === event.target.getStage()) {
+            finishText(true);
+            onSelect(null);
+          }
+        }}
+        onMouseLeave={() => setHovered(null)}
+      >
+        <Layer listening={false}>{page.nodes.filter((node) => node.locked).map(renderNode)}</Layer>
+        <Layer>
+          {page.nodes.filter((node) => !node.locked).map(renderNode)}
+          <Transformer
+            ref={transformer}
+            rotateEnabled={false}
+            flipEnabled={false}
+            keepRatio={selectedNode?.kind !== "rect"}
+            enabledAnchors={
+              selectedNode?.kind === "text"
+                ? [
+                    "top-left",
+                    "top-right",
+                    "middle-left",
+                    "middle-right",
+                    "bottom-left",
+                    "bottom-right",
+                  ]
+                : [
+                    "top-left",
+                    "top-center",
+                    "top-right",
+                    "middle-left",
+                    "middle-right",
+                    "bottom-left",
+                    "bottom-center",
+                    "bottom-right",
+                  ]
+            }
+            anchorSize={7}
+            anchorCornerRadius={0}
+            anchorFill="#ffffff"
+            anchorStrokeWidth={1}
+            borderStroke="#0d99ff"
+            borderStrokeWidth={1}
+            anchorStroke="#0d99ff"
+            padding={0}
+            boundBoxFunc={(oldBox, nextBox) =>
+              nextBox.width < 8 * zoom ||
+              nextBox.height < 8 * zoom ||
+              nextBox.x < 0 ||
+              nextBox.y < 0 ||
+              nextBox.x + nextBox.width > PAGE_WIDTH * zoom ||
+              nextBox.y + nextBox.height > PAGE_HEIGHT * zoom
+                ? oldBox
+                : nextBox
+            }
+          />
+        </Layer>
+        <Layer listening={false}>
+          {hoveredNode && hovered !== selected && !textDraft && (
+            <Rect
+              x={hoveredNode.x}
+              y={hoveredNode.y}
+              width={hoveredNode.width}
+              height={hoveredNode.height}
+              stroke="#0d99ff"
+              strokeWidth={1 / zoom}
+            />
+          )}
+          {centerGuide && (
+            <Line
+              points={[PAGE_WIDTH / 2, 0, PAGE_WIDTH / 2, PAGE_HEIGHT]}
+              stroke="#e65eb1"
+              strokeWidth={1 / zoom}
+              dash={[4 / zoom, 4 / zoom]}
+            />
+          )}
+        </Layer>
+      </Stage>
+      {editing && selectedNode && !textDraft && (
+        <span
+          className={styles.selectionSize}
+          aria-label="Selected element size"
+          style={{
+            left: Math.max(
+              40,
+              Math.min((selectedNode.x + selectedNode.width / 2) * zoom, PAGE_WIDTH * zoom - 40),
+            ),
+            top: Math.min(
+              (selectedNode.y + selectedNode.height) * zoom + 7,
+              PAGE_HEIGHT * zoom - 22,
+            ),
+          }}
+        >
+          {Math.round(selectedNode.width)} × {Math.round(selectedNode.height)}
+        </span>
+      )}
+      {editingNode && textDraft && (
+        <textarea
+          ref={textInput}
+          aria-label="Edit canvas text"
+          className={styles.canvasTextInput}
+          value={textDraft.value}
+          spellCheck={false}
+          style={{
+            left: editingNode.x * zoom,
+            top: editingNode.y * zoom,
+            width: editingNode.width * zoom,
+            height: Math.max(
+              editingNode.height * zoom + 4,
+              (editingNode.fontSize ?? 12) * zoom * 1.5,
+            ),
+            fontFamily: editingNode.fontFamily,
+            fontSize: (editingNode.fontSize ?? 12) * zoom,
+            fontWeight: editingNode.fontStyle?.includes("bold") ? "bold" : "normal",
+            fontStyle: editingNode.fontStyle?.includes("italic") ? "italic" : "normal",
+            textAlign: editingNode.align ?? "left",
+            color: editingNode.fill ?? "#262626",
+          }}
+          onChange={(event) => {
+            const next = { ...textDraft, value: event.target.value };
+            textSession.current = next;
+            setTextDraft(next);
+          }}
+          onBlur={() => finishText(true)}
+          onKeyDown={(event) => {
+            event.stopPropagation();
+            if (event.nativeEvent.isComposing) return;
+            if (event.key === "Escape" || (event.key === "Enter" && !event.shiftKey)) {
+              event.preventDefault();
+              finishText(event.key !== "Escape");
+              stage.current
+                ?.container()
+                .closest<HTMLElement>('[aria-label="Biodata canvas editor"]')
+                ?.focus({ preventScroll: true });
+            }
+          }}
         />
-      </Layer>
-    </Stage>
+      )}
+    </div>
   );
 }
 
@@ -234,16 +402,19 @@ export default function BiodataEditor() {
   const onEdit = (node: SceneNode, edit: NodeEdit) => {
     if (node.locked || store.get(TemplateAtom).name !== template) return;
     const latest = store.get(EditorLayoutsAtom)[template]?.present[node.id];
-    if (node.kind === "text" && edit.text !== undefined) {
+    if (
+      node.kind === "text" &&
+      ["text", "width", "fontSize", "fontFamily", "fontStyle"].some((key) => key in edit)
+    ) {
       const measurement = new Konva.Text({
-        text: edit.text,
-        width: node.width,
-        fontFamily: node.fontFamily,
-        fontStyle: node.fontStyle,
-        fontSize: node.fontSize,
+        text: edit.text ?? node.text,
+        width: edit.width ?? node.width,
+        fontFamily: edit.fontFamily ?? node.fontFamily,
+        fontStyle: edit.fontStyle ?? node.fontStyle,
+        fontSize: edit.fontSize ?? node.fontSize,
         lineHeight: 1.3,
       });
-      edit = { ...edit, height: Math.max(node.height, measurement.height()) };
+      edit = { ...edit, height: Math.max(edit.height ?? node.height, measurement.height()) };
       measurement.destroy();
     }
     const geometry = ["x", "y", "width", "height"].some((key) => key in edit);
@@ -255,6 +426,7 @@ export default function BiodataEditor() {
     });
   };
   const addLayer = (kind: SceneNode["kind"], src?: string) => {
+    setEditing(true);
     const page = selectedPage ?? scene.pages[0];
     if (!page) return;
     const id = `custom:${crypto.randomUUID()}`;
@@ -275,6 +447,29 @@ export default function BiodataEditor() {
     editLayout({ type: "change", edits: { [id]: { addition: { pageId: page.id, node } } } });
     setSelected(id);
   };
+  const duplicateSelected = () => {
+    if (
+      !selectedNode ||
+      selectedNode.locked ||
+      !selectedPage ||
+      store.get(TemplateAtom).name !== template
+    )
+      return;
+    const id = `custom:${crypto.randomUUID()}`;
+    const node: SceneNode = {
+      ...selectedNode,
+      ...clampNode(selectedNode, { x: selectedNode.x + 12, y: selectedNode.y + 12 }),
+      id,
+      hidden: false,
+      order: Math.max(0, ...selectedPage.nodes.map((item) => item.order ?? 0)) + 1,
+    };
+    editLayout({
+      type: "change",
+      edits: { [id]: { addition: { pageId: selectedPage.id, node } } },
+    });
+    setSelected(id);
+    viewport.current?.focus({ preventScroll: true });
+  };
   const togglePanel = (next: "layers" | "inspector") =>
     setPanel((current) => (current === next ? null : next));
   const fitZoom = Math.min(
@@ -283,16 +478,79 @@ export default function BiodataEditor() {
     Math.max(0.1, (height - 72) / PAGE_HEIGHT),
   );
   const zoom = fitZoom * zoomLevel;
-  const buttonClass =
-    "flex h-8 items-center gap-1.5 rounded-none px-2.5 text-xs text-neutral-700 hover:bg-neutral-100 disabled:opacity-35";
+  const buttonClass = `${styles.toolButton} flex h-8 items-center gap-1.5 px-2.5 text-xs disabled:opacity-35`;
 
   return (
-    <div ref={container} className="relative flex h-full min-h-0 w-full" data-vaul-no-drag>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="z-10 flex shrink-0 flex-wrap items-center gap-1 border-b border-neutral-200 bg-white px-2 py-2 md:px-4">
+    <div
+      ref={container}
+      className={`${styles.editor} relative flex h-full min-h-0 w-full`}
+      data-vaul-no-drag
+      onKeyDown={(event) => {
+        if (
+          event.defaultPrevented ||
+          (event.target instanceof HTMLElement &&
+            event.target.closest('input, textarea, select, [contenteditable="true"]'))
+        )
+          return;
+        if (!editing) return;
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+          event.preventDefault();
+          editLayout({ type: event.shiftKey ? "redo" : "undo" });
+          return;
+        }
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
+          event.preventDefault();
+          editLayout({ type: "redo" });
+          return;
+        }
+        if (
+          (event.ctrlKey || event.metaKey) &&
+          event.key.toLowerCase() === "d" &&
+          selectedNode &&
+          !selectedNode.locked
+        ) {
+          event.preventDefault();
+          duplicateSelected();
+          return;
+        }
+        if (
+          (event.key === "Delete" || event.key === "Backspace") &&
+          selectedNode &&
+          history?.present[selectedNode.id]?.addition
+        ) {
+          event.preventDefault();
+          editLayout({ type: "change", edits: { [selectedNode.id]: {} } });
+          setSelected(null);
+          viewport.current?.focus({ preventScroll: true });
+          return;
+        }
+        if (event.key === "Escape") setSelected(null);
+        const delta: Record<string, [number, number]> = {
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0],
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+        };
+        if (!selectedNode || selectedNode.locked || selectedNode.hidden || !delta[event.key])
+          return;
+        event.preventDefault();
+        const [dx, dy] = delta[event.key],
+          step = event.shiftKey ? 10 : 1;
+        onEdit(selectedNode, { x: selectedNode.x + dx * step, y: selectedNode.y + dy * step });
+      }}
+    >
+      <div className={`${styles.canvasColumn} flex min-w-0 flex-1 flex-col`}>
+        <div
+          className={`${styles.toolbar} z-10 flex shrink-0 flex-wrap items-center gap-1 px-2 py-2 md:px-4`}
+        >
+          <div className={styles.canvasTitle} data-editing={editing}>
+            <span>LIVE PREVIEW</span>
+            <h2>Your biodata</h2>
+          </div>
           <button
             type="button"
-            className={`${buttonClass} border border-yellow-300 bg-yellow-100 font-medium hover:bg-yellow-200`}
+            className={`${buttonClass} ${styles.editButton}`}
+            aria-pressed={editing}
             onClick={() => {
               if (editing) {
                 setSelected(null);
@@ -338,7 +596,7 @@ export default function BiodataEditor() {
             Zoom
             <select
               aria-label="Canvas zoom"
-              className="rounded-none border border-neutral-300 bg-white px-2 py-1.5 text-xs text-neutral-700"
+              className={styles.zoomSelect}
               value={zoomLevel}
               onChange={(event) => setZoomLevel(Number(event.target.value))}
             >
@@ -353,96 +611,75 @@ export default function BiodataEditor() {
             </select>
           </label>
         </div>
-        {editing && (
-          <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-neutral-200 bg-white px-2 py-1.5 md:px-4">
-            <button
-              type="button"
-              className={`${buttonClass} md:hidden`}
-              aria-expanded={panel === "layers"}
-              onClick={() => togglePanel("layers")}
-            >
-              <PanelsTopLeft size={14} /> Layers
-            </button>
-            <button type="button" className={buttonClass} onClick={() => addLayer("text")}>
-              <Type size={14} /> Text
-            </button>
-            <button type="button" className={buttonClass} onClick={() => addLayer("rect")}>
-              <SquarePlus size={14} /> Shape
-            </button>
-            <button type="button" className={buttonClass} onClick={() => upload.current?.click()}>
-              <ImagePlus size={14} /> Image
-            </button>
-            <input
-              ref={upload}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={async (event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = "";
-                if (!file) return;
-                try {
-                  const src = await readDraftImage(file);
-                  if (store.get(TemplateAtom).name === template) addLayer("image", src);
-                } catch {
-                  toast.error("Could not read the image.");
-                }
-              }}
-            />
-            <button
-              type="button"
-              className={`${buttonClass} ml-auto lg:hidden`}
-              aria-expanded={panel === "inspector"}
-              onClick={() => togglePanel("inspector")}
-            >
-              <SlidersHorizontal size={14} /> Properties
-            </button>
-          </div>
-        )}
+        <div
+          className={`${styles.insertToolbar} flex shrink-0 flex-wrap items-center gap-1`}
+          role="toolbar"
+          aria-label="Add elements"
+        >
+          <button
+            type="button"
+            className={`${buttonClass} md:hidden`}
+            aria-expanded={panel === "layers"}
+            onClick={() => {
+              setEditing(true);
+              togglePanel("layers");
+            }}
+          >
+            <PanelsTopLeft size={14} /> Layers
+          </button>
+          <button type="button" className={buttonClass} onClick={() => addLayer("text")}>
+            <Type size={14} /> Text
+          </button>
+          <button type="button" className={buttonClass} onClick={() => addLayer("rect")}>
+            <SquarePlus size={14} /> Shape
+          </button>
+          <button type="button" className={buttonClass} onClick={() => upload.current?.click()}>
+            <ImagePlus size={14} /> Image
+          </button>
+          <input
+            ref={upload}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={async (event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = "";
+              if (!file) return;
+              try {
+                const src = await readDraftImage(file);
+                if (store.get(TemplateAtom).name === template) addLayer("image", src);
+              } catch {
+                toast.error("Could not read the image.");
+              }
+            }}
+          />
+          <button
+            type="button"
+            className={`${buttonClass} ml-auto lg:hidden`}
+            aria-expanded={panel === "inspector"}
+            onClick={() => togglePanel("inspector")}
+          >
+            <SlidersHorizontal size={14} /> Properties
+          </button>
+        </div>
         <div
           ref={viewport}
           className={`${styles.surface} biodata-canvas-surface min-h-0 flex-1 [touch-action:pan-x_pan-y] overflow-auto p-3 outline-none focus-visible:ring-1 focus-visible:ring-yellow-500 md:p-8`}
           tabIndex={0}
           role="region"
           aria-label="Biodata canvas editor"
-          onKeyDown={(event) => {
-            if (!editing) return;
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
-              event.preventDefault();
-              editLayout({ type: event.shiftKey ? "redo" : "undo" });
-              return;
-            }
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
-              event.preventDefault();
-              editLayout({ type: "redo" });
-              return;
-            }
-            if (event.key === "Escape") setSelected(null);
-            const delta: Record<string, [number, number]> = {
-              ArrowLeft: [-1, 0],
-              ArrowRight: [1, 0],
-              ArrowUp: [0, -1],
-              ArrowDown: [0, 1],
-            };
-            if (!selectedNode || selectedNode.locked || selectedNode.hidden || !delta[event.key])
-              return;
-            event.preventDefault();
-            const [dx, dy] = delta[event.key],
-              step = event.shiftKey ? 10 : 1;
-            onEdit(selectedNode, { x: selectedNode.x + dx * step, y: selectedNode.y + dy * step });
-          }}
         >
           {scene.pages.map((page, index) => (
             <div key={page.id} className="mx-auto mb-8 w-fit last:mb-0">
-              <div className="mb-2 flex items-center justify-between gap-2 text-xs text-neutral-600">
+              <div className={`${styles.pageCaption} mb-3 flex items-center justify-between gap-2`}>
                 <span className="font-medium">
                   {page.id === "photographs" ? `Page ${index + 1} · Photos` : `Page ${index + 1}`}
                 </span>
-                <span>210 × 297 mm</span>
+                <span>A4 · 210 × 297 mm</span>
               </div>
               <div
                 data-zoom-page
-                className="overflow-hidden bg-white ring-1 ring-neutral-200"
+                className={`${styles.paper} overflow-hidden bg-white`}
                 style={{ width: PAGE_WIDTH * zoom, height: PAGE_HEIGHT * zoom }}
               >
                 <CanvasPage
@@ -452,6 +689,7 @@ export default function BiodataEditor() {
                   editing={editing}
                   selected={editing ? selected : null}
                   onSelect={(id) => {
+                    if (id) setEditing(true);
                     setSelected(id);
                     container.current
                       ?.querySelector<HTMLElement>('[aria-label="Biodata canvas editor"]')
@@ -463,10 +701,12 @@ export default function BiodataEditor() {
             </div>
           ))}
         </div>
-        <div className="flex h-9 shrink-0 items-center justify-between gap-3 border-t border-neutral-200 bg-white px-3 text-xs text-neutral-600 md:px-4">
+        <div
+          className={`${styles.statusBar} flex h-9 shrink-0 items-center justify-between gap-3 px-3 text-xs md:px-4`}
+        >
           <span role="status" className="truncate">
             {assetState ||
-              `${scene.pages.length} ${scene.pages.length === 1 ? "page" : "pages"}${editing ? " · Drag to move, corners to resize" : ""}`}
+              `${scene.pages.length} ${scene.pages.length === 1 ? "page" : "pages"}${editing ? " · Drag to move · Double-click text to edit" : " · Click an element to customize"}`}
           </span>
           <span className="hidden max-w-52 shrink-0 truncate sm:inline">
             {editing && selectedNode ? layerName(selectedNode) : "A4 portrait"}
@@ -485,45 +725,45 @@ export default function BiodataEditor() {
           </button>
         </div>
       )}
-      {editing && (
-        <div
-          className={`${panel === "inspector" ? "absolute inset-x-0 bottom-0 z-20 flex h-[65%] flex-col border-t border-neutral-300 shadow-xl" : "hidden"} lg:static lg:block lg:h-full lg:w-[264px] lg:shrink-0 lg:border-y-0 lg:border-l lg:border-neutral-200 lg:shadow-none`}
-        >
-          <div className="min-h-0 flex-1 lg:h-full">
-            <EditorInspector
-              node={selectedNode}
-              onClear={() => setSelected(null)}
-              onRemove={
-                selectedNode && history?.present[selectedNode.id]?.addition
-                  ? () => {
-                      editLayout({ type: "change", edits: { [selectedNode.id]: {} } });
-                      setSelected(null);
-                    }
-                  : undefined
-              }
-              onEdit={(edit) => {
-                if (selectedNode) onEdit(selectedNode, edit);
-              }}
-              onStack={(front) => {
-                if (!selectedNode || !selectedPage) return;
-                const orders = selectedPage.nodes
-                  .filter((node) => !node.locked)
-                  .map((node) => node.order ?? 0);
-                onEdit(selectedNode, {
-                  order: front ? Math.max(...orders) + 1 : Math.min(...orders) - 1,
-                });
-              }}
-            />
-          </div>
-          <button
-            type="button"
-            className="shrink-0 border-t border-neutral-200 bg-white p-2 text-xs font-medium lg:hidden"
-            onClick={() => setPanel(null)}
-          >
-            Close properties
-          </button>
+      <div
+        className={`${styles.inspectorFrame} ${panel === "inspector" ? "absolute inset-x-0 bottom-0 z-20 flex h-[65%] flex-col border-t border-neutral-300 shadow-xl" : "hidden"} lg:static lg:block lg:h-full lg:w-[264px] lg:shrink-0 lg:border-y-0 lg:border-l lg:border-neutral-200 lg:shadow-none`}
+      >
+        <div className="min-h-0 flex-1 lg:h-full">
+          <EditorInspector
+            node={selectedNode}
+            onDuplicate={selectedNode && !selectedNode.locked ? duplicateSelected : undefined}
+            onClear={() => setSelected(null)}
+            onRemove={
+              selectedNode && history?.present[selectedNode.id]?.addition
+                ? () => {
+                    editLayout({ type: "change", edits: { [selectedNode.id]: {} } });
+                    setSelected(null);
+                    viewport.current?.focus({ preventScroll: true });
+                  }
+                : undefined
+            }
+            onEdit={(edit) => {
+              if (selectedNode) onEdit(selectedNode, edit);
+            }}
+            onStack={(front) => {
+              if (!selectedNode || !selectedPage) return;
+              const orders = selectedPage.nodes
+                .filter((node) => !node.locked)
+                .map((node) => node.order ?? 0);
+              onEdit(selectedNode, {
+                order: front ? Math.max(...orders) + 1 : Math.min(...orders) - 1,
+              });
+            }}
+          />
         </div>
-      )}
+        <button
+          type="button"
+          className="shrink-0 border-t border-neutral-200 bg-white p-2 text-xs font-medium lg:hidden"
+          onClick={() => setPanel(null)}
+        >
+          Close properties
+        </button>
+      </div>
     </div>
   );
 }

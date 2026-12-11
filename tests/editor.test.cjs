@@ -211,3 +211,42 @@ test("PDF import recognizes common labels, skips empty fields and preserves exis
   ]);
   assert.equal(existing.personalDetails[0].value, "Before");
 });
+
+test("page alignment preserves dimensions and places each edge or center precisely", () => {
+  const { alignNodeToPage } = loadTs("lib/editor-selection.ts", { "./editor-scene": model });
+  const node = {
+    id: "text",
+    kind: "text",
+    x: 37,
+    y: 81,
+    width: 180,
+    height: 36,
+    text: "A name",
+    fontSize: 22,
+  };
+  const original = { ...node };
+  const expectations = {
+    left: { x: 0 },
+    center: { x: (PAGE_WIDTH - node.width) / 2 },
+    right: { x: PAGE_WIDTH - node.width },
+    top: { y: 0 },
+    middle: { y: (PAGE_HEIGHT - node.height) / 2 },
+    bottom: { y: PAGE_HEIGHT - node.height },
+  };
+  for (const [alignment, expected] of Object.entries(expectations)) {
+    const edit = alignNodeToPage(node, alignment);
+    assert.deepEqual(edit, expected);
+    const result = { ...node, ...clampNode(node, edit) };
+    assert.ok(result.x >= 0 && result.x + result.width <= PAGE_WIDTH);
+    assert.ok(result.y >= 0 && result.y + result.height <= PAGE_HEIGHT);
+    assert.equal(result.fontSize, node.fontSize);
+    assert.equal(result.text, node.text);
+  }
+  assert.deepEqual(node, original);
+  assert.deepEqual(alignNodeToPage({ ...node, width: PAGE_WIDTH, height: PAGE_HEIGHT }, "center"), {
+    x: 0,
+  });
+  assert.deepEqual(alignNodeToPage({ ...node, width: PAGE_WIDTH, height: PAGE_HEIGHT }, "middle"), {
+    y: 0,
+  });
+});
