@@ -1,5 +1,251 @@
+@font-face {
+  font-family: "Editor Quicksand";
+  src: url("/fonts/quicksand-latin-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Neutral surfaces from the reference, with a #FFF55C yellow primary. */
+.workspace,
+.editor {
+  --color-yellow-50: #fffef0;
+  --color-yellow-100: #fffbd3;
+  --color-yellow-200: #fff78f;
+  --color-yellow-300: #fff55c;
+  --color-yellow-400: #f2e63e;
+  --color-yellow-500: #c4b82d;
+  --color-yellow-600: #8f8420;
+  --editor-primary: var(--color-yellow-300, #fff55c);
+  --editor-primary-hover: var(--color-yellow-400, #f2e63e);
+  --editor-primary-soft: var(--color-yellow-100, #fffbd3);
+  --editor-primary-ring: var(--color-yellow-600, #8f8420);
+  --editor-ink: #262626;
+  --editor-muted: #737373;
+  --editor-stage: #f5f5f5;
+  --editor-track: #f7f7f7;
+  --editor-line: #e5e5e5;
+  --editor-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color: var(--editor-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.workspace {
+  background: #fff;
+}
+
+.workspace :is(h1, h2, nav, summary),
+.sectionTab,
+.toolButton {
+  font-family: "Editor Quicksand", sans-serif;
+}
+
+.workspace :is(button, a, input, select, textarea),
+.editor :is(button, input, select, textarea) {
+  transition:
+    background-color 160ms var(--editor-ease),
+    box-shadow 160ms var(--editor-ease),
+    color 160ms var(--editor-ease),
+    transform 160ms var(--editor-ease);
+}
+
+.workspace :is(button, a),
+.editor button {
+  cursor: pointer;
+}
+
+.workspace button:disabled,
+.editor button:disabled {
+  cursor: default;
+}
+
+.workspace :is(button, a, select):focus-visible,
+.editor :is(button, select):focus-visible {
+  outline: 2px solid var(--editor-primary-ring);
+  outline-offset: 3px;
+}
+
+.header {
+  min-height: 76px;
+  background: #fff;
+  border-bottom: 0;
+}
+
+.backLink {
+  border-radius: 9999px;
+  color: var(--editor-ink);
+}
+
+.backLink:hover {
+  background: var(--editor-stage);
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.header [role="status"] {
+  color: var(--editor-muted);
+}
+
+.workspace .primaryButton {
+  border: 0;
+  border-radius: 9999px;
+  background: var(--editor-primary);
+  color: var(--editor-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -2px 0 rgb(151 107 0 / 0.16),
+    0 0 0 1px rgb(151 107 0 / 0.12),
+    0 3px 6px -2px rgb(151 107 0 / 0.18);
+  font-weight: 580;
+}
+
+.workspace .primaryButton:hover {
+  background: var(--editor-primary-hover);
+}
+
+.header button:not(.primaryButton) {
+  border-color: var(--editor-line);
+  border-radius: 9999px;
+  background: #f5f5f5;
+  color: var(--editor-ink);
+}
+
+.header button:not(.primaryButton):hover {
+  background: var(--editor-track);
+}
+
+.body {
+  gap: 16px;
+  padding: 0 20px 20px;
+}
+
+.settings,
+.canvasFrame {
+  overflow: hidden;
+  border: 0;
+  border-radius: 25px;
+  background: #f7f7f7;
+  box-shadow:
+    inset 0 0 0 1px rgb(38 38 38 / 0.065),
+    inset 0 1px 0 #fff;
+  padding: 5px;
+}
+
+.settings {
+  background: #fff;
+}
+
+.sectionTabs {
+  gap: 3px;
+  margin: 0 10px 12px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--editor-track);
+  box-shadow: inset 0 1px 2px rgb(38 38 38 / 0.06);
+}
+
+.sectionTab {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  color: var(--editor-muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sectionTab:hover {
+  background: rgb(38 38 38 / 0.05);
+  color: var(--editor-ink);
+}
+
+.sectionTab[aria-current="step"] {
+  background: var(--editor-primary);
+  color: var(--editor-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 1px 3px rgb(151 107 0 / 0.13);
+}
+
+.panelHeading {
+  padding: 9px 0 18px;
+}
+
+.panelHeading h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.panelHeading p {
+  margin-top: 5px;
+  color: var(--editor-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.panel input:not([type="color"]):not([type="file"]),
+.panel [data-slot="select-trigger"] {
+  border: 1px solid rgb(38 38 38 / 0.12);
+  border-radius: 10px;
+  background: #f5f5f5;
+  color: var(--editor-ink);
+  box-shadow: inset 0 1px 2px rgb(38 38 38 / 0.025);
+}
+
+.panel input:focus-visible {
+  border-color: var(--editor-primary-ring);
+  outline: 2px solid rgb(196 184 45 / 0.25);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.panel button,
+.panelDock button,
+.editor aside button,
+.panel summary {
+  border-radius: 10px;
+}
+
+.panel button:hover,
+.panelDock button:hover {
+  background-color: var(--editor-track);
+}
+
+.panel [aria-label="Document layers"] li {
+  border-radius: 9px;
+}
+
+.panel li:has([aria-pressed="true"]) {
+  background: var(--editor-primary-soft);
+}
+
+.panelDock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--editor-line);
+  background: #fff;
+}
+
+.panelDock button {
+  color: var(--editor-ink);
+}
+
+.panelDock button[aria-label="Preview biodata"] {
+  border-radius: 9999px;
+  background: var(--editor-primary);
+  color: var(--editor-ink);
+}
+
 .panel [data-slot="accordion-item"] {
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--editor-line);
 }
 
 .panel [data-slot="accordion-item"] > h3 {
@@ -10,22 +256,17 @@
 .panel [data-slot="accordion-trigger"] {
   height: auto;
   align-items: center;
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: 0;
+  color: var(--editor-ink);
   font-size: 13px;
   font-weight: 600;
-  color: #262626;
-}
-
-.panel [data-slot="accordion-trigger"]:focus-visible {
-  outline: 2px solid #a16207;
-  outline-offset: -2px;
 }
 
 .panel [data-slot="accordion-trigger"] > svg {
   width: 14px;
   height: 14px;
-  color: #737373;
+  color: var(--editor-muted);
 }
 
 .panel [data-slot="accordion-content"] {
@@ -33,15 +274,471 @@
   padding: 0 16px;
 }
 
-.panel [data-slot="accordion-content"] [data-slot="select-trigger"] {
+.panel [data-slot="accordion-content"] [data-slot="select-trigger"],
+.panel [data-slot="accordion-content"] button[data-slot="popover-trigger"] {
   width: 100%;
+  justify-content: space-between;
 }
 
-.panel [data-slot="accordion-content"] button[data-slot="popover-trigger"] {
-  justify-content: space-between;
-  width: 100%;
+.toolbar,
+.insertToolbar {
+  background: transparent;
+}
+
+.toolbar {
+  min-height: 76px;
+}
+
+.editor .toolButton {
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: var(--editor-muted);
+  font-weight: 650;
+}
+
+.editor .toolButton:hover:not(:disabled) {
+  background: var(--editor-track);
+  color: var(--editor-ink);
+}
+
+.editor .editButton {
+  border-color: var(--editor-primary);
+  background: var(--editor-primary-soft);
+  color: var(--editor-ink);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 2px rgb(38 38 38 / 0.05);
+}
+
+.editor .editButton[aria-pressed="true"] {
+  border-color: var(--editor-primary-hover);
+  background: var(--editor-primary);
+  color: var(--editor-ink);
+}
+
+.editor .editButton:hover:not(:disabled),
+.editor .editButton[aria-pressed="true"]:hover {
+  background: var(--editor-primary-hover);
+  color: var(--editor-ink);
+}
+
+.zoomSelect {
+  max-width: 126px;
+  border: 1px solid var(--editor-line);
+  border-radius: 9999px;
+  padding: 6px 10px;
+  background: #f5f5f5;
+  color: var(--editor-ink);
+  font-size: 12px;
 }
 
 .surface {
+  order: 1;
+  background: var(--editor-stage);
+}
+
+.paper {
+  box-shadow:
+    0 0 0 1px rgb(38 38 38 / 0.06),
+    0 12px 30px rgb(38 38 38 / 0.08),
+    0 2px 6px rgb(38 38 38 / 0.04);
+}
+
+.statusBar {
+  order: 3;
+  border-top: 0;
+  background: transparent;
+  color: var(--editor-muted);
+  font-size: 11px;
+}
+
+.drawer {
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+  padding: 5px 5px 0;
+  box-shadow: 0 -16px 48px rgb(38 38 38 / 0.16);
+}
+
+@media (max-width: 767px) {
+  .header {
+    min-height: 64px;
+  }
+  .body {
+    padding: 8px;
+  }
+  .settings {
+    border-radius: 16px;
+  }
+  .panelHeading {
+    padding-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace :is(button, a, input, select, textarea),
+  .editor :is(button, input, select, textarea) {
+    transition: none;
+  }
+}
+
+.templateCard {
+  border: 1px solid rgb(38 38 38 / 0.09);
+  border-radius: 16px;
+  background: #f7f7f7;
+  padding: 5px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+button:hover .templateCard {
+  border-color: rgb(38 38 38 / 0.25);
+}
+
+button[aria-pressed="true"] .templateCard {
+  border-color: var(--color-yellow-500, #c4b82d);
+  background: var(--color-yellow-50, #fffef0);
+  box-shadow: 0 0 0 1px var(--color-yellow-500, #c4b82d);
+}
+
+.templateCheck {
+  border-radius: 9999px;
+  background: var(--color-yellow-300, #fff55c);
+  color: #262626;
+  box-shadow: 0 2px 6px rgb(38 38 38 / 0.15);
+}
+
+/* The same nested tray/card treatment used by Winkfold's inspector. */
+.draftStatus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 16px;
+}
+.header .draftStatus[data-saved="true"] {
+  color: #6b7667;
+}
+.headerActions {
+  padding: 4px;
+  border-radius: 9999px;
+  background: #f7f7f7;
+  box-shadow: inset 0 0 0 1px rgb(38 38 38 / 0.045);
+}
+.headerActions button:not(.primaryButton) {
+  border: 0;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(38 38 38 / 0.04),
+    0 0 0 1px rgb(38 38 38 / 0.05);
+}
+.settingsIntro {
+  padding: 18px 19px 17px;
+}
+.eyebrow {
+  color: #949494;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+.settingsIntro h2 {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+.settingsIntro h2 span {
+  color: #a58a4a;
+}
+.settingsIntro p {
+  margin-top: 6px;
+  color: var(--editor-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.toolNav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 10px 14px;
+  border-radius: 16px;
+  background: #f3f3f3;
+  box-shadow: inset 0 0 0 1px rgb(38 38 38 / 0.035);
+}
+.toolNav button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 58px;
+  border-radius: 12px;
+  color: var(--editor-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+.toolNav button:hover {
+  color: var(--editor-ink);
+  background: rgb(255 255 255 / 0.55);
+}
+.toolNav button[aria-pressed="true"] {
+  color: var(--editor-ink);
+  background: var(--editor-primary);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 3px rgb(38 38 38 / 0.08);
+}
+.settings > div:last-child {
+  overflow: hidden;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(38 38 38 / 0.04),
+    0 0 0 1px rgb(38 38 38 / 0.055);
+}
+.previewHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #949494;
+  font-size: 10px;
+}
+.previewHint > span {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #a5ad9f;
+}
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fieldRow {
+  display: grid;
+  gap: 0;
+}
+.fieldRow label {
+  font-family: "Editor Quicksand", sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+  color: #737373;
+}
+.panel .fieldRow input[data-slot="input"] {
+  height: 36px;
+  padding: 3px 0 9px;
+  border: 0;
+  border-bottom: 1px solid rgb(38 38 38 / 0.13);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+}
+.panel .fieldRow input[data-slot="input"]::placeholder {
+  color: #adadad;
+  font-size: 13px;
+}
+.panel .fieldRow input[data-slot="input"]:focus-visible {
+  border-bottom-color: var(--editor-primary-ring);
+  outline: none;
+  box-shadow: 0 1px 0 var(--editor-primary-ring);
+}
+.panel .addField {
+  border: 1px dashed rgb(38 38 38 / 0.14);
+  border-radius: 11px;
+  color: var(--editor-muted);
   background: #f5f5f5;
+  font-family: "Editor Quicksand", sans-serif;
+  font-weight: 650;
+}
+.canvasColumn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--editor-stage);
+  box-shadow: 0 0 0 1px rgb(38 38 38 / 0.055);
+}
+.canvasTitle {
+  margin-right: auto;
+  padding: 0 6px;
+}
+.canvasTitle > span {
+  color: #949494;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+.canvasTitle h2 {
+  font-family: "Editor Quicksand", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.toolbar > label {
+  margin-left: 8px;
+}
+.pageCaption {
+  color: #949494;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: -0.025em;
+}
+.editor .insertToolbar {
+  order: 2;
+  align-self: center;
+  max-width: calc(100% - 24px);
+  margin: 10px 12px 12px;
+  padding: 5px;
+  border: 1px solid rgb(38 38 38 / 0.095);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 6px 18px rgb(38 38 38 / 0.08),
+    0 1px 3px rgb(38 38 38 / 0.04);
+}
+.insertToolbar .toolButton {
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(38 38 38 / 0.04),
+    0 0 0 1px rgb(38 38 38 / 0.045);
+}
+.inspectorFrame {
+  border: 0;
+  padding: 0 0 0 5px;
+  background: #f7f7f7;
+}
+.inspectorFrame aside {
+  overflow: hidden;
+  border-radius: 19px;
+  box-shadow: 0 0 0 1px rgb(38 38 38 / 0.06);
+}
+.inspectorFrame aside h2 {
+  font-family: "Editor Quicksand", sans-serif;
+  font-weight: 700;
+}
+.templateCard img {
+  border-radius: 10px;
+  box-shadow:
+    0 1px 2px rgb(38 38 38 / 0.05),
+    0 0 0 1px rgb(38 38 38 / 0.04);
+}
+.templateCard + div {
+  padding-inline: 3px;
+  font-family: "Editor Quicksand", sans-serif;
+}
+.workspace button:active:not(:disabled),
+.editor button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .renameField {
+    opacity: 0;
+  }
+  .fieldRow:hover .renameField,
+  .fieldRow:focus-within .renameField {
+    opacity: 1;
+  }
+}
+@media (max-width: 1100px) {
+  .canvasTitle[data-editing="true"] {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .body {
+    padding: 0 8px 8px;
+  }
+  .headerActions {
+    padding: 3px;
+  }
+  .settingsIntro {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+  .settingsIntro h2 {
+    font-size: 26px;
+  }
+  .toolNav {
+    margin-bottom: 10px;
+  }
+  .toolNav button {
+    height: 48px;
+    gap: 4px;
+  }
+  .fieldList {
+    gap: 10px;
+  }
+  .panel .fieldRow input[data-slot="input"] {
+    font-size: 16px;
+  }
+  .canvasTitle {
+    display: none;
+  }
+  .toolbar {
+    min-height: 60px;
+  }
+  .editor .insertToolbar {
+    border-radius: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace button:active:not(:disabled),
+  .editor button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .draftStatus,
+  .headerActions [aria-label="Import PDF"] span {
+    display: none;
+  }
+}
+
+.panel > div > .panelHeading,
+.panel > .panelHeading {
+  padding: 20px 20px 0;
+}
+
+.canvasPage {
+  position: relative;
+}
+.selectionSize {
+  position: absolute;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #0d99ff;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.editor .canvasPage textarea.canvasTextInput {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #0d99ff;
+  border-radius: 0;
+  outline: none;
+  background: rgb(255 255 255 / 0.97);
+  line-height: 1.3;
+  box-shadow: 0 0 0 3px rgb(13 153 255 / 0.1);
+  resize: none;
+  overflow: auto;
+}
+.panel [aria-label="Document layers"] li:has([aria-pressed="true"]) {
+  background: #eaf5ff;
+  box-shadow: inset 2px 0 0 #0d99ff;
 }

@@ -3,17 +3,36 @@
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { readDraftImage } from "@/lib/draft-image";
-import { ArrowDownToLine, ArrowUpToLine, Lock, X } from "lucide-react";
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  AlignHorizontalJustifyStart,
+  AlignHorizontalJustifyCenter,
+  AlignHorizontalJustifyEnd,
+  AlignVerticalJustifyStart,
+  AlignVerticalJustifyCenter,
+  AlignVerticalJustifyEnd,
+  ArrowDownToLine,
+  ArrowUpToLine,
+  Copy,
+  ImageIcon,
+  Lock,
+  MousePointer2,
+  Square,
+  Trash2,
+  Type,
+  X,
+} from "lucide-react";
 import { PAGE_HEIGHT, PAGE_WIDTH, type NodeEdit, type SceneNode } from "@/lib/editor-scene";
+import { alignNodeToPage, type PageAlignment } from "@/lib/editor-selection";
 import { layerName } from "./editor-layers";
-
-const inputClass =
-  "w-full min-w-0 rounded-none border border-neutral-200 bg-white px-2 py-1.5 text-sm text-neutral-900";
+import styles from "./editor-inspector.module.css";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="grid gap-1 text-xs text-neutral-600">
-      {label}
+    <label className={styles.field}>
+      <span>{label}</span>
       {children}
     </label>
   );
@@ -21,242 +40,210 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 function NumberField({
   label,
+  prefix,
   value,
   min,
   max,
   onChange,
 }: {
   label: string;
+  prefix?: string;
   value: number;
   min: number;
   max: number;
   onChange: (value: number) => void;
 }) {
+  const formatted = Number(value.toFixed(2));
   return (
-    <Field label={label}>
+    <label className={styles.numberField}>
+      <span aria-hidden="true">{prefix ?? label}</span>
       <input
         key={value}
-        className={inputClass}
+        aria-label={label}
         type="number"
         min={min}
         max={max}
         step="any"
-        defaultValue={Number(value.toFixed(1))}
+        defaultValue={formatted}
         onBlur={(event) => {
           const n = event.currentTarget.valueAsNumber;
           if (!Number.isFinite(n)) {
-            event.currentTarget.value = String(Number(value.toFixed(1)));
+            event.currentTarget.value = String(formatted);
             return;
           }
           const next = Math.min(max, Math.max(min, n));
           event.currentTarget.value = String(next);
-          if (next !== Number(value.toFixed(1))) onChange(next);
+          if (next !== formatted) onChange(next);
         }}
         onKeyDown={(event) => {
-          if (event.key === "Enter") event.currentTarget.blur();
+          if (event.key === "Escape") event.currentTarget.value = String(formatted);
+          if (event.key === "Enter" || event.key === "Escape") {
+            event.preventDefault();
+            event.currentTarget.blur();
+          }
         }}
       />
-    </Field>
+    </label>
   );
 }
+
+function normalizedHex(value: string) {
+  const hex = value.replace(/^#/, "");
+  if (/^[a-f\d]{6}$/i.test(hex)) return `#${hex.toLowerCase()}`;
+  if (/^[a-f\d]{3}$/i.test(hex))
+    return `#${[...hex]
+      .map((c) => c + c)
+      .join("")
+      .toLowerCase()}`;
+  return null;
+}
+
+function ColorField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const color = normalizedHex(value) ?? "#000000";
+  return (
+    <div className={styles.colorField}>
+      <span>{label}</span>
+      <div className={styles.colorControl}>
+        <input
+          type="color"
+          aria-label={label}
+          value={color}
+          onChange={(event) => onChange(event.target.value)}
+        />
+        <span className={styles.hexPrefix} aria-hidden="true">
+          #
+        </span>
+        <input
+          key={color}
+          type="text"
+          aria-label={`${label} hex`}
+          defaultValue={color.slice(1).toUpperCase()}
+          maxLength={7}
+          spellCheck={false}
+          onBlur={(event) => {
+            const next = normalizedHex(event.currentTarget.value);
+            event.currentTarget.value = (next ?? color).slice(1).toUpperCase();
+            if (next && next !== color) onChange(next);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              event.currentTarget.blur();
+            }
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+const alignments: { value: PageAlignment; label: string; icon: typeof AlignLeft }[] = [
+  { value: "left", label: "Align left on page", icon: AlignHorizontalJustifyStart },
+  { value: "center", label: "Align center on page", icon: AlignHorizontalJustifyCenter },
+  { value: "right", label: "Align right on page", icon: AlignHorizontalJustifyEnd },
+  { value: "top", label: "Align top on page", icon: AlignVerticalJustifyStart },
+  { value: "middle", label: "Align middle on page", icon: AlignVerticalJustifyCenter },
+  { value: "bottom", label: "Align bottom on page", icon: AlignVerticalJustifyEnd },
+];
 
 export default function EditorInspector({
   node,
   onEdit,
   onClear,
   onRemove,
+  onDuplicate,
   onStack,
 }: {
   node?: SceneNode;
   onEdit: (edit: NodeEdit) => void;
   onClear: () => void;
   onRemove?: () => void;
+  onDuplicate?: () => void;
   onStack: (front: boolean) => void;
 }) {
+  const Icon = node?.kind === "text" ? Type : node?.kind === "image" ? ImageIcon : Square;
   return (
-    <aside aria-label="Layer inspector" className="flex h-full min-h-0 flex-col bg-white">
-      <div className="flex shrink-0 items-center border-b border-neutral-200 px-3">
-        <h2 className="px-1 py-3 text-sm font-semibold">Properties</h2>
+    <aside aria-label="Layer inspector" className={styles.inspector}>
+      <header className={styles.header}>
+        <h2>Properties</h2>
+        <span className={styles.designTab}>Design</span>
         {node && (
-          <button
-            type="button"
-            aria-label="Deselect"
-            onClick={onClear}
-            className="ml-auto rounded-none p-1.5 hover:bg-neutral-100"
-          >
-            <X size={15} />
+          <button type="button" aria-label="Deselect" title="Deselect" onClick={onClear}>
+            <X size={14} />
           </button>
         )}
-      </div>
-      <div className="min-h-0 overflow-y-auto overscroll-contain text-sm">
+      </header>
+      <div className={styles.scroll}>
         {!node ? (
-          <p className="p-4 text-xs leading-5 text-neutral-600">
-            Select a layer or an item on the canvas to edit its properties.
-          </p>
+          <div className={styles.empty}>
+            <span className={styles.emptyIcon}>
+              <MousePointer2 size={24} strokeWidth={1.4} />
+            </span>
+            <h3>Select an element</h3>
+            <p>
+              Click anything on the page to customize it. Double-click text to edit it in place.
+            </p>
+            <div className={styles.shortcut}>
+              <kbd>↑ ↓ ← →</kbd>
+              <span>Move 1 pt</span>
+            </div>
+            <div className={styles.shortcut}>
+              <kbd>Shift + arrow</kbd>
+              <span>Move 10 pt</span>
+            </div>
+          </div>
         ) : (
           <div key={node.id}>
-            <div
-              className="truncate border-b border-neutral-200 px-4 py-3 text-sm font-semibold"
-              title={layerName(node)}
-            >
-              {layerName(node)}
+            <div className={styles.layerHeading}>
+              <span className={styles.layerIcon}>
+                <Icon size={17} />
+              </span>
+              <div>
+                <span>
+                  {node.kind === "text" ? "Text" : node.kind === "image" ? "Image" : "Rectangle"}
+                  {node.locked ? " · Locked" : ""}
+                </span>
+                <h3 title={layerName(node)}>{layerName(node)}</h3>
+              </div>
             </div>
             {node.locked ? (
-              <p className="flex items-start gap-2 p-4 text-xs text-neutral-600">
-                <Lock size={14} className="shrink-0" /> Change this layer in the document settings.
+              <p className={styles.locked}>
+                <Lock size={14} />
+                Change this layer in the document settings.
               </p>
             ) : (
               <>
-                {node.kind !== "rect" && (
-                  <section className="border-b border-neutral-200 p-4">
-                    {node.kind === "text" ? (
-                      <Field label="Text">
-                        <textarea
-                          key={node.text}
-                          className={inputClass}
-                          rows={3}
-                          defaultValue={node.text ?? ""}
-                          onBlur={(event) => {
-                            if (event.target.value !== node.text)
-                              onEdit({ text: event.target.value });
-                          }}
-                        />
-                      </Field>
-                    ) : node.kind === "image" ? (
-                      <Field label="Replace image">
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className={inputClass}
-                          onChange={async (event) => {
-                            const file = event.currentTarget.files?.[0];
-                            event.currentTarget.value = "";
-                            if (!file) return;
-                            try {
-                              onEdit({ src: await readDraftImage(file) });
-                            } catch {
-                              toast.error("Could not read the image.");
-                            }
-                          }}
-                        />
-                      </Field>
-                    ) : null}
-                  </section>
-                )}
-                {node.kind === "text" && (
-                  <section className="grid gap-3 border-b border-neutral-200 p-4">
-                    <h3 className="text-xs font-semibold">Typography</h3>
-                    <Field label="Typeface">
-                      <select
-                        className={inputClass}
-                        value={node.fontFamily}
-                        onChange={(event) => onEdit({ fontFamily: event.target.value })}
+                <section className={styles.section}>
+                  <div className={styles.sectionHeading}>
+                    <h3>Layout</h3>
+                    <span>pt</span>
+                  </div>
+                  <div
+                    className={styles.alignmentRow}
+                    role="group"
+                    aria-label="Align element to page"
+                  >
+                    {alignments.map(({ value, label, icon: AlignIcon }) => (
+                      <button
+                        key={value}
+                        type="button"
+                        title={label}
+                        aria-label={label}
+                        onClick={() => onEdit(alignNodeToPage(node, value))}
                       >
-                        {["Arial", "Georgia", "Times New Roman", "Courier New", "Verdana"].map(
-                          (font) => (
-                            <option key={font}>{font}</option>
-                          ),
-                        )}
-                      </select>
-                    </Field>
-                    <div className="grid grid-cols-2 gap-2">
-                      <NumberField
-                        label="Font size"
-                        value={node.fontSize ?? 12}
-                        min={6}
-                        max={200}
-                        onChange={(fontSize) =>
-                          onEdit({ fontSize, height: Math.max(node.height, fontSize * 1.3) })
-                        }
-                      />
-                      <Field label="Style">
-                        <select
-                          className={inputClass}
-                          value={node.fontStyle ?? "normal"}
-                          onChange={(event) => onEdit({ fontStyle: event.target.value })}
-                        >
-                          <option value="normal">Regular</option>
-                          <option value="bold">Bold</option>
-                          <option value="italic">Italic</option>
-                          <option value="italic bold">Bold italic</option>
-                        </select>
-                      </Field>
-                    </div>
-                    <Field label="Alignment">
-                      <select
-                        className={inputClass}
-                        value={node.align ?? "left"}
-                        onChange={(event) =>
-                          onEdit({ align: event.target.value as SceneNode["align"] })
-                        }
-                      >
-                        <option value="left">Left</option>
-                        <option value="center">Center</option>
-                        <option value="right">Right</option>
-                      </select>
-                    </Field>
-                  </section>
-                )}
-                <section className="grid gap-3 p-4">
-                  <h3 className="text-xs font-semibold">Appearance</h3>
-                  <NumberField
-                    label="Opacity (%)"
-                    value={(node.opacity ?? 1) * 100}
-                    min={0}
-                    max={100}
-                    onChange={(opacity) => onEdit({ opacity: opacity / 100 })}
-                  />
-                  {node.kind === "image" ? (
-                    <Field label="Image fit">
-                      <select
-                        className={inputClass}
-                        value={node.fit ?? "contain"}
-                        onChange={(event) =>
-                          onEdit({ fit: event.target.value as SceneNode["fit"] })
-                        }
-                      >
-                        <option value="contain">Fit</option>
-                        <option value="cover">Fill</option>
-                        <option value="stretch">Stretch</option>
-                      </select>
-                    </Field>
-                  ) : (
-                    <Field label={node.kind === "text" ? "Text color" : "Fill color"}>
-                      <input
-                        type="color"
-                        className="h-8 w-full"
-                        value={node.fill ?? "#000000"}
-                        onChange={(event) => onEdit({ fill: event.target.value })}
-                      />
-                    </Field>
-                  )}
-                  {node.kind === "rect" && (
-                    <>
-                      <Field label="Border color">
-                        <input
-                          type="color"
-                          className="h-8 w-full"
-                          value={node.stroke ?? "#000000"}
-                          onChange={(event) => onEdit({ stroke: event.target.value })}
-                        />
-                      </Field>
-                      <NumberField
-                        label="Border width"
-                        value={node.strokeWidth ?? 0}
-                        min={0}
-                        max={30}
-                        onChange={(strokeWidth) =>
-                          onEdit({ strokeWidth, stroke: node.stroke ?? "#000000" })
-                        }
-                      />
-                    </>
-                  )}
-                </section>
-                <section className="grid gap-3 border-t border-neutral-200 p-4">
-                  <h3 className="text-xs font-semibold">
-                    Position and size <span className="font-normal text-neutral-500">(pt)</span>
-                  </h3>
-                  <div className="grid grid-cols-2 gap-2">
+                        <AlignIcon size={16} strokeWidth={1.6} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className={styles.propertyGrid}>
                     <NumberField
                       label="X"
                       value={node.x}
@@ -273,6 +260,7 @@ export default function EditorInspector({
                     />
                     <NumberField
                       label="Width"
+                      prefix="W"
                       value={node.width}
                       min={8}
                       max={PAGE_WIDTH}
@@ -280,39 +268,191 @@ export default function EditorInspector({
                     />
                     <NumberField
                       label="Height"
+                      prefix="H"
                       value={node.height}
                       min={8}
                       max={PAGE_HEIGHT}
                       onChange={(height) => onEdit({ height })}
                     />
                   </div>
-                  <div className="flex flex-wrap gap-1 text-xs">
-                    <button
-                      type="button"
-                      className="flex items-center gap-1 rounded-none px-2 py-1.5 hover:bg-neutral-100"
-                      onClick={() => onStack(true)}
-                    >
-                      <ArrowUpToLine size={13} /> To front
+                </section>
+                {node.kind === "text" && (
+                  <section className={styles.section}>
+                    <h3>Typography</h3>
+                    <Field label="Typeface">
+                      <select
+                        aria-label="Typeface"
+                        value={node.fontFamily}
+                        onChange={(event) => onEdit({ fontFamily: event.target.value })}
+                      >
+                        {["Arial", "Georgia", "Times New Roman", "Courier New", "Verdana"].map(
+                          (font) => (
+                            <option key={font}>{font}</option>
+                          ),
+                        )}
+                      </select>
+                    </Field>
+                    <div className={styles.propertyGrid}>
+                      <Field label="Style">
+                        <select
+                          aria-label="Font style"
+                          value={node.fontStyle ?? "normal"}
+                          onChange={(event) => onEdit({ fontStyle: event.target.value })}
+                        >
+                          <option value="normal">Regular</option>
+                          <option value="bold">Bold</option>
+                          <option value="italic">Italic</option>
+                          <option value="italic bold">Bold italic</option>
+                        </select>
+                      </Field>
+                      <div className={styles.fontSize}>
+                        <span>Size</span>
+                        <NumberField
+                          label="Font size"
+                          prefix="T"
+                          value={node.fontSize ?? 12}
+                          min={6}
+                          max={200}
+                          onChange={(fontSize) =>
+                            onEdit({ fontSize, height: Math.max(node.height, fontSize * 1.3) })
+                          }
+                        />
+                      </div>
+                    </div>
+                    <div className={styles.segmented} role="group" aria-label="Text alignment">
+                      {(
+                        [
+                          { value: "left", label: "Align text left", icon: AlignLeft },
+                          { value: "center", label: "Align text center", icon: AlignCenter },
+                          { value: "right", label: "Align text right", icon: AlignRight },
+                        ] as const
+                      ).map(({ value, label, icon: AlignIcon }) => (
+                        <button
+                          type="button"
+                          key={value}
+                          aria-label={label}
+                          title={label}
+                          aria-pressed={(node.align ?? "left") === value}
+                          onClick={() => onEdit({ align: value })}
+                        >
+                          <AlignIcon size={16} />
+                        </button>
+                      ))}
+                    </div>
+                    <Field label="Text content">
+                      <textarea
+                        key={node.text}
+                        aria-label="Text content"
+                        rows={3}
+                        defaultValue={node.text ?? ""}
+                        onBlur={(event) => {
+                          if (event.target.value !== (node.text ?? ""))
+                            onEdit({ text: event.target.value });
+                        }}
+                      />
+                    </Field>
+                    <span className={styles.hint}>
+                      You can also double-click text on the canvas.
+                    </span>
+                  </section>
+                )}
+                <section className={styles.section}>
+                  <h3>Appearance</h3>
+                  {node.kind !== "image" && (
+                    <ColorField
+                      label={node.kind === "text" ? "Text color" : "Fill color"}
+                      value={node.fill ?? "#000000"}
+                      onChange={(fill) => onEdit({ fill })}
+                    />
+                  )}
+                  <NumberField
+                    label="Opacity (%)"
+                    prefix="%"
+                    value={(node.opacity ?? 1) * 100}
+                    min={0}
+                    max={100}
+                    onChange={(opacity) => onEdit({ opacity: opacity / 100 })}
+                  />
+                  {node.kind === "image" && (
+                    <>
+                      <Field label="Image fit">
+                        <select
+                          aria-label="Image fit"
+                          value={node.fit ?? "contain"}
+                          onChange={(event) =>
+                            onEdit({ fit: event.target.value as SceneNode["fit"] })
+                          }
+                        >
+                          <option value="contain">Fit</option>
+                          <option value="cover">Fill</option>
+                          <option value="stretch">Stretch</option>
+                        </select>
+                      </Field>
+                      <Field label="Replace image">
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={async (event) => {
+                            const file = event.currentTarget.files?.[0];
+                            event.currentTarget.value = "";
+                            if (!file) return;
+                            try {
+                              onEdit({ src: await readDraftImage(file) });
+                            } catch {
+                              toast.error("Could not read the image.");
+                            }
+                          }}
+                        />
+                      </Field>
+                    </>
+                  )}
+                </section>
+                {node.kind === "rect" && (
+                  <section className={styles.section}>
+                    <h3>Stroke</h3>
+                    <ColorField
+                      label="Border color"
+                      value={node.stroke ?? "#000000"}
+                      onChange={(stroke) => onEdit({ stroke })}
+                    />
+                    <NumberField
+                      label="Border width"
+                      prefix="W"
+                      value={node.strokeWidth ?? 0}
+                      min={0}
+                      max={30}
+                      onChange={(strokeWidth) =>
+                        onEdit({ strokeWidth, stroke: node.stroke ?? "#000000" })
+                      }
+                    />
+                  </section>
+                )}
+                <section className={styles.section}>
+                  <h3>Arrange</h3>
+                  <div className={styles.arrangeRow}>
+                    <button type="button" onClick={() => onStack(true)}>
+                      <ArrowUpToLine size={14} />
+                      To front
                     </button>
-                    <button
-                      type="button"
-                      className="flex items-center gap-1 rounded-none px-2 py-1.5 hover:bg-neutral-100"
-                      onClick={() => onStack(false)}
-                    >
-                      <ArrowDownToLine size={13} /> To back
+                    <button type="button" onClick={() => onStack(false)}>
+                      <ArrowDownToLine size={14} />
+                      To back
                     </button>
                   </div>
+                  {onDuplicate && (
+                    <button type="button" className={styles.actionButton} onClick={onDuplicate}>
+                      <Copy size={14} />
+                      Duplicate<span>Ctrl/⌘ D</span>
+                    </button>
+                  )}
+                  {onRemove && (
+                    <button type="button" className={styles.deleteButton} onClick={onRemove}>
+                      <Trash2 size={14} />
+                      Delete layer
+                    </button>
+                  )}
                 </section>
               </>
-            )}
-            {onRemove && (
-              <button
-                type="button"
-                className="mx-4 mb-4 rounded-none px-2 py-1.5 text-xs text-red-700 hover:bg-red-50"
-                onClick={onRemove}
-              >
-                Delete layer
-              </button>
             )}
           </div>
         )}

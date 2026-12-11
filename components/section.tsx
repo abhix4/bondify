@@ -3,6 +3,7 @@ import { Control, UseFormRegister, useFieldArray, useWatch } from "react-hook-fo
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import { Check, Pencil, Plus, Trash2 } from "lucide-react";
+import styles from "./editor-workspace.module.css";
 
 export default function Section({
   name,
@@ -28,7 +29,7 @@ export default function Section({
   }, [editingIndex]);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className={styles.fieldList}>
       {fields.map((field, index) => {
         const label = values?.[index]?.label || "Untitled field";
         const valueId = `${sectionId}-value-${index}`;
@@ -39,7 +40,7 @@ export default function Section({
         };
 
         return (
-          <div key={field.id} className="grid gap-0.5">
+          <div key={field.id} className={styles.fieldRow}>
             {editing ? (
               <div className="flex min-w-0 items-center gap-1">
                 <Input
@@ -92,7 +93,7 @@ export default function Section({
                   onClick={() => setEditingIndex(index)}
                   aria-label={`Edit ${label} field`}
                   title="Rename or remove field"
-                  className="grid size-7 shrink-0 place-items-center text-neutral-600 hover:bg-yellow-50 hover:text-neutral-900"
+                  className={`${styles.renameField} grid size-7 shrink-0 place-items-center text-neutral-600 hover:bg-yellow-50 hover:text-neutral-900`}
                 >
                   <Pencil size={13} />
                 </button>
@@ -102,6 +103,7 @@ export default function Section({
               {...register(`${name}.${index}.value`)}
               id={valueId}
               aria-label={label}
+              placeholder={`Enter ${label.toLowerCase()}`}
               className="h-10 rounded-none border-neutral-300 bg-white px-3 text-base shadow-none focus-visible:border-yellow-600 focus-visible:ring-yellow-500/30 md:text-sm"
             />
           </div>
@@ -115,7 +117,7 @@ export default function Section({
           append({ editorId: crypto.randomUUID(), label: "", value: "" }, { shouldFocus: false });
           setEditingIndex(fields.length);
         }}
-        className="mt-1 h-8 w-fit rounded-none px-2 text-xs text-neutral-800 hover:bg-yellow-50"
+        className={`${styles.addField} mt-3 h-9 w-full gap-2 text-xs`}
       >
         <Plus size={14} /> Add field
       </Button>
