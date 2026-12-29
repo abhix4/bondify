@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "format": "prettier --write .",
-    "test:editor": "node tests/editor.test.cjs"
+    "test:editor": "node tests/editor.test.cjs",
+    "test:weddings": "node tests/weddings.test.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
@@ -20,6 +21,7 @@
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tooltip": "^1.2.7",
     "@react-pdf/renderer": "^4.3.0",
+    "@supabase/supabase-js": "^2.121.0",
     "@tesseract.js-data/eng": "^1.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -30,6 +32,7 @@
     "next": "^16.1.1",
     "next-themes": "^0.4.6",
     "pdfjs-dist": "5.4.296",
+    "qrcode.react": "^4.2.0",
     "react": "~19.2.0",
     "react-color": "^2.19.3",
     "react-color-palette": "^7.3.1",
@@ -38,6 +41,7 @@
     "react-konva": "~19.2.0",
     "react-pdf": "^10.3.0",
     "react-pdf-tailwind": "^3.0.0",
+    "sharp": "^0.34.5",
     "sonner": "^2.0.5",
     "tailwind-merge": "^3.3.0",
     "tesseract.js": "^7.0.0",

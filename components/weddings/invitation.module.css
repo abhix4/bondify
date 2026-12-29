@@ -1,0 +1,470 @@
+.frame,
+.invitation {
+  container-type: inline-size;
+  width: 100%;
+  background: var(--paper);
+  color: var(--wine);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-family: "DM Sans", sans-serif;
+}
+.invitation {
+  min-height: 100%;
+  --ink: var(--wine);
+}
+.invitation > div:focus {
+  outline: 0;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  min-height: min(148cqw, 900px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(#fffaf0, #ffefd8);
+}
+.coverCopy {
+  width: 100%;
+  max-width: 720px;
+  padding: min(9cqw, 56px) 8% min(5cqw, 32px);
+  z-index: 1;
+}
+.letter,
+.city {
+  font-size: min(3.1cqw, 16px);
+  max-width: 32em;
+  margin-inline: auto;
+  letter-spacing: 0.095em;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.letter {
+  text-transform: uppercase;
+}
+.city {
+  margin-top: min(1.2cqw, 8px);
+}
+.names {
+  font-size: min(12cqw, 88px);
+  display: block;
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin: min(6cqw, 38px) 0;
+  text-wrap: balance;
+}
+.names i {
+  font:
+    italic 0.56em Georgia,
+    serif;
+  display: block;
+  margin: 0.1em 0;
+  color: color-mix(in srgb, var(--wine) 68%, #cb8141);
+}
+.names[data-font="script"] {
+  font: 400 min(17cqw, 112px)/0.98 var(--font-script);
+  letter-spacing: 0;
+}
+.names[data-font="serif"] {
+  font-family: Eczar, Georgia, serif;
+  line-height: 1.2;
+}
+.names[data-font="italic"] {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.date {
+  font:
+    400 min(5.5cqw, 31px)/1.3 Eczar,
+    serif;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  margin: 0 auto 1em;
+  font-size: min(4.5cqw, 20px);
+  color: #b5783c;
+}
+.ornament:before,
+.ornament:after {
+  content: "";
+  height: 1px;
+  width: 2.6em;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+.ornament:after {
+  transform: rotate(180deg);
+}
+.palace {
+  width: 100%;
+  margin-top: max(-7cqw, -60px);
+  mask-image: linear-gradient(transparent, #000 32%);
+}
+.portrait {
+  position: relative;
+  z-index: 1;
+  width: min(54%, 350px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 100vw 100vw 5px 5px;
+  margin-top: 1em;
+  outline: 1px solid #a37b42;
+  outline-offset: 5px;
+}
+/* Keep both borders at the same scale even when long copy or a portrait extends the page. */
+.cover[data-theme="genda"] {
+  --art-height: min(150cqw, 1200px);
+  background: #ffe999;
+  padding-block: calc(var(--art-height) * 0.225) calc(var(--art-height) * 0.305);
+}
+.cover[data-theme="genda"]:before,
+.cover[data-theme="genda"]:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(var(--art-height) * 0.47);
+  background: url(/weddings/genda.webp) top center / 100% var(--art-height) no-repeat;
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.cover[data-theme="genda"]:after {
+  inset: auto 0 0;
+  background-position: bottom;
+  mask-image: linear-gradient(transparent, #000 15%);
+}
+.cover[data-mini="true"][data-theme="genda"] {
+  padding-block: 32cqw 43cqw;
+}
+.cover[data-mini="true"][data-theme="genda"] .names {
+  font-size: 11cqw;
+}
+.cover[data-theme="genda"] .coverCopy {
+  padding: 1cqw 13%;
+}
+.cover[data-theme="genda"] .letter {
+  font-size: min(2.8cqw, 15px);
+}
+.cover[data-theme="romance"] {
+  background: var(--paper);
+  padding: min(5cqw, 36px);
+}
+.cover[data-theme="romance"] .portrait {
+  order: -1;
+  width: min(100%, 480px);
+  margin: 0;
+  border-radius: 0;
+  outline: 0;
+  aspect-ratio: 1.24;
+  object-position: 50% 33%;
+}
+.cover[data-theme="romance"] .coverCopy {
+  padding: 8% 4% 4%;
+}
+.cover[data-theme="romance"] .letter {
+  font-size: min(2.8cqw, 14px);
+}
+.cover[data-theme="romance"]:before {
+  content: "";
+  position: absolute;
+  inset: min(2.5cqw, 16px);
+  border: 1px solid var(--wine);
+  opacity: 0.45;
+}
+.cover[data-mini="true"] {
+  height: 148cqw;
+  min-height: 0;
+}
+.cover[data-mini="true"] .letter {
+  font-size: 2.7cqw;
+}
+.cover[data-mini="true"] .names {
+  margin-block: 4cqw;
+}
+
+@container (min-width:760px) {
+  .cover[data-theme="udaipur"] {
+    min-height: 0;
+  }
+  .palace {
+    margin-top: max(-15cqw, -250px);
+    max-height: 620px;
+    object-fit: fill;
+  }
+
+  .cover[data-theme="udaipur"] .coverCopy,
+  .cover[data-theme="genda"] .coverCopy {
+    max-width: 1220px;
+    padding-inline: 9%;
+  }
+  .cover:is([data-theme="udaipur"], [data-theme="genda"]) .names i {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline: 0.14em;
+  }
+  .cover[data-theme="romance"] .portrait {
+    justify-self: center;
+  }
+  .portrait + .palace {
+    margin-top: -7cqw;
+  }
+
+  .cover[data-theme="romance"]:has(.portrait) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80svh;
+    padding: 56px;
+    gap: 4%;
+  }
+  .cover[data-theme="romance"] .portrait {
+    width: 100%;
+    aspect-ratio: 4/5;
+  }
+  .cover[data-theme="romance"] .coverCopy {
+    padding: 0;
+  }
+}
+.invitation section,
+.invitation footer {
+  padding: clamp(48px, 10cqw, 96px) 7%;
+  font-size: clamp(16px, 4cqw, 19px);
+  line-height: 1.7;
+}
+.invitation section + section:not(.rsvp),
+.invitation footer {
+  border-top: 1px solid color-mix(in srgb, var(--wine) 16%, transparent);
+}
+.invitation section p,
+.invitation footer p {
+  max-width: 520px;
+  margin-inline: auto;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.invitation h2 {
+  font:
+    400 clamp(32px, 8cqw, 54px)/1.2 Eczar,
+    serif;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+.invitation[data-theme="romance"] h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.invitation h3 {
+  font:
+    400 clamp(24px, 6cqw, 32px)/1.35 Eczar,
+    serif;
+  margin-bottom: 8px;
+}
+.invitation article + article {
+  margin-top: 32px;
+}
+.invitation article strong {
+  font-size: 0.91em;
+}
+.invitation article em {
+  font-size: 0.85em;
+}
+.invitation article a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+}
+.countdown,
+.rsvp {
+  background: var(--wine);
+  color: var(--paper);
+  --ink: var(--paper);
+}
+.countdown > div {
+  display: flex;
+  max-width: 520px;
+  margin: auto;
+}
+.countdown span {
+  flex: 1;
+  font-size: clamp(10px, 2.7cqw, 14px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.countdown strong {
+  display: block;
+  font:
+    400 clamp(24px, 7cqw, 46px)/1.3 Eczar,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.photos {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+  margin: auto;
+}
+.photos img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.photos img:first-child:nth-last-child(odd) {
+  grid-column: 1/-1;
+  aspect-ratio: auto;
+  max-height: 630px;
+}
+.rsvp form {
+  display: grid;
+  gap: 18px;
+  text-align: left;
+  font-size: 16px;
+  max-width: 400px;
+  margin: auto;
+}
+.rsvp label:not([hidden]),
+.rsvp legend {
+  display: block;
+}
+.rsvp input:not([type="radio"]),
+.rsvp textarea {
+  display: block;
+  background: transparent;
+  width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 68%, transparent);
+  padding: 8px 12px;
+  margin-top: 5px;
+  border-radius: 5px;
+  outline-color: var(--paper);
+}
+.rsvp input[type="radio"] {
+  accent-color: var(--paper);
+  margin-right: 6px;
+}
+.rsvp fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.rsvp button {
+  background: var(--paper);
+  color: var(--wine);
+  padding: 12px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+.rsvp button:disabled {
+  opacity: 0.74;
+}
+.rsvp small {
+  text-align: center;
+}
+.rsvp svg,
+.invitation footer svg {
+  margin: 0 auto 14px;
+}
+.opening {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse at center,
+    var(--paper) 15%,
+    color-mix(in srgb, var(--paper) 88%, var(--wine))
+  );
+}
+.opening button {
+  padding: 32px 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.envelope {
+  background: var(--wine);
+  width: min(76cqw, 410px);
+  aspect-ratio: 5/3;
+  display: block;
+  position: relative;
+  margin: min(28cqw, 150px) auto 42px;
+  box-shadow: 0 16px 40px #58300938;
+}
+.envelope span {
+  position: absolute;
+  inset: -46% 6% auto;
+  background: var(--paper);
+  min-height: 125%;
+  padding: 10% 5% 0;
+  box-shadow: 0 0 9px #4e2a122b;
+  font: 400 min(9cqw, 48px)/1.1 var(--font-script);
+  text-transform: none;
+  letter-spacing: 0;
+  overflow: hidden;
+  max-height: 140%;
+  outline: 1px solid #c68a51;
+  outline-offset: -8px;
+  transition: transform 0.35s;
+  overflow-wrap: anywhere;
+}
+.envelope img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.envelope img:first-of-type {
+  background: var(--wine);
+  clip-path: polygon(0 0, 50% 47%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope img:last-of-type {
+  width: 20%;
+  margin: auto;
+  filter: drop-shadow(0 2px 4px #39151466);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening button:is(:hover, :focus-visible) .envelope span {
+    transform: translateY(-6%);
+  }
+  .opening button[data-opening="true"] .envelope span {
+    transform: translateY(-34%);
+  }
+  .opening button[data-opening="true"] img:last-child {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .reveal {
+    animation: unfold 0.55s ease both;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cover[data-mini="true"][data-theme="udaipur"] .coverCopy {
+  padding: 5cqw 7% 0;
+}
+.cover[data-mini="true"][data-theme="udaipur"] .palace {
+  margin-top: -12cqw;
+}
+.cover[data-mini="true"][data-theme="romance"] .portrait {
+  aspect-ratio: 1.6;
+}
+.cover[data-mini="true"][data-theme="romance"] .coverCopy {
+  padding-bottom: 12%;
+}
+.cover[data-mini="true"][data-theme="romance"] .city {
+  display: none;
+}

@@ -26,7 +26,8 @@ export default function Site({ children, home = false }: { children: ReactNode; 
                 </Link>
               </>
             )}
-            <Link href="/blogs">Guides</Link>
+            <Link href="/weddings">Weddings</Link>
+            <Link className="guides-link" href="/blogs">Guides</Link>
             {!home && (
               <Link href="/create" className="editor-link">
                 Open editor <span aria-hidden="true">↗</span>
@@ -53,6 +54,7 @@ export default function Site({ children, home = false }: { children: ReactNode; 
             <div>
               <strong>Make a biodata</strong>
               <Link href="/create">Open editor</Link>
+              <Link href="/weddings">Wedding websites</Link>
               <Link href="/templates">Templates</Link>
             </div>
             <div>
