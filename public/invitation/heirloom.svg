@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" stroke="#cf5906" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="leaf" d="M0 0Q-10-2-12-14Q1-10 0 0M0 0L-8-9"/>
+    <g id="spray" stroke-width="1.15">
+      <path d="M0 0Q-5 6-10 20Q-20 52-53 55M-10 20q-2 25 8 34M-22 39q-15 11-30 2M-30 47q-2 11-12 17"/>
+      <use xlink:href="#leaf" transform="translate(-10 29) rotate(-36)"/>
+      <use xlink:href="#leaf" transform="translate(-17 35) rotate(42)"/>
+      <use xlink:href="#leaf" transform="translate(-27 46) rotate(-20)"/>
+      <use xlink:href="#leaf" transform="translate(-35 50) rotate(-90)"/>
+      <use xlink:href="#leaf" transform="translate(-8 42) rotate(-107)"/>
+      <use xlink:href="#leaf" transform="translate(-6 46) rotate(107) scale(.8)"/>
+      <use xlink:href="#leaf" transform="translate(-52 55) rotate(-64) scale(.8)"/>
+      <circle cx="-43" cy="66" r="2"/><circle cx="-55" cy="40" r="2"/><circle cx="-1" cy="56" r="1.5"/>
+    </g>
+    <g id="lotus" stroke-width="1.25">
+      <path d="M0 0Q-16-10 0-32Q16-10 0 0ZM-7-15Q-10-21-18-22Q-18-3 0 0Q18-3 18-22Q10-21 7-15"/>
+      <path d="M-16-12L-26-15Q-18 3 0 0Q18 3 26-15L16-12M0-1L0-23M-11 4Q0 0 11 4"/>
+      <circle cx="0" cy="-37" r="1.4" fill="#cf5906"/>
+    </g>
+    <g id="diya" stroke-width="1.15">
+      <path d="M0 0C-9-3-1-11 0-18C7-8 7-2 0 0ZM0 0Q-1-4 1-7"/>
+      <path d="M-16 0Q0 7 16 0Q0 25-16 0ZM-16 0Q-11-2-5-2M5-2Q11-2 16 0M-5 15Q0 12 5 15Z"/>
+      <path d="M-6 7Q0 11 6 7M-9-6L-13-9M9-6L13-9M-7-13L-9-17M7-13L9-17"/>
+    </g>
+    <g id="corner">
+      <path d="M3 95V8Q3 3 8 3H95M8 95V50Q27 50 26 27Q50 27 50 8H95"/>
+      <use xlink:href="#lotus" transform="translate(11 11) rotate(135) scale(.43)"/>
+      <use xlink:href="#spray" transform="translate(6 86) rotate(-164) scale(.66)"/>
+      <use xlink:href="#spray" transform="matrix(0 1 1 0 0 0) translate(6 86) rotate(-164) scale(.66)"/>
+    </g>
+    <g id="edge">
+      <use xlink:href="#corner"/>
+      <use xlink:href="#corner" transform="translate(555 0) scale(-1 1)"/>
+      <path d="M95 3H460M95 8H244Q277.5 53 311 8H460"/>
+      <use xlink:href="#lotus" transform="translate(277.5 25) scale(.53)"/>
+      <path d="M186 13Q212 13 232 18T269 33M369 13Q343 13 323 18T286 33"/>
+      <use xlink:href="#leaf" transform="translate(240 21) rotate(-38) scale(.75)"/>
+      <use xlink:href="#leaf" transform="translate(315 21) scale(-1 1) rotate(-38) scale(.75)"/>
+    </g>
+  </defs>
+  <use xlink:href="#edge"/>
+  <use xlink:href="#diya" transform="translate(138 32) scale(.82)"/>
+  <use xlink:href="#diya" transform="translate(417 32) scale(.82)"/>
+  <use xlink:href="#edge" transform="translate(0 802) scale(1 -1)"/>
+  <path d="M3 95V707M8 95V707M547 95V707M552 95V707"/>
+  <path stroke-dasharray=".7 4" stroke-width=".65" d="M12 94V708M543 94V708"/>
+</svg>

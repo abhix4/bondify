@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="lotus" stroke="#a83d57" stroke-width="1.25">
+      <path d="M0 0Q-30-19 0-56Q30-19 0 0Z" fill="#ef9aab"/>
+      <path id="side" d="M0 0Q-31-2-28-43Q0-30 0 0Z" fill="#f9c2be"/>
+      <use xlink:href="#side" transform="scale(-1 1)"/>
+      <path d="M0 0Q-27 6-45-26Q-19-29 0 0Q19-29 45-26Q27 6 0 0Z" fill="#e88e9f"/>
+      <path d="M0 0Q-26 5-31-17Q-11-19 0 0Q11-19 31-17Q26 5 0 0" fill="#fdc9bd"/>
+      <path d="M0 0Q-18-14 0-33Q18-14 0 0Z" fill="#fff1d9"/>
+      <path d="M0-1L0-24M-7-3L-23-13M7-3L23-13M-11-18L-22-34M11-18L22-34" stroke-width=".8"/>
+      <path fill="#8a9e74" stroke="#477466" d="M-20 0Q0 8 20 0Q2 18-20 0Z"/>
+      <circle cy="-64" r="2" stroke="none" fill="#c18f4c"/>
+    </g>
+    <g id="leaf">
+      <path fill="#86a88b" stroke="#386956" d="M0 0Q-24-16-5-50Q-11-33 1-25Q14-10 0 0Z"/>
+      <path stroke="#fff0c8" d="M0-1Q-8-22-5-36"/>
+    </g>
+    <g id="bud">
+      <path fill="#e68f9d" stroke="#973849" d="M0 0Q-18-10 0-35Q18-10 0 0M0-2Q-4-24 0-32"/>
+      <path fill="#779471" d="M0 3Q-9 1-9-13Q0-7 0-1Q0-7 9-13Q9 1 0 3"/>
+    </g>
+    <g id="pond">
+      <path stroke="#49705a" stroke-width="1.6" d="M1 175Q41 143 27 59M11 175Q67 121 58 96M0 168Q25 130 10 9M11 175Q46 160 87 158Q116 157 147 133M15 165Q64 140 98 128"/>
+      <use xlink:href="#leaf" transform="translate(26 149) rotate(-17)"/>
+      <use xlink:href="#leaf" transform="translate(32 115) rotate(30) scale(.8)"/>
+      <use xlink:href="#leaf" transform="translate(53 161) rotate(92) scale(1.1)"/>
+      <use xlink:href="#leaf" transform="translate(63 154) rotate(53) scale(.76)"/>
+      <use xlink:href="#leaf" transform="translate(109 162) rotate(73) scale(1)"/>
+      <use xlink:href="#lotus" transform="translate(28 58) rotate(10) scale(.65)"/>
+      <use xlink:href="#lotus" transform="translate(53 142) rotate(39) scale(.93)"/>
+      <use xlink:href="#bud" transform="translate(57 98) rotate(-9) scale(.7)"/>
+      <use xlink:href="#bud" transform="translate(145 135) rotate(62) scale(.85)"/>
+      <use xlink:href="#bud" transform="translate(105 133) rotate(50) scale(.7)"/>
+      <path stroke="#c3924c" d="M1 173Q27 165 35 159M10 175H217M102 169H186M153 166H206"/>
+      <g fill="#c79956"><circle cx="11" cy="5" r="2"/><circle cx="223" cy="175" r="2"/><circle cx="46" cy="66" r="2"/><circle cx="141" cy="152" r="2"/></g>
+    </g>
+    <g id="top">
+      <path stroke="#ae8153" d="M3 250V3H552V250M8 247V8H547V247M99 13H226Q244 13 258 28M297 28Q311 13 329 13H456"/>
+      <use xlink:href="#lotus" transform="translate(277.5 47) scale(.5)"/>
+      <use xlink:href="#pond" transform="translate(10 145) scale(.75 -.75)"/>
+      <use xlink:href="#pond" transform="translate(545 145) scale(-.75 -.75)"/>
+    </g>
+  </defs>
+  <use xlink:href="#top"/>
+  <path stroke="#ae8153" d="M3 250V799H552V250M8 247V794H547V247"/>
+  <use xlink:href="#pond" transform="translate(10 637) scale(.88)"/>
+  <use xlink:href="#pond" transform="translate(545 637) scale(-.88 .88)"/>
+  <use xlink:href="#lotus" transform="translate(277.5 783) scale(.34)"/>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="genda">
+      <path id="ruffle" fill="#ffb42c" stroke="#c8540b" d="M0-10Q4-13 5-8Q10-9 9-4Q14 0 9 3Q12 8 6 8Q4 13 0 10Q-4 13-6 8Q-12 9-9 3Q-14 0-9-4Q-10-9-5-8Q-4-13 0-10Z"/>
+      <use xlink:href="#ruffle" transform="rotate(23) scale(.62)"/>
+      <circle r="3" fill="#db5c14"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C-13 17 1 24 4 37C12 18 11 9 0 0" fill="#437863"/>
+      <path d="M0 2Q4 12 4 31" stroke="#c3cb7a" stroke-width=".9"/>
+    </g>
+    <g id="drop">
+      <path stroke="#a95a17" d="M0 0V33"/>
+      <use xlink:href="#genda"/>
+      <use xlink:href="#genda" transform="translate(0 17) scale(.76)"/>
+      <path d="M-6 42Q-4 39-4 36A4 5 0 1 1 4 36Q4 39 6 42ZM-2 44H2" stroke="#ad6019" fill="#ffbf44"/>
+      <circle cy="47" r="1.4" fill="#ac5b13"/>
+    </g>
+    <g id="swag">
+      <path stroke="#ab652d" stroke-width="1.8" d="M0 0Q87 64 174 0M0 0Q87 95 174 0"/>
+      <use xlink:href="#leaf" transform="translate(26 18) rotate(15) scale(.7)"/>
+      <use xlink:href="#leaf" transform="translate(56 27) scale(.8)"/>
+      <use xlink:href="#leaf" transform="translate(118 27) rotate(-5) scale(-.8 .8)"/>
+      <use xlink:href="#leaf" transform="translate(148 18) rotate(-15) scale(-.7 .7)"/>
+      <path d="M0 0Q87 64 174 0" stroke="#e06817" stroke-width="12" stroke-dasharray="1 12"/>
+      <path d="M0 0Q87 64 174 0" stroke="#ffb029" stroke-width="8" stroke-dasharray="1 12"/>
+      <use xlink:href="#drop" transform="translate(87 31) scale(.8)"/>
+    </g>
+    <g id="string">
+      <path stroke="#c0802b" d="M0 1V172M14 2V93M28 12V62"/>
+      <path stroke="#e48515" stroke-width="6" stroke-dasharray="1 8" d="M0 2V125M14 19V69"/>
+      <use xlink:href="#genda" y="26"/>
+      <use xlink:href="#genda" y="46"/>
+      <use xlink:href="#genda" y="66"/>
+      <use xlink:href="#leaf" transform="translate(13 11) rotate(3) scale(.96)"/>
+      <use xlink:href="#drop" y="145"/>
+      <use xlink:href="#drop" transform="translate(14 84) scale(.75)"/>
+      <use xlink:href="#drop" transform="translate(28 59) scale(.6)"/>
+    </g>
+    <g id="lower">
+      <path stroke="#477969" stroke-width="1.2" d="M5 190V797H241M9 196V793H228M21 715Q9 788 95 780Q120 780 145 789"/>
+      <use xlink:href="#leaf" transform="translate(21 734) rotate(186)"/>
+      <use xlink:href="#leaf" transform="translate(24 750) rotate(226)"/>
+      <use xlink:href="#leaf" transform="translate(58 778) rotate(-125)"/>
+      <use xlink:href="#leaf" transform="translate(99 782) rotate(-97)"/>
+      <use xlink:href="#genda" transform="translate(28 767) scale(1.55)"/>
+      <use xlink:href="#genda" transform="translate(52 780) scale(.9)"/>
+      <use xlink:href="#genda" transform="translate(19 715) scale(.6)"/>
+      <use xlink:href="#genda" transform="translate(92 781) scale(.68)"/>
+    </g>
+  </defs>
+  <path d="M4 205V4H551V205M9 201V9H546V201" stroke="#477969" stroke-width="1.3"/>
+  <use xlink:href="#swag" x="16.5" y="10"/>
+  <use xlink:href="#swag" x="190.5" y="10"/>
+  <use xlink:href="#swag" x="364.5" y="10"/>
+  <use xlink:href="#drop" x="190.5" y="13"/>
+  <use xlink:href="#drop" x="364.5" y="13"/>
+  <use xlink:href="#string" x="17" y="8"/>
+  <use xlink:href="#string" transform="translate(538 8) scale(-1 1)"/>
+  <use xlink:href="#lower"/>
+  <use xlink:href="#lower" transform="translate(555 0) scale(-1 1)"/>
+  <use xlink:href="#leaf" transform="translate(277.5 789) rotate(90) scale(.83)"/>
+  <use xlink:href="#leaf" transform="translate(277.5 789) rotate(-90) scale(-.83 .83)"/>
+  <use xlink:href="#genda" transform="translate(277.5 788) scale(.9)"/>
+</svg>

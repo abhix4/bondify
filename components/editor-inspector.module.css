@@ -4,9 +4,9 @@
   min-height: 0;
   flex-direction: column;
   background: #fff;
-  color: #262626;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 11px;
+  color: var(--ink);
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 12px;
 }
 
 .header {
@@ -15,7 +15,7 @@
   gap: 9px;
   min-height: 48px;
   padding: 0 14px;
-  border-bottom: 1px solid #ededed;
+  border-bottom: 1px solid var(--border);
   flex-shrink: 0;
 }
 .header h2 {
@@ -27,9 +27,9 @@
   margin-left: auto;
   padding: 3px 7px;
   border-radius: 5px;
-  background: #f4f4f4;
-  color: #737373;
-  font-size: 9px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .inspector button {
   display: inline-flex;
@@ -38,7 +38,7 @@
   gap: 6px;
   border: 0;
   border-radius: 6px;
-  color: #666;
+  color: var(--muted-foreground);
   cursor: pointer;
 }
 .header button {
@@ -46,11 +46,11 @@
   height: 25px;
 }
 .inspector button:hover {
-  color: #262626;
-  background: #f2f2f2;
+  color: var(--ink);
+  background: var(--muted);
 }
 .inspector :is(button, input, select, textarea):focus-visible {
-  outline: 2px solid #0d99ff;
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 .scroll {
@@ -64,30 +64,30 @@
   align-items: center;
   gap: 10px;
   padding: 16px 14px;
-  border-bottom: 1px solid #ededed;
+  border-bottom: 1px solid var(--border);
 }
 .layerIcon {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: #f8f8f8;
-  color: #888;
+  background: var(--muted);
+  color: var(--muted-foreground);
   flex-shrink: 0;
 }
 .layerHeading > div {
   min-width: 0;
 }
 .layerHeading > div > span {
-  color: #999;
-  font-size: 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .layerHeading h3 {
   overflow: hidden;
   margin: 2px 0 0;
-  color: #333;
+  color: var(--ink);
   font-size: 12px;
   font-weight: 550;
   white-space: nowrap;
@@ -97,11 +97,11 @@
   display: grid;
   gap: 11px;
   padding: 16px 14px;
-  border-bottom: 1px solid #ededed;
+  border-bottom: 1px solid var(--border);
 }
 .section h3 {
   margin: 0 0 2px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
 }
 .sectionHeading {
@@ -110,8 +110,8 @@
   justify-content: space-between;
 }
 .sectionHeading > span {
-  color: #aaa;
-  font-size: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .field {
   display: grid;
@@ -121,8 +121,8 @@
 .field > span,
 .fontSize > span,
 .colorField > span {
-  color: #888;
-  font-size: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .inspector :is(select, textarea, input[type="file"]) {
   width: 100%;
@@ -130,10 +130,10 @@
   padding: 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #f5f5f5;
-  color: #333;
+  background: var(--muted);
+  color: var(--ink);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
 }
 .inspector select {
   height: 32px;
@@ -159,16 +159,16 @@
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #f5f5f5;
+  background: var(--muted);
 }
 .numberField:focus-within {
-  border-color: #0d99ff;
+  border-color: var(--ink);
   background: #fff;
 }
 .numberField > span {
   min-width: 12px;
-  color: #9a9a9a;
-  font-size: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
   user-select: none;
 }
 .numberField input {
@@ -178,9 +178,9 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #333;
+  color: var(--ink);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .numberField input:focus-visible {
@@ -205,7 +205,7 @@
   height: 29px;
 }
 .alignmentRow button:nth-child(4) {
-  border-left: 1px solid #ededed;
+  border-left: 1px solid var(--border);
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -215,13 +215,13 @@
   gap: 3px;
   padding: 3px;
   border-radius: 7px;
-  background: #f3f3f3;
+  background: var(--muted);
 }
 .segmented button {
   height: 27px;
 }
 .segmented button[aria-pressed="true"] {
-  color: #0d7bd0;
+  color: var(--ink);
   background: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
 }
@@ -237,10 +237,10 @@
   padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  background: #f5f5f5;
+  background: var(--muted);
 }
 .colorControl:focus-within {
-  border-color: #0d99ff;
+  border-color: var(--ink);
 }
 .colorControl input[type="color"] {
   width: 22px;
@@ -264,7 +264,7 @@
   border-radius: 4px;
 }
 .hexPrefix {
-  color: #aaa;
+  color: var(--muted-foreground);
 }
 .colorControl input[type="text"] {
   width: 100%;
@@ -275,14 +275,14 @@
   background: transparent;
   color: #444;
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 .colorControl input[type="text"]:focus-visible {
   outline: none;
 }
 .hint {
-  color: #999;
-  font-size: 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
   line-height: 1.6;
 }
 .arrangeRow {
@@ -292,20 +292,20 @@
 }
 .arrangeRow button {
   height: 31px;
-  background: #f5f5f5;
-  font-size: 10px;
+  background: var(--muted);
+  font-size: 12px;
 }
 .inspector .actionButton,
 .inspector .deleteButton {
   justify-content: flex-start;
   min-height: 31px;
   padding: 0 7px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .actionButton > span {
   margin-left: auto;
-  color: #aaa;
-  font-size: 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .inspector .deleteButton {
   color: #b42318;
@@ -324,10 +324,10 @@
   width: 48px;
   height: 48px;
   margin: auto auto 18px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fafafa;
-  color: #aaa;
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 .empty h3 {
   margin: 0;
@@ -336,8 +336,8 @@
 }
 .empty p {
   margin: 10px 0 25px;
-  color: #999;
-  font-size: 11px;
+  color: var(--muted-foreground);
+  font-size: 12px;
   line-height: 1.8;
 }
 .shortcut {
@@ -346,15 +346,15 @@
   align-items: center;
   gap: 8px;
   margin-top: 9px;
-  color: #999;
-  font-size: 9px;
+  color: var(--muted-foreground);
+  font-size: 12px;
 }
 .shortcut kbd {
   padding: 4px 6px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: #fafafa;
-  color: #888;
+  background: var(--muted);
+  color: var(--muted-foreground);
   font-family: inherit;
 }
 .locked {
@@ -362,8 +362,8 @@
   align-items: flex-start;
   gap: 8px;
   padding: 16px;
-  color: #888;
-  font-size: 11px;
+  color: var(--muted-foreground);
+  font-size: 12px;
   line-height: 1.8;
 }
 .locked svg {

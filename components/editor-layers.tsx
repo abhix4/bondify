@@ -33,7 +33,7 @@ export default function EditorLayers() {
         const labels = new Map(page.nodes.map((node) => [node.id, node.text]));
         return (
           <details key={page.id} open>
-            <summary className="cursor-pointer rounded-none px-2 py-2 text-xs font-semibold text-neutral-700 hover:bg-neutral-100">
+            <summary className="text-foreground hover:bg-secondary cursor-pointer rounded-none px-2 py-2 text-xs font-semibold">
               <File size={13} className="mx-1 inline" /> Page {index + 1}
               {page.id === "photographs" ? " · Photos" : ""}
             </summary>
@@ -49,14 +49,14 @@ export default function EditorLayers() {
                 return (
                   <li
                     key={node.id}
-                    className={`flex min-w-0 items-center rounded-none ${selected === node.id ? "bg-yellow-100 text-neutral-900" : "text-neutral-700 hover:bg-neutral-100"}`}
+                    className={`flex min-w-0 items-center rounded-none ${selected === node.id ? "bg-secondary text-neutral-900" : "text-foreground hover:bg-secondary"}`}
                   >
                     <button
                       type="button"
                       aria-pressed={selected === node.id}
                       onClick={() => select(node.id)}
                       title={label}
-                      className="flex min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-xs"
+                      className="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-xs"
                     >
                       <Icon size={13} className="shrink-0" />
                       <span className={`truncate ${node.hidden ? "opacity-50" : ""}`}>{label}</span>
@@ -68,7 +68,7 @@ export default function EditorLayers() {
                         type="button"
                         title={node.hidden ? "Show layer" : "Hide layer"}
                         aria-label={`${node.hidden ? "Show" : "Hide"} ${label}`}
-                        className="shrink-0 rounded-none p-1.5 hover:bg-yellow-100"
+                        className="hover:bg-secondary grid size-9 shrink-0 place-items-center"
                         onClick={() =>
                           change({
                             type: "change",

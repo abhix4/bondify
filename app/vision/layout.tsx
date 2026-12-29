@@ -1,4 +1,4 @@
-import Footer from "@/components/landing/footer";
+import Site from "@/components/landing/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -11,10 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      <Footer />
-    </>
-  );
+  return <Site>{children}</Site>;
 }

@@ -1,5 +1,3 @@
-import CTA from "@/components/landing/cta";
-
 export const metadata = {
   title: "Do’s and Don’ts of Marriage Biodata | Bondify",
   description:
@@ -11,48 +9,23 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <section className="mx-auto max-w-5xl border border-dashed border-neutral-300 bg-neutral-50 px-6 py-16 md:px-32">
-      <a
-        className="flex cursor-pointer items-center gap-1 text-neutral-600"
-        href="https://bondify.art/"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="lucide lucide-reply-icon lucide-reply"
-        >
-          <path d="M20 18v-2a4 4 0 0 0-4-4H4" />
-          <path d="m9 17-5-5 5-5" />
-        </svg>
-        <p>Back</p>
-      </a>
+    <article className="reading">
+      <h1>Do’s and Don’ts of Marriage Biodata</h1>
 
-      <h1 className="mt-4 text-4xl font-semibold">
-        <span className="text-yellow-500">Do’s</span> and{" "}
-        <span className="text-yellow-500">Don’ts</span> of Marriage Biodata
-      </h1>
-
-      <p className="mt-4 leading-relaxed text-neutral-700">
+      <p>
         A marriage biodata is often the first document exchanged between families in the arranged
         marriage process. What you include — and how you present it — can strongly influence the
         first impression.
       </p>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         This guide explains the essential <strong>do’s and don’ts of marriage biodata </strong>
         so your profile appears clear, respectful, and trustworthy to families and elders.
       </p>
 
-      <h2 className="mt-10 text-3xl">Do’s of a Good Marriage Biodata</h2>
+      <h2>Do’s of a Good Marriage Biodata</h2>
 
-      <ul className="mt-4 ml-6 list-disc space-y-4 text-neutral-700">
+      <ul>
         <li>
           <strong>Do keep the information honest and accurate: </strong>
           Truthful details build trust. Any mismatch later can lead to unnecessary
@@ -89,9 +62,9 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-3xl">Don’ts of a Marriage Biodata</h2>
+      <h2>Don’ts of a Marriage Biodata</h2>
 
-      <ul className="mt-4 ml-6 list-disc space-y-4 text-neutral-700">
+      <ul>
         <li>
           <strong>Don’t exaggerate or oversell: </strong>
           Avoid exaggeration in education, income, or lifestyle. Simplicity and clarity are always
@@ -128,90 +101,42 @@ export default function Page() {
         </li>
       </ul>
 
-      <h2 className="mt-10 text-3xl">Common Mistakes to Avoid</h2>
+      <h2>Common Mistakes to Avoid</h2>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         Some biodatas fail not because of the person, but because of presentation mistakes. Common
         issues include unclear formatting, too much text on one page, or using templates that feel
         outdated.
       </p>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         Taking a few extra minutes to structure and review the biodata can prevent these problems
         entirely.
       </p>
 
-      <h2 className="mt-10 text-3xl">Why Following These Guidelines Matters</h2>
+      <h2>Why Following These Guidelines Matters</h2>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         A marriage biodata is often shared widely within family circles. A well-prepared biodata
         reflects seriousness, respect, and readiness for marriage discussions.
       </p>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         When families find a biodata easy to read and thoughtfully prepared, they are more likely to
         respond positively and move forward.
       </p>
 
-      <h2 className="mt-10 text-3xl">Final Thoughts</h2>
+      <h2>Final Thoughts</h2>
 
-      <p className="mt-3 text-neutral-700">
+      <p>
         Following the basic do’s and don’ts helps your marriage biodata communicate the right
         message without effort or explanation.
       </p>
 
-      <p className="mt-3 mb-8 text-neutral-700">
+      <p>
         A simple, respectful, and well-designed biodata creates clarity, builds trust, and sets the
         tone for meaningful conversations between families.
       </p>
-
-      <CTA />
-
-      <h2 className="mt-10 text-2xl">Similar Resources</h2>
-
-      <a
-        className="group mt-4 flex w-fit cursor-pointer items-center gap-0.5 text-sm hover:text-yellow-600"
-        href="https://bondify.art/free-vs-paid-biodata-templates"
-      >
-        Free vs Paid Biodata Templates – Which One Should You Choose?
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="lucide lucide-arrow-up-right-icon lucide-arrow-up-right hidden group-hover:block"
-        >
-          <path d="M7 7h10v10" />
-          <path d="M7 17 17 7" />
-        </svg>
-      </a>
-
-      <a
-        className="group mt-2 flex w-fit cursor-pointer items-center gap-0.5 text-sm hover:text-yellow-600"
-        href="https://bondify.art/how-to-create-marriage-biodata"
-      >
-        How to Create Your Marriage Biodata – Step-by-Step Guide (PDF)
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="lucide lucide-arrow-up-right-icon lucide-arrow-up-right hidden group-hover:block"
-        >
-          <path d="M7 7h10v10" />
-          <path d="M7 17 17 7" />
-        </svg>
-      </a>
-    </section>
+    </article>
   );
 }

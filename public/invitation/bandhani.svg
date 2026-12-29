@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 555 802" width="2220" height="3208">
+  <defs>
+    <pattern id="dye" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#ae2336"/>
+      <path d="M0 12L12 0 24 12 12 24Z" stroke="#ffebac" fill="none" stroke-width="2.3" stroke-dasharray=".3 3.94" stroke-linecap="round"/>
+      <path d="M12 6.8L17.2 12 12 17.2 6.8 12Z" fill="#ffd080"/>
+      <circle cx="12" cy="12" r="2.4" fill="#c3322a"/>
+      <path d="M0 0H6L0 6ZM24 0H18L24 6ZM0 24H6L0 18ZM24 24H18L24 18Z" fill="#e47324"/>
+    </pattern>
+    <g id="paisley">
+      <path d="M0 1C-29-16-12-36 3-38C23-41 15-58 5-54C19-65 37-22 0 1" fill="#aa2338"/>
+      <path d="M0-3C-19-14-17-31 4-35Q17-37 17-46Q23-20 0-3Z" stroke="#ffe392" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray=".2 4"/>
+      <path d="M0-9C-12-20-7-32 11-31Q12-18 0-9" fill="#ed8526"/>
+      <path d="M0-14Q-5-24 7-27Q7-19 0-14" fill="#fff3c8"/>
+    </g>
+    <g id="corner">
+      <use xlink:href="#paisley" transform="translate(34 34) rotate(98) scale(.86)"/>
+      <use xlink:href="#paisley" transform="translate(34 34) scale(-1 1) rotate(172) scale(.86)"/>
+      <path d="M32 97V63Q60 60 63 32H97" fill="none" stroke="#be5c30" stroke-width="1.6" stroke-dasharray=".3 3.4" stroke-linecap="round"/>
+      <path d="M34 33Q50 36 50 50Q36 50 34 33" fill="#ae2336"/>
+      <circle cx="44" cy="44" r="2" fill="#ffda87"/>
+    </g>
+    <g id="flower" fill="#b53234">
+      <path id="bud" d="M0 0Q-8-5 0-17Q8-5 0 0"/>
+      <use xlink:href="#bud" transform="rotate(60)"/>
+      <use xlink:href="#bud" transform="rotate(120)"/>
+      <use xlink:href="#bud" transform="rotate(180)"/>
+      <use xlink:href="#bud" transform="rotate(240)"/>
+      <use xlink:href="#bud" transform="rotate(300)"/>
+      <circle r="5" fill="#faba44"/><circle r="2"/>
+    </g>
+    <g id="top">
+      <use xlink:href="#corner"/>
+      <use xlink:href="#corner" transform="translate(555) scale(-1 1)"/>
+      <use xlink:href="#flower" transform="translate(277.5 42)"/>
+      <use xlink:href="#flower" transform="translate(254 40) scale(.44)"/>
+      <use xlink:href="#flower" transform="translate(301 40) scale(.44)"/>
+    </g>
+  </defs>
+  <rect width="555" height="802" fill="#e6a337"/>
+  <path fill="url(#dye)" fill-rule="evenodd" d="M2 2H553V800H2ZM24 24H531V778H24Z"/>
+  <rect x="26" y="26" width="503" height="750" fill="#fffef7" stroke="#b53234" stroke-width="1.1"/>
+  <use xlink:href="#top"/>
+  <use xlink:href="#top" transform="translate(0 802) scale(1 -1)"/>
+</svg>

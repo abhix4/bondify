@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { ColorPicker, type IColor, useColor } from "react-color-palette";
+import { ColorPicker, useColor } from "react-color-palette";
 import "react-color-palette/css";
 
 interface ColorProps {
@@ -9,10 +8,6 @@ interface ColorProps {
 
 export function Color({ updateColor, defaultColor }: ColorProps) {
   const [color, setColor] = useColor(defaultColor);
-
-  useEffect(() => {
-    console.log(color);
-  }, [color]);
 
   return (
     <div className="mt-2 w-full overflow-hidden rounded-none">

@@ -1,126 +1,326 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Control, UseFormRegister, useFieldArray, useWatch } from "react-hook-form";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
-import { Check, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  ChevronDown,
+  ListFilter,
+  PencilLine,
+  Plus,
+  Trash2,
+  Undo2,
+  X,
+} from "lucide-react";
 import styles from "./editor-workspace.module.css";
+import { fieldKey } from "@/lib/biodata-import";
+
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+
+const suggestions: Record<keyof BiodataForm, Record<string, string[]>> = {
+  personalDetails: {
+    "Birth & horoscope": [
+      "Place of Birth",
+      "Time of Birth",
+      "Rashi",
+      "Nakshatra",
+      "Gotra",
+      "Manglik",
+    ],
+    Background: ["Mother Tongue", "Religion", "Caste", "Marital Status"],
+    "About you": ["Income", "Hobbies", "Weight", "Complexion", "About Me", "Partner Preferences"],
+  },
+  familyDetails: {
+    Family: ["Brothers", "Sisters", "Family Type", "Native Place", "Family Background"],
+  },
+  contactDetails: { Contact: ["Email", "Contact Person", "Alternate Number"] },
+};
 
 export default function Section({
+  exampleRows,
   name,
   control,
   register,
+  onEdit,
 }: {
+  exampleRows: BiodataField[];
   name: keyof BiodataForm;
   control: Control<BiodataForm>;
   register: UseFormRegister<BiodataForm>;
+  onEdit: () => void;
 }) {
-  const { fields, append, remove } = useFieldArray({ control, name });
-  const values = useWatch({ control, name });
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
-  const sectionId = useId();
+  const { fields, append, remove, move, insert } = useFieldArray({ control, name });
+  const watched = useWatch({ control, name });
+  // On a move, useFieldArray can update before useWatch. Keep controls and
+  // Undo attached to the row being rendered throughout that transition.
+  const values = fields.map((field, index) => {
+    const row = watched[index];
+    return row && row.editorId === field.editorId ? row : field;
+  });
+  const [removed, setRemoved] = useState<{ row: BiodataField; index: number } | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [custom, setCustom] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
   const nextFocus = useRef<string | null>(null);
+  const chosen = useRef(false);
+  const labels = new Set(values?.map((row) => fieldKey(row.label)));
+  const groups = suggestions[name];
+  const extra = exampleRows
+    .map((row) => row.label)
+    .filter((label) => !Object.values(groups).flat().includes(label));
+  const options = Object.entries({ ...groups, "Other fields": extra }).map(
+    ([group, labelsInGroup]) => ({
+      group,
+      items: labelsInGroup.filter((label) => !labels.has(fieldKey(label))),
+    }),
+  );
 
+  const focusNext = () => {
+    if (!nextFocus.current) return;
+    const input = document.getElementById(nextFocus.current);
+    input?.focus();
+    input?.scrollIntoView({ block: "nearest" });
+    nextFocus.current = null;
+  };
   useLayoutEffect(() => {
-    if (nextFocus.current) {
-      document.getElementById(nextFocus.current)?.focus();
-      nextFocus.current = null;
-    }
-  }, [editingIndex]);
+    if (!chosen.current) focusNext();
+  }, [fields, editing, custom]);
 
+  const addField = (label = "") => {
+    setEditing(false);
+    setRemoved(null);
+    onEdit();
+    chosen.current = true;
+    nextFocus.current = `${name}-${label ? "value" : "label"}-${fields.length}`;
+    append({ editorId: crypto.randomUUID(), label, value: "" }, { shouldFocus: false });
+    setCustom(label ? null : fields.length);
+    setOpen(false);
+  };
+  const reorder = (i: number, by: number) => {
+    nextFocus.current = `${name}-label-${i + by}`;
+    setRemoved(null);
+    move(i, i + by);
+  };
+  const removeField = (index: number) => {
+    const { editorId, label, value } = values[index];
+    onEdit();
+    setCustom(null);
+    nextFocus.current = `${name}-undo`;
+    setRemoved({ row: { editorId, label, value }, index });
+    remove(index);
+  };
+
+  const undoRow = removed && (
+    <div className={styles.removed}>
+      <span role="status">{removed.row.label || "Field"} removed</span>
+      <button
+        id={`${name}-undo`}
+        type="button"
+        onClick={() => {
+          nextFocus.current = `${name}-value-${removed.index}`;
+          insert(removed.index, removed.row, { shouldFocus: false });
+          setRemoved(null);
+        }}
+      >
+        <Undo2 size={15} />
+        Undo
+      </button>
+      <button
+        type="button"
+        aria-label="Dismiss"
+        onClick={() => {
+          setRemoved(null);
+          addButton.current?.focus();
+        }}
+      >
+        <X size={15} />
+      </button>
+    </div>
+  );
+  const compact = new Set<number>();
+  if (!editing && custom === null) {
+    for (let i = 0; i < values.length - 1; i++) {
+      const pair = values[i].label + "|" + values[i + 1].label;
+      if (
+        [
+          "Date of Birth|Height",
+          "Education|Occupation",
+          "Father Name|Father Occupation",
+          "Mother Name|Mother Occupation",
+          "Rashi|Nakshatra",
+          "Place of Birth|Time of Birth",
+        ].includes(pair)
+      ) {
+        compact.add(i);
+        compact.add(++i);
+      }
+    }
+  }
   return (
     <div className={styles.fieldList}>
       {fields.map((field, index) => {
-        const label = values?.[index]?.label || "Untitled field";
-        const valueId = `${sectionId}-value-${index}`;
-        const editing = editingIndex === index;
-        const finishEditing = () => {
+        const label = values[index]?.label || "Untitled field";
+        const valueId = `${name}-value-${index}`;
+        const rename = editing || custom === index;
+        const example = exampleRows.find((row) => row.label === label)?.value;
+        const finish = () => {
           nextFocus.current = valueId;
-          setEditingIndex(null);
+          setCustom(null);
+          setEditing(false);
         };
-
+        const inputProps = {
+          ...register(`${name}.${index}.value`, { onChange: onEdit }),
+          id: valueId,
+          "aria-label": label,
+          placeholder: example ? `e.g. ${example}` : `Enter ${label.toLowerCase()}`,
+          onFocus: () => {
+            if (custom === index) setCustom(null);
+          },
+        };
         return (
-          <div key={field.id} className={styles.fieldRow}>
-            {editing ? (
-              <div className="flex min-w-0 items-center gap-1">
-                <Input
-                  {...register(`${name}.${index}.label`)}
-                  aria-label="Field name"
-                  placeholder="Field name"
-                  className="h-8 rounded-none border-yellow-400 px-2 text-base shadow-none md:text-sm"
-                  autoFocus
-                  onFocus={(event) => event.currentTarget.select()}
+          <Fragment key={field.id}>
+            {removed?.index === index && undoRow}
+            <div className={styles.fieldRow} data-compact={compact.has(index)}>
+              {rename ? (
+                <div className={styles.editRow}>
+                  <input
+                    {...register(`${name}.${index}.label`, { onChange: onEdit })}
+                    id={`${name}-label-${index}`}
+                    aria-label={editing ? `Field name ${index + 1}` : "Field name"}
+                    placeholder="Field name"
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter") {
+                        event.preventDefault();
+                        finish();
+                      }
+                    }}
+                  />
+                  {editing ? (
+                    <>
+                      <button
+                        type="button"
+                        aria-label={`Move ${label} up`}
+                        disabled={index === 0}
+                        onClick={() => reorder(index, -1)}
+                      >
+                        <ArrowUp size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Move ${label} down`}
+                        disabled={index === fields.length - 1}
+                        onClick={() => reorder(index, 1)}
+                      >
+                        <ArrowDown size={16} />
+                      </button>
+                    </>
+                  ) : (
+                    <button type="button" aria-label="Done renaming field" onClick={finish}>
+                      <Check size={17} />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-label={`Remove ${label}`}
+                    title="Remove field"
+                    onClick={() => removeField(index)}
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ) : (
+                <label htmlFor={valueId}>{label}</label>
+              )}
+              {/address|about me|preferences|background/i.test(label) ? (
+                <textarea {...inputProps} rows={2} />
+              ) : (
+                <input
+                  {...inputProps}
+                  type="text"
+                  inputMode={
+                    /phone|alternate number/i.test(label)
+                      ? "tel"
+                      : /email/i.test(label)
+                        ? "email"
+                        : "text"
+                  }
                   onKeyDown={(event) => {
-                    if (event.key === "Enter") {
+                    if (event.key === "Enter" && !event.nativeEvent.isComposing) {
                       event.preventDefault();
-                      finishEditing();
+                      document.getElementById(`${name}-value-${index + 1}`)?.focus();
                     }
                   }}
                 />
-                <button
-                  type="button"
-                  aria-label="Done renaming field"
-                  title="Done"
-                  className="grid size-8 shrink-0 place-items-center bg-yellow-100 hover:bg-yellow-200"
-                  onClick={finishEditing}
-                >
-                  <Check size={14} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Remove ${label}`}
-                  title="Remove field"
-                  className="grid size-8 shrink-0 place-items-center text-neutral-600 hover:bg-red-50 hover:text-red-700"
-                  onClick={() => {
-                    remove(index);
-                    setEditingIndex(null);
-                    addButton.current?.focus();
-                  }}
-                >
-                  <Trash2 size={14} />
-                </button>
-              </div>
-            ) : (
-              <div className="flex min-h-7 items-center justify-between gap-2">
-                <label
-                  htmlFor={valueId}
-                  className="min-w-0 text-[13px] font-medium break-words text-neutral-700"
-                >
-                  {label}
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setEditingIndex(index)}
-                  aria-label={`Edit ${label} field`}
-                  title="Rename or remove field"
-                  className={`${styles.renameField} grid size-7 shrink-0 place-items-center text-neutral-600 hover:bg-yellow-50 hover:text-neutral-900`}
-                >
-                  <Pencil size={13} />
-                </button>
-              </div>
-            )}
-            <Input
-              {...register(`${name}.${index}.value`)}
-              id={valueId}
-              aria-label={label}
-              placeholder={`Enter ${label.toLowerCase()}`}
-              className="h-10 rounded-none border-neutral-300 bg-white px-3 text-base shadow-none focus-visible:border-yellow-600 focus-visible:ring-yellow-500/30 md:text-sm"
-            />
-          </div>
+              )}
+            </div>
+          </Fragment>
         );
       })}
-      <Button
-        ref={addButton}
-        type="button"
-        variant="ghost"
-        onClick={() => {
-          append({ editorId: crypto.randomUUID(), label: "", value: "" }, { shouldFocus: false });
-          setEditingIndex(fields.length);
-        }}
-        className={`${styles.addField} mt-3 h-9 w-full gap-2 text-xs`}
-      >
-        <Plus size={14} /> Add field
-      </Button>
+      {removed?.index === fields.length && undoRow}
+      <div className={styles.formTools}>
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger ref={addButton} className={styles.addField}>
+            <Plus size={16} /> Add field <ChevronDown size={14} />
+          </PopoverTrigger>
+          <PopoverContent
+            align="start"
+            aria-label="Add a field"
+            collisionPadding={12}
+            className={styles.picker}
+            onCloseAutoFocus={(event) => {
+              if (chosen.current) {
+                event.preventDefault();
+                chosen.current = false;
+                focusNext();
+              }
+            }}
+          >
+            <button type="button" className={styles.customButton} onClick={() => addField()}>
+              <PencilLine size={16} /> Custom field
+            </button>
+            {options.map(({ group, items }) =>
+              items.length ? (
+                <div key={group}>
+                  <h3>{group}</h3>
+                  {items.map((label) => (
+                    <button key={label} type="button" onClick={() => addField(label)}>
+                      <Plus size={14} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              ) : null,
+            )}
+          </PopoverContent>
+        </Popover>
+        {fields.length > 0 && (
+          <button
+            className={styles.editFields}
+            type="button"
+            aria-pressed={editing}
+            onClick={() => {
+              setCustom(null);
+              if (!editing) {
+                nextFocus.current = `${name}-label-0`;
+                onEdit();
+              }
+              setRemoved(null);
+              setEditing(!editing);
+            }}
+          >
+            {editing ? (
+              <>
+                <Check size={16} /> Done editing
+              </>
+            ) : (
+              <>
+                <ListFilter size={16} /> Edit fields
+              </>
+            )}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

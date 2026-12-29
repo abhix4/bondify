@@ -1,29 +1,26 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./print-fonts.css";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({
-  weight: "400",
-  subsets: ["latin"],
+const outfit = localFont({
+  src: "../public/fonts/outfit.woff2",
+  weight: "100 900",
+  variable: "--font-outfit",
 });
 
 export const metadata = {
-  title: "Free Marriage Biodata Maker | Biodata PDF Generator",
+  title: "Free Marriage Biodata Maker | Bondify.art",
   description:
-    "Create marriage biodata online for free. Simple, respectful templates with instant PDF download.",
+    "Create a marriage biodata for Indian families. Choose a template, add your details and download a free PDF.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} antialiased`}>
+    <html lang="en" className={outfit.variable}>
+      <body className="antialiased">
         {children}
-        <Toaster />
+        <Toaster mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom))" }} />
       </body>
     </html>
   );

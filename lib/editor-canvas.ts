@@ -20,12 +20,25 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
   return pending;
 }
 
-export async function loadSceneAssets(scene: Scene) {
+export function sceneAssets(scene: Scene) {
   const sources = [
     ...new Set(
       scene.pages.flatMap((page) => page.nodes.flatMap((node) => (node.src ? [node.src] : []))),
     ),
   ];
+  const fonts = new Set<string>();
+  for (const { nodes } of scene.pages) {
+    for (const node of nodes) {
+      if (node.kind === "text" && node.fontFamily) {
+        fonts.add((node.fontStyle || "normal") + ' 18px "' + node.fontFamily + '"');
+      }
+    }
+  }
+  return { sources, fonts: Array.from(fonts).sort() };
+}
+
+export async function loadSceneAssets({ sources, fonts }: ReturnType<typeof sceneAssets>) {
+  await Promise.all(fonts.map((font) => document.fonts.load(font)));
   return new Map(
     await Promise.all(sources.map(async (src) => [src, await loadImage(src)] as const)),
   );
@@ -53,7 +66,8 @@ export function nodeAttributes(node: SceneNode, image?: HTMLImageElement): Konva
   if (node.kind === "text")
     return {
       ...common,
-      text: node.text || "",
+      text: node.printedText ?? node.text ?? "",
+      letterSpacing: node.letterSpacing ?? 0,
       fontSize: node.fontSize,
       fontFamily: node.fontFamily,
       fontStyle: node.fontStyle,
@@ -65,6 +79,7 @@ export function nodeAttributes(node: SceneNode, image?: HTMLImageElement): Konva
   return {
     ...common,
     image,
+    globalCompositeOperation: node.tintPaper ? "multiply" : "source-over",
     sceneFunc: (context: Konva.Context, shape: Konva.Shape) => {
       if (!image) return;
       const width = shape.width(),
@@ -81,12 +96,30 @@ export function nodeAttributes(node: SceneNode, image?: HTMLImageElement): Konva
         drawHeight = image.naturalHeight * ratio;
       context.save();
       context.beginPath();
-      context.rect(0, 0, width, height);
+      if (node.frame === "circle" || node.frame === "oval") {
+        context.ellipse(width / 2, height / 2, width / 2, height / 2, 0, 0, Math.PI * 2);
+      } else if (node.frame === "arch") {
+        const r = Math.min(width / 2, height);
+        context.moveTo(0, height);
+        context.lineTo(0, r);
+        context.ellipse(width / 2, r, width / 2, r, 0, Math.PI, Math.PI * 2);
+        context.lineTo(width, height);
+        context.closePath();
+      } else context.rect(0, 0, width, height);
+      if (node.frame) {
+        context.setAttr("strokeStyle", node.stroke);
+        context.setAttr("lineWidth", 9);
+        context.stroke();
+        context.setAttr("strokeStyle", "#ffffff");
+        context.setAttr("lineWidth", 6.8);
+        context.stroke();
+      }
       context.clip();
+      const position = node.fit === "cover" ? (node.photoPosition ?? 50) / 100 : 0.5;
       context.drawImage(
         image,
-        (width - drawWidth) / 2,
-        (height - drawHeight) / 2,
+        (width - drawWidth) * position,
+        (height - drawHeight) * position,
         drawWidth,
         drawHeight,
       );

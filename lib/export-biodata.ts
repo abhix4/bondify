@@ -1,11 +1,11 @@
 import Konva from "konva";
 import { PAGE_HEIGHT, PAGE_WIDTH, type Scene } from "./editor-scene";
-import { loadSceneAssets, nodeAttributes } from "./editor-canvas";
+import { sceneAssets, loadSceneAssets, nodeAttributes } from "./editor-canvas";
 
 export async function exportBiodata(scene: Scene): Promise<Blob> {
   const [{ jsPDF }, assets] = await Promise.all([
     import("jspdf"),
-    loadSceneAssets(scene),
+    loadSceneAssets(sceneAssets(scene)),
     document.fonts.ready,
   ]);
   const pdf = new jsPDF({
@@ -32,8 +32,24 @@ export async function exportBiodata(scene: Scene): Promise<Blob> {
         );
       }
       layer.draw();
-      const image = stage.toDataURL({ pixelRatio: 300 / 72, mimeType: "image/png" });
-      pdf.addImage(image, "PNG", 0, 0, PAGE_WIDTH, PAGE_HEIGHT, undefined, "FAST");
+      // Full-page watercolours compress much better as high-quality JPEG.
+      // Keep line art and flat-colour pages lossless.
+      const painted = scene.pages[index].nodes.some((n) => n.tintPaper && n.src?.endsWith(".webp"));
+      const image = stage.toDataURL({
+        pixelRatio: 300 / 72,
+        mimeType: painted ? "image/jpeg" : "image/png",
+        quality: 0.96,
+      });
+      pdf.addImage(
+        image,
+        painted ? "JPEG" : "PNG",
+        0,
+        0,
+        PAGE_WIDTH,
+        PAGE_HEIGHT,
+        undefined,
+        "FAST",
+      );
       layer.destroy();
       // Give the browser a chance to update the download progress between pages.
       await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -42,4 +58,16 @@ export async function exportBiodata(scene: Scene): Promise<Blob> {
   } finally {
     stage.destroy();
   }
+}
+
+export async function downloadBiodata(scene: Scene, filename = "biodata.pdf") {
+  const blob = await exportBiodata(scene);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

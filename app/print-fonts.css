@@ -1,0 +1,25 @@
+/* Local lettering shared by the A4 preview, gallery and canvas renderer. */
+@font-face {
+  font-family: "Eczar";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/eczar/Eczar-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Eczar";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/eczar/Eczar-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dm-sans/DMSans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans/DMSans-700.woff2") format("woff2");
+}
