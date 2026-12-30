@@ -986,6 +986,34 @@
   align-items: center;
   gap: clamp(20px, 2.8vw, 42px);
 }
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+}
+.language-switcher svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  opacity: 0.75;
+}
+.language-switcher select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.language-switcher select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 .invitation .menu .home-links a {
   font-weight: 600;
   text-decoration: none;

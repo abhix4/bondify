@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Sample } from "./showcase";
 import SampleDownload from "./sample-download";
+import { useLocale } from "../locale-provider";
 import css from "./bento.module.css";
 
 function InvitationArt() {
@@ -51,18 +54,19 @@ function DocumentArt() {
 }
 
 export default function Bento() {
+  const { t } = useLocale();
   return (
     <section className={css.section} id="how-it-works" aria-labelledby="bento-title" tabIndex={-1}>
       <h2 id="bento-title" className="sun-title">
-        How it works
+        {t("home.howItWorks")}
       </h2>
       <div className={css.grid}>
         <article className={css.wedding}>
           <div className={css.copy}>
-            <h3>Wedding websites</h3>
-            <p>Add your story and events, then share one link for guests to RSVP.</p>
+            <h3>{t("home.weddingWebsites")}</h3>
+            <p>{t("home.weddingWebsitesText")}</p>
             <Link className="app-button is-secondary" href="/weddings/preview/gulmohar">
-              Preview a website <ArrowUpRight />
+              {t("home.previewWebsite")} <ArrowUpRight />
             </Link>
           </div>
           <div className={css.visual} aria-hidden="true">
@@ -81,8 +85,8 @@ export default function Bento() {
         <Link href="/weddings/dashboard" className={css.invitations}>
           <InvitationArt />
           <div>
-            <h3>My invitations</h3>
-            <p>Open a draft or check guest replies.</p>
+            <h3>{t("home.myInvitations")}</h3>
+            <p>{t("home.myInvitationsText")}</p>
           </div>
           <ArrowUpRight className={css.arrow} />
         </Link>
@@ -90,16 +94,16 @@ export default function Bento() {
         <Link href="/create?import=pdf" className={css.import}>
           <DocumentArt />
           <div>
-            <h3>Import biodata PDF</h3>
-            <p>Reuse your details in a new design.</p>
+            <h3>{t("home.importPdf")}</h3>
+            <p>{t("home.importPdfText")}</p>
           </div>
           <ArrowUpRight className={css.arrow} />
         </Link>
 
         <article className={css.biodata}>
           <div className={css.copy}>
-            <h3>Marriage biodata</h3>
-            <p>Choose a design, add your details and photo, then download a free PDF.</p>
+            <h3>{t("home.marriageBiodata")}</h3>
+            <p>{t("home.biodataText")}</p>
             <SampleDownload withPhoto />
           </div>
           <div className={css.visual} aria-hidden="true">

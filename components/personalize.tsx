@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 import { PopoverClose, Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Color } from "./color-picker";
 import styles from "./editor-workspace.module.css";
+import { useLocale } from "./locale-provider";
 
 const inks = [
   ["Saffron", "#b94800"],
@@ -18,7 +19,7 @@ const inks = [
   ["Indigo", "#31426b"],
   ["Peacock", "#14615e"],
   ["Cocoa", "#533526"],
-];
+] as const;
 const fonts = [
   ["auto", "Template default"],
   ["DM Sans", "DM Sans"],
@@ -29,7 +30,7 @@ const fonts = [
   ["Helvetica-Oblique", "Helvetica italic"],
   ["Courier", "Courier"],
   ["Courier-Oblique", "Courier italic"],
-];
+] as const;
 const colors = [
   ["backgroundColor", "Paper"],
   ["labelColor", "Labels"],
@@ -38,6 +39,30 @@ const colors = [
 ] as const;
 
 export default function DocumentSettings() {
+  const { t } = useLocale();
+  const inkName = {
+    Saffron: t("settings.saffron"),
+    Rose: t("settings.rose"),
+    Plum: t("settings.plum"),
+    Indigo: t("settings.indigo"),
+    Peacock: t("settings.peacock"),
+    Cocoa: t("settings.cocoa"),
+  } as Record<string, string>;
+  const fontName = {
+    auto: t("settings.templateDefault"),
+    "Times-Roman": t("settings.times"),
+    "Times-Italic": t("settings.timesItalic"),
+    Helvetica: t("settings.helvetica"),
+    "Helvetica-Oblique": t("settings.helveticaItalic"),
+    Courier: t("settings.courier"),
+    "Courier-Oblique": t("settings.courierItalic"),
+  } as Record<string, string>;
+  const colorName = {
+    backgroundColor: t("settings.paper"),
+    labelColor: t("settings.labels"),
+    valueColor: t("settings.values"),
+    borderColor: t("settings.border"),
+  } as Record<string, string>;
   const template = useAtomValue(TemplateAtom).name;
   const [custom, setCustom] = useAtom(CustomAtom);
   const ink = headingInk(template, custom.headerColor);
@@ -76,14 +101,14 @@ export default function DocumentSettings() {
   );
   return (
     <>
-      <div className={styles.inks} role="group" aria-label="Heading colour">
-        <span>Heading colour</span>
+      <div className={styles.inks} role="group" aria-label={t("settings.headingColour")}>
+        <span>{t("settings.headingColour")}</span>
         {inks.map(([name, color]) => (
           <button
             key={color}
             type="button"
-            aria-label={name}
-            title={name}
+            aria-label={inkName[name] ?? name}
+            title={inkName[name] ?? name}
             aria-pressed={ink === color}
             style={{ color }}
             onClick={() => change("headerColor", color)}
@@ -91,7 +116,7 @@ export default function DocumentSettings() {
             <span>{ink === color && <Check size={13} strokeWidth={3} />}</span>
           </button>
         ))}
-        {colorPicker("headerColor", "Custom heading colour")}
+        {colorPicker("headerColor", t("settings.customHeading"))}
       </div>
       {custom.headerColor && (
         <button
@@ -99,14 +124,14 @@ export default function DocumentSettings() {
           className="text-primary mb-4 text-sm underline underline-offset-4"
           onClick={() => change("headerColor", "")}
         >
-          Use template heading colour
+          {t("settings.useTemplateColour")}
         </button>
       )}
       <Accordion type="single" collapsible>
         <AccordionItem value="document">
           <AccordionTrigger>
             <span className="flex items-center gap-2">
-              <SlidersHorizontal size={16} /> Document settings
+              <SlidersHorizontal size={16} /> {t("settings.document")}
             </span>
           </AccordionTrigger>
           <AccordionContent>
@@ -119,7 +144,7 @@ export default function DocumentSettings() {
                     change("emptyFields", event.target.checked ? "include" : "omit")
                   }
                 />
-                Include empty fields in the PDF
+                {t("settings.includeEmpty")}
               </label>
               <label className={styles.include}>
                 <input
@@ -127,27 +152,27 @@ export default function DocumentSettings() {
                   checked={custom.spacing === "auto"}
                   onChange={(event) => change("spacing", event.target.checked ? "auto" : "regular")}
                 />
-                Fit details on one page when possible
+                {t("settings.fitOnePage")}
               </label>
               <div className={styles.typeSettings}>
                 <label>
-                  Font
+                  {t("settings.font")}
                   <select
-                    aria-label="Select font"
+                    aria-label={t("settings.selectFont")}
                     value={custom.font}
                     onChange={(event) => change("font", event.target.value)}
                   >
                     {fonts.map(([id, label]) => (
                       <option key={id} value={id}>
-                        {label}
+                        {fontName[id] ?? label}
                       </option>
                     ))}
                   </select>
                 </label>
                 <label>
-                  Headings
+                  {t("settings.headings")}
                   <select
-                    aria-label="Heading size"
+                    aria-label={t("settings.headingSize")}
                     value={custom.headerSize}
                     onChange={(event) => change("headerSize", event.target.value)}
                   >
@@ -159,9 +184,9 @@ export default function DocumentSettings() {
                   </select>
                 </label>
                 <label>
-                  Body text
+                  {t("settings.bodyText")}
                   <select
-                    aria-label="Body text size"
+                    aria-label={t("settings.bodySize")}
                     value={custom.sectionSize}
                     onChange={(event) => change("sectionSize", event.target.value)}
                   >
@@ -176,24 +201,24 @@ export default function DocumentSettings() {
               <div className={styles.docColors}>
                 {colors.map(([key, label]) =>
                   key !== "borderColor" || template === "basic" ? (
-                    <div key={key}>{colorPicker(key, label)}</div>
+                    <div key={key}>{colorPicker(key, colorName[key] ?? label)}</div>
                   ) : null,
                 )}
               </div>
               <label>
-                Header text
+                {t("settings.headerText")}
                 <input
                   type="text"
-                  placeholder="Optional blessing or title"
+                  placeholder={t("settings.headerPlaceholder")}
                   value={custom.headerText ?? ""}
                   onChange={(event) => change("headerText", event.target.value)}
                 />
               </label>
               <label>
-                Footer text
+                {t("settings.footerText")}
                 <input
                   type="text"
-                  placeholder="Optional closing line"
+                  placeholder={t("settings.footerPlaceholder")}
                   value={custom.footerText ?? ""}
                   onChange={(event) => change("footerText", event.target.value)}
                 />
@@ -205,10 +230,10 @@ export default function DocumentSettings() {
                   ) : (
                     <ImagePlus size={18} />
                   )}
-                  {custom.imageUrl ? "Replace top image" : "Add a symbol or image at the top"}
+                  {custom.imageUrl ? t("settings.replaceTopImage") : t("settings.addTopImage")}
                   <input
                     type="file"
-                    aria-label="Choose top image"
+                    aria-label={t("settings.chooseTopImage")}
                     accept="image/*"
                     className="sr-only"
                     onChange={async (event) => {
@@ -218,7 +243,7 @@ export default function DocumentSettings() {
                       try {
                         change("imageUrl", await readDraftImage(file));
                       } catch {
-                        toast.error("Could not read the image.");
+                        toast.error(t("editor.couldNotReadImage"));
                       }
                     }}
                   />
@@ -227,7 +252,7 @@ export default function DocumentSettings() {
                   <button
                     type="button"
                     className={styles.iconButton}
-                    aria-label="Remove top image"
+                    aria-label={t("settings.removeTopImage")}
                     onClick={() => change("imageUrl", "")}
                   >
                     <X size={18} />

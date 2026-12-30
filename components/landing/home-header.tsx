@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { LayoutGrid, Menu, X } from "lucide-react";
 import Signature from "../signature";
+import LanguageSwitcher from "../language-switcher";
+import { useLocale } from "../locale-provider";
 
 export default function HomeHeader({ home }: { home: boolean }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -66,21 +69,22 @@ export default function HomeHeader({ home }: { home: boolean }) {
           ref={toggle}
           aria-controls="home-links"
           aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           onClick={() => setOpen(!open)}
         >
           {open ? <X /> : <Menu />}
         </button>
         <div id="home-links" className="home-links">
-          <Link href="/templates">Biodata</Link>
-          <Link href="/weddings">Weddings</Link>
-          <Link href={home ? "#how-it-works" : "/#how-it-works"}>How it works</Link>
-          <Link href="/blogs">Guides</Link>
+          <Link href="/templates">{t("nav.biodata")}</Link>
+          <Link href="/weddings">{t("nav.weddings")}</Link>
+          <Link href={home ? "#how-it-works" : "/#how-it-works"}>{t("nav.howItWorks")}</Link>
+          <Link href="/blogs">{t("nav.guides")}</Link>
+          <LanguageSwitcher />
           <Link
             className="design-link app-button is-large"
             href={home ? "#templates" : "/#templates"}
           >
-            <LayoutGrid aria-hidden="true" /> Browse designs
+            <LayoutGrid aria-hidden="true" /> {t("nav.browseDesigns")}
           </Link>
         </div>
       </nav>

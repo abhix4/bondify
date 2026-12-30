@@ -1,11 +1,15 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import HomeHeader from "./home-header";
 import Signature from "../signature";
+import { useLocale } from "../locale-provider";
 import "./site.css";
 
 export default function Site({ children, home = false }: { children: ReactNode; home?: boolean }) {
+  const { t } = useLocale();
   return (
     <div id="top" className={home ? "invitation home" : "invitation"}>
       <div className="stationery">
@@ -15,25 +19,25 @@ export default function Site({ children, home = false }: { children: ReactNode; 
           <Signature />
           <nav aria-label="Footer">
             <div>
-              <strong>Create with Bondify</strong>
-              <Link href="/create">Marriage biodata</Link>
-              <Link href="/weddings/create">Wedding website</Link>
-              <Link href="/weddings/dashboard">My invitations</Link>
+              <strong>{t("footer.create")}</strong>
+              <Link href="/create">{t("footer.biodata")}</Link>
+              <Link href="/weddings/create">{t("footer.website")}</Link>
+              <Link href="/weddings/dashboard">{t("footer.invitations")}</Link>
             </div>
             <div>
-              <strong>About Bondify</strong>
-              <Link href="/vision">Our story</Link>
-              <Link href="/blogs">Biodata guides</Link>
-              <Link href="/contact-us">Contact us</Link>
+              <strong>{t("footer.about")}</strong>
+              <Link href="/vision">{t("footer.story")}</Link>
+              <Link href="/blogs">{t("footer.guides")}</Link>
+              <Link href="/contact-us">{t("footer.contact")}</Link>
             </div>
             <div>
-              <strong>Support</strong>
-              <Link href="/pricing">Pricing</Link>
-              <Link href="/refund-policy">Refund policy</Link>
+              <strong>{t("footer.support")}</strong>
+              <Link href="/pricing">{t("footer.pricing")}</Link>
+              <Link href="/refund-policy">{t("footer.refund")}</Link>
             </div>
           </nav>
           <a href="#top" className="to-top">
-            Back to top <span aria-hidden="true">↑</span>
+            {t("footer.top")} <span aria-hidden="true">↑</span>
           </a>
 
           <Image

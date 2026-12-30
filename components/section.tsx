@@ -14,26 +14,50 @@ import {
 } from "lucide-react";
 import styles from "./editor-workspace.module.css";
 import { fieldKey } from "@/lib/biodata-import";
+import type { MessageKey } from "@/lib/i18n";
+import { useLocale } from "./locale-provider";
 
 import { PopoverClose, Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
-const suggestions: Record<keyof BiodataForm, Record<string, string[]>> = {
-  personalDetails: {
-    "Birth & horoscope": [
-      "Place of Birth",
-      "Time of Birth",
-      "Rashi",
-      "Nakshatra",
-      "Gotra",
-      "Manglik",
-    ],
-    Background: ["Mother Tongue", "Religion", "Caste", "Marital Status"],
-    "About you": ["Income", "Hobbies", "Weight", "Complexion", "About Me", "Partner Preferences"],
-  },
-  familyDetails: {
-    Family: ["Brothers", "Sisters", "Family Type", "Native Place", "Family Background"],
-  },
-  contactDetails: { Contact: ["Email", "Contact Person", "Alternate Number"] },
+const fieldMessageKeys: Record<string, MessageKey> = {
+  "Full Name": "field.fullName",
+  "Date of Birth": "field.dob",
+  Height: "field.height",
+  Education: "field.education",
+  Occupation: "field.occupation",
+  "Current City": "field.city",
+  "Father Name": "field.fatherName",
+  "Father Occupation": "field.fatherOccupation",
+  "Mother Name": "field.motherName",
+  "Mother Occupation": "field.motherOccupation",
+  Siblings: "field.siblings",
+  "Phone Number": "field.phone",
+  "Resident Address": "field.residentAddress",
+  "Permanent Address": "field.permanentAddress",
+  "Place of Birth": "field.placeOfBirth",
+  "Time of Birth": "field.timeOfBirth",
+  Rashi: "field.rashi",
+  Nakshatra: "field.nakshatra",
+  Gotra: "field.gotra",
+  Manglik: "field.manglik",
+  "Mother Tongue": "field.motherTongue",
+  Religion: "field.religion",
+  Caste: "field.caste",
+  "Marital Status": "field.maritalStatus",
+  Income: "field.income",
+  Hobbies: "field.hobbies",
+  Weight: "field.weight",
+  Complexion: "field.complexion",
+  "About Me": "field.aboutMe",
+  "Partner Preferences": "field.partnerPreferences",
+  Brothers: "field.brothers",
+  Sisters: "field.sisters",
+  "Family Type": "field.familyType",
+  "Native Place": "field.nativePlace",
+  "Family Background": "field.familyBackground",
+  Email: "field.email",
+  "Contact Person": "field.contactPerson",
+  "Alternate Number": "field.alternateNumber",
 };
 
 export default function Section({
@@ -49,6 +73,44 @@ export default function Section({
   register: UseFormRegister<BiodataForm>;
   onEdit: () => void;
 }) {
+  const { t } = useLocale();
+  const fieldLabel = (label: string) => {
+    const key = fieldMessageKeys[label];
+    return key ? t(key) : label;
+  };
+  const suggestions: Record<keyof BiodataForm, Record<string, string[]>> = {
+    personalDetails: {
+      [t("section.birthHoroscope")]: [
+        "Place of Birth",
+        "Time of Birth",
+        "Rashi",
+        "Nakshatra",
+        "Gotra",
+        "Manglik",
+      ],
+      [t("section.background")]: ["Mother Tongue", "Religion", "Caste", "Marital Status"],
+      [t("section.aboutYou")]: [
+        "Income",
+        "Hobbies",
+        "Weight",
+        "Complexion",
+        "About Me",
+        "Partner Preferences",
+      ],
+    },
+    familyDetails: {
+      [t("section.family")]: [
+        "Brothers",
+        "Sisters",
+        "Family Type",
+        "Native Place",
+        "Family Background",
+      ],
+    },
+    contactDetails: {
+      [t("section.contact")]: ["Email", "Contact Person", "Alternate Number"],
+    },
+  };
   const { fields, append, remove, move, insert } = useFieldArray({ control, name });
   const watched = useWatch({ control, name });
   // On a move, useFieldArray can update before useWatch. Keep controls and
@@ -65,12 +127,18 @@ export default function Section({
   const addButton = useRef<HTMLButtonElement>(null);
   const nextFocus = useRef<string | null>(null);
   const chosen = useRef(false);
-  const labels = new Set(values?.map((row) => fieldKey(row.label)));
+  const toCanonical = (label: string) => {
+    for (const [english, key] of Object.entries(fieldMessageKeys)) {
+      if (t(key) === label) return english;
+    }
+    return label;
+  };
+  const labels = new Set(values?.map((row) => fieldKey(toCanonical(row.label))));
   const groups = suggestions[name];
   const extra = exampleRows
     .map((row) => row.label)
     .filter((label) => !Object.values(groups).flat().includes(label));
-  const options = Object.entries({ ...groups, "Other fields": extra }).map(
+  const options = Object.entries({ ...groups, [t("section.otherFields")]: extra }).map(
     ([group, labelsInGroup]) => ({
       group,
       items: labelsInGroup.filter(
@@ -117,7 +185,9 @@ export default function Section({
 
   const undoRow = removed && (
     <div className={styles.removed}>
-      <span role="status">{removed.row.label || "Field"} removed</span>
+      <span role="status">
+        {t("section.fieldRemoved", { field: removed.row.label || t("section.fieldRemovedLabel") })}
+      </span>
       <button
         id={`${name}-undo`}
         type="button"
@@ -128,11 +198,11 @@ export default function Section({
         }}
       >
         <Undo2 size={15} />
-        Undo
+        {t("common.undo")}
       </button>
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label={t("section.dismiss")}
         onClick={() => {
           setRemoved(null);
           addButton.current?.focus();
@@ -148,12 +218,12 @@ export default function Section({
       const pair = values[i].label + "|" + values[i + 1].label;
       if (
         [
-          "Date of Birth|Height",
-          "Education|Occupation",
-          "Father Name|Father Occupation",
-          "Mother Name|Mother Occupation",
-          "Rashi|Nakshatra",
-          "Place of Birth|Time of Birth",
+          `${t("field.dob")}|${t("field.height")}`,
+          `${t("field.education")}|${t("field.occupation")}`,
+          `${t("field.fatherName")}|${t("field.fatherOccupation")}`,
+          `${t("field.motherName")}|${t("field.motherOccupation")}`,
+          `${t("field.rashi")}|${t("field.nakshatra")}`,
+          `${t("field.placeOfBirth")}|${t("field.timeOfBirth")}`,
         ].includes(pair)
       ) {
         compact.add(i);
@@ -164,7 +234,7 @@ export default function Section({
   return (
     <div className={styles.fieldList}>
       {fields.map((field, index) => {
-        const label = values[index]?.label || "Untitled field";
+        const label = values[index]?.label || t("section.untitled");
         const valueId = `${name}-value-${index}`;
         const rename = editing || custom === index;
         const example = exampleRows.find((row) => row.label === label)?.value;
@@ -177,7 +247,9 @@ export default function Section({
           ...register(`${name}.${index}.value`, { onChange: onEdit }),
           id: valueId,
           "aria-label": label,
-          placeholder: example ? `e.g. ${example}` : `Enter ${label.toLowerCase()}`,
+          placeholder: example
+            ? t("section.example", { example })
+            : t("section.enterField", { field: label.toLowerCase() }),
           onFocus: () => {
             if (custom === index) setCustom(null);
           },
@@ -191,8 +263,12 @@ export default function Section({
                   <input
                     {...register(`${name}.${index}.label`, { onChange: onEdit })}
                     id={`${name}-label-${index}`}
-                    aria-label={editing ? `Field name ${index + 1}` : "Field name"}
-                    placeholder="Field name"
+                    aria-label={
+                      editing
+                        ? t("section.fieldNameAria", { number: index + 1 })
+                        : t("section.fieldName")
+                    }
+                    placeholder={t("section.fieldName")}
                     onKeyDown={(event) => {
                       if (event.key === "Enter") {
                         event.preventDefault();
@@ -204,7 +280,7 @@ export default function Section({
                     <>
                       <button
                         type="button"
-                        aria-label={`Move ${label} up`}
+                        aria-label={t("section.moveUp", { label })}
                         disabled={index === 0}
                         onClick={() => reorder(index, -1)}
                       >
@@ -212,7 +288,7 @@ export default function Section({
                       </button>
                       <button
                         type="button"
-                        aria-label={`Move ${label} down`}
+                        aria-label={t("section.moveDown", { label })}
                         disabled={index === fields.length - 1}
                         onClick={() => reorder(index, 1)}
                       >
@@ -220,14 +296,18 @@ export default function Section({
                       </button>
                     </>
                   ) : (
-                    <button type="button" aria-label="Done renaming field" onClick={finish}>
+                    <button
+                      type="button"
+                      aria-label={t("section.doneRenaming")}
+                      onClick={finish}
+                    >
                       <Check size={17} />
                     </button>
                   )}
                   <button
                     type="button"
-                    aria-label={`Remove ${label}`}
-                    title="Remove field"
+                    aria-label={t("section.removeField", { label })}
+                    title={t("section.removeFieldTitle")}
                     onClick={() => removeField(index)}
                   >
                     <Trash2 size={16} />
@@ -271,11 +351,11 @@ export default function Section({
           }}
         >
           <PopoverTrigger ref={addButton} className="app-button is-small is-secondary">
-            <Plus size={16} /> Add field <ChevronDown size={14} />
+            <Plus size={16} /> {t("section.addField")} <ChevronDown size={14} />
           </PopoverTrigger>
           <PopoverContent
             align="start"
-            aria-label="Add a field"
+            aria-label={t("section.addFieldAria")}
             collisionPadding={12}
             className={styles.picker}
             onOpenAutoFocus={(event) => {
@@ -295,8 +375,8 @@ export default function Section({
             <div className={styles.fieldSearch}>
               <input
                 type="search"
-                placeholder="Search fields"
-                aria-label="Search fields"
+                placeholder={t("section.searchFields")}
+                aria-label={t("section.searchFields")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
@@ -304,7 +384,7 @@ export default function Section({
             </div>
             {query && !options.some((group) => group.items.length > 0) && (
               <p className="mb-3 text-sm" role="status">
-                No matching fields. Add a custom field instead.
+                {t("section.noMatches")}
               </p>
             )}
             <button
@@ -312,7 +392,7 @@ export default function Section({
               className="app-button is-secondary is-small w-full"
               onClick={() => addField()}
             >
-              <PencilLine size={16} /> Custom field
+              <PencilLine size={16} /> {t("section.customField")}
             </button>
             {options.map(({ group, items }) =>
               items.length ? (
@@ -326,7 +406,7 @@ export default function Section({
                       onClick={() => addField(label)}
                     >
                       <Plus size={14} />
-                      {label}
+                      {fieldLabel(label)}
                     </button>
                   ))}
                 </div>
@@ -351,11 +431,11 @@ export default function Section({
           >
             {editing ? (
               <>
-                <Check size={16} /> Done editing
+                <Check size={16} /> {t("section.doneEditing")}
               </>
             ) : (
               <>
-                <ListFilter size={16} /> Edit fields
+                <ListFilter size={16} /> {t("section.editFields")}
               </>
             )}
           </button>

@@ -48,47 +48,21 @@ import { templates } from "@/lib/templates";
 import { fieldKey, mergeBiodataFields } from "@/lib/biodata-import";
 import { buildScene } from "@/lib/editor-scene";
 import { exampleFor } from "@/lib/example-biodata";
+import { useLocale } from "@/components/locale-provider";
+import { translate } from "@/lib/i18n";
 
 const BiodataEditor = dynamic(() => import("@/components/biodata-editor"), {
   ssr: false,
   loading: () => (
     <div className="text-muted-foreground grid h-full place-content-center text-sm" role="status">
-      Preparing preview…
+      {translate("en", "common.preparing")}
     </div>
   ),
 });
 
-const detailSections = [
-  { id: "personalDetails", label: "Personal", title: "Personal details", icon: UserRound },
-  { id: "familyDetails", label: "Family", title: "Family details", icon: UsersRound },
-  { id: "contactDetails", label: "Contact", title: "Contact details", icon: Phone },
-] as const;
-const steps = [
-  ...detailSections,
-  { id: "photos", label: "Photos", title: "Your photos", icon: Photo },
-  { id: "templates", label: "Design", title: "Choose a design", icon: Palette },
-] as const;
-type Step = (typeof steps)[number]["id"];
+type Step = "personalDetails" | "familyDetails" | "contactDetails" | "photos" | "templates";
 const rows = (...labels: string[]) =>
   labels.map((label, index) => ({ label, editorId: String(index), value: "" }));
-const defaults: BiodataForm = {
-  personalDetails: rows(
-    "Full Name",
-    "Date of Birth",
-    "Height",
-    "Education",
-    "Occupation",
-    "Current City",
-  ),
-  familyDetails: rows(
-    "Father Name",
-    "Father Occupation",
-    "Mother Name",
-    "Mother Occupation",
-    "Siblings",
-  ),
-  contactDetails: rows("Phone Number", "Resident Address", "Permanent Address"),
-};
 
 export default function CreateBiodata() {
   return (
@@ -99,6 +73,50 @@ export default function CreateBiodata() {
 }
 
 function Workspace() {
+  const { t } = useLocale();
+  const detailSections = [
+    {
+      id: "personalDetails",
+      label: t("steps.personal"),
+      title: t("steps.personalDetails"),
+      icon: UserRound,
+    },
+    {
+      id: "familyDetails",
+      label: t("steps.family"),
+      title: t("steps.familyDetails"),
+      icon: UsersRound,
+    },
+    {
+      id: "contactDetails",
+      label: t("steps.contact"),
+      title: t("steps.contactDetails"),
+      icon: Phone,
+    },
+  ] as const;
+  const steps = [
+    ...detailSections,
+    { id: "photos", label: t("steps.photos"), title: t("steps.yourPhotos"), icon: Photo },
+    { id: "templates", label: t("steps.design"), title: t("steps.chooseDesign"), icon: Palette },
+  ] as const;
+  const defaults: BiodataForm = {
+    personalDetails: rows(
+      t("field.fullName"),
+      t("field.dob"),
+      t("field.height"),
+      t("field.education"),
+      t("field.occupation"),
+      t("field.city"),
+    ),
+    familyDetails: rows(
+      t("field.fatherName"),
+      t("field.fatherOccupation"),
+      t("field.motherName"),
+      t("field.motherOccupation"),
+      t("field.siblings"),
+    ),
+    contactDetails: rows(t("field.phone"), t("field.residentAddress"), t("field.permanentAddress")),
+  };
   const [step, setStep] = useState<Step>("personalDetails");
   const current = steps.findIndex((item) => item.id === step);
   const next = steps[current + 1];
@@ -232,7 +250,7 @@ function Workspace() {
       );
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Unable to export PDF. Please try again.",
+        error instanceof Error ? error.message : t("create.exportError"),
       );
     } finally {
       setDownloading(false);
@@ -248,7 +266,7 @@ function Workspace() {
       onClick={example ? undefined : () => downloadPdf()}
     >
       {downloading ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
-      <span>{downloading ? "Preparing…" : "Download PDF"}</span>
+      <span>{downloading ? t("common.preparing") : t("create.downloadPdf")}</span>
     </button>
   );
   const downloadButton = !example ? (
@@ -257,13 +275,13 @@ function Workspace() {
     <Dialog.Root>
       <Dialog.Trigger asChild>{download}</Dialog.Trigger>
       <DialogPanel
-        title="Download PDF"
-        description="Your biodata is still blank. Which version would you like?"
-        closeLabel="Close download options"
+        title={t("create.downloadPdf")}
+        description={t("create.downloadOptions")}
+        closeLabel={t("create.closeDownloadOptions")}
       >
         <Dialog.Close
           className={styles.downloadOption}
-          aria-label="Download blank form"
+          aria-label={t("create.downloadBlankAria")}
           onClick={() => {
             setHideExample(true);
             void downloadPdf();
@@ -271,21 +289,21 @@ function Workspace() {
         >
           <FilePenLine />
           <span>
-            <strong>Download blank form</strong>
-            <small>Print it and fill in your details by hand.</small>
+            <strong>{t("create.downloadBlank")}</strong>
+            <small>{t("create.downloadBlankHint")}</small>
           </span>
           <Download size={18} />
         </Dialog.Close>
         <Dialog.Close
           className={styles.downloadOption}
-          aria-label="Download sample PDF"
+          aria-label={t("create.downloadSampleAria")}
           disabled={downloading}
           onClick={() => downloadPdf(true)}
         >
           <FileCheck2 />
           <span>
-            <strong>Download sample PDF</strong>
-            <small>See the layout with fictional details.</small>
+            <strong>{t("create.downloadSample")}</strong>
+            <small>{t("create.downloadSampleHint")}</small>
           </span>
           <Download size={18} />
         </Dialog.Close>
@@ -293,11 +311,11 @@ function Workspace() {
     </Dialog.Root>
   );
   const draftLabel = {
-    saved: "Saved on this device",
-    conflict: "Saving paused",
-    error: "Unsaved changes",
-    saving: "Saving…",
-    idle: "Saves on this device",
+    saved: t("draft.saved"),
+    conflict: t("draft.conflict"),
+    error: t("draft.error"),
+    saving: t("draft.saving"),
+    idle: t("draft.idle"),
   }[draftStatus];
 
   const editor = (
@@ -317,7 +335,7 @@ function Workspace() {
     <main className={styles.workspace}>
       <header className={styles.header}>
         <Signature />
-        <h1 className="sr-only">Marriage biodata editor</h1>
+        <h1 className="sr-only">{t("create.editorTitle")}</h1>
         <div className={styles.headerActions}>
           <span className={styles.draftStatus} role="status">
             {draftStatus === "saved" ? <Check size={15} /> : <ShieldCheck size={16} />} {draftLabel}
@@ -331,7 +349,10 @@ function Workspace() {
               setHideExample(true);
               go(fields[0].section);
               toast.success(
-                `Imported ${fields.length} ${fields.length === 1 ? "field" : "fields"}.`,
+                t("create.imported", {
+                  count: fields.length,
+                  label: fields.length === 1 ? t("create.field") : t("create.fields"),
+                }),
                 { id: "imported-fields" },
               );
             }}
@@ -341,23 +362,22 @@ function Workspace() {
       </header>
       {draftStatus === "conflict" && (
         <p role="status" className="bg-secondary shrink-0 border-b px-4 py-2 text-center text-xs">
-          The saved draft changed in another tab. Download this version as a PDF before reloading.
+          {t("draft.conflictMessage")}
         </p>
       )}
       {draftStatus === "error" && (
         <p role="status" className="bg-secondary shrink-0 border-b px-4 py-2 text-center text-xs">
-          Draft could not be saved or restored. Check browser storage or remove large photos, then
-          edit again to retry.
+          {t("draft.errorMessage")}
         </p>
       )}
 
       <div className={styles.body} data-editing={editing && !expanded && !isMobile}>
         <aside
-          aria-label="Biodata settings"
+          aria-label={t("create.settings")}
           className={styles.settings}
           hidden={editing && !expanded && !isMobile}
         >
-          <nav aria-label="Biodata sections" className={`ui-tools ${styles.toolNav}`}>
+          <nav aria-label={t("create.sections")} className={`ui-tools ${styles.toolNav}`}>
             {steps.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -376,7 +396,7 @@ function Workspace() {
             <div key={step} className={`ui-enter ${styles.panelHeading}`}>
               <div>
                 <p className={styles.stepCount}>
-                  Step {current + 1} of {steps.length}
+                  {t("steps.stepOf", { current: current + 1, total: steps.length })}
                 </p>
                 <h2 tabIndex={-1} ref={heading}>
                   {steps[current].title}
@@ -384,8 +404,8 @@ function Workspace() {
                 {details && (
                   <p>
                     {settings.emptyFields === "omit"
-                      ? "Leave any field blank to skip it in your PDF."
-                      : "Your PDF will also show empty fields."}
+                      ? t("steps.leaveBlank")
+                      : t("steps.showEmpty")}
                   </p>
                 )}
               </div>
@@ -428,17 +448,17 @@ function Workspace() {
                 className={`app-button is-quiet ${styles.backButton}`}
                 onClick={() => go(previous.id)}
               >
-                <ArrowLeft size={16} /> Back
+                <ArrowLeft size={16} /> {t("common.back")}
               </button>
             )}
             {isMobile && next && (
               <button
                 type="button"
                 className={`app-button is-secondary ${styles.previewButton}`}
-                aria-label="Preview biodata"
+                aria-label={t("create.previewBiodata")}
                 onClick={expandPreview}
               >
-                <Eye size={17} /> Preview
+                <Eye size={17} /> {t("common.preview")}
               </button>
             )}
             {next ? (
@@ -447,11 +467,11 @@ function Workspace() {
                 className={`app-button ${styles.nextStep}`}
                 onClick={() => go(next.id)}
               >
-                Next: {next.label} <ArrowRight size={17} />
+                {t("create.nextStep", { step: next.label })} <ArrowRight size={17} />
               </button>
             ) : (
               <button className={`app-button ${styles.nextStep}`} onClick={expandPreview}>
-                Review biodata <ArrowRight size={17} />
+                {t("create.reviewBiodata")} <ArrowRight size={17} />
               </button>
             )}
           </div>
@@ -460,11 +480,11 @@ function Workspace() {
           <>
             {editing && (
               <aside className={styles.layers}>
-                <h2>Layers</h2>
+                <h2>{t("create.layers")}</h2>
                 <EditorLayers />
               </aside>
             )}
-            <section className={styles.canvasFrame} aria-label="Design workspace">
+            <section className={styles.canvasFrame} aria-label={t("create.designWorkspace")}>
               {editor}
             </section>
           </>
@@ -497,16 +517,21 @@ function Workspace() {
             }}
           >
             <div className={styles.previewHeader}>
-              <Dialog.Title>{example ? "Sample preview" : "Your biodata"}</Dialog.Title>
+              <Dialog.Title>
+                {example ? t("create.samplePreview") : t("create.yourBiodata")}
+              </Dialog.Title>
               {downloadButton}
-              <Dialog.Close aria-label="Close canvas" className="app-button is-icon is-quiet">
+              <Dialog.Close
+                aria-label={t("create.closeCanvas")}
+                className="app-button is-icon is-quiet"
+              >
                 <X size={19} />
               </Dialog.Close>
             </div>
             <div className={`ui-enter ${styles.fullBody}`}>
               {editing && !isMobile && (
                 <aside className={styles.layers}>
-                  <h2>Layers</h2>
+                  <h2>{t("create.layers")}</h2>
                   <EditorLayers />
                 </aside>
               )}

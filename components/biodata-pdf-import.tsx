@@ -6,14 +6,9 @@ import { Button } from "./ui/button";
 import { DialogPanel } from "@/components/ui/dialog-panel";
 import * as Dialog from "@radix-ui/react-dialog";
 import { fieldKey, type ImportField } from "@/lib/biodata-import";
+import { useLocale } from "./locale-provider";
 
 type ReviewedField = ImportField & { id: string; existing?: string };
-
-const sections = [
-  { id: "personalDetails", label: "Personal" },
-  { id: "familyDetails", label: "Family" },
-  { id: "contactDetails", label: "Contact" },
-] as const;
 
 export default function BiodataPdfImport({
   open,
@@ -26,6 +21,12 @@ export default function BiodataPdfImport({
   getValues: () => BiodataForm;
   onImport: (fields: ImportField[]) => void;
 }) {
+  const { t } = useLocale();
+  const sections = [
+    { id: "personalDetails", label: t("steps.personal") },
+    { id: "familyDetails", label: t("steps.family") },
+    { id: "contactDetails", label: t("steps.contact") },
+  ] as const;
   const [fields, setFields] = useState<ReviewedField[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [message, setMessage] = useState("");
@@ -59,7 +60,7 @@ export default function BiodataPdfImport({
 
   const readFile = async (file: File) => {
     if (!(file.type === "application/pdf" || /\.pdf$/i.test(file.name))) {
-      setError("Choose a PDF file.");
+      setError(t("import.choosePdf"));
       return;
     }
 
@@ -67,7 +68,7 @@ export default function BiodataPdfImport({
     setFilename(file.name);
     const controller = new AbortController();
     request.current = controller;
-    setMessage("Opening PDF…");
+    setMessage(t("import.opening"));
     setReading(true);
 
     try {
@@ -88,9 +89,7 @@ export default function BiodataPdfImport({
       setSelected(new Set(reviewed.filter((field) => !field.existing).map((field) => field.id)));
       if (!reviewed.length) {
         setError(
-          found.length
-            ? "These fields already match your form."
-            : "No biodata fields found. Try a clearer copy with labeled fields.",
+          found.length ? t("import.alreadyMatch") : t("import.noFields"),
         );
       }
     } catch (cause) {
@@ -99,7 +98,7 @@ export default function BiodataPdfImport({
         setError(
           detail.startsWith("Choose a PDF") || detail.startsWith("This PDF")
             ? detail
-            : "Could not read this PDF. Try another copy.",
+            : t("import.couldNotRead"),
         );
       }
     } finally {
@@ -121,7 +120,7 @@ export default function BiodataPdfImport({
     if (reading) return;
     const files = event.dataTransfer.files;
     if (files.length !== 1) {
-      setError("Choose one PDF at a time.");
+      setError(t("import.chooseOne"));
       return;
     }
     void readFile(files[0]);
@@ -132,30 +131,26 @@ export default function BiodataPdfImport({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          aria-label="Import PDF"
-          title="Import PDF"
+          aria-label={t("import.button")}
+          title={t("import.button")}
           className="app-button is-secondary"
         >
-          <FileUp size={15} /> <span className="hidden min-[370px]:inline">Import PDF</span>
+          <FileUp size={15} /> <span className="hidden min-[370px]:inline">{t("import.button")}</span>
         </button>
       </Dialog.Trigger>
       <DialogPanel
         className="import-dialog"
-        title={fields.length ? "Review your details" : "Import biodata PDF"}
-        description={
-          fields.length
-            ? "Check each value and select the fields to add to your biodata."
-            : "Choose an existing biodata PDF. You’ll review the details before anything changes."
-        }
+        title={fields.length ? t("import.reviewTitle") : t("import.title")}
+        description={fields.length ? t("import.reviewDescription") : t("import.description")}
         footer={
           !!fields.length && (
             <div>
               <p className="text-muted-foreground mb-2 text-[0.8125rem]" aria-live="polite">
-                {ready.length} of {fields.length} fields ready to fill
+                {t("import.ready", { ready: ready.length, total: fields.length })}
               </p>
               <div className="flex gap-2">
                 <Button type="button" variant="outline" onClick={() => changeOpen(false)}>
-                  Cancel
+                  {t("common.cancel")}
                 </Button>
                 <Button
                   type="button"
@@ -172,7 +167,10 @@ export default function BiodataPdfImport({
                     changeOpen(false);
                   }}
                 >
-                  Fill {ready.length} {ready.length === 1 ? "field" : "fields"}
+                  {t("import.fill", {
+                    count: ready.length,
+                    label: ready.length === 1 ? t("create.field") : t("create.fields"),
+                  })}
                 </Button>
               </div>
             </div>
@@ -184,7 +182,7 @@ export default function BiodataPdfImport({
             ref={input}
             type="file"
             accept="application/pdf,.pdf"
-            aria-label="Upload biodata PDF"
+            aria-label={t("import.uploadAria")}
             className="sr-only"
             tabIndex={-1}
             onChange={(event) => {
@@ -216,13 +214,13 @@ export default function BiodataPdfImport({
             >
               <FileUp size={30} aria-hidden />
               <Button type="button" onClick={() => input.current?.click()}>
-                Choose PDF
+                {t("import.choose")}
               </Button>
               <p className="text-muted-foreground mt-2 hidden text-[0.8125rem] sm:block">
-                {dragging ? "Drop to upload" : "or drag and drop it here"}
+                {dragging ? t("images.orDrop") : t("import.dropHint")}
               </p>
               <p className="text-muted-foreground mt-4 text-[0.8125rem]">
-                Up to 10 pages and 20 MB
+                {t("import.limit")}
               </p>
             </div>
           )}
@@ -242,7 +240,7 @@ export default function BiodataPdfImport({
                   onClick={resetImport}
                   className="shrink-0 rounded-full px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-[var(--honey)]"
                 >
-                  Cancel reading
+                  {t("common.cancel")}
                 </button>
               ) : (
                 <button
@@ -250,7 +248,7 @@ export default function BiodataPdfImport({
                   onClick={() => input.current?.click()}
                   className="shrink-0 rounded-full px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-[var(--honey)]"
                 >
-                  Change file
+                  {t("import.changeFile")}
                 </button>
               )}
             </div>
@@ -275,14 +273,14 @@ export default function BiodataPdfImport({
           )}
           {!filename && (
             <p className="text-muted-foreground mt-3 text-[0.8125rem] leading-5">
-              The file stays in your browser. For scanned pages, clear English text works best.
+              {t("import.privacy")}
             </p>
           )}
 
           {fields.length > 0 && (
             <div className="mt-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold">Review fields</h3>
+                <h3 className="text-sm font-semibold">{t("import.reviewFields")}</h3>
                 <div className="flex gap-1">
                   <button
                     type="button"
@@ -290,7 +288,7 @@ export default function BiodataPdfImport({
                     onClick={() => setSelected(new Set(newFields.map((field) => field.id)))}
                     disabled={!newFields.length}
                   >
-                    Select new fields
+                    {t("import.selectNew")}
                   </button>
                   <button
                     type="button"
@@ -298,14 +296,13 @@ export default function BiodataPdfImport({
                     onClick={() => setSelected(new Set())}
                     disabled={!selected.size}
                   >
-                    Clear selection
+                    {t("import.clearSelection")}
                   </button>
                 </div>
               </div>
               {hasConflict && (
                 <p className="border-primary text-foreground rounded-xl border-l-2 bg-[var(--vanilla)] px-3 py-2 text-[0.8125rem] leading-5">
-                  Existing values are skipped by default. Check a field to replace its current
-                  value.
+                  {t("import.existingNote")}
                 </p>
               )}
               {sections.map((section) => {
@@ -345,7 +342,7 @@ export default function BiodataPdfImport({
                           </label>
                           <div className="col-start-2 min-w-0 space-y-1.5">
                             <textarea
-                              aria-label={`Extracted ${field.label}`}
+                              aria-label={t("import.reviewField")}
                               rows={1}
                               value={field.value}
                               className="text-foreground focus-visible:border-primary focus-visible:ring-primary block field-sizing-content w-full min-w-0 resize-y rounded-xl border border-[var(--border)] px-2 py-1.5 text-base leading-5 focus-visible:ring-1 focus-visible:outline-none sm:text-sm"
@@ -360,7 +357,7 @@ export default function BiodataPdfImport({
                             />
                             {field.existing && (
                               <p className="text-muted-foreground text-[0.8125rem] break-words">
-                                Current: {field.existing}
+                                {t("import.replaces", { value: field.existing })}
                               </p>
                             )}
                           </div>

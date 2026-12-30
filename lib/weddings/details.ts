@@ -11,6 +11,9 @@ export const languages = {
   ml: "മലയാളം · Malayalam",
   gu: "ગુજરાતી · Gujarati",
   pa: "ਪੰਜਾਬੀ · Punjabi",
+  kn: "ಕನ್ನಡ · Kannada",
+  or: "ଓଡ଼ିଆ · Odia",
+  as: "অসমীয়া · Assamese",
   ur: "اردو · Urdu",
 };
 export type Language = keyof typeof languages;

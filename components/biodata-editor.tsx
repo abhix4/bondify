@@ -48,6 +48,7 @@ import { sceneAssets, loadSceneAssets, nodeAttributes } from "@/lib/editor-canva
 
 import EditorInspector from "./editor-inspector";
 import EditorLayers, { layerName } from "./editor-layers";
+import { useLocale } from "./locale-provider";
 
 function CanvasPage({
   page,
@@ -66,6 +67,7 @@ function CanvasPage({
   onSelect: (id: string | null) => void;
   onEdit: (node: SceneNode, edit: NodeEdit) => void;
 }) {
+  const { t } = useLocale();
   const stage = useRef<Konva.Stage>(null);
   const transformer = useRef<Konva.Transformer>(null);
   const activeAnchor = useRef<string | null>(null);
@@ -286,7 +288,7 @@ function CanvasPage({
       {editing && selectedNode && !textDraft && (
         <span
           className={styles.selectionSize}
-          aria-label="Selected element size"
+          aria-label={t("editor.selectedSize")}
           style={{
             left: Math.max(
               40,
@@ -304,7 +306,7 @@ function CanvasPage({
       {editingNode && textDraft && (
         <textarea
           ref={textInput}
-          aria-label="Edit canvas text"
+          aria-label={t("editor.editCanvasText")}
           className={styles.canvasTextInput}
           value={textDraft.value}
           spellCheck={false}
@@ -337,7 +339,7 @@ function CanvasPage({
               finishText(event.key !== "Escape");
               stage.current
                 ?.container()
-                .closest<HTMLElement>('[aria-label="Biodata canvas editor"]')
+                .closest<HTMLElement>("[data-canvas-editor]")
                 ?.focus({ preventScroll: true });
             }
           }}
@@ -368,6 +370,7 @@ export default function BiodataEditor({
   onDesign,
   onExpand,
 }: EditorProps) {
+  const { t } = useLocale();
   const store = useStore();
   const [{ name: template }, setTemplate] = useAtom(TemplateAtom);
   const layouts = useAtomValue(EditorLayoutsAtom);
@@ -396,7 +399,7 @@ export default function BiodataEditor({
     }
   });
   const [assets, setAssets] = useState(new Map<string, HTMLImageElement>());
-  const [assetState, setAssetState] = useState("Loading images…");
+  const [assetState, setAssetState] = useState(t("editor.loadingImages"));
   const container = useRef<HTMLDivElement>(null);
   // Geometry changes do not require a new set of assets.
   const sources = useMemo(() => JSON.stringify(sceneAssets(scene)), [scene]);
@@ -410,7 +413,7 @@ export default function BiodataEditor({
   }, []);
   useEffect(() => {
     let cancelled = false;
-    setAssetState("Loading images…");
+    setAssetState(t("editor.loadingImages"));
     loadSceneAssets(JSON.parse(sources))
       .then((images) => {
         if (!cancelled) {
@@ -424,7 +427,7 @@ export default function BiodataEditor({
     return () => {
       cancelled = true;
     };
-  }, [sources]);
+  }, [sources, t]);
   const history = layouts[template];
   const selectedPage = scene.pages.find((page) => page.nodes.some((node) => node.id === selected));
   const selectedNode = selectedPage?.nodes.find((node) => node.id === selected);
@@ -483,7 +486,7 @@ export default function BiodataEditor({
       height: kind === "text" ? 36 : 140,
       order: Math.max(0, ...page.nodes.map((node) => node.order ?? 0)) + 1,
       ...(kind === "text"
-        ? { text: "New text", fontFamily: "Arial", fontSize: 22, fill: "#111827" }
+        ? { text: t("editor.newText"), fontFamily: "Arial", fontSize: 22, fill: "#111827" }
         : kind === "image"
           ? { src, fit: "contain" }
           : { fill: "#ffdbb6" }),
@@ -598,10 +601,10 @@ export default function BiodataEditor({
                   onClick={onToggleExample}
                 >
                   <span aria-hidden="true" />
-                  Sample data
+                  {t("editor.sampleData")}
                 </button>
               ) : (
-                <h2>Live preview</h2>
+                <h2>{t("editor.livePreview")}</h2>
               )}
             </div>
           )}
@@ -619,7 +622,7 @@ export default function BiodataEditor({
             }}
           >
             {editing ? <Check size={14} /> : <Pencil size={14} />}
-            {editing ? "Done" : "Edit layout"}
+            {editing ? t("common.done") : t("editor.editLayout")}
           </button>
           {editing && (
             <>
@@ -629,7 +632,7 @@ export default function BiodataEditor({
                 disabled={!history?.past.length}
                 onClick={() => editLayout({ type: "undo" })}
               >
-                <Undo2 size={14} /> Undo
+                <Undo2 size={14} /> {t("common.undo")}
               </button>
               <button
                 type="button"
@@ -637,33 +640,34 @@ export default function BiodataEditor({
                 disabled={!history?.future.length}
                 onClick={() => editLayout({ type: "redo" })}
               >
-                <Redo2 size={14} /> Redo
+                <Redo2 size={14} /> {t("common.redo")}
               </button>
               <button
                 type="button"
-                aria-label="Reset layout"
+                aria-label={t("editor.resetLayout")}
                 className={buttonClass}
                 disabled={!Object.keys(history?.present || {}).length}
                 onClick={() => editLayout({ type: "reset" })}
               >
-                <RotateCcw size={13} /> <span className="hidden sm:inline">Reset layout</span>
-                <span className="sm:hidden">Reset</span>
+                <RotateCcw size={13} />{" "}
+                <span className="hidden sm:inline">{t("editor.resetLayout")}</span>
+                <span className="sm:hidden">{t("editor.reset")}</span>
               </button>
             </>
           )}
           <div className={styles.zoomTools}>
             <button
-              aria-label="Zoom out"
+              aria-label={t("editor.zoomOut")}
               disabled={zoomLevel <= 0.75}
               onClick={() => setZoomLevel(zoomLevel - 0.25)}
             >
               <Minus size={15} />
             </button>
             <label>
-              {zoomLevel === 1 ? "Fit" : `${Math.round(zoomLevel * 100)}%`}
+              {zoomLevel === 1 ? t("editor.fit") : `${Math.round(zoomLevel * 100)}%`}
               <ChevronDown size={13} />
               <select
-                aria-label="Canvas zoom"
+                aria-label={t("editor.canvasZoom")}
                 value={zoomLevel}
                 onChange={(event) => setZoomLevel(Number(event.target.value))}
               >
@@ -672,13 +676,13 @@ export default function BiodataEditor({
                 )}
                 {[0.75, 1, 1.25, 1.5, 2, 3].map((level) => (
                   <option key={level} value={level}>
-                    {level === 1 ? "Fit page" : `${level * 100}%`}
+                    {level === 1 ? t("editor.fitPage") : `${level * 100}%`}
                   </option>
                 ))}
               </select>
             </label>
             <button
-              aria-label="Zoom in"
+              aria-label={t("editor.zoomIn")}
               disabled={zoomLevel >= 3}
               onClick={() => setZoomLevel(zoomLevel + 0.25)}
             >
@@ -689,8 +693,8 @@ export default function BiodataEditor({
             <button
               className="app-button is-quiet is-icon"
               type="button"
-              aria-label="Expand preview"
-              title="Expand preview"
+              aria-label={t("editor.expandPreview")}
+              title={t("editor.expandPreview")}
               onClick={onExpand}
             >
               <Maximize2 size={17} />
@@ -701,7 +705,7 @@ export default function BiodataEditor({
           hidden={!editing}
           className={`ui-tools ${styles.insertToolbar} flex shrink-0 flex-wrap items-center gap-1`}
           role="toolbar"
-          aria-label="Add elements"
+          aria-label={t("editor.addElements")}
         >
           <button
             type="button"
@@ -712,16 +716,16 @@ export default function BiodataEditor({
               togglePanel("layers");
             }}
           >
-            <PanelsTopLeft size={14} /> Layers
+            <PanelsTopLeft size={14} /> {t("editor.layers")}
           </button>
           <button type="button" className={buttonClass} onClick={() => addLayer("text")}>
-            <Type size={14} /> Text
+            <Type size={14} /> {t("editor.text")}
           </button>
           <button type="button" className={buttonClass} onClick={() => addLayer("rect")}>
-            <SquarePlus size={14} /> Shape
+            <SquarePlus size={14} /> {t("editor.shape")}
           </button>
           <button type="button" className={buttonClass} onClick={() => upload.current?.click()}>
-            <ImagePlus size={14} /> Image
+            <ImagePlus size={14} /> {t("editor.image")}
           </button>
           <input
             ref={upload}
@@ -736,7 +740,7 @@ export default function BiodataEditor({
                 const src = await readDraftImage(file);
                 if (store.get(TemplateAtom).name === template) addLayer("image", src);
               } catch {
-                toast.error("Could not read the image.");
+                toast.error(t("editor.couldNotReadImage"));
               }
             }}
           />
@@ -746,7 +750,7 @@ export default function BiodataEditor({
             aria-expanded={panel === "inspector"}
             onClick={() => togglePanel("inspector")}
           >
-            <SlidersHorizontal size={14} /> Properties
+            <SlidersHorizontal size={14} /> {t("editor.properties")}
           </button>
         </div>
         <div
@@ -754,7 +758,8 @@ export default function BiodataEditor({
           className={`${styles.surface} biodata-canvas-surface focus-visible:ring-primary min-h-0 flex-1 [touch-action:pan-x_pan-y] overflow-auto p-3 outline-none focus-visible:ring-1 min-[1080px]:px-6 min-[1080px]:py-3`}
           tabIndex={0}
           role="region"
-          aria-label="Biodata canvas editor"
+          aria-label={t("editor.canvasEditor")}
+          data-canvas-editor
         >
           {scene.pages.map((page, index) => (
             <div
@@ -767,9 +772,11 @@ export default function BiodataEditor({
                   className={`${styles.pageCaption} mb-3 flex items-center justify-between gap-2`}
                 >
                   <span className="font-medium">
-                    {page.id === "photographs" ? `Page ${index + 1} · Photos` : `Page ${index + 1}`}
+                    {page.id === "photographs"
+                      ? t("editor.pagePhotos", { number: index + 1 })
+                      : t("editor.page", { number: index + 1 })}
                   </span>
-                  <span>{editing ? "A4 · 210 × 297 mm" : templateNames[template]}</span>
+                  <span>{editing ? t("editor.a4") : templateNames[template]}</span>
                 </div>
               )}
               <div
@@ -790,7 +797,7 @@ export default function BiodataEditor({
                     }
                     setSelected(id);
                     container.current
-                      ?.querySelector<HTMLElement>('[aria-label="Biodata canvas editor"]')
+                      ?.querySelector<HTMLElement>("[data-canvas-editor]")
                       ?.focus({ preventScroll: true });
                   }}
                   onEdit={onEdit}
@@ -805,32 +812,48 @@ export default function BiodataEditor({
               <span role="status">{assetState}</span>
             ) : (
               <>
-                <span>Drag to move · Double-click text to edit</span>
-                {selectedNode && <span>{layerName(selectedNode)}</span>}
+                <span>{t("editor.dragMove")}</span>
+                {selectedNode && <span>{layerName(selectedNode, t)}</span>}
               </>
             )
           ) : (
             <>
-              <div className={styles.designSwitcher} role="group" aria-label="Preview designs">
-                <button type="button" aria-label="Previous design" onClick={() => changeDesign(-1)}>
+              <div
+                className={styles.designSwitcher}
+                role="group"
+                aria-label={t("editor.previewDesigns")}
+              >
+                <button
+                  type="button"
+                  aria-label={t("editor.previousDesign")}
+                  onClick={() => changeDesign(-1)}
+                >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   type="button"
                   onClick={onDesign}
-                  aria-label={`Change design, ${templateNames[template]}`}
+                  aria-label={t("editor.changeDesign", { name: templateNames[template] })}
                 >
                   <Palette size={17} />
                   <span aria-live="polite">{templateNames[template]}</span>
                   <ChevronDown size={15} />
                 </button>
-                <button type="button" aria-label="Next design" onClick={() => changeDesign(1)}>
+                <button
+                  type="button"
+                  aria-label={t("editor.nextDesign")}
+                  onClick={() => changeDesign(1)}
+                >
                   <ChevronRight size={20} />
                 </button>
               </div>
               <span role="status" className={styles.pageInfo}>
                 {assetState ||
-                  `A4 · ${scene.pages.length} ${scene.pages.length === 1 ? "page" : "pages"}`}
+                  `${t("editor.a4")} · ${
+                    scene.pages.length === 1
+                      ? t("editor.pageSingular", { count: scene.pages.length })
+                      : t("editor.pages", { count: scene.pages.length })
+                  }`}
               </span>
             </>
           )}
@@ -846,7 +869,7 @@ export default function BiodataEditor({
             className="text-primary w-full shrink-0 border-t bg-white p-3 text-sm font-semibold"
             onClick={() => setPanel(null)}
           >
-            Close layers
+            {t("editor.closeLayers")}
           </button>
         </div>
       )}
@@ -887,7 +910,7 @@ export default function BiodataEditor({
             className="shrink-0 border-t border-neutral-200 bg-white p-2 text-xs font-medium min-[1080px]:hidden"
             onClick={() => setPanel(null)}
           >
-            Close properties
+            {t("editor.closeProperties")}
           </button>
         </div>
       )}

@@ -3,6 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { useLocale } from "../locale-provider";
 
 type PanelProps = {
   title: string;
@@ -21,8 +22,10 @@ export function DialogPanel({
   footer,
   className = "",
   busy = false,
-  closeLabel = "Close",
+  closeLabel,
 }: PanelProps) {
+  const { t } = useLocale();
+  const dismissLabel = closeLabel ?? t("common.close");
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="ui-backdrop dialog-veil" />
@@ -31,7 +34,7 @@ export function DialogPanel({
           <Dialog.Title>{title}</Dialog.Title>
           <Dialog.Close
             className="app-button is-icon dialog-close"
-            aria-label={closeLabel}
+            aria-label={dismissLabel}
             disabled={busy}
           >
             <X />
