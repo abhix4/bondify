@@ -126,13 +126,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ui-intro > :is(h1, p, button) {
+  .ui-intro > :is(h1, p, button, .app-button),
+  .ui-intro > .start-actions > .app-button {
     animation: ui-rise 550ms var(--ui-ease) backwards;
   }
   .ui-intro > p {
     animation-delay: 90ms;
   }
-  .ui-intro > button {
+  .ui-intro > :is(button, .app-button),
+  .ui-intro > .start-actions > .app-button {
     animation-delay: 160ms;
   }
   .sun-hero .sun-flowers i:nth-child(2),

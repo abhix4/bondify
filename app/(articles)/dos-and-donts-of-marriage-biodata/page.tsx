@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 export const metadata = {
   title: "Do’s and Don’ts of Marriage Biodata | Bondify",
   description:
@@ -9,9 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Do’s and Don’ts of Marriage Biodata</h1>
-
+    <Guide title="Do’s and Don’ts of Marriage Biodata">
       <p>
         A marriage biodata is often the first document exchanged between families in the arranged
         marriage process. What you include — and how you present it — can strongly influence the
@@ -137,6 +136,6 @@ export default function Page() {
         A simple, respectful, and well-designed biodata creates clarity, builds trust, and sets the
         tone for meaningful conversations between families.
       </p>
-    </article>
+    </Guide>
   );
 }

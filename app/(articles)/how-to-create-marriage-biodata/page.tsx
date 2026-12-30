@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 import Link from "next/link";
 
 export const metadata = {
@@ -11,8 +12,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>How to create a marriage biodata</h1>
+    <Guide title="How to create a marriage biodata">
       <p>
         <Link href="/create">Open the editor</Link> with a recent photograph and the details you
         want to share. If you have a biodata already,{" "}
@@ -64,6 +64,6 @@ export default function Page() {
         <Link href="/">homepage</Link> and choose <strong>Start fresh</strong>. Download the current
         PDF before deleting the draft.
       </p>
-    </article>
+    </Guide>
   );
 }

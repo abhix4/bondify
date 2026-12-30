@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/landing/sunshine";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { guides } from "@/lib/guides";
@@ -8,10 +9,9 @@ export default function Page() {
   const [[first, title], ...otherGuides] = guides;
   return (
     <>
-      <header className="page-title catalogue-title">
-        <h1 className="signature">Biodata guides</h1>
+      <PageHero lead="Biodata" title="guides">
         <p>Find the words, photos and format for a first introduction.</p>
-      </header>
+      </PageHero>
       <section className="guide-index" aria-label="Marriage biodata guides">
         <Link className="first-guide" href={`/${first}`}>
           <div className="sample">

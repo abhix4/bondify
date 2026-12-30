@@ -5,7 +5,7 @@ import Link from "next/link";
 import { LayoutGrid, Menu, X } from "lucide-react";
 import Signature from "../signature";
 
-export default function HomeHeader() {
+export default function HomeHeader({ home }: { home: boolean }) {
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -15,10 +15,16 @@ export default function HomeHeader() {
     const desktop = window.matchMedia("(min-width: 801px)");
     const close = () => setOpen(false);
     const update = () => setStuck(window.scrollY > 60);
+    const element = header.current!;
+    const size = new ResizeObserver(() => {
+      element.parentElement?.style.setProperty("--nav-height", element.offsetHeight + "px");
+    });
+    size.observe(element);
     update();
     desktop.addEventListener("change", close);
     window.addEventListener("scroll", update, { passive: true });
     return () => {
+      size.disconnect();
       desktop.removeEventListener("change", close);
       window.removeEventListener("scroll", update);
     };
@@ -68,11 +74,14 @@ export default function HomeHeader() {
         <div id="home-links" className="home-links">
           <Link href="/templates">Biodata</Link>
           <Link href="/weddings">Weddings</Link>
-          <a href="#how-it-works">How it works</a>
+          <Link href={home ? "#how-it-works" : "/#how-it-works"}>How it works</Link>
           <Link href="/blogs">Guides</Link>
-          <a className="design-link app-button is-large" href="#templates">
+          <Link
+            className="design-link app-button is-large"
+            href={home ? "#templates" : "/#templates"}
+          >
             <LayoutGrid aria-hidden="true" /> Browse designs
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

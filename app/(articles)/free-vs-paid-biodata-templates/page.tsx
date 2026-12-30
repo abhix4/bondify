@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 import Link from "next/link";
 
 export const metadata = {
@@ -11,8 +12,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Comparing free and paid biodata designs</h1>
+    <Guide title="Comparing free and paid biodata designs">
       <p>
         Start by checking what you can download. On Bondify, every template in the{" "}
         <Link href="/templates">current gallery</Link> includes a free A4 PDF. You can change the
@@ -38,6 +38,6 @@ export default function Page() {
       <p>
         See <Link href="/pricing">pricing</Link> for the features included with Bondify.
       </p>
-    </article>
+    </Guide>
   );
 }

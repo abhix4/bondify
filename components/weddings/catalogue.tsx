@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState, useRef, type CSSProperties } from "react";
-import { HeroTitle } from "../landing/sunshine";
+import { PageHero } from "../landing/sunshine";
 import dynamic from "next/dynamic";
 import { Personalise, usePersonal } from "./personalise";
 import { createLink, type Personal } from "@/lib/weddings/try-on";
 import Link from "next/link";
 import ChoiceRow, { revealFirstRow } from "../ui/choice-row";
-import { ArrowUpRight, Heart, Play, Square } from "lucide-react";
+import { ArrowUpRight, Heart, Mail, Play, Square } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { isArrival, isInteractive, themeList, themes, type Theme } from "@/lib/weddings/model";
 import { isEdition, collection } from "@/lib/weddings/collection";
@@ -125,14 +125,21 @@ export default function Catalogue() {
   );
   return (
     <>
-      <div className={`sun-hero ui-intro ${css.intro}`}>
-        <HeroTitle lead="Wedding" title="websites" />
+      <PageHero lead="Wedding" title="websites">
         <p>Share your story, invite your guests and collect RSVPs in one place.</p>
-        <Personalise {...fitting} />
-      </div>
+        <div className="start-actions">
+          <Link className="app-button" href="/weddings/dashboard">
+            <Mail size={17} /> My invitations
+          </Link>
+          <Personalise {...fitting} />
+        </div>
+      </PageHero>
       <div className="ui-gallery">
-        <div className={`ui-filters ui-enter ${css.tools}`}>
-          <ChoiceRow className={css.filters} aria-label="Filter wedding designs">
+        <div className={`gallery-tools ui-filters ui-enter ${css.tools}`}>
+          <ChoiceRow
+            className={`design-filters ${css.filters}`}
+            aria-label="Filter wedding designs"
+          >
             {categories.map((category) => (
               <button
                 key={category}

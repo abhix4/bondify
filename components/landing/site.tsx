@@ -9,40 +9,9 @@ export default function Site({ children, home = false }: { children: ReactNode; 
   return (
     <div id="top" className={home ? "invitation home" : "invitation"}>
       <div className="stationery">
-        {home ? (
-          <HomeHeader />
-        ) : (
-          <header>
-            <nav className="menu" aria-label="Main">
-              <Signature />
-              <Link href="/templates">Templates</Link>
-              <Link className="steps-link" href="/#how-it-works">
-                How it works
-              </Link>
-              <Link href="/weddings">Weddings</Link>
-              <Link className="guides-link" href="/blogs">
-                Guides
-              </Link>
-              <Link href="/create" className="editor-link app-button is-secondary">
-                Open editor <span aria-hidden="true">↗</span>
-              </Link>
-            </nav>
-          </header>
-        )}
+        <HomeHeader home={home} />
         <main>{children}</main>
         <footer className="colophon">
-          {!home && (
-            <Image
-              src="/invitation/toran.webp"
-              width={2172}
-              height={724}
-              alt=""
-              className="sketch"
-              loading="eager"
-              fetchPriority="low"
-              unoptimized
-            />
-          )}
           <Signature />
           <nav aria-label="Footer">
             <div>
@@ -66,18 +35,17 @@ export default function Site({ children, home = false }: { children: ReactNode; 
           <a href="#top" className="to-top">
             Back to top <span aria-hidden="true">↑</span>
           </a>
-          {home && (
-            <Image
-              src="/invitation/pavilion.webp"
-              width={2172}
-              height={724}
-              alt=""
-              className="sketch"
-              loading="eager"
-              fetchPriority="low"
-              unoptimized
-            />
-          )}
+
+          <Image
+            src="/invitation/pavilion.webp"
+            width={2172}
+            height={724}
+            alt=""
+            className="sketch"
+            loading="lazy"
+            fetchPriority="low"
+            unoptimized
+          />
         </footer>
       </div>
     </div>

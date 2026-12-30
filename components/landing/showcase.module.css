@@ -1,7 +1,7 @@
 .card {
   --stock: #ffe3d4;
   --edge: var(--coral);
-  --tilt: -3deg;
+  --tilt: -1.5deg;
   min-width: 0;
   width: 100%;
   max-width: 380px;
@@ -15,7 +15,7 @@
 .card:nth-child(3n) {
   --stock: #ffdcd7;
   --edge: #ee7152;
-  --tilt: 3deg;
+  --tilt: 1.5deg;
 }
 .preview {
   position: relative;
@@ -34,7 +34,7 @@
   height: 100%;
   fill: var(--stock);
   stroke: var(--edge);
-  stroke-width: 3;
+  stroke-width: 2;
   stroke-linejoin: round;
   transition:
     fill 0.3s,
@@ -43,7 +43,7 @@
 .paper {
   position: relative;
   display: block;
-  width: 64%;
+  width: 70%;
   background: white;
   box-shadow:
     0 2px 4px #54221016,
@@ -93,6 +93,34 @@
 .caption a svg {
   color: var(--rust);
   flex: none;
+}
+@media (max-width: 790px) {
+  :global(.design-grid) > .card {
+    position: relative;
+  }
+  :global(.design-grid) > .card .caption {
+    padding: 2px 0 0;
+    justify-content: center;
+  }
+  :global(.design-grid) > .card .caption a {
+    font-size: clamp(1.125rem, 4.8vw, 1.4rem);
+    gap: 3px;
+    text-align: center;
+    justify-content: center;
+  }
+  :global(.design-grid) > .card .caption a svg {
+    width: 15px;
+  }
+  :global(.design-grid) > .card .caption button {
+    position: absolute;
+    top: 1%;
+    right: 0;
+    background: radial-gradient(circle, var(--vanilla) 53%, transparent 55%);
+    filter: drop-shadow(0 2px 4px #602d1326);
+  }
+  :global(.design-grid) > .card .zoom {
+    display: none;
+  }
 }
 .tray {
   width: 100%;
