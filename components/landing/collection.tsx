@@ -16,6 +16,7 @@ function LargeSample({ name, withPhoto }: SampleProps) {
   const [zoomed, setZoomed] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const origin = useRef({ x: 0.5, y: 0.4 });
+  const drag = useRef({ x: 0, y: 0, left: 0, top: 0, moved: false });
   useEffect(() => setZoomed(false), [name]);
   useEffect(() => {
     const paper = area.current!;
@@ -35,6 +36,31 @@ function LargeSample({ name, withPhoto }: SampleProps) {
             type="button"
             aria-label={zoomed ? "Fit page" : "Zoom in"}
             aria-pressed={zoomed}
+            onPointerDown={(event) => {
+              drag.current.moved = false;
+              if (!zoomed || event.pointerType !== "mouse" || event.button !== 0) return;
+              const paper = area.current!;
+              drag.current = {
+                x: event.clientX,
+                y: event.clientY,
+                left: paper.scrollLeft,
+                top: paper.scrollTop,
+                moved: false,
+              };
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }}
+            onPointerMove={(event) => {
+              if (
+                event.pointerType !== "mouse" ||
+                !event.currentTarget.hasPointerCapture(event.pointerId)
+              )
+                return;
+              const start = drag.current;
+              const dx = start.x - event.clientX,
+                dy = start.y - event.clientY;
+              if (Math.hypot(dx, dy) > 4) start.moved = true;
+              if (start.moved) area.current?.scrollTo(start.left + dx, start.top + dy);
+            }}
             onKeyDown={(event) => {
               if (!zoomed || !event.key.startsWith("Arrow")) return;
               event.preventDefault();
@@ -47,6 +73,7 @@ function LargeSample({ name, withPhoto }: SampleProps) {
               );
             }}
             onClick={(event) => {
+              if (event.detail && drag.current.moved) return;
               if (!zoomed) {
                 const rect = event.currentTarget.getBoundingClientRect();
                 origin.current = event.detail

@@ -1,7 +1,7 @@
 import { fieldKey } from "./biodata-import";
 import type { Customization, SceneEdits, SceneNode, ScenePage } from "./editor-scene";
 import { PAGE_WIDTH as W, PAGE_HEIGHT as H, fontSettings } from "./page-metrics";
-import { wrapText } from "./print-text";
+import { measure, wrapText } from "./print-text";
 import { headingInk, type Template } from "./templates";
 
 const sections = [
@@ -34,15 +34,16 @@ export function stationeryPages(
   const width = W - 2 * margin;
   const ink = headingInk(design.name, custom.headerColor);
   const paper = custom.backgroundColor || design.paper || "#ffffff";
-  const label = custom.labelColor || "#625856";
+  const label = custom.labelColor || "#574e4a";
   const body = custom.valueColor || "#282321";
   const bodySize = Number(custom.sectionSize) || 13;
   const headingSize = Number(custom.headerSize) || 18;
   const isAuto = !custom.font || custom.font === "auto";
   const bodyType = isAuto ? sans : fontSettings(custom.font);
   const headingType = design.type === "sans" ? { ...sans, fontStyle: "bold" } : serif;
-  const nameType =
-    design.type === "script"
+  const nameType = design.displayFace
+    ? { fontFamily: design.displayFace, fontStyle: "normal" }
+    : design.type === "script"
       ? { fontFamily: "Alex Brush", fontStyle: "normal" }
       : { ...headingType, fontStyle: "bold" };
   const hasPhoto = custom.photoPlacement === "profile" && images.length > 0;
@@ -86,6 +87,10 @@ export function stationeryPages(
     if (/\p{Script=Devanagari}/u.test(node.text || "") && node.fontFamily !== "Eczar") {
       node.fontFamily = "Eczar";
     }
+    // An edited width may belong to a wider column from an earlier layout.
+    if (edits[id]?.x === undefined) node.width = Math.min(w, node.width);
+    // Keep one line printable even in restored drafts with out-of-range sizes.
+    node.fontSize = Math.min(200, node.fontSize || size);
     const lines = wrapText(node);
     node.printedText = lines.join("\n");
     node.height = Math.max(node.height, lines.length * (node.fontSize || size) * 1.3 + 0.4);
@@ -153,6 +158,7 @@ export function stationeryPages(
     return next;
   }
   page = openPage("biodata:0");
+  const firstContentIndex = page.nodes.length;
   const groups = sections.map(([key, title]) => ({
     key,
     title,
@@ -189,11 +195,12 @@ export function stationeryPages(
     y += 52;
   }
 
-  const right = layout === "signature";
-  const left = layout === "cameo" || layout === "folio";
+  const ledger = layout === "ledger";
+  const right = layout === "signature" || ledger || design.name === "heirloom";
+  const left = !right && (layout === "cameo" || layout === "folio");
   const middle = layout === "medallion";
   const alongside = layout === "classic";
-  const photoW = middle ? 88 : alongside ? 108 : 110;
+  const photoW = middle ? (compact ? 76 : 88) : alongside ? 108 : 110;
   const photoH = frame === "circle" ? photoW : photoW * 1.16;
   const photoX = middle ? W / 2 - photoW / 2 : left ? margin : W - margin - photoW;
   let portraitBottom = 0;
@@ -226,34 +233,43 @@ export function stationeryPages(
   const headX = margin + (left ? headMargin : 0);
   const headW = width - headMargin;
   const titleId = person ? person.id + ":value" : "header";
-  let header = custom.headerText;
-  if (
+  const size =
+    design.displayFace === "Instrument Serif"
+      ? middle
+        ? 42
+        : 46
+      : design.displayFace
+        ? middle
+          ? 34
+          : 38
+        : design.type === "script"
+          ? middle
+            ? 44
+            : 50
+          : middle
+            ? 30
+            : 34;
+  let header = edits.header?.text ?? custom.headerText ?? "";
+  const longHeader =
     header &&
-    type(
-      "header",
-      header,
-      headX,
-      headW,
-      person ? 13 : design.type === "script" ? 44 : 30,
-      ink,
-      person ? serif : nameType,
-    ).height > 145
-  ) {
+    type("header", header, headX, headW, person ? 13 : size, ink, person ? serif : nameType)
+      .height > 145;
+  if (longHeader) {
     groups[0].rows.unshift({ id: "opening-note", label: "Introduction", value: header });
     header = "";
   }
+  const headerId = longHeader ? "default-title" : "header";
   const caption = person ? header || "MARRIAGE BIODATA" : "";
   const info = caption
-    ? type("header", caption, headX, headW, header ? 13 : 9.5, ink, {
+    ? type(headerId, caption, headX, headW, header ? 13 : 9.5, ink, {
         ...center,
         ...(header ? serif : sans),
         letterSpacing: header ? 0 : 2.25,
         fontStyle: header ? "normal" : "bold",
       })
     : null;
-  const size = design.type === "script" ? (middle ? 38 : 44) : middle ? 26 : 30;
-  const name = type(
-    titleId,
+  let name = type(
+    person ? titleId : headerId,
     person?.value || header || "Marriage Biodata",
     headX,
     headW,
@@ -261,12 +277,21 @@ export function stationeryPages(
     ink,
     { ...nameType, ...center },
   );
+  // Fit short names on one line beside a portrait. Longer names wrap naturally.
+  if (person && !edits[titleId]?.fontSize && name.printedText?.includes("\n")) {
+    const fit = Math.max(
+      Math.ceil(size * 0.8),
+      Math.floor((size * headW * 0.96) / measure(name)(person.value)),
+    );
+    if (fit < size)
+      name = type(titleId, person.value, headX, headW, fit, ink, { ...nameType, ...center });
+  }
   let promoted = !!person;
   if (person && name.height > 174) {
     promoted = false;
     Object.assign(
       name,
-      type("header", header || "Marriage Biodata", headX, headW, header ? 13 : size, ink, {
+      type(headerId, header || "Marriage Biodata", headX, headW, header ? 13 : size, ink, {
         ...(header ? serif : nameType),
         ...center,
       }),
@@ -278,6 +303,13 @@ export function stationeryPages(
   if (headMargin) y += Math.max(0, (photoH - titleHeight) / 2);
   if (showCaption) {
     info.y = y;
+    if (!header && !edits.header && info.printedText === caption) {
+      const side = (headW - measure(info)(caption)) / 2 - 10;
+      const span = Math.min(side, 38);
+      const mid = y + info.height / 2;
+      rule("caption:left", headX + side - span, mid, span, 0.65);
+      rule("caption:right", headX + headW - side, mid, span, 0.65);
+    }
     page.nodes.push(info);
     y += captionHeight;
   }
@@ -288,52 +320,69 @@ export function stationeryPages(
 
   const paired = middle || layout === "cameo";
   const folio = layout === "folio";
+  const ornament =
+    design.style === "Floral" ? "sprig" : design.style === "Traditional" ? "lotus" : "rosette";
   const textX = margin + (folio ? 116 : 0);
   const sectionGap = compact ? 13 : 22;
   function heading(key: string, title: string, continuation: boolean) {
     const id = key + (continuation ? ":continued:" + pages.length : ":heading");
     const text = continuation ? title + " (continued)" : title;
     const band =
-      alongside && y < portraitBottom && pages.length === 1 ? width - photoW - 18 : width;
-    const head = type(id, text, margin, folio ? 101 : band, headingSize, ink, {
+      alongside && hasPhoto && y < portraitBottom + 6 && pages.length === 1
+        ? width - photoW - 18
+        : width;
+    const headWidth = folio ? 101 : band;
+    const head = type(id, text, margin, headWidth, headingSize, ink, {
       ...headingType,
-      ...(middle ? center : {}),
+      ...(middle || ledger ? center : {}),
     });
     if (head.height > 170) {
       // Keep enough room for at least one full line on a continuation.
       head.fontSize = headingSize;
-      head.width = folio ? 101 : band;
+      head.width = headWidth;
       head.printedText = wrapText(head).join("\n");
       head.height = head.printedText.split("\n").length * headingSize * 1.3 + 0.4;
     }
-    const pad = compact ? 5 : 9;
+    const pad = compact ? (middle ? 3 : 5) : 9;
     return { head, band, height: folio ? 0 : head.height + pad };
   }
   function placeHeading({ head, band, height }: ReturnType<typeof heading>) {
     page.nodes.push(head);
-    if (!edits[head.id] && height > 0) {
+    if (!edits[head.id] && folio) {
+      rule(head.id + ":accent", margin, head.y + head.height + 4, 30, 0.8);
+    } else if (!edits[head.id] && height > 0) {
       const mid = head.y + head.height / 2;
-      const space = Math.min(
-        band,
-        Math.max(...(head.printedText ?? "").split("\n").map((s) => s.length)) *
-          headingSize *
-          0.52 +
-          14,
-      );
-      if (middle) {
-        const side = (band - space) / 2;
-        rule(head.id + ":line-l", margin, mid, side);
-        rule(head.id + ":line-r", margin + band - side, mid, side);
-      } else if (layout === "signature" || alongside) {
-        rule(head.id + ":line", margin + space, mid, band - space);
-      } else rule(head.id + ":line", margin, head.y + head.height + 1, band);
+      const length = Math.max(...(head.printedText ?? "").split("\n").map(measure(head)));
+      // Leave clear space around the lettering, including wide bold capitals.
+      const side = (band - length) / 2 - 13;
+      function flourish(id: string, start: number, end: number, reverse = false) {
+        if (end - start < 30) return;
+        rule(id, start + (reverse ? 0 : 22), mid, end - start - 22, 0.4);
+        page.nodes.push({
+          id: id + ":tip",
+          kind: "image",
+          src: "/invitation/atelier/" + ornament + ".svg",
+          x: reverse ? end - 18 : start,
+          y: mid - 5.5,
+          width: 18,
+          height: 11,
+          fit: "contain",
+          locked: true,
+        });
+      }
+      if (middle || ledger) {
+        flourish(head.id + ":line-l", margin, margin + side, true);
+        flourish(head.id + ":line-r", margin + band - side, margin + band);
+      } else {
+        flourish(head.id + ":line", margin + length + 13, margin + band);
+      }
     }
     y += height;
   }
 
   function line(rows: Field[], at: number): Line {
     const nodes: SceneNode[] = [];
-    const avoid = pages.length === 1 && alongside && at < portraitBottom + 5;
+    const avoid = pages.length === 1 && alongside && at < portraitBottom + 6;
     const end = W - margin - (avoid ? photoW + 18 : 0);
     const available = end - textX;
     // Always align the values vertically, even when the last few rows
@@ -353,9 +402,18 @@ export function stationeryPages(
         paired ? cellW : labelW,
         paired ? Math.max(10, bodySize - 2) : bodySize,
         label,
-        paired ? { ...sans, fontStyle: "bold" } : {},
+        paired
+          ? {
+              ...sans,
+              fontStyle: "bold",
+              fill: custom.labelColor || ink,
+              ...(middle ? center : {}),
+            }
+          : ledger
+            ? { align: "right", fill: custom.labelColor || ink, ...(isAuto ? serif : {}) }
+            : {},
       );
-      const gap = 14;
+      const gap = ledger ? 28 : 14;
       const val = type(
         id + ":value",
         value,
@@ -363,6 +421,7 @@ export function stationeryPages(
         paired ? cellW : available - labelW - gap,
         bodySize,
         body,
+        middle ? center : {},
       );
       key.y = at;
       val.y = at + (paired ? key.height + 1 : 0);
@@ -447,7 +506,7 @@ export function stationeryPages(
           if (node.kind !== "text") continue;
           const parts = (node.printedText ?? "").split("\n");
           const lineHeight = (node.fontSize ?? 13) * 1.3;
-          const count = Math.max(part > 0 ? 1 : 0, Math.floor((limit - node.y - 0.4) / lineHeight));
+          const count = Math.max(0, Math.floor((limit - node.y - 0.4) / lineHeight));
           if (parts.length > count)
             tail.push({
               ...node,
@@ -470,8 +529,14 @@ export function stationeryPages(
         }
         nextPage();
         part++;
-        for (const node of tail) node.y = y;
-        block = { nodes: tail, height: Math.max(...tail.map((n) => n.height)) };
+        // Preserve the stack within each column when both label and value
+        // continue onto the next sheet. A finished column consumes no space.
+        const bottoms = new Map<number, number>();
+        for (const node of tail) {
+          node.y = paired ? (bottoms.get(node.x) ?? y) : y;
+          bottoms.set(node.x, node.y + node.height + 1);
+        }
+        block = { nodes: tail, height: Math.max(...tail.map((n) => n.y + n.height - y)) };
       }
       page.nodes.push(...block.nodes);
       y += block.height + gap;
@@ -482,31 +547,26 @@ export function stationeryPages(
     if (folio) rule(head.head.id + ":divider", margin, y - sectionGap / 2, width, 0.27);
   }
   if (pages.length === 1) {
-    const flow = page.nodes.filter(
-      (n) =>
-        !n.id.endsWith(":footer") && !n.id.endsWith(":background") && !n.id.endsWith(":border"),
-    );
+    const flow = page.nodes.slice(firstContentIndex);
     const bottom = flow.reduce((pos, node) => Math.max(pos, node.y + node.height), top);
     const spare = Math.max(0, limit - bottom - 4);
     const inset = Math.min(92, spare * 0.24);
     const space = Math.min(7, (spare * 0.55) / Math.max(1, steps));
     let units = 0;
-    page.nodes.forEach((node, index) => {
-      units = breaks.get(index) ?? units;
-      if (index < 2 || node.id.endsWith(":footer")) return;
+    flow.forEach((node, index) => {
+      units = breaks.get(firstContentIndex + index) ?? units;
       node.y += inset + (node.id === "profile-photo" && alongside ? 2 : units) * space;
     });
   }
   const remaining = hasPhoto ? images.slice(1) : images;
   if (remaining.length) {
     page = openPage("photographs");
-    page.nodes.push(
-      type("photographs:heading", "Photographs", margin, width, headingSize, ink, {
-        ...headingType,
-        ...center,
-      }),
-    );
-    y += headingSize * 1.3 + 26;
+    const photoTitle = type("photographs:heading", "Photographs", margin, width, headingSize, ink, {
+      ...headingType,
+      ...center,
+    });
+    page.nodes.push(photoTitle);
+    y += photoTitle.height + 26;
     const cols = remaining.length === 1 ? 1 : 2;
     const count = Math.ceil(remaining.length / cols);
     const h = Math.min(

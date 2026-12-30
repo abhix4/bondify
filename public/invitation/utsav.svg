@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke="#b14420" stroke-linejoin="round">
+<rect x="8" y="8" width="539" height="786" stroke-width="4"/>
+<rect x="15" y="15" width="525" height="772" stroke-dasharray="2 4" stroke-width="2"/>
+<g id="bells"><svg x="13" y="7" width="63" height="162" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 448" stroke="#b34327" fill="none" stroke-width="1.4" stroke-linecap="round">
+ <defs>
+  <g id="chandrika-bell">
+   <path d="M0 0v14l-5 6 5 7 5-7-5-6M-6 30H6V26H-6ZM-6 30Q-13 34-13 46Q-14 56-21 59V64H21V59Q14 56 13 46Q13 34 6 30Z" fill="#e7a13b"/>
+   <path d="M-21 59H21M-13 48H13M-13 44H13M-9 49L-4 59L0 49L4 59L9 49M-5 32Q-10 37-10 43" />
+   <circle cy="66" r="4" fill="#c23e1b"/>
+  </g>
+  <g id="chandrika-flower">
+   <path id="chandrika-leaf" d="M0-1Q-10-9-6-15Q-2-18 0-25Q1-19 6-15Q10-9 0-1" fill="#f5c779"/>
+   <use href="#chandrika-leaf" transform="rotate(45)"/><use href="#chandrika-leaf" transform="rotate(90)"/><use href="#chandrika-leaf" transform="rotate(135)"/><use href="#chandrika-leaf" transform="rotate(180)"/><use href="#chandrika-leaf" transform="rotate(225)"/><use href="#chandrika-leaf" transform="rotate(270)"/><use href="#chandrika-leaf" transform="rotate(315)"/>
+   <circle r="9" fill="#ae3820"/><circle r="5" fill="none" stroke-dasharray="3 2" stroke="#ffcb71" stroke-width="3"/>
+  </g>
+  <g id="chandrika-jewel">
+   <path d="M0-25L-10 0L0 25L10 0Z" fill="#a8341f"/>
+   <path d="M0-15L-5 0L0 15L5 0Z" fill="#ffd18f"/>
+   <circle r="2" fill="#ba3d1e"/>
+  </g>
+  <g id="chandrika-beads">
+   <path d="M0 0v125" stroke="#df9c37" stroke-width="8" stroke-dasharray=".2 11"/>
+   <path d="M0 0v125" stroke-dasharray="5 6" stroke-width="1.2"/>
+  </g>
+ </defs>
+ <path d="M24 0V374M80 0V224M137 0V91M0 244Q39 167 43 0M40 105Q93 73 123 0M73 177Q127 112 159 0" stroke-width="1.5"/>
+ <path d="M11 0V369M37 0V370M68 0V225M92 0V225M125 0V96M149 0V96" stroke-dasharray=".2 7" stroke-width="2.9" stroke="#d99e3b"/>
+ <use href="#chandrika-beads" x="24"/><use href="#chandrika-beads" x="24" y="120"/><use href="#chandrika-beads" x="24" y="245"/>
+ <use href="#chandrika-beads" x="80"/><use href="#chandrika-beads" x="80" y="94"/>
+ <use href="#chandrika-beads" transform="translate(137 0) scale(1 .74)"/>
+ <use href="#chandrika-flower" x="24" y="63"/><use href="#chandrika-flower" x="24" y="201"/><use href="#chandrika-flower" x="24" y="338"/>
+ <use href="#chandrika-flower" x="80" y="27"/><use href="#chandrika-flower" x="80" y="172"/><use href="#chandrika-flower" x="137" y="64"/>
+ <use href="#chandrika-jewel" x="24" y="132"/><use href="#chandrika-jewel" x="24" y="269"/><use href="#chandrika-jewel" x="80" y="101"/>
+ <use href="#chandrika-bell" x="24" y="367"/><use href="#chandrika-bell" transform="translate(80 209) scale(1.16)"/><use href="#chandrika-bell" x="137" y="95"/>
+</svg></g><use xlink:href="#bells" transform="translate(555) scale(-1 1)"/>
+<svg x="226" y="15" width="103" height="48" fill="black" stroke="none" xmlns="http://www.w3.org/2000/svg" viewBox="-78 -36 156 72">
+ <defs>
+  <g id="genda-petal" fill="#ffae19" stroke="#e86711" stroke-width="1" stroke-linejoin="round">
+   <path d="M0 1C-15-20-8-31-4-29Q0-36 4-29C9-29 13-18 0 1Z"/>
+   <path d="M0-6L0-25M0-12L-4-22M0-12L4-23" fill="none"/>
+  </g>
+  <g id="genda-four">
+   <use href="#genda-petal"/><use href="#genda-petal" transform="rotate(90)"/><use href="#genda-petal" transform="rotate(-90)"/><use href="#genda-petal" transform="rotate(180)"/>
+  </g>
+  <g id="genda-head">
+   <use href="#genda-four"/><use href="#genda-four" transform="rotate(45)"/>
+   <use href="#genda-four" transform="rotate(22.5) scale(.83)"/><use href="#genda-four" transform="rotate(-22.5) scale(.83)"/>
+   <circle r="14" fill="#ffcd40" stroke="#d9252f" stroke-width="1"/>
+   <circle r="11" fill="none" stroke="#f67a0c" stroke-width="5" stroke-dasharray="1.6 2"/>
+   <circle r="8" fill="#d32033"/><circle r="6" fill="none" stroke="#ffe152" stroke-width="2" stroke-dasharray="1 2"/>
+  </g>
+  <g id="genda-sprig" fill="#285934" stroke="#b68d22" stroke-width="1">
+   <path d="M22-2Q39-21 61-17Q41 1 22-2M38 2Q56-9 75 3Q53 13 38 2M20 4Q37 23 54 22Q48 4 20 4"/>
+   <path d="M22-2L49-12M38 2L70 3M21 4L48 19"/>
+  </g>
+ </defs>
+ <use href="#genda-sprig"/><use href="#genda-sprig" transform="scale(-1 1)"/>
+ <use href="#genda-head"/>
+</svg><svg x="65" y="645" width="425" height="156" fill="black" stroke="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235">
+ <defs>
+  <g id="chaman-leaf">
+   <path d="M0 0Q-13-12-23-36T-36-80Q-6-71 11-47T0 0" fill="#40623e" stroke="#64482c" stroke-width="1.3"/>
+   <path d="M-36-80Q-4-67 10-43Q17-30 0 0Q-4-51-36-80" fill="#97a34a"/>
+   <path d="M0 0Q-6-49-36-80M-4-18L10-35M-11-40L-3-59M-6-29L-22-37M-16-51L-31-60" fill="none" stroke="#d0c770" stroke-width="1.1"/>
+  </g>
+  <g id="chaman-fern">
+   <path d="M0 0Q17-62 63-132" fill="none" stroke="#315934" stroke-width="3"/>
+   <use href="#chaman-leaf" transform="translate(10 -27) rotate(6) scale(.75 .87)"/>
+   <use href="#chaman-leaf" transform="translate(11 -28) rotate(82) scale(.65 .8)"/>
+   <use href="#chaman-leaf" transform="translate(23 -59) rotate(17) scale(.63 .73)"/>
+   <use href="#chaman-leaf" transform="translate(24 -60) rotate(91) scale(.53 .68)"/>
+   <use href="#chaman-leaf" transform="translate(41 -94) rotate(26) scale(.42 .55)"/>
+   <use href="#chaman-leaf" transform="translate(42 -94) rotate(88) scale(.45 .53)"/>
+   <use href="#chaman-leaf" transform="translate(54 -116) rotate(57) scale(.4 .56)"/>
+  </g>
+  <g id="chaman-petal">
+   <path d="M0 0C-12-14-17-30-16-49Q-17-54-11-54Q-10-67-3-61Q6-70 9-58Q19-60 14-49Q17-31 0 0" fill="currentColor" stroke="#aa361c" stroke-width="1.2"/>
+   <path d="M0 0L-11-47L-4-41L-4-58L0-45L7-50L6-35L12-42Z" fill="#ba2e16" opacity=".45"/>
+   <path d="M-11-52Q-9-61-2-57Q2-62 7-56M0-13L4-36M-5-32L-7-43" stroke="#ffdf67" stroke-width="1.2" fill="none"/>
+  </g>
+  <g id="chaman-petals">
+   <use href="#chaman-petal"/><use href="#chaman-petal" transform="rotate(24)"/><use href="#chaman-petal" transform="rotate(48)"/><use href="#chaman-petal" transform="rotate(72)"/><use href="#chaman-petal" transform="rotate(96)"/>
+  </g>
+  <g id="chaman-ring"><use href="#chaman-petals"/><use href="#chaman-petals" transform="rotate(120)"/><use href="#chaman-petals" transform="rotate(240)"/></g>
+  <g id="chaman-flower">
+   <circle r="55" fill="#a8380e"/>
+   <use href="#chaman-ring"/>
+   <use href="#chaman-ring" transform="rotate(12) scale(.78)" color="#ff9717"/>
+   <use href="#chaman-ring" transform="rotate(-4) scale(.55)" color="#f35019"/>
+   <circle r="21" fill="#f17c15" stroke="#a83120"/>
+   <circle r="17" fill="#b53316" stroke="#ffce28" stroke-dasharray="1.8 4.2" stroke-width="6"/>
+   <circle r="10" fill="#e84c1b" stroke="#ffad15" stroke-dasharray="3.5 1" stroke-width="4"/>
+   <circle r="5" fill="#ffd155"/>
+  </g>
+  <g id="chaman-side">
+   <use href="#chaman-fern" transform="translate(5 182) rotate(-19) scale(1.08)"/>
+   <use href="#chaman-fern" transform="translate(32 194) rotate(7) scale(.89)"/>
+   <use href="#chaman-fern" transform="translate(115 212) rotate(19) scale(.69)"/>
+   <use href="#chaman-leaf" transform="translate(105 176) rotate(29)"/>
+   <use href="#chaman-leaf" transform="translate(126 176) rotate(54)"/>
+   <use href="#chaman-fern" transform="translate(186 226) rotate(19) scale(.57)"/>
+   <use href="#chaman-leaf" transform="translate(248 226) rotate(60)"/>
+   <use href="#chaman-leaf" transform="translate(267 233) rotate(-9)"/>
+   <use href="#chaman-flower" transform="translate(0 120) rotate(22) scale(.97)" color="#ffcc32"/>
+   <use href="#chaman-flower" transform="translate(98 162) rotate(-35) scale(.88)" color="#ed4922"/>
+   <use href="#chaman-flower" transform="translate(207 210) rotate(40) scale(.9)" color="#ffcf20"/>
+   <use href="#chaman-flower" transform="translate(274 228) scale(.57)" color="#ed4722"/>
+   <use href="#chaman-flower" transform="translate(23 226) rotate(16) scale(1.1)" color="#ed5318"/>
+   <use href="#chaman-flower" transform="translate(124 247) rotate(-7)" color="#ffb618"/>
+  </g>
+ </defs>
+ <use href="#chaman-side"/>
+ <use href="#chaman-side" transform="translate(640 0) scale(-1 1)"/>
+ <use href="#chaman-flower" transform="translate(320 235) rotate(14) scale(.58)" color="#ffc834"/>
+</svg>
+</svg>

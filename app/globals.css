@@ -29,13 +29,6 @@
   --color-ring: var(--ring);
 }
 
-/* Keep a stable family name for the canvas and PDF renderer. */
-@font-face {
-  font-family: "Alex Brush";
-  font-display: swap;
-  src: url("/fonts/alex-brush.woff2") format("woff2");
-}
-
 :root {
   --font-script: "Alex Brush", cursive;
   --radius: 0.375rem;

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke="#98743b" stroke-linejoin="round">
+<rect x="10" y="10" width="535" height="782" rx="95"/>
+<rect x="16" y="16" width="523" height="770" rx="89" stroke-dasharray="1 5" stroke-width="2"/>
+<defs><path id="star" d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#b78545" stroke="none"/></defs>
+<g id="sky" transform="translate(277.5 49)">
+<path d="M5 -24 A25 25 0 1 0 24 11 A22 22 0 0 1 5 -24" fill="#303262" stroke="none"/>
+<use xlink:href="#star" transform="translate(11 -6) scale(1)"/>
+<use xlink:href="#star" transform="translate(-52 1) scale(0.75)"/>
+<use xlink:href="#star" transform="translate(52 1) scale(0.75)"/>
+<use xlink:href="#star" transform="translate(-75 -10) scale(0.4)"/>
+<use xlink:href="#star" transform="translate(75 -10) scale(0.4)"/>
+<use xlink:href="#star" transform="translate(-92 8) scale(0.33)"/>
+<use xlink:href="#star" transform="translate(92 8) scale(0.33)"/>
+</g>
+<path d="M42 745Q277 795 513 745M65 747Q277 782 490 747"/>
+<use xlink:href="#star" transform="translate(277 744) scale(1.4)"/>
+<defs><g id="orbit"><path d="M6 164Q6 6 164 6M6 185Q6 22 185 6"/><use xlink:href="#star" transform="translate(51 51)"/>
+</g></defs>
+<use xlink:href="#orbit" transform="translate(0)"/>
+<use xlink:href="#orbit" transform="translate(555 0) scale(-1 1)"/>
+<use xlink:href="#orbit" transform="translate(0 802) scale(1 -1)"/>
+<use xlink:href="#orbit" transform="translate(555 802) scale(-1 -1)"/>
+
+</svg>

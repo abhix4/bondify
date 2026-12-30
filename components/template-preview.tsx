@@ -20,7 +20,10 @@ export default function TemplatePreview({ page }: { page: ScenePage }) {
               width: `${(node.width / PAGE_WIDTH) * 100}%`,
               height: `${(node.height / PAGE_HEIGHT) * 100}%`,
               opacity: node.opacity,
-              overflow: "hidden",
+              // Pre-measured lines have their own A4 positions. Leave space for
+              // script flourishes and descenders outside the CSS line box.
+              overflow: node.printedText === undefined ? "hidden" : "clip",
+              overflowClipMargin: node.printedText === undefined ? undefined : "0.25em",
               ...(node.frame
                 ? {
                     borderRadius:
@@ -52,7 +55,7 @@ export default function TemplatePreview({ page }: { page: ScenePage }) {
                       fontSize: `${((node.fontSize ?? 12) / PAGE_WIDTH) * 100}cqw`,
                       textAlign: node.align ?? "left",
                       lineHeight: 1.3,
-                      whiteSpace: "pre-wrap",
+                      whiteSpace: node.printedText === undefined ? "pre-wrap" : "pre",
                       overflowWrap: "anywhere",
                     }
                   : {}),
@@ -62,7 +65,7 @@ export default function TemplatePreview({ page }: { page: ScenePage }) {
               <Image
                 src={node.src}
                 alt=""
-                loading={node.src.startsWith("/invitation/") ? "eager" : "lazy"}
+                loading="lazy"
                 fill
                 unoptimized
                 draggable={false}

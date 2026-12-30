@@ -285,7 +285,10 @@
   width: max(660px, 160%);
 }
 .zoom-paper button[aria-pressed="true"] {
-  cursor: zoom-out;
+  cursor: grab;
+}
+.zoom-paper button[aria-pressed="true"]:active {
+  cursor: grabbing;
 }
 .magnifier {
   pointer-events: none;
@@ -605,7 +608,7 @@
 }
 
 .catalogue {
-  width: var(--ui-grid-width);
+  width: min(100% - 2 * var(--hero-inset), 1180px);
   margin: 0 auto;
 }
 .save-design {

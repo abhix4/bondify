@@ -74,7 +74,7 @@ export function nodeAttributes(node: SceneNode, image?: HTMLImageElement): Konva
       fill: node.fill,
       align: node.align || "left",
       lineHeight: 1.3,
-      wrap: "word",
+      wrap: node.printedText === undefined ? "word" : "none",
     };
   return {
     ...common,
