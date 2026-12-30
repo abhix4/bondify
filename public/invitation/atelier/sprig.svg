@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="110" viewBox="0 0 36 22">
+  <g id="stem" fill="#87916b" stroke="#626b46" stroke-width=".8" stroke-linejoin="round">
+    <path d="M18 14Q10 10 1 13" fill="none"/>
+    <path d="M14 13Q8 12 6 6Q14 7 14 13M10 12Q6 18 1 16Q3 12 10 12"/>
+  </g>
+  <use xlink:href="#stem" transform="translate(36) scale(-1 1)"/>
+  <path d="M18 14Q11 7 18 2Q25 7 18 14Z" fill="#d49697" stroke="#a4545c"/>
+  <circle fill="#b68534" cx="18" cy="17" r="1.8"/>
+</svg>

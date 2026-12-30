@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke="#ad7b32" stroke-linejoin="round">
+<rect x="7" y="7" width="541" height="788" stroke-width="3"/>
+<rect x="12" y="12" width="531" height="778" />
+<rect x="25" y="25" width="505" height="752" />
+<defs><g id="fan"><path fill="#193f41" d="M0 0H107L78 29H58V58H29V78L0 107Z"/>
+<path d="M4 97V4H97M10 91V10H91M16 83V16H83M0 0L58 58M0 0L29 78M0 0L78 29" stroke-width="1.6"/>
+<path d="M23 23L48 33L52 52L33 48Z" fill="#d8ad64"/></g></defs>
+<use xlink:href="#fan" transform="translate(0)"/>
+<use xlink:href="#fan" transform="translate(555 0) scale(-1 1)"/>
+<use xlink:href="#fan" transform="translate(0 802) scale(1 -1)"/>
+<use xlink:href="#fan" transform="translate(555 802) scale(-1 -1)"/>
+<g id="chevron" fill="#193f41"><path d="M181 8H374L350 32H310L277.5 61L245 32H205Z"/>
+<path d="M216 10L277.5 52L339 10M239 10L277.5 43L316 10M258 10L277.5 34L297 10"/></g>
+<use xlink:href="#chevron" transform="translate(0 802) scale(1 -1)"/>
+
+</svg>

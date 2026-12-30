@@ -1,21 +1,8 @@
 .card {
-  --stock: #ffe3d4;
-  --edge: var(--coral);
-  --tilt: -3deg;
   min-width: 0;
   width: 100%;
   max-width: 380px;
   margin-inline: auto;
-}
-.card:nth-child(3n + 2) {
-  --stock: #ffe6a1;
-  --edge: var(--sun);
-  --tilt: 0deg;
-}
-.card:nth-child(3n) {
-  --stock: #ffdcd7;
-  --edge: #ee7152;
-  --tilt: 3deg;
 }
 .preview {
   position: relative;
@@ -23,41 +10,32 @@
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 300 / 350;
+  aspect-ratio: 3 / 4;
   cursor: zoom-in;
-  border-radius: 24px;
-}
-.frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--stock);
-  stroke: var(--edge);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  transition:
-    fill 0.3s,
-    stroke 0.3s;
+  border-radius: clamp(12px, 1.5vw, 20px);
+  background:
+    linear-gradient(125deg, #ffffff42, transparent 54%),
+    color-mix(in srgb, var(--design-ink, var(--rust)) 17%, var(--vanilla));
+  box-shadow: inset 0 0 0 1px #492a1210;
 }
 .paper {
   position: relative;
   display: block;
-  width: 64%;
+  width: 82%;
   background: white;
   box-shadow:
     0 2px 4px #54221016,
     0 9px 18px #54221024;
-  transform: rotate(var(--tilt));
+
   transition: transform 0.28s ease;
 }
 .zoom {
   position: absolute;
-  bottom: 5%;
-  right: 5%;
+  bottom: 3%;
+  right: 3%;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 36px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--vanilla);
@@ -80,11 +58,11 @@
   gap: 8px;
 }
 .caption {
-  padding: 8px 5% 0;
+  padding: 6px 0 0 2px;
   justify-content: space-between;
 }
 .caption a {
-  font: 700 var(--ui-dialog)/1.1 var(--brush);
+  font: 700 clamp(1.15rem, 2.2vw, 1.625rem)/1.1 var(--brush);
   color: var(--cocoa);
   min-height: 44px;
   text-align: left;
@@ -93,6 +71,32 @@
 .caption a svg {
   color: var(--rust);
   flex: none;
+}
+@media (hover: hover) {
+  .preview .zoom {
+    opacity: 0;
+    transition: opacity 180ms;
+  }
+  .preview:is(:hover, :focus-visible) .zoom {
+    opacity: 1;
+  }
+}
+@media (max-width: 650px) {
+  .card[data-design] .caption,
+  .card[data-design] .caption a {
+    gap: 2px;
+  }
+  .card[data-design] .caption a svg,
+  .card[data-design] .zoom {
+    display: none;
+  }
+  .card[data-design] .caption a {
+    flex: 1;
+  }
+  .card[data-design] .caption {
+    padding-top: 2px;
+    margin-right: -6px;
+  }
 }
 .tray {
   width: 100%;
@@ -123,7 +127,6 @@
   --tint: #ebe0f6;
 }
 .slide .card {
-  --tilt: 0deg;
   max-width: none;
   height: 100%;
   padding: clamp(9px, 0.85vw, 14px) clamp(9px, 0.85vw, 14px) 0;
@@ -139,6 +142,7 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--vanilla);
+  box-shadow: none;
 }
 .slide .paper {
   width: 100%;
@@ -192,7 +196,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .slide,
-  .frame,
   .paper {
     transition: none;
   }

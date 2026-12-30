@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" fill="none" stroke="#284c82" stroke-linejoin="round">
+<defs><pattern id="print" width="34" height="34" patternUnits="userSpaceOnUse">
+<rect width="34" height="34" fill="#23457c"/>
+<g transform="translate(17 17)" stroke="#fcf0d2" fill="#7194b4">
+<path id="bud" d="M0 -2C-16 -8 -6 -17 0 -12C6 -17 16 -8 0 -2Z"/>
+<use xlink:href="#bud" transform="rotate(90)"/><use xlink:href="#bud" transform="rotate(180)"/><use xlink:href="#bud" transform="rotate(270)"/>
+<circle r="3" fill="#ffb264"/></g></pattern></defs>
+<path fill="url(#print)" fill-rule="evenodd" d="M0 0H555V802H0ZM34 34V768H521V34Z"/>
+<rect x="38" y="38" width="479" height="726" stroke-width="2"/>
+<rect x="43" y="43" width="469" height="716" stroke-dasharray="2 3"/>
+<defs><g id="seal"><path d="M0 0H54Q54 54 0 54Z" fill="#23457c"/><circle cx="18" cy="18" r="12" stroke="#ebbc77"/><path d="M18 7L28 18L18 29L8 18Z" fill="#ebbc77"/></g></defs>
+<use xlink:href="#seal" transform="translate(0)"/>
+<use xlink:href="#seal" transform="translate(555 0) scale(-1 1)"/>
+<use xlink:href="#seal" transform="translate(0 802) scale(1 -1)"/>
+<use xlink:href="#seal" transform="translate(555 802) scale(-1 -1)"/>
+
+</svg>

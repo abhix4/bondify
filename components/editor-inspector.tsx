@@ -287,6 +287,9 @@ export default function EditorInspector({
                       >
                         {[
                           "Alex Brush",
+                          "Bodoni Moda",
+                          "Instrument Serif",
+                          "Italiana",
                           "Eczar",
                           "DM Sans",
                           "Arial",

@@ -433,14 +433,15 @@ test("automatic spacing saves a page without reducing type or dropping content o
 test("new illustrated templates include printable artwork and respect a chosen heading colour", () => {
   const manual = "#94653c";
   for (const name of ["jharokha", "kamal", "genda"]) {
-    const { border, ink } = catalog.templates.find((entry) => entry.name === name);
-    assert.ok(fs.existsSync(path.join("public", border)), name);
+    const { artwork, border, ink } = catalog.templates.find((entry) => entry.name === name);
+    const frame = artwork || border;
+    assert.ok(fs.existsSync(path.join("public", frame)), name);
     const makePages = (headerColor) =>
       buildScene(empty, { ...model.defaultCustomization, headerColor }, name, ["portrait", "photo"])
         .pages;
     const [details, photos] = makePages();
     for (const page of [details, photos]) {
-      assert.equal(page.nodes.find((n) => n.id.endsWith(":border")).src, border);
+      assert.equal(page.nodes.find((n) => n.id.endsWith(":border")).src, frame);
       assert.equal(page.nodes.find((n) => n.id.endsWith(":heading")).fill, ink);
     }
     assert.equal(makePages(manual)[0].nodes.find((n) => n.id === "header").fill, manual);
@@ -611,4 +612,86 @@ test("legacy placed fields keep the original page when other designs upgrade", (
   assert.ok(old.some((n) => n.id === "personalDetails:0:label"));
   const next = buildScene(data, settings, "kamal", []).pages[0].nodes;
   assert.ok(next.find((n) => n.text === "Renuka").fontSize > 24);
+});
+
+test("automatic text and portraits stay separate across columns and page breaks", () => {
+  const data = {
+    ...exampleFor("heirloom").data,
+    personalDetails: [
+      { label: "Full Name", value: "Ananya Meenakshi Sharma" },
+      { label: "Work\n".repeat(65), value: "Design\n".repeat(72) },
+      { label: "Email", value: "a".repeat(130) + "@example.com" },
+      { label: "Languages", value: "हिन्दी और अंग्रेज़ी" },
+    ],
+  };
+  for (const {
+    name,
+    bounds: [top, bottom, margin],
+  } of catalog.templates) {
+    for (const photos of [[], ["portrait", "extra"]]) {
+      const scene = buildScene(
+        data,
+        { ...stationery, footerText: "For family use", headerText: "With our blessings" },
+        name,
+        photos,
+      );
+      for (const { nodes, id } of scene.pages) {
+        const content = nodes.filter((n) => n.kind === "text" || n.frame);
+        for (const [i, a] of content.entries()) {
+          const context = name + " " + id + " " + a.id;
+          assert.ok(a.y >= top - 0.01 && a.y + a.height <= bottom + 0.01, context);
+          assert.ok(a.x >= margin - 0.01 && a.x + a.width <= PAGE_WIDTH - margin + 0.01, context);
+          for (const b of content.slice(i + 1)) {
+            assert.ok(
+              a.x + a.width <= b.x + 0.01 ||
+                b.x + b.width <= a.x + 0.01 ||
+                a.y + a.height <= b.y + 0.01 ||
+                b.y + b.height <= a.y + 0.01,
+              context + " overlaps " + b.id,
+            );
+          }
+        }
+      }
+      for (const key of ["label", "value"]) {
+        const parts = scene.pages.flatMap((p) =>
+          p.nodes.filter((n) => n.id.startsWith("personalDetails:1:" + key)),
+        );
+        assert.equal(
+          parts.map((n) => n.printedText).join("\n"),
+          data.personalDetails[1][key],
+          name,
+        );
+      }
+    }
+  }
+});
+
+test("border artwork leaves each template's printable rectangle clear", async () => {
+  const sharp = require("sharp");
+  const inset = 20;
+  for (const {
+    name,
+    border,
+    artwork,
+    bounds: [top, bottom, margin],
+  } of catalog.templates) {
+    const src = artwork || border;
+    if (!src) continue;
+    const width = Math.round(PAGE_WIDTH) - 2 * inset;
+    const height = Math.round(PAGE_HEIGHT) - 2 * inset;
+    const pixels = await sharp(path.join("public", src))
+      .resize(width, height, { fit: "fill" })
+      .flatten({ background: "#fff" })
+      .removeAlpha()
+      .raw()
+      .toBuffer();
+    // Allow subtle paper texture, but keep saturated flowers and linework out.
+    for (let y = top; y < bottom; y++) {
+      for (let x = margin; x < Math.round(PAGE_WIDTH) - margin; x++) {
+        const offset = 3 * ((y - inset) * width + x - inset);
+        if (Math.min(pixels[offset], pixels[offset + 1], pixels[offset + 2]) < 200)
+          assert.fail(name + " artwork enters the text area at " + x + ", " + y);
+      }
+    }
+  }
 });

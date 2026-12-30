@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="110" viewBox="-18 -11 36 22">
+  <g fill="#d7a65a" stroke="#995920" stroke-width=".8">
+    <path id="petals" d="M0 0C-1-2-6-9 0-10C6-9 1-2 0 0C1 2 6 9 0 10C-6 9-1 2 0 0"/>
+    <use xlink:href="#petals" transform="rotate(36)"/>
+    <use xlink:href="#petals" transform="rotate(72)"/>
+    <use xlink:href="#petals" transform="rotate(108)"/>
+    <use xlink:href="#petals" transform="rotate(144)"/>
+    <circle r="4" fill="#fff5db"/><circle r="2" fill="#a44a22"/>
+    <path d="M-17 0l3-2 3 2-3 2zM17 0l-3-2-3 2 3 2z"/>
+  </g>
+</svg>
