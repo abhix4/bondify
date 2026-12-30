@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 118 234">
+  <defs>
+    <linearGradient id="brass">
+      <stop stop-color="#735321"/><stop offset=".19" stop-color="#c28032"/><stop offset=".36" stop-color="#fff0a7"/><stop offset=".56" stop-color="#e5af49"/><stop offset=".82" stop-color="#99571d"/><stop offset="1" stop-color="#693419"/>
+    </linearGradient>
+    <g id="bud" stroke="#b6a673" stroke-width=".55" fill="#fff9e5">
+      <path d="M0 0C-11-5-9 12-8 12L1 3M0 0C11-5 9 12 8 12L-1 3"/>
+      <path d="M0 1Q-9 0-3 14L0 8Q4 13 4 14Q9 0 0 1Z"/>
+      <path d="M0 1Q-5 4 0 12Q5 4 0 1Z"/>
+    </g>
+    <g id="band" stroke="#861f28" stroke-width=".8" fill="#ca3239">
+      <path d="M0-3Q6-7 6-2Q13-4 9 3Q9 8 4 7Q0 12-4 7Q-10 8-10 3Q-13-4-6-2Q-6-7 0-3Z"/>
+      <path d="M-9 3Q-8 0-5 4Q-7 0-2 0Q3 1 0 4Q5-3 8 1Q11 4 6 4M-4 6Q-4 3-1 5" fill="none" stroke="#faac72"/>
+    </g>
+    <g id="bell" stroke="#9b6128" stroke-width=".7" fill="url(#brass)">
+      <circle r="3.8" cy="34"/>
+      <path d="M0-6Q-6-2-3 2L-6 6H6L3 2Q6-2 0-6ZM-6 7Q-14 12-13 19Q-13 27-19 29V33H19V29Q13 27 13 19Q14 12 6 7Z"/>
+      <path d="M-16 27H16M-18 29H18M-13 21H13M-12 14H12M-10 11H10M-7 5H7" stroke="#774414"/>
+      <path d="M-16 30H16M-10 13H10M-8 9H8M-14 26H14M-12 22H12M-10 19Q-8 11-6 19Q-4 11-2 19Q0 11 2 19Q4 11 6 19Q8 11 10 19" fill="none" stroke="#ffde86"/>
+      <path d="M-9 16H9" stroke-width="2" stroke-dasharray=".4 4"/>
+    </g>
+    <g id="jasmine">
+      <use xlink:href="#bud" y="-2"/><use xlink:href="#bud" y="6"/>
+      <use xlink:href="#bud" y="13"/><use xlink:href="#bud" y="21"/>
+      <use xlink:href="#bud" y="29"/><use xlink:href="#bud" y="36"/>
+      <use xlink:href="#band" y="41"/><use xlink:href="#band" y="48"/>
+      <path d="M0 49Q17 47 11 68Q7 57 0 49Q-12 53-12 68Q-19 48 0 49Z" fill="#557331"/>
+      <path d="M12 64L3 50M-12 64L-4 50" stroke="#92a053" fill="none"/>
+    </g>
+    <g id="chain">
+      <use xlink:href="#jasmine" y="-9"/><use xlink:href="#jasmine" y="46"/><use xlink:href="#jasmine" y="101"/>
+      <path d="M0 143V181" stroke="#916130" stroke-width="1.2"/>
+      <path d="M0 148V179" stroke="#ae6a26" stroke-width="5" stroke-dasharray=".4 5.4" stroke-linecap="round"/>
+      <use xlink:href="#bell" y="180"/>
+    </g>
+  </defs>
+  <use xlink:href="#chain" x="20"/>
+  <use xlink:href="#chain" transform="translate(61 -34)scale(.87)"/>
+  <use xlink:href="#chain" transform="translate(98 -71)scale(.75)"/>
+</svg>

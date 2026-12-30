@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 448" stroke="#b34327" fill="none" stroke-width="1.4" stroke-linecap="round">
+ <defs>
+  <g id="bell">
+   <path d="M0 0v14l-5 6 5 7 5-7-5-6M-6 30H6V26H-6ZM-6 30Q-13 34-13 46Q-14 56-21 59V64H21V59Q14 56 13 46Q13 34 6 30Z" fill="#e7a13b"/>
+   <path d="M-21 59H21M-13 48H13M-13 44H13M-9 49L-4 59L0 49L4 59L9 49M-5 32Q-10 37-10 43" />
+   <circle cy="66" r="4" fill="#c23e1b"/>
+  </g>
+  <g id="flower">
+   <path id="leaf" d="M0-1Q-10-9-6-15Q-2-18 0-25Q1-19 6-15Q10-9 0-1" fill="#f5c779"/>
+   <use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(135)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(225)"/><use href="#leaf" transform="rotate(270)"/><use href="#leaf" transform="rotate(315)"/>
+   <circle r="9" fill="#ae3820"/><circle r="5" fill="none" stroke-dasharray="3 2" stroke="#ffcb71" stroke-width="3"/>
+  </g>
+  <g id="jewel">
+   <path d="M0-25L-10 0L0 25L10 0Z" fill="#a8341f"/>
+   <path d="M0-15L-5 0L0 15L5 0Z" fill="#ffd18f"/>
+   <circle r="2" fill="#ba3d1e"/>
+  </g>
+  <g id="beads">
+   <path d="M0 0v125" stroke="#df9c37" stroke-width="8" stroke-dasharray=".2 11"/>
+   <path d="M0 0v125" stroke-dasharray="5 6" stroke-width="1.2"/>
+  </g>
+ </defs>
+ <path d="M24 0V374M80 0V224M137 0V91M0 244Q39 167 43 0M40 105Q93 73 123 0M73 177Q127 112 159 0" stroke-width="1.5"/>
+ <path d="M11 0V369M37 0V370M68 0V225M92 0V225M125 0V96M149 0V96" stroke-dasharray=".2 7" stroke-width="2.9" stroke="#d99e3b"/>
+ <use href="#beads" x="24"/><use href="#beads" x="24" y="120"/><use href="#beads" x="24" y="245"/>
+ <use href="#beads" x="80"/><use href="#beads" x="80" y="94"/>
+ <use href="#beads" transform="translate(137 0) scale(1 .74)"/>
+ <use href="#flower" x="24" y="63"/><use href="#flower" x="24" y="201"/><use href="#flower" x="24" y="338"/>
+ <use href="#flower" x="80" y="27"/><use href="#flower" x="80" y="172"/><use href="#flower" x="137" y="64"/>
+ <use href="#jewel" x="24" y="132"/><use href="#jewel" x="24" y="269"/><use href="#jewel" x="80" y="101"/>
+ <use href="#bell" x="24" y="367"/><use href="#bell" transform="translate(80 209) scale(1.16)"/><use href="#bell" x="137" y="95"/>
+</svg>

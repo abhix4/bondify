@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -220 440 440" fill="none" stroke="#ffb34d" stroke-width="1.4">
+<defs>
+ <g id="petal" stroke-linejoin="round">
+  <path d="M0-50C-22-62-10-74 0-88C10-74 22-62 0-50ZM0-54Q-15-66 0-82Q15-66 0-54ZM0-106Q-12-99-20-125C-27-153-8-170 0-182C8-170 27-153 20-125Q12-99 0-106Z"/>
+  <path d="M0-111Q-14-105-16-132Q-19-148 0-174Q19-148 16-132Q14-105 0-111ZM0-119L0-153M0-116Q-18-131 0-164Q18-131 0-116Z"/>
+  <path d="M-5-190Q-16-173-29-181Q-23-193-5-190M5-190Q16-173 29-181Q23-193 5-190ZM-8-193C-28-192-36-168-28-157Q-21-150-20-158Q-19-165-25-163"/>
+  <path fill="#ffb34d" d="M0-32Q-10-9 0 0Q10-9 0-32M0-95L8-99L0-104L-8-99ZM0-58Q-7-68 0-76Q7-68 0-58M0-187Q-12-203 0-216Q12-203 0-187M0-120Q-10-128 0-136Q10-128 0-120M0-142Q-7-148 0-155Q7-148 0-142"/>
+  <circle r="3" cy="-44"/><circle r="2" cx="-15" cy="-92"/>
+ </g>
+ <g id="triad"><use href="#petal"/><use href="#petal" transform="rotate(20)"/><use href="#petal" transform="rotate(40)"/></g>
+ <g id="half"><use href="#triad"/><use href="#triad" transform="rotate(60)"/><use href="#triad" transform="rotate(120)"/></g>
+</defs>
+<circle r="36"/><circle r="40"/><circle r="93"/><circle r="98" stroke-dasharray="1 4"/><circle r="108"/><use href="#half"/><use href="#half" transform="rotate(180)"/>
+</svg>

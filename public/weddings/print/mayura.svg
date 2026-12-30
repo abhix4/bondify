@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 215">
+<defs>
+<g id="petal">
+ <path d="M0 1Q-15-16-10-31Q-12-39-6-38Q0-47 6-38Q13-40 10-31Q14-19 0 1" fill="#ffbd20"/>
+ <path d="M-7-34L-3-10L-1-37L0-9L5-34L4-8L0 0Z" fill="#fd6f15"/><path d="M-8-33L-6-36M-3-37L0-39M4-36L7-34" stroke="#ffed93" stroke-width="1.5"/>
+</g>
+<g id="quarter"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(22.5)"/><use xlink:href="#petal" transform="rotate(45)"/><use xlink:href="#petal" transform="rotate(67.5)"/></g>
+<g id="round">
+ <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/><use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+</g>
+<g id="flower">
+ <use xlink:href="#round"/>
+ <use xlink:href="#round" transform="rotate(12)scale(.73)" stroke="#ed5a13" stroke-width=".9"/>
+ <use xlink:href="#round" transform="scale(.5)" stroke="#e53511" stroke-width="2"/>
+ <circle r="12" fill="#f75918"/><circle r="7" fill="#af103a"/><circle r="3" fill="#ffbf22"/>
+ <circle r="10" stroke="#ffe670" stroke-width="2" stroke-dasharray="1.1 3" fill="none"/>
+</g>
+<g id="leaf">
+ <path d="M0 0Q-4-42-29-60Q-6-54 4-42Q8-34 0 0" fill="#1d5240"/>
+ <path d="M0 0L-9-32L-23-53M-7-28L-7-40M-11-37L-16-40" fill="none" stroke="#f4c236"/>
+</g>
+<g id="eye">
+ <path d="M0 0Q-17-20-11-34Q-8-46 0-47Q8-46 11-34Q17-20 0 0" fill="#fc9124" stroke="#fff19f"/>
+ <path d="M0-7Q-18-37 0-41Q18-37 0-7" fill="#aa1744"/>
+ <ellipse cy="-28" rx="7" ry="10" fill="#ffd449"/>
+ <path d="M0-20Q-11-29 0-33Q11-29 0-20" fill="#063f39"/>
+</g>
+<g id="peacock" fill="#163e40" stroke="#ffcc56" stroke-width="1.4">
+ <path d="M122 134Q71 81 1 205Q77 172 141 155Z"/>
+ <use xlink:href="#eye" transform="translate(69 164)rotate(-121)"/>
+ <use xlink:href="#eye" transform="translate(91 147)rotate(-109)scale(1.18)"/>
+ <use xlink:href="#eye" transform="translate(113 134)rotate(-99)"/>
+ <path d="M94 140C137 83 217 170 187 115C151 51 210 29 222 65Q184 52 205 96C245 181 137 173 114 144Z"/>
+ <path d="M220 60L233 69L219 65Z" fill="#ffcb48"/>
+ <path d="M195 48L181 38M202 47V30M208 48L218 33M146 163L137 182H149M155 165L150 181L160 184" fill="none"/>
+ <circle cx="180" cy="37" r="4" fill="#ffd45b"/><circle cx="202" cy="28" r="4" fill="#ffd45b"/><circle cx="219" cy="32" r="4" fill="#ffd45b"/>
+ <path d="M187 75Q190 53 216 58Q198 61 187 75ZM182 84Q187 90 195 85M184 90Q190 95 199 90" fill="#ffcf4f"/>
+ <circle cx="207" cy="55" r="2.6" fill="#fff6c7"/><circle cx="207" cy="55" r="1.4" fill="#1c2733" stroke="none"/>
+ <path d="M95 136Q144 88 179 133Q137 172 95 136" fill="#cc1648"/>
+ <path d="M110 136Q145 99 172 133Q134 159 110 136" fill="#fc7d17"/>
+ <path d="M115 135L143 128L138 122L146 128L145 118L151 127L159 121L155 130L163 132L152 135L153 141L146 134L142 140L141 133Z" stroke="none" fill="#ffef96"/>
+ <path d="M95 139Q48 151 9 213Q72 220 137 155Q117 153 95 139" fill="#163e40"/>
+ <use xlink:href="#eye" transform="translate(63 177)rotate(-125)scale(1.17)"/>
+ <use xlink:href="#eye" transform="translate(89 163)rotate(-116)scale(1.03)"/>
+ <use xlink:href="#eye" transform="translate(113 158)rotate(-111)scale(.81)"/>
+</g>
+<g id="half">
+ <path d="M50 211C127 165 197 223 238 157M44 100Q38 47 2 23M77 199Q52 52 15 22M250 206Q193 197 215 172Q229 153 250 179" fill="none" stroke="#facc3e" stroke-width="2.6"/>
+ <use xlink:href="#leaf" transform="translate(66 136) rotate(30)"/>
+ <use xlink:href="#leaf" transform="translate(49 108) rotate(-33)"/>
+ <use xlink:href="#leaf" transform="translate(48 82) rotate(45)"/>
+ <use xlink:href="#flower" transform="translate(62 34)scale(.79)"/>
+ <use xlink:href="#flower" transform="translate(7 93)scale(1.05)"/>
+ <use xlink:href="#flower" transform="translate(128 73)scale(.65)"/>
+ <use xlink:href="#peacock"/>
+ <use xlink:href="#leaf" transform="translate(230 198) rotate(-64)"/>
+ <use xlink:href="#leaf" transform="translate(242 184)rotate(7)scale(.7)"/>
+ <use xlink:href="#flower" transform="translate(99 222)scale(.96)"/>
+ <use xlink:href="#flower" transform="translate(163 210)scale(.8)"/>
+ <use xlink:href="#flower" transform="translate(214 223)scale(.68)"/>
+</g>
+</defs>
+<use xlink:href="#half"/>
+<use xlink:href="#half" transform="translate(500)scale(-1 1)"/>
+<path d="M250 184V78M250 132Q249 104 222 110Q224 128 250 132M250 165Q247 129 277 131Q273 158 250 165" stroke="#ffe783" fill="#1d5240" stroke-width="2.5"/>
+<use xlink:href="#flower" transform="translate(250 69)scale(.55)"/>
+<use xlink:href="#flower" transform="translate(250 205)scale(.83)"/>
+</svg>

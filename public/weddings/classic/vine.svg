@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 180" stroke-width=".8" stroke-linecap="round" fill="none">
+ <defs>
+  <g id="half" stroke="#35533d">
+   <path d="M18 0C3 19 36 29 18 52C5 64 29 76 18 90M18 52C12 61 7 60 6 54Q6 51 10 49M18 35Q21 22 30 25Q35 26 32 33L29 34"/>
+   <path d="M18 54Q30 44 32 49Q30 57 18 54M16 69Q18 54 27 59Q27 65 16 69M20 80Q24 68 34 67Q34 76 20 80M16 68Q14 59 4 65Q5 71 16 68M17 25Q4 22 5 10Q14 13 17 25M17 3Q14 15 29 9Q24 4 17 3" fill="#48755a"/>
+   <path d="M18 54L30 50M16 69L25 60M20 79L32 69M16 68L7 66M17 25L6 12M17 3L27 8" stroke="#ddb573"/>
+   <g transform="translate(10 36) rotate(-16)" stroke="#a45242">
+    <path d="M0-2Q-6-18-7-9Q-11-6-3 0Q-12 0-7 6Q-8 10-1 5Q1 14 6 9Q10 10 6 4Q17 0 10-5Q7-7 4-3Q6-14-1-12Q-5-13 0-2Z" fill="#e38b80"/>
+    <path d="M2-8L1 0L-5-6M1 0L-5 4M1 0L4 7M1 0L9-2" stroke="#ffd5b3"/>
+    <circle r="2.8" cx="1" fill="#e8be78"/>
+   </g>
+   <path d="M18 89Q22 76 8 80Q15 88 18 89M20 20Q24 8 33 17Q31 23 20 20" fill="#e08071" stroke="#a86e53"/>
+  </g>
+ </defs>
+ <use href="#half"/>
+ <use href="#half" transform="translate(36 90) scale(-1 1)"/>
+</svg>

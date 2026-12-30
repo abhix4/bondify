@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 184" stroke="#775730" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="eye">
+   <path d="M-13 0Q-7-7-1-6C9-5 9 6-1 6Q-7 7-13 0Z" fill="#c89846"/>
+   <path d="M-9 0Q-4-6 1-4Q7-1 2 3Q-2 6-9 0Z" fill="#71a68c" stroke="#f5df9f"/>
+   <path d="M-6 0Q0-5 2 0Q0 5-6 0Z" fill="#193c54" stroke="#22534f"/>
+   <path d="M-3-1l1-.5" stroke="#fffada"/>
+  </g>
+  <g id="feather">
+   <path d="M0 0q-7-4-3-9q3-4 6 0q4 5-3 9Z" fill="#185965" stroke="#bea355"/><path d="M0-3Q-3-8 0-8Q3-8 0-3Z" fill="#bea355" stroke="none"/>
+  </g>
+  <path id="hair" d="M236 20q-3-11-8-13q-4-5-5-1q-2 5 5 4" fill="none" stroke="#164e60" stroke-width="1.3"/>
+ </defs>
+ <g fill="none" stroke-width="1.5">
+  <path d="M203 135l5 25 7 7h9m-16-7 3 7m0-2-8 4m16-37-4 29 12 6h5m-17-6 5 8m-2-4-4 5"/>
+  <path d="M49 173q24-4 61-2m-23 4 55 1m23-3q48-3 94-2" opacity=".5" stroke-width=".7"/>
+ </g>
+ <path d="M159 91Q118 90 91 120C60 150 36 155 2 158Q22 168 68 167Q116 168 151 151Q164 144 193 128L193 96Q179 89 159 91Z" fill="#256253"/>
+ <g fill="none" stroke="#d7b468" stroke-width=".9">
+  <path d="M13 158Q66 155 98 123T163 96M20 162Q89 151 108 127T173 104M35 164Q88 156 119 133T178 111M50 165Q94 163 138 136T178 117M77 165Q119 161 147 142T185 123M105 162Q146 155 188 125" />
+  <path stroke-dasharray=".7 2.6" d="M7 158Q65 156 99 121T165 94M29 164Q81 158 116 131T165 110M39 165Q91 159 135 132T175 117M77 167Q121 161 148 143T183 126"/>
+ </g>
+ <g>
+  <use href="#eye" transform="translate(29 160) rotate(-8) scale(.82)"/>
+  <use href="#eye" transform="translate(57 154) rotate(-17) scale(.86)"/>
+  <use href="#eye" transform="translate(84 141) rotate(-29) scale(.95)"/>
+  <use href="#eye" transform="translate(101 118) rotate(-37)"/>
+  <use href="#eye" transform="translate(125 104) rotate(-19)"/>
+  <use href="#eye" transform="translate(146 97) rotate(-8)"/>
+  <use href="#eye" transform="translate(123 122) rotate(-28)"/>
+  <use href="#eye" transform="translate(76 160) rotate(-8) scale(.76)"/>
+  <use href="#eye" transform="translate(102 151) rotate(-21) scale(.95)"/>
+  <use href="#eye" transform="translate(128 140) rotate(-24) scale(.91)"/>
+  <use href="#eye" transform="translate(147 124) rotate(-18)"/>
+  <use href="#eye" transform="translate(166 116) rotate(-18)"/>
+  <use href="#eye" transform="translate(115 159) rotate(-13) scale(.9)"/>
+  <use href="#eye" transform="translate(149 145) rotate(-27) scale(.85)"/>
+  <use href="#eye" transform="translate(168 134) rotate(-34)"/>
+ </g>
+ <path d="M151 96Q156 76 174 76Q193 75 207 84C235 91 211 44 223 28Q233 12 248 24Q252 27 253 32C230 31 233 53 244 82Q258 117 228 138Q206 147 183 131Z" fill="#153d53"/>
+ <path d="M236 36C224 47 239 72 241 95Q246 120 224 133Q211 140 195 133Q217 137 225 109Q232 96 227 77Q217 40 236 36" fill="#29738a" stroke="none"/>
+ <path d="M212 85q26 1 13-38m7-10q-10 8-3 38m-5 17q15-6 16-20m-16 27q17-9 18-22" stroke="#d9c89b" fill="none" stroke-width=".8"/>
+ <g stroke="#dfc384" fill="none" stroke-width="1.2" stroke-dasharray="0 3.5">
+  <path d="M226 85Q239 82 240 75M226 96Q240 88 241 80M237 55Q243 109 225 116M240 98Q235 130 209 133"/>
+ </g>
+ <path d="M222 92Q205 74 187 73Q162 72 153 89Q135 113 116 119Q133 124 171 113Q181 125 203 124Q229 123 222 92Z" fill="#467357"/>
+ <path d="M217 102Q201 119 173 109L145 115Q154 110 169 97Q176 85 189 82Q216 78 217 102Z" fill="#b08350"/>
+ <path d="M146 116Q157 115 179 107M154 113Q169 109 177 102M162 106Q175 102 187 93M168 98Q181 94 191 86M185 92Q182 101 191 110M190 89Q187 102 195 110M196 86Q193 106 200 109M202 87Q195 101 204 108M209 91Q203 96 208 106" stroke="#f1cb7c" fill="none"/>
+ <g>
+  <use href="#feather" x="205" y="104"/><use href="#feather" x="196" y="103"/><use href="#feather" x="214" y="100"/><use href="#feather" x="210" y="110"/><use href="#feather" x="201" y="113"/><use href="#feather" x="192" y="111"/><use href="#feather" x="183" y="108"/><use href="#feather" x="209" y="93"/><use href="#feather" x="200" y="92"/><use href="#feather" x="191" y="92"/><use href="#feather" x="185" y="87"/><use href="#feather" x="180" y="97"/>
+ </g>
+ <path d="M234 28Q240 19 249 28Q244 36 228 30L223 31Q229 26 234 28Z" fill="#f9e3b9" stroke="none"/>
+ <circle cx="241" cy="28" r="2.5" fill="#101d24"/><circle cx="241.8" cy="27.2" r=".8" stroke="none" fill="#ffebdc"/>
+ <path d="M251 30L265 36L251 34Z" fill="#d38b49"/>
+ <use href="#hair"/><use href="#hair" transform="rotate(24 236 20)"/><use href="#hair" transform="rotate(-22 236 20)"/>
+</svg>

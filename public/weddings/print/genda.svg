@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -36 156 72">
+ <defs>
+  <g id="petal" fill="#ffae19" stroke="#e86711" stroke-width="1" stroke-linejoin="round">
+   <path d="M0 1C-15-20-8-31-4-29Q0-36 4-29C9-29 13-18 0 1Z"/>
+   <path d="M0-6L0-25M0-12L-4-22M0-12L4-23" fill="none"/>
+  </g>
+  <g id="four">
+   <use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(-90)"/><use href="#petal" transform="rotate(180)"/>
+  </g>
+  <g id="head">
+   <use href="#four"/><use href="#four" transform="rotate(45)"/>
+   <use href="#four" transform="rotate(22.5) scale(.83)"/><use href="#four" transform="rotate(-22.5) scale(.83)"/>
+   <circle r="14" fill="#ffcd40" stroke="#d9252f" stroke-width="1"/>
+   <circle r="11" fill="none" stroke="#f67a0c" stroke-width="5" stroke-dasharray="1.6 2"/>
+   <circle r="8" fill="#d32033"/><circle r="6" fill="none" stroke="#ffe152" stroke-width="2" stroke-dasharray="1 2"/>
+  </g>
+  <g id="sprig" fill="#285934" stroke="#b68d22" stroke-width="1">
+   <path d="M22-2Q39-21 61-17Q41 1 22-2M38 2Q56-9 75 3Q53 13 38 2M20 4Q37 23 54 22Q48 4 20 4"/>
+   <path d="M22-2L49-12M38 2L70 3M21 4L48 19"/>
+  </g>
+ </defs>
+ <use href="#sprig"/><use href="#sprig" transform="scale(-1 1)"/>
+ <use href="#head"/>
+</svg>
