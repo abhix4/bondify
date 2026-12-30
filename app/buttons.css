@@ -1,0 +1,144 @@
+/* Opt in on app actions only. The canvas and published designs own their controls. */
+.app-button {
+  --button-fill: var(--cocoa);
+  --button-ink: var(--vanilla);
+  --button-edge: var(--cocoa);
+  --button-hover: var(--rust);
+  --button-hover-edge: var(--rust);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 8px 18px;
+  border: 2px solid var(--button-edge);
+  border-radius: 999px;
+  background: var(--button-fill);
+  color: var(--button-ink);
+  font-size: var(--ui-body);
+  line-height: 1.35;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.app-button.is-secondary {
+  --button-fill: var(--vanilla);
+  --button-ink: var(--cocoa);
+  --button-hover: var(--honey);
+  --button-hover-edge: var(--cocoa);
+}
+.app-button.is-danger {
+  --button-fill: var(--destructive);
+  --button-edge: var(--destructive);
+  --button-hover: #8c0812;
+  --button-hover-edge: #8c0812;
+}
+.app-button.is-quiet {
+  --button-fill: transparent;
+  --button-ink: var(--cocoa);
+  --button-edge: transparent;
+  --button-hover: var(--honey);
+  --button-hover-edge: transparent;
+  padding-inline: 10px;
+}
+.app-button.is-small {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: var(--ui-support);
+}
+.app-button.is-icon {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  flex: none;
+  padding: 0;
+}
+.app-button > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.app-button.is-large {
+  min-height: 52px;
+  padding: 10px 22px;
+}
+.app-button.is-large:has(> svg:first-child) {
+  padding: 5px 22px 5px 5px;
+  gap: 12px;
+}
+.app-button.is-large > svg {
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  background: var(--sun);
+  color: var(--cocoa);
+  border-radius: 50%;
+}
+.app-button.is-large.is-secondary > svg {
+  background: var(--cocoa);
+  color: var(--vanilla);
+}
+.app-button:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--button-hover);
+  border-color: var(--button-hover-edge);
+  color: var(--button-ink);
+  text-decoration: none;
+}
+.app-button:is(:focus-visible, :has(> input:focus-visible)) {
+  outline: 3px solid var(--cocoa);
+  outline-offset: 3px;
+}
+.app-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.app-button[aria-busy="true"] {
+  cursor: progress;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-button {
+    transition:
+      background-color 0.18s,
+      border-color 0.18s,
+      translate 220ms var(--ui-ease),
+      scale 160ms var(--ui-ease),
+      box-shadow 220ms var(--ui-ease);
+  }
+  .app-button > svg:not(.animate-spin) {
+    transition:
+      rotate 320ms var(--ui-spring),
+      scale 320ms var(--ui-spring),
+      translate 240ms var(--ui-ease);
+  }
+  @media (hover: hover) {
+    .app-button:not(:disabled, [aria-disabled="true"], .is-quiet, .is-icon):hover {
+      translate: 0 -2px;
+      box-shadow: 0 5px 10px #4a25141c;
+    }
+  }
+  .app-button:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+    &
+      > svg:where(
+        :not(.animate-spin, .lucide-arrow-right, .lucide-arrow-left, .lucide-arrow-up-right)
+      ) {
+      rotate: -12deg;
+      scale: 1.06;
+    }
+    & > .lucide-arrow-right {
+      translate: 3px;
+    }
+    & > .lucide-arrow-left {
+      translate: -3px;
+    }
+    & > .lucide-arrow-up-right {
+      translate: 2px -2px;
+    }
+  }
+  .app-button:not(:disabled, [aria-disabled="true"]):active {
+    translate: 0 1px;
+    scale: 0.97;
+    box-shadow: none;
+  }
+}

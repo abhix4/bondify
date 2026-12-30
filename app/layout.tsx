@@ -1,5 +1,8 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import "./sunshine.css";
+import "./buttons.css";
+import "./interactions.css";
 import "./print-fonts.css";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -10,9 +13,9 @@ const outfit = localFont({
 });
 
 export const metadata = {
-  title: "Free Marriage Biodata Maker | Bondify.art",
+  title: "Marriage Biodata & Wedding Websites | Bondify.art",
   description:
-    "Create a marriage biodata for Indian families. Choose a template, add your details and download a free PDF.",
+    "Create a marriage biodata PDF or a wedding website with Bondify. Choose a design, share your story, invite guests and collect RSVPs.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
