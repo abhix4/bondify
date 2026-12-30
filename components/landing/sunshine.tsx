@@ -1,4 +1,6 @@
-export function HeroTitle({ lead, title }: { lead: string; title: string }) {
+import type { ReactNode } from "react";
+
+export function HeroTitle({ lead, title }: { lead?: string; title: string }) {
   return (
     <>
       <div className="sun-flowers" aria-hidden="true">
@@ -10,9 +12,27 @@ export function HeroTitle({ lead, title }: { lead: string; title: string }) {
         <i />
       </div>
       <h1>
-        <span className="sun-lead">{lead}</span> {title}
+        {lead && <span className="sun-lead">{lead} </span>}
+        {title}
       </h1>
     </>
+  );
+}
+
+export function PageHero({
+  lead,
+  title,
+  children,
+}: {
+  lead?: string;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="sun-hero page-hero ui-intro">
+      <HeroTitle lead={lead} title={title} />
+      {children}
+    </header>
   );
 }
 

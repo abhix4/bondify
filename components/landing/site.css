@@ -356,14 +356,14 @@
   color: var(--muted-foreground);
   line-height: 1.625;
 }
-.invitation.home {
+.invitation {
   --scallop-depth: clamp(24px, 3vw, 40px);
   --content-width: 1040px;
   --section-gap: clamp(52px, 6vw, 88px);
   --ribbon-gap: clamp(28px, 3.5vw, 52px);
   overflow-x: clip;
 }
-.home .colophon {
+.invitation .colophon {
   display: grid;
   grid-template-columns: 35% minmax(0, 1fr);
   grid-template-rows: auto 1fr;
@@ -372,7 +372,7 @@
   justify-items: start;
   align-items: start;
 }
-.home .colophon .sketch {
+.invitation .colophon .sketch {
   grid-column: 1 / -1;
   position: relative;
   left: 50%;
@@ -385,15 +385,15 @@
   object-fit: cover;
   object-position: top;
 }
-.home .colophon .wordmark {
+.invitation .colophon .wordmark {
   margin: 0;
   font-size: 2.25rem;
   min-height: 44px;
 }
-.home .colophon .to-top {
+.invitation .colophon .to-top {
   margin: 6px 0 0;
 }
-.home .colophon nav {
+.invitation .colophon nav {
   grid-column: 2;
   grid-row: 1 / -1;
   margin: 0;
@@ -401,7 +401,7 @@
   display: flex;
   justify-content: space-between;
 }
-.home .colophon nav div {
+.invitation .colophon nav div {
   align-items: start;
 }
 .colophon {
@@ -460,10 +460,10 @@
   .questions .text-action {
     margin-top: 16px;
   }
-  .home .colophon {
+  .invitation .colophon {
     display: block;
   }
-  .home .colophon nav {
+  .invitation .colophon nav {
     margin: 20px auto 8px;
   }
 }
@@ -482,10 +482,6 @@
   }
   .menu .wordmark {
     font-size: 2.125rem;
-  }
-  .menu .steps-link,
-  .menu .editor-link {
-    display: none;
   }
   .questions summary {
     font-size: var(--ui-body);
@@ -540,18 +536,11 @@
 .endnotes {
   width: var(--ui-reading-width);
   margin: var(--ui-top) auto 0;
-  color: #512e17;
+  color: var(--cocoa);
   line-height: 1.625;
   font-size: var(--ui-body);
   text-align: left;
   overflow-wrap: anywhere;
-}
-.invitation :is(.reading, .guide-index) h1:not(.signature) {
-  color: var(--ink);
-  text-align: center;
-  margin: 0 auto 24px;
-  font-size: var(--ui-page);
-  line-height: 1.17;
 }
 .reading :is(p, ul, ol) {
   margin-top: 0.9em;
@@ -638,31 +627,23 @@
 .design-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 2.4vw, 32px);
+  gap: clamp(20px, 3vw, 32px);
   margin-bottom: var(--space);
-  justify-items: center;
-}
-@media (max-width: 740px) {
-  .design-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-}
-@media (max-width: 340px) {
-  .design-grid {
-    grid-template-columns: 1fr;
-  }
 }
 .gallery-tools {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   flex-wrap: wrap;
-}
-.gallery-tools {
-  margin: 24px auto;
+  gap: 0 22px;
+  margin: 0 auto 24px;
+  padding-block: 10px;
   border-bottom: 1px solid var(--border);
+}
+.design-count {
+  margin-left: auto;
+  color: var(--caramel);
+  font-size: var(--ui-support);
+  font-variant-numeric: tabular-nums;
 }
 .sample-toggle {
   display: inline-flex;
@@ -713,25 +694,34 @@
 .design-filters {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 4vw, 32px);
+  gap: 4px;
   flex-wrap: wrap;
 }
-.design-filters button {
+.design-filters button,
+.gallery-tools > button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 12px 5px;
-  color: var(--muted-foreground);
+  padding: 0 16px;
+  color: var(--cocoa);
   font-weight: 500;
-  border-bottom: 2px solid transparent;
+  border-radius: 999px;
   min-width: 44px;
   min-height: 44px;
 }
-.design-filters button:is(:hover, [aria-pressed="true"]) {
-  color: var(--ink);
+.design-filters button::after {
+  display: none;
 }
-
+.design-filters button:hover,
+.gallery-tools > button:hover {
+  background: var(--honey);
+}
+.design-filters button[aria-pressed="true"],
+.gallery-tools > button[aria-pressed="true"] {
+  background: var(--cocoa);
+  color: var(--vanilla);
+}
 .empty-saved {
   margin: 64px auto 0;
   max-width: 320px;
@@ -742,53 +732,6 @@
 }
 .empty-saved p {
   margin: 12px 0;
-}
-.page-title {
-  margin: var(--ui-top) auto 0;
-  padding-inline: var(--gutter);
-  max-width: 544px;
-}
-.page-title .signature {
-  font-weight: 400;
-  font-size: var(--ui-page);
-  letter-spacing: -0.01em;
-  line-height: 1.17;
-}
-.page-title p {
-  color: var(--muted-foreground);
-  margin: 12px auto;
-  text-wrap: balance;
-  font-size: var(--ui-body);
-  line-height: 1.45;
-}
-@media (max-width: 700px) {
-  .menu .editor-link {
-    display: none;
-  }
-}
-@media (max-width: 520px) {
-  .design-filters {
-    justify-content: space-between;
-    gap: 0;
-  }
-  .design-filters button {
-    padding-inline: 1px;
-    gap: 3px;
-  }
-  .design-filters button svg {
-    display: none;
-  }
-  .page-title p {
-    font-size: var(--ui-body);
-    line-height: 1.45;
-  }
-}
-.privacy-note button {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  color: var(--ink);
-  min-height: 44px;
-  margin-block: -9px;
 }
 .first-guide {
   display: grid;
@@ -843,19 +786,6 @@
   flex: none;
   color: var(--ink);
 }
-.reading .page-title {
-  text-align: center;
-  margin: 0 auto 32px;
-  padding: 0;
-}
-.reading .page-title p {
-  font-size: var(--ui-body);
-  max-width: 490px;
-  line-height: 1.45;
-}
-.reading .page-title .app-button {
-  margin-top: 16px;
-}
 .story img {
   max-width: min(80%, 355px);
   margin-top: 30px;
@@ -863,13 +793,17 @@
 .reading blockquote {
   font-size: var(--ui-body);
   line-height: 1.625;
-  color: var(--burnt-orange);
-  padding: 4px 0 4px 22px;
+  color: var(--cocoa);
+  background: var(--vanilla);
+  border-radius: 0 18px 18px 0;
+  padding: 18px 22px;
   margin: 28px 0;
   border-left: 2px solid var(--saffron);
 }
 .guide-tools {
-  margin: 24px auto 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -889,13 +823,6 @@
 }
 .guide-tools + .reading {
   margin-top: 32px;
-}
-.guide-tools + .reading h1:not(.signature) {
-  text-align: left;
-  margin-bottom: 24px;
-  text-wrap: pretty;
-  font-size: var(--ui-page);
-  line-height: 1.17;
 }
 @media (max-width: 620px) {
   .first-guide {
@@ -930,17 +857,51 @@
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 790px) {
   .gallery-tools {
-    flex-direction: column;
-    gap: 0;
-    margin: 18px auto 12px;
-    align-items: flex-end;
-    border: none;
+    margin: 0 auto 16px;
+    padding: 6px 0 0;
+    justify-content: space-between;
+  }
+  .design-count {
+    margin-left: 0;
   }
   .design-filters {
     width: 100%;
-    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+    gap: 0;
+  }
+  .design-filters button {
+    padding-inline: clamp(6px, 2vw, 16px);
+    font-size: var(--ui-support);
+  }
+}
+@media (max-width: 666px) {
+  .design-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px clamp(12px, 3vw, 20px);
+  }
+}
+@media (max-width: 414px) {
+  .catalogue .design-filters button:has(svg) span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .design-filters button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .design-filters button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .design-filters button {
+    font-size: var(--ui-caption);
+    padding-inline: 2px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -950,20 +911,6 @@
   }
 }
 
-@media (max-width: 785px) {
-  .menu .steps-link {
-    display: none;
-  }
-}
-@media (max-width: 480px) {
-  .menu .guides-link {
-    display: none;
-  }
-}
-.invitation .catalogue-title .signature {
-  font-size: var(--ui-collection);
-  line-height: 1.2;
-}
 .colophon nav a {
   display: flex;
   align-items: center;
@@ -981,12 +928,12 @@
     align-items: stretch;
   }
   .colophon nav,
-  .home .colophon nav {
+  .invitation .colophon nav {
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .home .colophon nav div {
+  .invitation .colophon nav div {
     align-items: center;
   }
 }
@@ -1006,19 +953,19 @@
   position: relative;
 }
 .stationery > header,
-.home .welcome {
+.stationery .sun-hero {
   margin-inline: var(--hero-inset);
 }
-.home .stationery > header {
+.invitation .stationery > header {
   position: sticky;
   top: 0;
   z-index: 30;
 }
-.home header[data-stuck="true"] {
+.stationery > header[data-stuck="true"] {
   background: var(--cream);
   border-radius: 0;
 }
-.home header::before {
+.stationery > header::before {
   content: "";
   position: absolute;
   inset: 0 calc(-1 * var(--hero-inset));
@@ -1028,7 +975,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.home header[data-stuck="true"]::before {
+.stationery > header[data-stuck="true"]::before {
   opacity: 1;
 }
 .home :is(#templates, #how-it-works, #questions) {
@@ -1039,7 +986,7 @@
   align-items: center;
   gap: clamp(20px, 2.8vw, 42px);
 }
-.home .menu .home-links a {
+.invitation .menu .home-links a {
   font-weight: 600;
   text-decoration: none;
 }
@@ -1063,7 +1010,7 @@
   display: none;
 }
 @media (max-width: 800px) {
-  .home .menu {
+  .invitation .menu {
     gap: 0;
     padding-block: 10px;
   }
@@ -1093,7 +1040,7 @@
     max-height: calc(100dvh - 90px);
     overflow: auto;
   }
-  .home .menu .home-links a:not(.design-link) {
+  .invitation .menu .home-links a:not(.design-link) {
     font: 700 var(--ui-dialog)/1.1 var(--brush);
   }
   .home-links .design-link {
@@ -1133,8 +1080,6 @@
   margin-top: calc(var(--section-gap) + var(--scallop-depth));
 }
 .invitation .sun-title,
-.invitation .page-title .signature,
-.invitation .reading h1:not(.signature),
 .questions h2 {
   font-family: var(--brush);
   font-weight: 700;
@@ -1204,7 +1149,7 @@
   font-size: var(--ui-collection);
 }
 .home .questions,
-.home .colophon {
+.invitation .colophon {
   border: none;
   background: url(/ui/wave.svg) top / 42px 16px repeat-x;
   margin-top: var(--section-gap);
@@ -1214,37 +1159,21 @@
   font-size: var(--ui-display);
 }
 @media (max-width: 520px) {
-  .home .colophon nav {
+  .invitation .colophon nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 24px 12px;
   }
-  .home .colophon nav div {
+  .invitation .colophon nav div {
     align-items: center;
   }
-  .home .colophon nav div:first-child {
+  .invitation .colophon nav div:first-child {
     grid-column: 1/-1;
   }
 }
-.home .colophon .sketch,
-.colophon .sketch,
+.invitation .colophon .sketch,
 .story .sketch {
   mix-blend-mode: multiply;
-}
-.invitation:not(.home) .stationery > header::after {
-  content: "";
-  position: absolute;
-  inset: calc(100% - 1px) 0 auto;
-  height: 16px;
-  background: var(--scallop);
-  background-size: 38px 100%;
-  background-repeat: round no-repeat;
-}
-.invitation:not(.home) .stationery > main {
-  padding-top: 18px;
-}
-.invitation .page-title .signature {
-  font-size: var(--ui-display);
 }
 .guide-index h2,
 .reading h2 {
@@ -1279,7 +1208,7 @@
   margin-block: 24px 30px;
   font-size: var(--ui-input);
 }
-.home .welcome::after {
+.invitation .sun-hero::after {
   height: var(--scallop-depth);
   background-size: calc(2 * var(--scallop-depth)) 100%;
   background-position: left top;
@@ -1338,8 +1267,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home .stationery > header,
-  .home header::before {
+  .invitation .stationery > header,
+  .stationery > header::before {
     transition:
       background-color 0.2s,
       border-radius 0.2s,
@@ -1348,7 +1277,7 @@
   .home-links a::after {
     transition: transform 0.22s ease-out;
   }
-  .invitation:not(.home) main > :is(.page-title, .guide-index, .reading),
+  .invitation:not(.home) main > :is(.guide-index, .reading),
   .home .welcome h1,
   .home .welcome .promise,
   .home .start-actions,
@@ -1399,18 +1328,124 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .invitation:not(.home) .menu a:not(.wordmark, .app-button),
   .colophon nav a,
   .guide-links a h2 {
     transition:
       translate 240ms var(--ui-ease),
       color 180ms;
   }
-  .invitation:not(.home) .menu a:not(.wordmark, .app-button):is(:hover, :focus-visible) {
-    translate: 0 -2px;
-  }
   .colophon nav a:is(:hover, :focus-visible),
   .guide-links a:is(:hover, :focus-visible) h2 {
     translate: 4px;
+  }
+}
+
+/* Shared interior pages use the landing hero at a shorter reading height. */
+.page-hero {
+  padding-block: clamp(18px, 2.6vw, 38px) clamp(30px, 3.6vw, 56px);
+  margin-bottom: calc(var(--scallop-depth) + clamp(24px, 3vw, 44px));
+}
+.invitation .page-hero h1 {
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  margin-inline: auto;
+  max-width: 16em;
+}
+.invitation .page-hero .sun-lead {
+  font-size: 0.64em;
+}
+.page-hero > p {
+  margin: 16px auto 0;
+  font-size: var(--ui-input);
+  font-weight: 500;
+  max-width: min(32em, 70%);
+  text-wrap: balance;
+}
+.page-hero > :is(.app-button, .start-actions) {
+  margin-top: 22px;
+}
+.page-hero .sun-flowers i {
+  width: clamp(26px, 4.5vw, 68px);
+}
+.guide .page-hero h1 {
+  max-width: min(19em, 68%);
+  font-size: clamp(1.875rem, 4.3vw, 3.75rem);
+  line-height: 1.06;
+}
+.guide .sun-flowers i:nth-child(2) {
+  left: 8%;
+}
+.guide .sun-flowers i:nth-child(4) {
+  right: 9%;
+}
+.reading > :first-child,
+.help section h2 {
+  margin-top: 0;
+}
+.help section,
+.first-guide {
+  padding: clamp(20px, 3.5vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--hero-radius);
+  background: var(--vanilla);
+}
+.help section + section {
+  margin-top: 20px;
+}
+.reading h2,
+.guide-index h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+.guide-index {
+  width: var(--ui-reading-width);
+}
+.guide-index h2 {
+  text-wrap: pretty;
+}
+.guide-links a {
+  padding-block: clamp(20px, 3vw, 32px);
+}
+.stationery .ui-gallery {
+  scroll-margin-top: var(--nav-height);
+}
+.stationery .ui-gallery .ui-filters {
+  top: var(--nav-height);
+}
+.stationery .ui-gallery .ui-grid :is(button, a) {
+  scroll-margin-top: calc(var(--nav-height) + 112px);
+}
+@media (max-width: 760px) {
+  .page-hero .sun-flowers i:nth-child(2) {
+    left: 2%;
+    top: 4%;
+  }
+  .page-hero .sun-flowers i:nth-child(4) {
+    right: 2%;
+    top: 6%;
+  }
+  .page-hero .sun-flowers i:not(:nth-child(2), :nth-child(4)) {
+    display: none;
+  }
+  .page-hero > p {
+    max-width: 30em;
+    font-size: var(--ui-body);
+  }
+  .guide .page-hero h1 {
+    max-width: 100%;
+    padding-inline: 14px;
+  }
+  .guide .sun-flowers i {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .page-hero .start-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .page-hero .start-actions .app-button {
+    width: min(100%, 260px);
+  }
+  .guide-tools {
+    justify-content: center;
   }
 }

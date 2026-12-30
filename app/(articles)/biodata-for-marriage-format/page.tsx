@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 export const metadata = {
   title: "Biodata for Marriage – Format & Examples | Bondify",
   description:
@@ -9,9 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Marriage Biodata Format – What to Include and How to Structure It</h1>
-
+    <Guide title="Marriage Biodata Format – What to Include and How to Structure It">
       <p>
         A marriage biodata format is a structured way of presenting personal, educational,
         professional, and family details for arranged marriage discussions. In Indian culture, a
@@ -132,6 +131,6 @@ export default function Page() {
         Whether you prefer a traditional or modern approach, a well-formatted marriage biodata sets
         the foundation for meaningful discussions.
       </p>
-    </article>
+    </Guide>
   );
 }

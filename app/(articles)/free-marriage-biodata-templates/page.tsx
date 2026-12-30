@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 import Link from "next/link";
 
 export const metadata = {
@@ -9,8 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Free marriage biodata templates</h1>
+    <Guide title="Free marriage biodata templates">
       <p>
         Designs in the <Link href="/templates">template gallery</Link> start without a photo. Turn
         on <strong>Photo</strong> to see how each layout fits a portrait alongside your details.
@@ -47,6 +47,6 @@ export default function Page() {
         Choose <strong>Use this design</strong> to open the editor. Enter your details, add photos
         and download your own PDF. You can switch designs as you work. Your details stay in place.
       </p>
-    </article>
+    </Guide>
   );
 }

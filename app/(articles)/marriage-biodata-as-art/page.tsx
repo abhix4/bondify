@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 export const metadata = {
   title: "Marriage Biodata as a Piece of Art | Bondify",
   description:
@@ -9,9 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Marriage Biodata as a Piece of Art</h1>
-
+    <Guide title="Marriage Biodata as a Piece of Art">
       <p>
         In Indian culture, art has always been a way to express identity, values, and intention.
         From wedding invitations to rituals and décor, aesthetics are never just decoration — they
@@ -119,6 +118,6 @@ export default function Page() {
         In a process rooted in tradition and trust, a biodata designed with care can quietly speak
         volumes before any conversation begins.
       </p>
-    </article>
+    </Guide>
   );
 }

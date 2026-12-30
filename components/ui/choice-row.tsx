@@ -47,7 +47,11 @@ export default function ChoiceRow({
 // A sticky filter can be several rows away from the first matching design.
 export function revealFirstRow(bar: HTMLElement) {
   const gallery = bar.closest(".ui-gallery");
-  if (gallery && gallery.getBoundingClientRect().top < 0) {
+  if (
+    gallery &&
+    gallery.getBoundingClientRect().top <
+      (parseFloat(getComputedStyle(gallery).scrollMarginTop) || 0)
+  ) {
     gallery.scrollIntoView({ block: "start", behavior: "instant" });
   }
 }

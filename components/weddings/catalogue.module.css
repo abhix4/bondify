@@ -1,45 +1,10 @@
-.studio {
-  --rule: #e6be78;
+.catalogue {
+  --rule: var(--border);
   --red: var(--rust);
   --width: var(--ui-grid-width);
-  background: var(--cream);
-  color: var(--cocoa);
-  min-height: 100svh;
-  padding-top: var(--hero-inset);
-  font:
-    400 var(--ui-body)/1.45 var(--font-outfit),
-    sans-serif;
-  overflow: clip;
 }
-.bar {
-  background: var(--sun);
-  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-inline: max(clamp(16px, 3vw, 44px), (100% - 1220px) / 2 - var(--hero-inset));
-  padding-block: 8px;
-  font-weight: 500;
-  min-height: 76px;
-  flex-wrap: wrap;
-}
-.bar,
-.intro {
-  margin-inline: var(--hero-inset);
-}
-.bar a:first-child {
-  font-size: 2.25rem;
-  color: var(--cocoa);
-  margin-right: auto;
-}
-.studio a {
-  text-decoration: none;
-}
-.studio button {
-  cursor: pointer;
-}
-.studio :focus-visible {
-  outline: 2px solid var(--red);
+.catalogue :focus-visible {
+  outline: 2px solid var(--rust);
   outline-offset: 3px;
 }
 .saved,
@@ -49,48 +14,26 @@
   justify-content: center;
   gap: 8px;
 }
-.biodata:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .tools,
 .cards {
   width: var(--width);
   margin: auto;
 }
-.tools {
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 29px;
-  margin-top: 62px;
+.catalogue .tools {
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-block: 10px;
 }
-.filters {
-  display: flex;
+.catalogue .filters {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
   white-space: nowrap;
   overflow: auto;
-  gap: clamp(16px, 1.7vw, 24px);
   scrollbar-width: none;
 }
-.tools button {
-  font-weight: 500;
-  color: var(--caramel);
-  background: none;
-  border: 0;
-  padding: 15px 1px 18px;
-  min-height: 48px;
-  position: relative;
-}
-.tools button:focus-visible {
-  outline-offset: -3px;
-}
-.tools button[aria-pressed="true"],
-.tools button:hover {
-  color: var(--red);
-}
-.tools .saved[aria-pressed="true"] {
-  box-shadow: inset 0 -2px;
+.filters button {
+  flex-shrink: 0;
 }
 .tools sup {
   font-size: var(--ui-caption);
@@ -104,6 +47,9 @@
   gap: 24px;
 }
 .cards article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   position: relative;
   isolation: isolate;
 }
@@ -111,6 +57,7 @@
   display: block;
 }
 .mount {
+  width: 100%;
   isolation: isolate;
   position: relative;
   overflow: hidden;
@@ -212,6 +159,7 @@
   line-height: 1.22;
 }
 .cards article > p {
+  flex: 1;
   color: var(--caramel);
   line-height: 1.45;
   max-width: 40ch;
@@ -234,7 +182,7 @@
 .catalogue > p,
 .empty {
   text-align: center;
-  padding: 68px 20px;
+  padding: 40px 20px 0;
   color: var(--caramel);
 }
 .empty button {
@@ -245,39 +193,11 @@
     transform: scale(1.035);
   }
 }
-@media (max-width: 1050px) {
-  .filters {
-    mask-image: linear-gradient(to right, black 94%, transparent);
-    padding-right: 25px;
-  }
-  .tools {
-    gap: 10px;
-  }
-}
-@media (max-width: 370px) {
-  .bar .secondary {
-    padding-inline: 12px;
-  }
-  .bar .secondary svg {
-    display: none;
-  }
+.filters {
+  mask-image: linear-gradient(to right, black 94%, transparent);
+  padding-right: 25px;
 }
 @media (max-width: 650px) {
-  .bar {
-    min-height: 64px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .bar > a:first-child {
-    font-size: 1.8125rem;
-  }
-  .biodata {
-    display: none;
-  }
-
-  .tools {
-    margin-bottom: 18px;
-  }
   .saved {
     min-width: 44px;
     min-height: 44px;
@@ -285,8 +205,8 @@
   .saved span {
     display: none;
   }
-  .tools button {
-    padding-block: 13px;
+  .tools .saved {
+    padding-inline: 10px;
   }
   .cards article > p {
     max-width: 94%;
@@ -305,19 +225,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio * {
+  .catalogue * {
     transition: none !important;
   }
   .mount > img {
     transform: none !important;
   }
 }
-.intro > p {
-  margin: 16px auto 0;
-  max-width: 24em;
-  text-wrap: balance;
-}
-
 .saved {
   flex: none;
   white-space: nowrap;

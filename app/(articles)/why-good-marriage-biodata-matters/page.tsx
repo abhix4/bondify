@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 export const metadata = {
   title: "Why a Good Marriage Biodata Matters | Bondify",
   description:
@@ -9,9 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Why Is It Important to Have a Good Marriage Biodata?</h1>
-
+    <Guide title="Why Is It Important to Have a Good Marriage Biodata?">
       <p>
         In Indian arranged marriages, a marriage biodata is often the very first introduction
         between two families. Before phone calls, meetings, or conversations happen, a single sheet
@@ -118,6 +117,6 @@ export default function Page() {
         When your biodata reflects clarity, respect, and cultural sensitivity, it helps your first
         introduction stand out in the best possible way.
       </p>
-    </article>
+    </Guide>
   );
 }

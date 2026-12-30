@@ -1,3 +1,4 @@
+import Guide from "@/components/landing/guide";
 export const metadata = {
   title: "Biodata for Marriage – Meaning, Importance & Format | Bondify",
   description:
@@ -9,9 +10,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <article className="reading">
-      <h1>Biodata for Marriage – Meaning, Importance, and Modern Formats</h1>
-
+    <Guide title="Biodata for Marriage – Meaning, Importance, and Modern Formats">
       <p>
         In India, a <strong>marriage biodata</strong> is more than just a document. It is often the
         first formal introduction between two families in an arranged marriage process. Before
@@ -153,6 +152,6 @@ export default function Page() {
         If you are starting this journey, choosing the right format and presentation is one of the
         simplest yet most important steps you can take.
       </p>
-    </article>
+    </Guide>
   );
 }

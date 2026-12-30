@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Copy, Download, ExternalLink, Plus, Send } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
 import { toast } from "sonner";
-import Signature from "@/components/signature";
+import { PageHero } from "@/components/landing/sunshine";
 import { listDrafts, removeDraft } from "@/lib/weddings/local";
 import type { Draft, Guest, Website } from "@/lib/weddings/model";
 import { Login, ownerRequest, signOut, useAccount } from "./account";
@@ -255,16 +255,14 @@ export default function Dashboard() {
   }
   const local = drafts?.filter((draft) => !sites.some((site) => site.id === draft.id));
   return (
-    <div className={css.studio}>
-      <header className={css.bar}>
-        <Signature />
+    <>
+      <PageHero title="My invitations">
         <Link className={`app-button ${css.action}`} href="/weddings">
           <Plus size={17} />
           New invitation
         </Link>
-      </header>
-      <main className={css.dashboard}>
-        <h1 className="ui-enter">My invitations</h1>
+      </PageHero>
+      <div className={css.dashboard}>
         {session && (
           <p>
             {session.user.email} ·{" "}
@@ -365,7 +363,7 @@ export default function Dashboard() {
             <Login />
           </article>
         )}
-      </main>
-    </div>
+      </div>
+    </>
   );
 }

@@ -130,7 +130,7 @@ export default function Collection({
   const [withPhoto, setWithPhoto] = useState(false);
   const designLink = (name: string) =>
     `/create?template=${name}${withPhoto ? "&sample=photo" : ""}`;
-  const togglePhoto = (
+  const photoToggle = (label: string) => (
     <label className="sample-toggle">
       <input
         type="checkbox"
@@ -140,7 +140,7 @@ export default function Collection({
         onChange={(e) => setWithPhoto(e.currentTarget.checked)}
       />
       <span aria-hidden="true" />
-      Photo
+      {label}
     </label>
   );
   const { saved, toggle } = useSavedDesigns();
@@ -153,7 +153,7 @@ export default function Collection({
 
   // Keep the preview sequence intact when a visitor removes a favourite in the dialog.
   const previewList = useRef<string[]>([]);
-  const lastViewed = useRef("");
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const savedFilter = useRef<HTMLButtonElement>(null);
   const allFilter = useRef<HTMLButtonElement>(null);
@@ -161,16 +161,13 @@ export default function Collection({
   function openPreview(name: string, origin?: DOMRect) {
     previewOrigin.current = origin ?? null;
     previewList.current = designs.map((t) => t.name);
-    show(name);
+    setActive(name);
+    setPreviewOpen(true);
   }
 
-  function show(name: string) {
-    lastViewed.current = name;
-    setActive(name);
-  }
   function stepPreview(by: number) {
     const list = previewList.current;
-    show(list[(list.indexOf(lastViewed.current) + by + list.length) % list.length]);
+    if (active) setActive(list[(list.indexOf(active) + by + list.length) % list.length]);
   }
 
   function focusSample(i: number) {
@@ -196,7 +193,7 @@ export default function Collection({
         aria-label={`Save ${templateNames[name]}`}
         title={selected ? "Remove from favourites" : "Save to favourites"}
         onClick={() => {
-          if (filter === "Saved" && selected && !active)
+          if (filter === "Saved" && selected && !previewOpen)
             savedFilter.current?.focus({ preventScroll: true });
           toggle(name);
         }}
@@ -259,14 +256,14 @@ export default function Collection({
                   {style === "Saved" && (
                     <Heart size={15} fill={saved.length ? "currentColor" : "none"} />
                   )}
-                  {style}
+                  <span>{style}</span>
                 </button>
               ))}
-              <span className="sr-only" role="status">
-                {designs.length} templates
-              </span>
             </ChoiceRow>
-            {togglePhoto}
+            <span className="design-count" role="status">
+              {designs.length} {designs.length === 1 ? "design" : "designs"}
+            </span>
+            {photoToggle("Show photos")}
           </div>
           {designs.length === 0 && (
             <div className="empty-saved ui-enter">
@@ -307,17 +304,12 @@ export default function Collection({
       ) : (
         <Showcase
           trackRef={strip}
-          previewOpen={active !== null}
+          previewOpen={previewOpen}
           designs={templates}
           renderCard={renderCard}
         />
       )}
-      <Dialog.Root
-        open={active !== null}
-        onOpenChange={(open) => {
-          if (!open) setActive(null);
-        }}
-      >
+      <Dialog.Root open={previewOpen} onOpenChange={setPreviewOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="ui-backdrop dialog-veil" />
           <Dialog.Content
@@ -329,7 +321,7 @@ export default function Collection({
             }}
             onCloseAutoFocus={(e) => {
               e.preventDefault();
-              focusSample(designs.findIndex((t) => t.name === lastViewed.current));
+              focusSample(designs.findIndex((t) => t.name === active));
             }}
             onKeyDown={(event) => browseKey(event, stepPreview)}
           >
@@ -373,7 +365,7 @@ export default function Collection({
                         </button>
                       )}
                     </div>
-                    {togglePhoto}
+                    {photoToggle("Photo")}
                   </div>
                   <div className="preview-download">
                     <Link className="app-button" href={designLink(active)}>

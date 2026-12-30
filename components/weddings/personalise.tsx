@@ -45,9 +45,7 @@ export function Personalise({
     <>
       <button
         type="button"
-        className={
-          compact ? `app-button is-quiet ${css.edit}` : `app-button is-secondary ${css.try}`
-        }
+        className={compact ? `app-button is-quiet ${css.edit}` : "app-button is-secondary"}
         aria-label={label}
         title={label}
         onClick={() => {
