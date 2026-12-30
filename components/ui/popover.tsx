@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
@@ -40,3 +41,11 @@ function PopoverAnchor({ ...props }: React.ComponentProps<typeof PopoverPrimitiv
 }
 
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
+
+export function PopoverClose() {
+  return (
+    <PopoverPrimitive.Close className="app-button is-icon is-quiet" aria-label="Close">
+      <X size={18} />
+    </PopoverPrimitive.Close>
+  );
+}

@@ -3,14 +3,8 @@
 import { useEffect, useRef, useState, type DragEvent } from "react";
 import { FileText, FileUp, LoaderCircle } from "lucide-react";
 import { Button } from "./ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "./ui/sheet";
+import { DialogPanel } from "@/components/ui/dialog-panel";
+import * as Dialog from "@radix-ui/react-dialog";
 import { fieldKey, type ImportField } from "@/lib/biodata-import";
 
 type ReviewedField = ImportField & { id: string; existing?: string };
@@ -134,8 +128,8 @@ export default function BiodataPdfImport({
   };
 
   return (
-    <Sheet open={open} onOpenChange={changeOpen}>
-      <SheetTrigger asChild>
+    <Dialog.Root open={open} onOpenChange={changeOpen}>
+      <Dialog.Trigger asChild>
         <button
           type="button"
           aria-label="Import PDF"
@@ -144,17 +138,48 @@ export default function BiodataPdfImport({
         >
           <FileUp size={15} /> <span className="hidden min-[370px]:inline">Import PDF</span>
         </button>
-      </SheetTrigger>
-      <SheetContent side="bottom" className="ui-dialog import-dialog gap-0">
-        <SheetHeader className="shrink-0 border-b border-neutral-200 p-0 pr-10 pb-4">
-          <SheetTitle className="signature">Import biodata PDF</SheetTitle>
-          <SheetDescription>
-            {fields.length
-              ? "Check the extracted values before adding them to your biodata."
-              : "Fill in your details from an existing biodata PDF."}
-          </SheetDescription>
-        </SheetHeader>
-        <div className="py-4">
+      </Dialog.Trigger>
+      <DialogPanel
+        className="import-dialog"
+        title={fields.length ? "Review your details" : "Import biodata PDF"}
+        description={
+          fields.length
+            ? "Check each value and select the fields to add to your biodata."
+            : "Choose an existing biodata PDF. You’ll review the details before anything changes."
+        }
+        footer={
+          !!fields.length && (
+            <div>
+              <p className="text-muted-foreground mb-2 text-[0.8125rem]" aria-live="polite">
+                {ready.length} of {fields.length} fields ready to fill
+              </p>
+              <div className="flex gap-2">
+                <Button type="button" variant="outline" onClick={() => changeOpen(false)}>
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  className="flex-1"
+                  disabled={!ready.length}
+                  onClick={() => {
+                    onImport(
+                      ready.map(({ section, label, value }) => ({
+                        section,
+                        label,
+                        value: value.trim(),
+                      })),
+                    );
+                    changeOpen(false);
+                  }}
+                >
+                  Fill {ready.length} {ready.length === 1 ? "field" : "fields"}
+                </Button>
+              </div>
+            </div>
+          )
+        }
+      >
+        <div>
           <input
             ref={input}
             type="file"
@@ -171,7 +196,8 @@ export default function BiodataPdfImport({
 
           {!filename && (
             <div
-              className={`border border-dashed px-4 py-8 text-center ${dragging ? "border-primary bg-muted" : "border-input bg-muted"}`}
+              className="pdf-drop"
+              data-dragging={dragging}
               onDragEnter={(event) => {
                 if (!event.dataTransfer.types.includes("Files")) return;
                 event.preventDefault();
@@ -188,12 +214,12 @@ export default function BiodataPdfImport({
               }}
               onDrop={onDrop}
             >
-              <FileUp size={24} className="text-muted-foreground mx-auto mb-3" />
+              <FileUp size={30} aria-hidden />
               <Button type="button" onClick={() => input.current?.click()}>
                 Choose PDF
               </Button>
               <p className="text-muted-foreground mt-2 hidden text-[0.8125rem] sm:block">
-                Or drop a PDF here
+                {dragging ? "Drop to upload" : "or drag and drop it here"}
               </p>
               <p className="text-muted-foreground mt-4 text-[0.8125rem]">
                 Up to 10 pages and 20 MB
@@ -202,7 +228,7 @@ export default function BiodataPdfImport({
           )}
 
           {filename && (
-            <div className="bg-muted flex min-w-0 items-center gap-2.5 border border-neutral-200 p-2.5">
+            <div className="flex min-w-0 items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--vanilla)] p-2.5">
               <FileText size={17} className="text-muted-foreground shrink-0" />
               <span
                 className="min-w-0 flex-1 text-sm font-medium [overflow-wrap:anywhere]"
@@ -214,7 +240,7 @@ export default function BiodataPdfImport({
                 <button
                   type="button"
                   onClick={resetImport}
-                  className="shrink-0 px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-neutral-200"
+                  className="shrink-0 rounded-full px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-[var(--honey)]"
                 >
                   Cancel reading
                 </button>
@@ -222,7 +248,7 @@ export default function BiodataPdfImport({
                 <button
                   type="button"
                   onClick={() => input.current?.click()}
-                  className="shrink-0 px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-neutral-200"
+                  className="shrink-0 rounded-full px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-[var(--honey)]"
                 >
                   Change file
                 </button>
@@ -233,7 +259,7 @@ export default function BiodataPdfImport({
           {reading && (
             <div
               role="status"
-              className="border-secondary bg-muted text-foreground mt-5 flex items-center gap-3 border px-3 py-4 text-sm"
+              className="border-secondary text-foreground mt-5 flex items-center gap-3 rounded-xl border bg-[var(--vanilla)] px-3 py-4 text-sm"
             >
               <LoaderCircle size={18} className="text-primary shrink-0 animate-spin" />
               {message}
@@ -242,7 +268,7 @@ export default function BiodataPdfImport({
           {error && (
             <p
               role="status"
-              className="bg-muted text-foreground mt-3 border border-neutral-200 px-3 py-2.5 text-sm"
+              className="text-foreground mt-3 rounded-xl border border-[var(--border)] bg-[var(--vanilla)] px-3 py-2.5 text-sm"
             >
               {error}
             </p>
@@ -277,7 +303,7 @@ export default function BiodataPdfImport({
                 </div>
               </div>
               {hasConflict && (
-                <p className="border-primary bg-muted text-foreground border-l-2 px-3 py-2 text-[0.8125rem] leading-5">
+                <p className="border-primary text-foreground rounded-xl border-l-2 bg-[var(--vanilla)] px-3 py-2 text-[0.8125rem] leading-5">
                   Existing values are skipped by default. Check a field to replace its current
                   value.
                 </p>
@@ -290,7 +316,7 @@ export default function BiodataPdfImport({
                     <legend className="text-foreground mb-2 text-[0.8125rem] font-semibold">
                       {section.label}
                     </legend>
-                    <div className="divide-y divide-neutral-200 border border-neutral-200">
+                    <div className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--vanilla)]">
                       {rows.map((field) => (
                         <div
                           key={field.id}
@@ -299,7 +325,7 @@ export default function BiodataPdfImport({
                           <input
                             type="checkbox"
                             id={`import-${field.id}`}
-                            className="accent-primary mt-0.5 size-4"
+                            className="accent-primary size-5"
                             checked={selected.has(field.id)}
                             onChange={(event) => {
                               const checked = event.currentTarget.checked;
@@ -322,7 +348,7 @@ export default function BiodataPdfImport({
                               aria-label={`Extracted ${field.label}`}
                               rows={1}
                               value={field.value}
-                              className="text-foreground focus-visible:border-primary focus-visible:ring-primary block field-sizing-content w-full min-w-0 resize-y rounded-none border border-neutral-200 px-2 py-1.5 text-base leading-5 focus-visible:ring-1 focus-visible:outline-none sm:text-sm"
+                              className="text-foreground focus-visible:border-primary focus-visible:ring-primary block field-sizing-content w-full min-w-0 resize-y rounded-xl border border-[var(--border)] px-2 py-1.5 text-base leading-5 focus-visible:ring-1 focus-visible:outline-none sm:text-sm"
                               onChange={(event) => {
                                 const value = event.currentTarget.value;
                                 setFields((previous) =>
@@ -347,36 +373,7 @@ export default function BiodataPdfImport({
             </div>
           )}
         </div>
-        {!!fields.length && (
-          <div className="shrink-0 border-t border-neutral-200 bg-white pt-3">
-            <p className="text-muted-foreground mb-2 text-[0.8125rem]" aria-live="polite">
-              {ready.length} of {fields.length} fields ready to fill
-            </p>
-            <div className="flex gap-2">
-              <Button type="button" variant="outline" onClick={() => changeOpen(false)}>
-                Cancel
-              </Button>
-              <Button
-                type="button"
-                className="flex-1"
-                disabled={!ready.length}
-                onClick={() => {
-                  onImport(
-                    ready.map(({ section, label, value }) => ({
-                      section,
-                      label,
-                      value: value.trim(),
-                    })),
-                  );
-                  changeOpen(false);
-                }}
-              >
-                Fill {ready.length} {ready.length === 1 ? "field" : "fields"}
-              </Button>
-            </div>
-          </div>
-        )}
-      </SheetContent>
-    </Sheet>
+      </DialogPanel>
+    </Dialog.Root>
   );
 }

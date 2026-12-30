@@ -23,17 +23,6 @@
   color: var(--cocoa);
   -webkit-text-stroke: 0.01em;
 }
-.ui-dialog.ui-dialog {
-  background-color: var(--cream);
-  color: var(--cocoa);
-  border-top: 7px solid var(--sun);
-}
-.ui-dialog.ui-dialog h2 {
-  font-family: var(--brush);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: var(--cocoa);
-}
 .sun-hero {
   position: relative;
   isolation: isolate;

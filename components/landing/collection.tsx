@@ -27,7 +27,7 @@ function LargeSample({ name, withPhoto }: SampleProps) {
     }
   }, [zoomed]);
   return (
-    <div className="relative">
+    <div className="preview-stage">
       <div className="preview-body ui-enter" ref={area}>
         <div className="zoom-paper" data-zoomed={zoomed}>
           <Sample name={name} withPhoto={withPhoto} />
@@ -292,7 +292,7 @@ export default function Collection({
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className="preview-veil" />
+          <Dialog.Overlay className="ui-backdrop dialog-veil" />
           <Dialog.Content
             className="ui-dialog preview-sheet"
             aria-describedby={undefined}
@@ -308,40 +308,52 @@ export default function Collection({
           >
             {active && (
               <>
-                <div className="preview-title">
+                <div className="dialog-heading">
                   <Dialog.Title aria-live="polite">{templateNames[active]}</Dialog.Title>
                   {heart(active)}
-                  <Dialog.Close className="app-button is-icon is-quiet" aria-label="Close preview">
+                  <Dialog.Close
+                    className="app-button is-icon dialog-close"
+                    aria-label="Close preview"
+                  >
                     <X size={18} />
                   </Dialog.Close>
                 </div>
-                <LargeSample key={active} name={active} withPhoto={withPhoto} />
-                <div className="preview-options">
-                  {previewList.current.length > 1 && (
-                    <button
-                      className="app-button is-icon is-secondary"
-                      aria-label="Previous design"
-                      onClick={() => stepPreview(-1)}
-                    >
-                      <ArrowLeft size={18} />
-                    </button>
-                  )}
-                  <Link className="app-button" href={designLink(active)}>
-                    Use this design <ArrowRight size={17} />
-                  </Link>
-                  {previewList.current.length > 1 && (
-                    <button
-                      className="app-button is-icon is-secondary"
-                      aria-label="Next design"
-                      onClick={() => stepPreview(1)}
-                    >
-                      <ArrowRight size={18} />
-                    </button>
-                  )}
-                </div>
-                <div className="preview-download">
-                  {togglePhoto}
-                  <SampleDownload template={active} withPhoto={withPhoto} />
+                <div className="preview-layout">
+                  <div className="preview-canvas">
+                    <LargeSample key={active} name={active} withPhoto={withPhoto} />
+                  </div>
+                  <div className="preview-controls">
+                    <div className="preview-options">
+                      {previewList.current.length > 1 && (
+                        <button
+                          className="app-button is-icon is-secondary"
+                          aria-label="Previous design"
+                          onClick={() => stepPreview(-1)}
+                        >
+                          <ArrowLeft size={18} />
+                        </button>
+                      )}
+                      <span>
+                        {previewList.current.indexOf(active) + 1} of {previewList.current.length}
+                      </span>
+                      {previewList.current.length > 1 && (
+                        <button
+                          className="app-button is-icon is-secondary"
+                          aria-label="Next design"
+                          onClick={() => stepPreview(1)}
+                        >
+                          <ArrowRight size={18} />
+                        </button>
+                      )}
+                    </div>
+                    {togglePhoto}
+                  </div>
+                  <div className="preview-download">
+                    <Link className="app-button" href={designLink(active)}>
+                      Use this design <ArrowRight size={17} />
+                    </Link>
+                    <SampleDownload template={active} withPhoto={withPhoto} />
+                  </div>
                 </div>
               </>
             )}

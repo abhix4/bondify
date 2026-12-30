@@ -312,7 +312,7 @@
     transform: none !important;
   }
 }
-.intro p {
+.intro > p {
   margin: 16px auto 0;
   max-width: 24em;
   text-wrap: balance;

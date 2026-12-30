@@ -68,81 +68,83 @@ export function Personalise({
         }}
       >
         {show && (
-          <form onSubmit={save}>
-            <button
-              className={`app-button is-quiet is-icon ${css.close}`}
-              type="button"
-              aria-label="Close"
-              onClick={() => dialog.current?.close()}
-            >
-              <X size={19} />
-            </button>
-            <h2 id="invitation-fitting">
-              Make it <i>yours</i>
-            </h2>
-            <p>See your names on every invitation.</p>
-            <div className={css.pair}>
-              <label>
-                Your name
-                <input
-                  name="first"
-                  autoFocus
-                  required
-                  pattern=".*\S.*"
-                  maxLength={60}
-                  placeholder="Mira"
-                  defaultValue={details?.first}
-                  dir="auto"
-                />
-              </label>
-              <label>
-                Partner’s name
-                <input
-                  name="second"
-                  required
-                  pattern=".*\S.*"
-                  maxLength={60}
-                  placeholder="Kabir"
-                  defaultValue={details?.second}
-                  dir="auto"
-                />
-              </label>
-            </div>
-            <label>
-              Wedding city <small>Optional</small>
-              <input
-                name="city"
-                maxLength={80}
-                placeholder="Udaipur"
-                defaultValue={details?.city}
-                dir="auto"
-              />
-            </label>
-            <label>
-              Wedding date and time (IST) <small>Optional</small>
-              <input
-                name="time"
-                type="datetime-local"
-                min="1000-01-01T00:00"
-                max="9999-12-30T23:59"
-                defaultValue={details?.time}
-              />
-            </label>
-            <button className={`app-button ${css.apply}`}>
-              Preview with your names <ArrowRight size={16} />
-            </button>
-            {details ? (
+          <>
+            <div className="dialog-heading">
+              <h2 id="invitation-fitting">Make it yours</h2>
               <button
+                className="app-button is-icon dialog-close"
                 type="button"
-                className={`app-button is-quiet ${css.reset}`}
-                onClick={() => finish(null)}
+                aria-label="Close"
+                onClick={() => dialog.current?.close()}
               >
-                Restore sample details
+                <X size={19} />
               </button>
-            ) : (
-              <p className={css.hint}>Your preview details stay in this tab.</p>
-            )}
-          </form>
+            </div>
+            <form className="dialog-body" onSubmit={save}>
+              <p className="dialog-description">See your names on every invitation.</p>
+              <div className={css.pair}>
+                <label>
+                  Your name
+                  <input
+                    name="first"
+                    autoFocus
+                    required
+                    pattern=".*\S.*"
+                    maxLength={60}
+                    placeholder="Mira"
+                    defaultValue={details?.first}
+                    dir="auto"
+                  />
+                </label>
+                <label>
+                  Partner’s name
+                  <input
+                    name="second"
+                    required
+                    pattern=".*\S.*"
+                    maxLength={60}
+                    placeholder="Kabir"
+                    defaultValue={details?.second}
+                    dir="auto"
+                  />
+                </label>
+              </div>
+              <label>
+                Wedding city <small>Optional</small>
+                <input
+                  name="city"
+                  maxLength={80}
+                  placeholder="Udaipur"
+                  defaultValue={details?.city}
+                  dir="auto"
+                />
+              </label>
+              <label>
+                Wedding date and time (IST) <small>Optional</small>
+                <input
+                  name="time"
+                  type="datetime-local"
+                  min="1000-01-01T00:00"
+                  max="9999-12-30T23:59"
+                  defaultValue={details?.time}
+                />
+              </label>
+              <button className={`app-button ${css.apply}`}>
+                Preview with your names <ArrowRight size={16} />
+              </button>
+              {details ? (
+                <button
+                  type="button"
+                  className={`app-button is-quiet ${css.reset}`}
+                  onClick={() => finish(null)}
+                >
+                  Restore sample details
+                </button>
+              ) : (
+                <p className={css.hint}>Your preview details stay in this tab.</p>
+              )}
+            </form>
+          </>
         )}
       </dialog>
     </>

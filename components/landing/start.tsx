@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogPanel } from "@/components/ui/dialog-panel";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Download, Globe, FileText } from "lucide-react";
 import { HeroTitle } from "./sunshine";
@@ -60,24 +61,11 @@ function FreshStart() {
       }}
     >
       <Dialog.Trigger type="button">Start fresh</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className="preview-veil" />
-        <Dialog.Content className="ui-dialog fresh-dialog">
-          <Dialog.Title>Start a new biodata?</Dialog.Title>
-          <Dialog.Description>
-            This will delete the current draft and its photos from this browser. You can download a
-            PDF first. Saved templates will stay.
-          </Dialog.Description>
-          <button
-            className="text-action"
-            type="button"
-            disabled={busy || !snapshot}
-            onClick={download}
-          >
-            <Download size={16} /> {busy ? "Preparing PDF…" : "Download current PDF"}
-          </button>
-          {error && <p role="alert">{error}</p>}
-          <div>
+      <DialogPanel
+        title="Start a new biodata?"
+        description="This permanently removes the current draft and its photos from this browser. Your saved templates will stay."
+        footer={
+          <div className="dialog-actions">
             <Dialog.Close className="app-button is-secondary">Keep draft</Dialog.Close>
             <button
               className="app-button is-danger"
@@ -88,8 +76,18 @@ function FreshStart() {
               Delete &amp; start fresh
             </button>
           </div>
-        </Dialog.Content>
-      </Dialog.Portal>
+        }
+      >
+        <button
+          className="app-button is-secondary w-full"
+          type="button"
+          disabled={busy || !snapshot}
+          onClick={download}
+        >
+          <Download size={16} /> {busy ? "Preparing PDF…" : "Download current PDF"}
+        </button>
+        {error && <p role="alert">{error}</p>}
+      </DialogPanel>
     </Dialog.Root>
   );
 }

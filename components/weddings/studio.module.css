@@ -176,8 +176,7 @@
 .panel,
 .event,
 .stack,
-.login,
-.dialog {
+.login {
   display: flex;
   flex-direction: column;
   gap: var(--ui-field-gap);
@@ -329,22 +328,21 @@
   overscroll-behavior: contain;
   background: white;
 }
-.dialog {
-  z-index: 21;
-  background: white;
-  box-shadow: 0 12px 40px #38200030;
+.dialog :global(.dialog-body) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-.dialog h2 {
-  padding-right: 36px;
-  font-weight: 550;
+.dialog :global(.dialog-description) {
+  margin: 0;
 }
-.cross {
-  position: absolute;
-  right: 12px;
-  top: 16px;
-  padding: 8px;
-  width: 44px;
-  height: 44px;
+.dialog .address,
+.dialog .login input {
+  border-radius: 14px;
+  background: var(--vanilla);
+}
+.dialog .address input:focus-visible {
+  outline: none;
 }
 .dialog p,
 .dashboard article,

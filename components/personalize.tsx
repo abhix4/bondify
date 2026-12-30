@@ -7,7 +7,7 @@ import { CustomAtom, TemplateAtom } from "@/atoms/user";
 import { headingInk, templates } from "@/lib/templates";
 import { readDraftImage } from "@/lib/draft-image";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { PopoverClose, Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Color } from "./color-picker";
 import styles from "./editor-workspace.module.css";
 
@@ -62,7 +62,11 @@ export default function DocumentSettings() {
           </>
         )}
       </PopoverTrigger>
-      <PopoverContent align="end" className="max-w-[92vw] rounded-xl p-2">
+      <PopoverContent align="end" aria-label={title} className="max-w-[92vw] p-3">
+        <div className="flex items-center justify-between pl-2 font-medium">
+          {title}
+          <PopoverClose />
+        </div>
         <Color
           updateColor={(color) => change(key, color)}
           defaultColor={key === "headerColor" ? ink : colour(key)}

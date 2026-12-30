@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { DialogPanel } from "@/components/ui/dialog-panel";
+import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { Copy, Download, ExternalLink, Plus, Send } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
@@ -10,6 +12,70 @@ import type { Draft, Guest, Website } from "@/lib/weddings/model";
 import { Login, ownerRequest, signOut, useAccount } from "./account";
 import css from "./studio.module.css";
 
+function ConfirmAction({
+  label,
+  question,
+  invitation,
+  description,
+  disabled,
+  run,
+}: {
+  label: string;
+  question: string;
+  invitation: string;
+  description: string;
+  disabled?: boolean;
+  run: () => Promise<void>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(false);
+  return (
+    <Dialog.Root
+      open={open}
+      onOpenChange={(value) => {
+        if (!pending) setOpen(value);
+      }}
+    >
+      <Dialog.Trigger className={css.link} disabled={disabled}>
+        {label}
+      </Dialog.Trigger>
+      <DialogPanel
+        title={question}
+        busy={pending}
+        description={
+          <>
+            <strong className="mb-2 block text-[var(--cocoa)]" dir="auto">
+              {invitation}
+            </strong>
+            {description}
+          </>
+        }
+        footer={
+          <div className="dialog-actions">
+            <Dialog.Close className="app-button is-secondary" disabled={pending}>
+              Cancel
+            </Dialog.Close>
+            <button
+              className="app-button is-danger"
+              disabled={pending}
+              onClick={async () => {
+                setPending(true);
+                try {
+                  await run();
+                  setOpen(false);
+                } finally {
+                  setPending(false);
+                }
+              }}
+            >
+              {pending ? "Working…" : label}
+            </button>
+          </div>
+        }
+      />
+    </Dialog.Root>
+  );
+}
 function Share({ site }: { site: Website }) {
   const qr = useRef<HTMLCanvasElement>(null);
   const url = window.location.origin + "/w/" + site.slug;
@@ -160,7 +226,6 @@ export default function Dashboard() {
   }, [account]);
 
   async function discard(id: string) {
-    if (!confirm("Delete the unsent edits on this device? This cannot be undone.")) return;
     try {
       await removeDraft(id);
       setDrafts((current) => current?.filter((item) => item.id !== id));
@@ -169,14 +234,6 @@ export default function Dashboard() {
     }
   }
   async function change(site: Website, deleting: boolean) {
-    if (
-      !confirm(
-        deleting
-          ? "Permanently delete this invitation, its local draft, photos and all RSVPs?"
-          : "Take this invitation offline? You can publish it again from the editor.",
-      )
-    )
-      return;
     setBusy(true);
     try {
       await ownerRequest("/" + site.id, deleting ? "DELETE" : "PATCH");
@@ -245,22 +302,32 @@ export default function Dashboard() {
                       {site.published ? "Edit" : "Edit & republish"}
                     </Link>
                     {pending && (
-                      <button className={css.link} onClick={() => discard(site.id)}>
-                        Discard local edits
-                      </button>
+                      <ConfirmAction
+                        label="Discard local edits"
+                        question="Discard these edits?"
+                        invitation={site.title}
+                        description="You’ll permanently lose the changes saved on this device. Your online version will stay the same."
+                        run={() => discard(site.id)}
+                      />
                     )}
                     {site.published && (
-                      <button
-                        className={css.link}
+                      <ConfirmAction
+                        label="Unpublish"
+                        question="Take this invitation offline?"
+                        invitation={site.title}
+                        description="Guests won’t be able to view the link or send replies until you publish again."
                         disabled={busy}
-                        onClick={() => change(site, false)}
-                      >
-                        Unpublish
-                      </button>
+                        run={() => change(site, false)}
+                      />
                     )}
-                    <button className={css.link} disabled={busy} onClick={() => change(site, true)}>
-                      Delete
-                    </button>
+                    <ConfirmAction
+                      label="Delete"
+                      question="Delete this invitation?"
+                      invitation={site.title}
+                      description="This permanently deletes the invitation, local draft, photos and all guest replies. You can’t undo this."
+                      disabled={busy}
+                      run={() => change(site, true)}
+                    />
                   </div>
                 </article>
               );
@@ -273,9 +340,13 @@ export default function Dashboard() {
               <Link className={`app-button ${css.action}`} href={"/weddings/create?id=" + draft.id}>
                 Continue editing
               </Link>
-              <button className={css.link} onClick={() => discard(draft.id)}>
-                Delete local draft
-              </button>
+              <ConfirmAction
+                label="Delete local draft"
+                question="Delete this draft?"
+                invitation={title(draft)}
+                description="This permanently removes the draft from this device. You can’t undo this."
+                run={() => discard(draft.id)}
+              />
             </div>
           </article>
         ))}

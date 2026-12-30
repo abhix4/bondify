@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
 import { Provider, useAtomValue, useSetAtom } from "jotai";
+import { DialogPanel } from "@/components/ui/dialog-panel";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowLeft,
@@ -11,6 +12,8 @@ import {
   Check,
   Download,
   Eye,
+  FileCheck2,
+  FilePenLine,
   Image as Photo,
   LoaderCircle,
   Palette,
@@ -253,40 +256,40 @@ function Workspace() {
   ) : (
     <Dialog.Root>
       <Dialog.Trigger asChild>{download}</Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Overlay className={`ui-backdrop ${styles.downloadShade}`} />
-        <Dialog.Content className={`ui-dialog ${styles.downloadDialog}`}>
-          <Dialog.Title>Download PDF</Dialog.Title>
-          <Dialog.Description>
-            Your biodata is still blank. You can download a blank form or a sample with fictional
-            details.
-          </Dialog.Description>
-          <Dialog.Close
-            className={`app-button ${styles.downloadOption}`}
-            onClick={() => {
-              setHideExample(true);
-              void downloadPdf();
-            }}
-          >
-            <Download size={16} />
-            Download blank form
-          </Dialog.Close>
-          <Dialog.Close
-            className={`app-button is-secondary ${styles.downloadOption}`}
-            disabled={downloading}
-            onClick={() => downloadPdf(true)}
-          >
-            <Download size={16} />
-            Download sample PDF
-          </Dialog.Close>
-          <Dialog.Close
-            aria-label="Close download options"
-            className={`app-button is-icon is-quiet ${styles.iconButton}`}
-          >
-            <X size={18} />
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
+      <DialogPanel
+        title="Download PDF"
+        description="Your biodata is still blank. Which version would you like?"
+        closeLabel="Close download options"
+      >
+        <Dialog.Close
+          className={styles.downloadOption}
+          aria-label="Download blank form"
+          onClick={() => {
+            setHideExample(true);
+            void downloadPdf();
+          }}
+        >
+          <FilePenLine />
+          <span>
+            <strong>Download blank form</strong>
+            <small>Print it and fill in your details by hand.</small>
+          </span>
+          <Download size={18} />
+        </Dialog.Close>
+        <Dialog.Close
+          className={styles.downloadOption}
+          aria-label="Download sample PDF"
+          disabled={downloading}
+          onClick={() => downloadPdf(true)}
+        >
+          <FileCheck2 />
+          <span>
+            <strong>Download sample PDF</strong>
+            <small>See the layout with fictional details.</small>
+          </span>
+          <Download size={18} />
+        </Dialog.Close>
+      </DialogPanel>
     </Dialog.Root>
   );
   const draftLabel = {
@@ -496,10 +499,7 @@ function Workspace() {
             <div className={styles.previewHeader}>
               <Dialog.Title>{example ? "Sample preview" : "Your biodata"}</Dialog.Title>
               {downloadButton}
-              <Dialog.Close
-                aria-label="Close canvas"
-                className={`app-button is-icon is-quiet ${styles.iconButton}`}
-              >
+              <Dialog.Close aria-label="Close canvas" className="app-button is-icon is-quiet">
                 <X size={19} />
               </Dialog.Close>
             </div>
