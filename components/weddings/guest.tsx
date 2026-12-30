@@ -1,0 +1,544 @@
+"use client";
+
+import { EventSketch as Engraving } from "./engraving";
+import { EventSketch as Drawing } from "./motifs";
+import { copy, actions } from "@/lib/weddings/translations";
+import { useId, useRef, useState, type CSSProperties } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type PanInfo,
+} from "motion/react";
+import { ArrowLeft, ArrowRight, CalendarPlus, Heart, MapPin, Maximize2, X } from "lucide-react";
+import {
+  calendarFile,
+  formatTime,
+  instant,
+  sortedEvents,
+  type Celebration,
+  type Invitation,
+  type Theme,
+} from "@/lib/weddings/model";
+import css from "./guest.module.css";
+
+const spring = { type: "spring", stiffness: 310, damping: 30 } as const;
+
+type Programme = "court" | "drawing" | "thread" | "garland" | "ticket" | "folio";
+type Gallery = "arches" | "prints" | "film" | "landscape" | "studio" | "garden";
+
+// The cover determines the paper and the way photographs are mounted independently.
+const treatments = {
+  rajwada: ["court", "arches"],
+  gulmohar: ["garland", "prints"],
+  editorial: ["folio", "studio"],
+  shubh: ["thread", "arches"],
+  kerala: ["thread", "landscape"],
+  kolkata: ["thread", "prints"],
+  mehfil: ["court", "arches"],
+  bollywood: ["ticket", "film"],
+  letter: ["drawing", "prints"],
+  haldi: ["garland", "garden"],
+  himalayan: ["ticket", "landscape"],
+  mandap: ["folio", "studio"],
+  lotus: ["court", "garden"],
+  storybook: ["drawing", "prints"],
+  saanjh: ["folio", "landscape"],
+  gulab: ["court", "arches"],
+  shikara: ["ticket", "landscape"],
+  filmy: ["ticket", "film"],
+  noor: ["folio", "studio"],
+  mayil: ["court", "arches"],
+  goa: ["ticket", "landscape"],
+  sangeet: ["drawing", "prints"],
+  muhurtham: ["thread", "arches"],
+  jaipur: ["court", "landscape"],
+  baraat: ["drawing", "prints"],
+  pichwai: ["court", "garden"],
+  pheras: ["thread", "prints"],
+  udaipur: ["court", "landscape"],
+  genda: ["garland", "garden"],
+  romance: ["garland", "prints"],
+} as const satisfies Record<Theme, readonly [Programme, Gallery]>;
+
+function miniature(name: string) {
+  if (/meh[e]?ndi|haldi|pithi|flower|turmeric|henna|হলুদ/i.test(name)) return "henna";
+  if (/sangeet|music|baraat|dance|garba|concert|qawwali|party|cocktail/i.test(name)) return "dhol";
+  if (
+    /supper|dinner|lunch|reception|walima|feast|brunch|breakfast|sadya|বৌভাত|kahwa|wazwan/i.test(
+      name,
+    )
+  )
+    return "feast";
+  return "pavilion";
+}
+
+function Illustration({
+  event,
+  data,
+  ordinal,
+}: {
+  event: Celebration;
+  data: Invitation;
+  ordinal: number;
+}) {
+  const number = String(ordinal).padStart(2, "0");
+  switch (treatments[data.theme][0]) {
+    case "drawing":
+      return (
+        <i aria-hidden className={css.drawing}>
+          <Drawing name={/lunch|sundowner/i.test(event.name) ? "chai" : event.name} />
+        </i>
+      );
+    case "thread":
+      return (
+        <i aria-hidden className={css.thread}>
+          <Engraving name={/janavasam/i.test(event.name) ? "baraat" : event.name} />
+        </i>
+      );
+    case "garland":
+      return <i aria-hidden className={css.spray} />;
+    case "court":
+      return (
+        <i aria-hidden className={css.window}>
+          <img
+            loading="lazy"
+            alt=""
+            src={"/weddings/occasions/" + miniature(event.name) + ".svg"}
+          />
+        </i>
+      );
+    case "ticket": {
+      if (data.theme === "bollywood")
+        return <span aria-hidden data-chapter={"Chapter " + number} />;
+      const date = instant(event.time);
+      if (Number.isFinite(date.getTime())) {
+        const options = { timeZone: "Asia/Kolkata" };
+        const locale = (data.language || "en") + "-IN";
+        return (
+          <i aria-hidden className={css.stub}>
+            <strong suppressHydrationWarning>
+              {date.toLocaleDateString(locale, { ...options, day: "2-digit" })}
+            </strong>
+            <small suppressHydrationWarning>
+              {date.toLocaleDateString(locale, { ...options, month: "short" })}
+            </small>
+          </i>
+        );
+      }
+    }
+  }
+  return (
+    <i aria-hidden className={css.number}>
+      {number}
+    </i>
+  );
+}
+
+function Occasion({
+  event,
+  data,
+  index,
+  ordinal,
+  editing,
+}: {
+  event: Celebration;
+  data: Invitation;
+  index: number;
+  ordinal: number;
+  editing: boolean;
+}) {
+  const [expanded, setExpanded] = useState(index === 0);
+  const open = editing || expanded;
+  const { name, time, venue, note } = event;
+  const id = useId();
+  const reduced = useReducedMotion();
+  return (
+    <article className={css.event} data-event={ordinal} data-open={open}>
+      <button
+        type="button"
+        disabled={editing}
+        aria-controls={id}
+        aria-expanded={open}
+        onClick={() => setExpanded(!open)}
+      >
+        <Illustration data={data} event={event} ordinal={ordinal} />
+        <span>
+          <b dir="auto">
+            {data.theme === "bollywood" && <em className="sr-only">Chapter {ordinal}. </em>}
+            {name || "Celebration"}
+          </b>
+          {time && <time suppressHydrationWarning>{formatTime(time, true, data.language)}</time>}
+        </span>
+        <i aria-hidden className={css.toggle} />
+      </button>
+      <motion.div
+        id={id}
+        className={css.details}
+        inert={!open}
+        initial={false}
+        animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={reduced || editing ? { duration: 0 } : spring}
+      >
+        {venue && <p dir="auto">{venue}</p>}
+        {note && (
+          <p dir="auto" className={css.note}>
+            {note}
+          </p>
+        )}
+        <div className={css.tickets}>
+          {venue && (
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venue)}
+            >
+              <MapPin size={15} /> {copy(data.language).directions}
+            </a>
+          )}
+          {time && (
+            <a
+              download="celebration.ics"
+              href="#calendar"
+              onClick={(e) => {
+                e.currentTarget.href =
+                  "data:text/calendar;charset=utf-8," +
+                  encodeURIComponent(calendarFile(event, new Date(), crypto.randomUUID()));
+              }}
+            >
+              <CalendarPlus size={15} /> {copy(data.language).saveEvent}
+            </a>
+          )}
+        </div>
+      </motion.div>
+    </article>
+  );
+}
+
+export function Itinerary({ data, editing }: { data: Invitation; editing: boolean }) {
+  const [day, setDay] = useState("");
+  const events = sortedEvents(data);
+  const reduced = useReducedMotion();
+  const days = [...new Set(events.map((item) => item.time.slice(0, 10)).filter(Boolean))];
+  const selected = !editing && days.includes(day) ? day : "";
+  const group = useId();
+  return (
+    <div className={css.itinerary} data-programme={treatments[data.theme][0]}>
+      {days.length > 1 && (
+        <div className={css.days} role="group" aria-label={copy(data.language).nav.events}>
+          {["", ...days].map((date) => (
+            <button
+              type="button"
+              key={date}
+              disabled={editing}
+              aria-pressed={selected === date}
+              onClick={() => setDay(date)}
+            >
+              {selected === date && (
+                <motion.span layoutId={group} transition={reduced ? { duration: 0 } : spring} />
+              )}
+              {date ? (
+                <bdi suppressHydrationWarning>
+                  {formatTime(date + "T12:00", false, data.language).replace(
+                    /[, ]*\p{Number}{4}.*$/u,
+                    "",
+                  )}
+                </bdi>
+              ) : (
+                copy(data.language).allDays
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={selected}
+          className={css.list}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: reduced ? 0 : 0.16 }}
+        >
+          {events
+            .filter((item) => item.time.startsWith(selected))
+            .map((event, index) => (
+              <Occasion
+                ordinal={events.indexOf(event) + 1}
+                data={data}
+                key={index}
+                event={event}
+                index={index}
+                editing={editing}
+              />
+            ))}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+export function Album({ data, editing }: { data: Invitation; editing: boolean }) {
+  const { photos, theme } = data;
+  const words = actions[data.language || "en"];
+  const finish = treatments[theme][1];
+  const layout = data.looks?.gallery;
+  const grid =
+    layout?.columns ??
+    (theme === "editorial" || theme === "bollywood" ? Math.min(photos.length, 3) : undefined);
+  const [position, setPosition] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const modal = useRef<HTMLDialogElement>(null);
+  const dragging = useRef(false);
+  const index = position % photos.length;
+  const reduced = useReducedMotion();
+  const multiple = photos.length > 1;
+  const distance = useMotionValue(0);
+  const tilt = useTransform(distance, [-110, 0, 110], [-9, 0, 9]);
+  const caption =
+    data.order.includes("story") && !data.looks?.storyText?.hidden
+      ? data.milestones?.find((item) => item.photo === index)?.text
+      : undefined;
+  const label = caption || words.photo + " " + (index + 1);
+
+  function move(delta: number) {
+    if (!delta) return;
+    setDirection(Math.sign(delta));
+    setPosition((index + photos.length + delta) % photos.length);
+  }
+  function show(i: number) {
+    if (editing || dragging.current) return;
+    setPosition(i);
+    modal.current?.showModal();
+  }
+  const dragProps = {
+    drag: multiple && !editing ? ("x" as const) : (false as const),
+    dragConstraints: { left: 0, right: 0 },
+    dragElastic: reduced ? 0 : 0.5,
+    dragMomentum: false,
+    onDragStart: () => {
+      dragging.current = true;
+    },
+    onDragEnd: (_: unknown, info: PanInfo) => {
+      if (Math.abs(info.offset.x) > 45 || Math.abs(info.velocity.x) > 320)
+        move(info.offset.x < 0 ? 1 : -1);
+      requestAnimationFrame(() => {
+        dragging.current = false;
+      });
+    },
+  };
+  const controls = multiple && (
+    <div className={css.controls}>
+      <motion.button
+        type="button"
+        whileTap={reduced ? {} : { scale: 0.88 }}
+        onClick={() => move(-1)}
+        aria-label={words.previous}
+        data-photo-action="previous"
+      >
+        <ArrowLeft size={20} />
+      </motion.button>
+      <span aria-live="polite">
+        {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+      </span>
+      <motion.button
+        type="button"
+        whileTap={reduced ? {} : { scale: 0.88 }}
+        onClick={() => move(1)}
+        aria-label={words.next}
+        data-photo-action="next"
+      >
+        <ArrowRight size={20} />
+      </motion.button>
+    </div>
+  );
+
+  // Keep the focusable button mounted while only its photograph changes.
+  const turn = finish === "prints" ? 7 : 0;
+  return (
+    <div
+      className={css.album}
+      data-album={theme}
+      data-finish={finish}
+      data-custom={layout?.columns != null}
+      style={
+        {
+          "--corner": layout?.radius == null ? undefined : layout.radius + "%",
+          "--columns": grid,
+        } as CSSProperties
+      }
+      inert={editing}
+      onKeyDown={(event) => {
+        if (!multiple || (grid && !modal.current?.open)) return;
+        const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        if (!delta) return;
+        event.preventDefault();
+        move(delta);
+        const target = event.target;
+        if (target instanceof HTMLButtonElement && target.hasAttribute("aria-current")) {
+          const next = (index + photos.length + delta) % photos.length;
+          target.parentElement?.querySelectorAll("button")[next]?.focus({ preventScroll: true });
+        }
+      }}
+    >
+      {grid ? (
+        <div className={css.grid}>
+          {photos.map((src, i) => (
+            <button
+              type="button"
+              key={i}
+              onClick={() => show(i)}
+              data-enlarge={i + 1}
+              aria-label={words.enlarge + " " + String(i + 1).padStart(2, "0")}
+            >
+              <img src={src} alt="" loading="lazy" />
+              <small aria-hidden>{String(i + 1).padStart(2, "0")}</small>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className={css.stage}>
+            <motion.button
+              type="button"
+              className={css.mount}
+              {...dragProps}
+              style={finish === "prints" ? { x: distance, rotate: tilt } : undefined}
+              onClick={() => show(index)}
+              data-enlarge={index + 1}
+              aria-label={words.enlarge + " " + (index + 1)}
+            >
+              <span className={css.frame}>
+                <AnimatePresence initial={false} custom={direction}>
+                  <motion.img
+                    key={index}
+                    src={photos[index]}
+                    draggable={false}
+                    alt={label}
+                    loading="lazy"
+                    variants={{
+                      leave: (dir: number) => ({
+                        x: -dir * 45,
+                        rotate: -dir * turn,
+                        opacity: 0,
+                      }),
+                    }}
+                    initial={
+                      reduced
+                        ? false
+                        : { x: direction * 54, scale: 1.08, rotate: direction * turn, opacity: 0 }
+                    }
+                    animate={{ x: 0, scale: 1, rotate: 0, opacity: 1 }}
+                    exit="leave"
+                    transition={
+                      reduced ? { duration: 0 } : { type: "spring", stiffness: 164, damping: 25 }
+                    }
+                  />
+                </AnimatePresence>
+              </span>
+              <span className={css.expand}>
+                <Maximize2 size={16} />
+              </span>
+            </motion.button>
+            {multiple && (
+              <div
+                className={css.strip}
+                role="group"
+                aria-label={copy(data.language).headings.gallery}
+              >
+                {photos.map((src, i) => (
+                  <button
+                    type="button"
+                    key={i}
+                    aria-label={words.photo + " " + (i + 1)}
+                    aria-current={index === i}
+                    onClick={() => move(i - index)}
+                  >
+                    <img alt="" draggable={false} loading="lazy" src={src} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {controls}
+        </>
+      )}
+      <dialog
+        className={css.viewer}
+        ref={modal}
+        aria-label={copy(data.language).headings.gallery}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) modal.current?.close();
+        }}
+      >
+        <button type="button" aria-label={words.close} onClick={() => modal.current?.close()}>
+          <X />
+        </button>
+        <motion.img
+          key={index}
+          {...dragProps}
+          loading="lazy"
+          draggable={false}
+          src={photos[index]}
+          alt={label}
+          initial={{ opacity: 0.45, x: direction * 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={reduced ? { duration: 0 } : spring}
+        />
+        {caption && <p dir="auto">{caption}</p>}
+        {controls}
+      </dialog>
+    </div>
+  );
+}
+
+export function Celebrate({
+  replay,
+  language,
+}: {
+  replay?: () => void;
+  language: Invitation["language"];
+}) {
+  const words = actions[language || "en"];
+  const [burst, setBurst] = useState(0);
+  const reduced = useReducedMotion();
+  return (
+    <div className={css.celebrate}>
+      <motion.button
+        type="button"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.89 }}
+        onClick={() => setBurst((n) => n + 1)}
+      >
+        <Heart size={17} fill={burst ? "currentColor" : "none"} />{" "}
+        {burst ? words.again : words.celebrate}
+      </motion.button>
+      {burst > 0 && !reduced && (
+        <span key={burst} className={css.burst} aria-hidden>
+          {Array.from({ length: 26 }, (_, i) => {
+            const angle = i * 2.4;
+            return (
+              <i
+                key={i}
+                style={
+                  {
+                    "--x": Math.cos(angle) * Math.min(220, 96 + 13 * i) + "px",
+                    "--y": -95 - Math.abs(Math.sin(angle)) * 145 + "px",
+                    animationDelay: (i % 6) * 0.04 + "s",
+                  } as CSSProperties
+                }
+              />
+            );
+          })}
+        </span>
+      )}
+      {replay && (
+        <button type="button" className={css.replay} onClick={replay}>
+          {copy(language).replay}
+        </button>
+      )}
+    </div>
+  );
+}

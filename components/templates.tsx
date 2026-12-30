@@ -1,72 +1,87 @@
 "use client";
-import { useAtom, useSetAtom } from "jotai";
-import { SelectedLayerAtom, TemplateAtom } from "@/atoms/user";
-import { Check } from "lucide-react";
-import Image from "next/image";
-import { templates } from "@/lib/templates";
+import { useAtom, useAtomValue, useSetAtom } from "jotai";
+import {
+  SelectedLayerAtom,
+  TemplateAtom,
+  CustomAtom,
+  UserAtom,
+  UserImagesAtom,
+  EditorLayoutsAtom,
+} from "@/atoms/user";
+import { useSavedDesigns } from "@/hooks/use-saved-designs";
+import { Check, Heart } from "lucide-react";
+import DesignFrame from "./design-frame";
+import TemplatePreview from "./template-preview";
+import { buildScene } from "@/lib/editor-scene";
+import { exampleFor } from "@/lib/example-biodata";
+import { templates, templateNames } from "@/lib/templates";
 import styles from "./editor-workspace.module.css";
 
-const names: Record<string, string> = {
-  basic: "The Classic",
-  "goth-border": "Timeless",
-  "floral-border": "Golden Frame",
-  border3: "Celebration",
-  "floral-lily": "Wildflower",
-  "floral-lily-2": "Botanical",
-  "bottom-flower": "In Bloom",
-  petals: "Garden Party",
-  "flowers-border": "Floral Embrace",
-  "flowers-border2": "Marigold",
-  christmas: "Festive",
-  "minimal-flower": "Quiet Beauty",
-};
-
-export default function Templates() {
+export default function Templates({
+  showSample,
+  withSamplePhoto,
+}: {
+  showSample: boolean;
+  withSamplePhoto: boolean;
+}) {
   const [template, setTemplate] = useAtom(TemplateAtom);
   const selectLayer = useSetAtom(SelectedLayerAtom);
+  const data = useAtomValue(UserAtom);
+  const settings = useAtomValue(CustomAtom);
+  const photos = useAtomValue(UserImagesAtom).url;
+  const layouts = useAtomValue(EditorLayoutsAtom);
+  const { saved } = useSavedDesigns();
+  const ordered = [...templates].sort(
+    (a, b) => Number(saved.includes(b.name)) - Number(saved.includes(a.name)),
+  );
   return (
-    <div className="grid grid-cols-2 gap-3 border-b border-neutral-200 p-4">
-      {templates.map((temp) => (
-        <button
-          key={temp.name}
-          type="button"
-          aria-label={`Use ${names[temp.name]} template`}
-          aria-pressed={temp.name === template.name}
-          onClick={() => {
-            if (temp.name === template.name) return;
-            setTemplate({ name: temp.name });
-            selectLayer(null);
-          }}
-          className="group min-w-0 text-left"
-        >
-          <div
-            className={`${styles.templateCard} relative flex aspect-[0.76] items-center justify-center overflow-hidden p-2 transition`}
-          >
-            <Image
-              src={temp.image}
-              width={140}
-              height={200}
-              alt={temp.name}
-              className="h-full w-full bg-white object-contain"
-              draggable={false}
+    <div className={`ui-grid ${styles.templateGrid}`}>
+      {ordered.map((temp) => {
+        const sample = exampleFor(temp.name, withSamplePhoto);
+        return (
+          <div key={temp.name} className="relative min-w-0 text-left">
+            <div className={styles.templateCard}>
+              <DesignFrame className={styles.designFrame} />
+              <TemplatePreview
+                page={
+                  buildScene(
+                    showSample ? sample.data : data,
+                    settings,
+                    temp.name,
+                    showSample ? sample.photos : photos,
+                    layouts[temp.name]?.present,
+                  ).pages[0]
+                }
+              />
+              {temp.name === template.name && (
+                <span
+                  className={`${styles.templateCheck} absolute top-2 right-2 flex size-6 items-center justify-center`}
+                >
+                  <Check size={15} />
+                </span>
+              )}
+            </div>
+            <div className="mt-1.5 flex items-center justify-center gap-1.5">
+              {saved.includes(temp.name) && (
+                <Heart size={13} aria-hidden="true" className="fill-primary text-primary" />
+              )}
+              <span className={styles.templateTitle}>{templateNames[temp.name]}</span>
+            </div>
+            <button
+              type="button"
+              aria-label={`Use ${templateNames[temp.name]} template`}
+              aria-pressed={temp.name === template.name}
+              aria-description={saved.includes(temp.name) ? "Saved design" : undefined}
+              onClick={() => {
+                if (temp.name === template.name) return;
+                setTemplate({ name: temp.name });
+                selectLayer(null);
+              }}
+              className="absolute inset-0 h-full w-full"
             />
-            {temp.name === template.name && (
-              <span
-                className={`${styles.templateCheck} absolute top-2 right-2 flex size-5 items-center justify-center`}
-              >
-                <Check size={11} />
-              </span>
-            )}
           </div>
-          <div className="mt-2 flex items-center justify-between px-0.5">
-            <span
-              className={`truncate text-xs ${temp.name === template.name ? "font-semibold text-neutral-900" : "text-neutral-700"}`}
-            >
-              {names[temp.name]}
-            </span>
-          </div>
-        </button>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -104 208 208" fill="none" stroke="#b53b1e" stroke-width="1" stroke-linejoin="round">
+ <defs>
+  <g id="petal">
+   <path d="M0-16C-5-39-48-43-27-65Q-18-72-14-80Q-7-81 0-96Q7-81 14-80Q18-72 27-65C48-43 5-39 0-16Z" fill="#edbc6e" />
+   <path d="M0-28C-4-43-41-44-23-63Q-12-72 0-88Q12-72 23-63C41-44 4-43 0-28Z" fill="#faf0d4"/>
+   <path d="M0-34Q-19-34-24-56Q-6-56 0-34Q6-56 24-56Q19-34 0-34ZM0-34C-20-53-3-66 0-81C3-66 20-53 0-34Z" fill="#b43a20"/>
+   <path d="M0-39V-70M-3-38L-19-52M3-38L19-52" stroke="#fbddaa"/>
+   <path d="M-20-60L-13-68L-16-58ZM20-60L13-68L16-58Z" fill="#d17d37"/>
+   <path d="M-8-88L-4-99M8-88L4-99M-18-80Q-35-87-36-70M18-80Q35-87 36-70M-15-79Q-25-89-25-82M15-79Q25-89 25-82"/>
+   <circle cy="-99" r="1.8" fill="#c8863d"/>
+   <circle cx="34" cy="-70" r="3"/><circle cx="-34" cy="-70" r="3"/>
+  </g>
+ </defs>
+ <circle r="86"/><circle r="101" stroke-dasharray="1 5" stroke-width="2"/>
+ <use href="#petal"/><use href="#petal" transform="rotate(51.43)"/><use href="#petal" transform="rotate(102.86)"/><use href="#petal" transform="rotate(154.29)"/><use href="#petal" transform="rotate(205.71)"/><use href="#petal" transform="rotate(257.14)"/><use href="#petal" transform="rotate(308.57)"/>
+ <circle r="26" stroke-width="2" fill="#fbdf9f"/><circle r="21" fill="#af341e"/><circle r="15" stroke="#fbdc9d" stroke-width="6" stroke-dasharray="2 3"/><circle r="8" fill="#fbdf9f"/>
+</svg>

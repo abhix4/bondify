@@ -8,6 +8,13 @@ import { readDraftImage } from "@/lib/draft-image";
 import styles from "./editor-workspace.module.css";
 import {
   Undo2,
+  Maximize2,
+  Minus,
+  Plus,
+  Palette,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Check,
   Pencil,
   Redo2,
@@ -22,7 +29,6 @@ import { Stage, Layer, Line, Rect, Text, Image as CanvasImage, Transformer } fro
 import {
   EditLayoutAtom,
   EditorLayoutsAtom,
-  EditorSceneAtom,
   SelectedLayerAtom,
   LayoutEditingAtom,
   TemplateAtom,
@@ -34,9 +40,11 @@ import {
   type NodeEdit,
   type SceneNode,
   type ScenePage,
+  type Scene,
 } from "@/lib/editor-scene";
+import { templateNames, templates } from "@/lib/templates";
 import { useCanvasZoom } from "@/hooks/use-canvas-zoom";
-import { loadSceneAssets, nodeAttributes } from "@/lib/editor-canvas";
+import { sceneAssets, loadSceneAssets, nodeAttributes } from "@/lib/editor-canvas";
 
 import EditorInspector from "./editor-inspector";
 import EditorLayers, { layerName } from "./editor-layers";
@@ -99,7 +107,7 @@ function CanvasPage({
     }
   };
   const startText = (node: SceneNode) => {
-    if (node.kind !== "text" || node.locked) return;
+    if (!editing || node.kind !== "text" || node.locked) return;
     onSelect(node.id);
     const session = { id: node.id, value: node.text ?? "" };
     textSession.current = session;
@@ -156,9 +164,12 @@ function CanvasPage({
           },
           onMouseEnter: (event: Konva.KonvaEventObject<MouseEvent>) => {
             setHovered(node.id);
+            event.target.getStage()!.container().style.cursor = editing ? "move" : "pointer";
+          },
+          onMouseLeave: (event: Konva.KonvaEventObject<MouseEvent>) => {
+            setHovered(null);
             event.target.getStage()!.container().style.cursor = "default";
           },
-          onMouseLeave: () => setHovered(null),
         };
     if (node.kind === "text")
       return (
@@ -235,9 +246,9 @@ function CanvasPage({
             anchorCornerRadius={0}
             anchorFill="#ffffff"
             anchorStrokeWidth={1}
-            borderStroke="#0d99ff"
+            borderStroke="#c84d00"
             borderStrokeWidth={1}
-            anchorStroke="#0d99ff"
+            anchorStroke="#c84d00"
             padding={0}
             boundBoxFunc={(oldBox, nextBox) =>
               nextBox.width < 8 * zoom ||
@@ -258,14 +269,14 @@ function CanvasPage({
               y={hoveredNode.y}
               width={hoveredNode.width}
               height={hoveredNode.height}
-              stroke="#0d99ff"
+              stroke="#c84d00"
               strokeWidth={1 / zoom}
             />
           )}
           {centerGuide && (
             <Line
               points={[PAGE_WIDTH / 2, 0, PAGE_WIDTH / 2, PAGE_HEIGHT]}
-              stroke="#e65eb1"
+              stroke="#93460c"
               strokeWidth={1 / zoom}
               dash={[4 / zoom, 4 / zoom]}
             />
@@ -336,14 +347,41 @@ function CanvasPage({
   );
 }
 
-export default function BiodataEditor() {
+type EditorProps = {
+  scene: Scene;
+  example: boolean;
+  canShowExample: boolean;
+  onToggleExample: () => void;
+  onEditStart: () => void;
+  onFollow: (id: string) => void;
+  onDesign: () => void;
+  onExpand?: () => void;
+};
+
+export default function BiodataEditor({
+  scene,
+  example,
+  canShowExample,
+  onToggleExample,
+  onEditStart,
+  onFollow,
+  onDesign,
+  onExpand,
+}: EditorProps) {
   const store = useStore();
-  const scene = useAtomValue(EditorSceneAtom);
-  const template = useAtomValue(TemplateAtom).name;
+  const [{ name: template }, setTemplate] = useAtom(TemplateAtom);
   const layouts = useAtomValue(EditorLayoutsAtom);
   const editLayout = useSetAtom(EditLayoutAtom);
   const [selected, setSelected] = useAtom(SelectedLayerAtom);
   const [editing, setEditing] = useAtom(LayoutEditingAtom);
+
+  function changeDesign(direction: -1 | 1) {
+    const current = templates.findIndex((item) => item.name === template);
+    const next = templates[(current + direction + templates.length) % templates.length];
+    setSelected(null);
+    setTemplate({ name: next.name });
+  }
+
   const [panel, setPanel] = useState<"layers" | "inspector" | null>(null);
   const upload = useRef<HTMLInputElement>(null);
   const [width, setWidth] = useState(600);
@@ -360,15 +398,8 @@ export default function BiodataEditor() {
   const [assets, setAssets] = useState(new Map<string, HTMLImageElement>());
   const [assetState, setAssetState] = useState("Loading images…");
   const container = useRef<HTMLDivElement>(null);
-  const sources = useMemo(
-    () =>
-      JSON.stringify([
-        ...new Set(
-          scene.pages.flatMap((page) => page.nodes.flatMap((node) => (node.src ? [node.src] : []))),
-        ),
-      ]),
-    [scene],
-  );
+  // Geometry changes do not require a new set of assets.
+  const sources = useMemo(() => JSON.stringify(sceneAssets(scene)), [scene]);
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => {
       setWidth(entry.contentRect.width);
@@ -380,7 +411,7 @@ export default function BiodataEditor() {
   useEffect(() => {
     let cancelled = false;
     setAssetState("Loading images…");
-    loadSceneAssets(scene)
+    loadSceneAssets(JSON.parse(sources))
       .then((images) => {
         if (!cancelled) {
           setAssets(images);
@@ -393,8 +424,6 @@ export default function BiodataEditor() {
     return () => {
       cancelled = true;
     };
-    // Geometry edits do not reload images.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sources]);
   const history = layouts[template];
   const selectedPage = scene.pages.find((page) => page.nodes.some((node) => node.id === selected));
@@ -404,6 +433,7 @@ export default function BiodataEditor() {
     const latest = store.get(EditorLayoutsAtom)[template]?.present[node.id];
     if (
       node.kind === "text" &&
+      node.printedText === undefined &&
       ["text", "width", "fontSize", "fontFamily", "fontStyle"].some((key) => key in edit)
     ) {
       const measurement = new Konva.Text({
@@ -418,10 +448,24 @@ export default function BiodataEditor() {
       measurement.destroy();
     }
     const geometry = ["x", "y", "width", "height"].some((key) => key in edit);
+    if (geometry) {
+      const clamped = clampNode(node, edit);
+      // Text edits reflow automatically. Record coordinates only for explicit
+      // moves, otherwise the next change of layout would anchor the old row.
+      if (edit.x === undefined && clamped.x === node.x) delete clamped.x;
+      if (edit.y === undefined && clamped.y === node.y) delete clamped.y;
+      if (edit.width === undefined) delete clamped.width;
+      if (
+        node.printedText !== undefined &&
+        (edit.height === undefined || edit.fontSize !== undefined)
+      )
+        delete clamped.height;
+      edit = clamped;
+    }
     editLayout({
       type: "change",
       edits: {
-        [node.id]: { ...latest, ...(geometry ? clampNode(node, edit) : edit) },
+        [node.id]: { ...latest, ...edit },
       },
     });
   };
@@ -442,7 +486,7 @@ export default function BiodataEditor() {
         ? { text: "New text", fontFamily: "Arial", fontSize: 22, fill: "#111827" }
         : kind === "image"
           ? { src, fit: "contain" }
-          : { fill: "#fef08a" }),
+          : { fill: "#ffdbb6" }),
     };
     editLayout({ type: "change", edits: { [id]: { addition: { pageId: page.id, node } } } });
     setSelected(id);
@@ -458,6 +502,7 @@ export default function BiodataEditor() {
     const id = `custom:${crypto.randomUUID()}`;
     const node: SceneNode = {
       ...selectedNode,
+      printedText: undefined,
       ...clampNode(selectedNode, { x: selectedNode.x + 12, y: selectedNode.y + 12 }),
       id,
       hidden: false,
@@ -472,19 +517,20 @@ export default function BiodataEditor() {
   };
   const togglePanel = (next: "layers" | "inspector") =>
     setPanel((current) => (current === next ? null : next));
+  const pageLabels = scene.pages.length > 1;
   const fitZoom = Math.min(
     1,
-    Math.max(0.1, (width - (width < 500 ? 24 : 64)) / PAGE_WIDTH),
-    Math.max(0.1, (height - 72) / PAGE_HEIGHT),
+    Math.max(0.1, width / PAGE_WIDTH),
+    Math.max(0.1, (height - (pageLabels ? 30 : 0)) / PAGE_HEIGHT),
   );
   const zoom = fitZoom * zoomLevel;
+  const centerPage = !pageLabels && zoom * PAGE_HEIGHT + 1 < height;
   const buttonClass = `${styles.toolButton} flex h-8 items-center gap-1.5 px-2.5 text-xs disabled:opacity-35`;
 
   return (
     <div
       ref={container}
       className={`${styles.editor} relative flex h-full min-h-0 w-full`}
-      data-vaul-no-drag
       onKeyDown={(event) => {
         if (
           event.defaultPrevented ||
@@ -540,22 +586,35 @@ export default function BiodataEditor() {
       }}
     >
       <div className={`${styles.canvasColumn} flex min-w-0 flex-1 flex-col`}>
-        <div
-          className={`${styles.toolbar} z-10 flex shrink-0 flex-wrap items-center gap-1 px-2 py-2 md:px-4`}
-        >
-          <div className={styles.canvasTitle} data-editing={editing}>
-            <span>LIVE PREVIEW</span>
-            <h2>Your biodata</h2>
-          </div>
+        <div className={`ui-tools ${styles.toolbar}`} data-editing={editing}>
+          {!editing && (
+            <div className={styles.canvasTitle}>
+              {canShowExample ? (
+                <button
+                  type="button"
+                  className={styles.sampleSwitch}
+                  role="switch"
+                  aria-checked={example}
+                  onClick={onToggleExample}
+                >
+                  <span aria-hidden="true" />
+                  Sample data
+                </button>
+              ) : (
+                <h2>Live preview</h2>
+              )}
+            </div>
+          )}
           <button
             type="button"
-            className={`${buttonClass} ${styles.editButton}`}
+            className={`app-button is-small ${editing ? "" : "is-secondary ml-auto"}`}
             aria-pressed={editing}
             onClick={() => {
               if (editing) {
                 setSelected(null);
                 setPanel(null);
               }
+              if (!editing) onEditStart();
               setEditing(!editing);
             }}
           >
@@ -592,33 +651,61 @@ export default function BiodataEditor() {
               </button>
             </>
           )}
-          <label className="ml-auto flex items-center gap-2 text-xs text-neutral-600">
-            Zoom
-            <select
-              aria-label="Canvas zoom"
-              className={styles.zoomSelect}
-              value={zoomLevel}
-              onChange={(event) => setZoomLevel(Number(event.target.value))}
+          <div className={styles.zoomTools}>
+            <button
+              aria-label="Zoom out"
+              disabled={zoomLevel <= 0.75}
+              onClick={() => setZoomLevel(zoomLevel - 0.25)}
             >
-              {![0.75, 1, 1.5, 2, 3].includes(zoomLevel) && (
-                <option value={zoomLevel}>{Math.round(zoomLevel * 100)}% of fit</option>
-              )}
-              <option value={0.75}>75% of fit</option>
-              <option value={1}>Fit</option>
-              <option value={1.5}>150% of fit</option>
-              <option value={2}>200% of fit</option>
-              <option value={3}>300% of fit</option>
-            </select>
-          </label>
+              <Minus size={15} />
+            </button>
+            <label>
+              {zoomLevel === 1 ? "Fit" : `${Math.round(zoomLevel * 100)}%`}
+              <ChevronDown size={13} />
+              <select
+                aria-label="Canvas zoom"
+                value={zoomLevel}
+                onChange={(event) => setZoomLevel(Number(event.target.value))}
+              >
+                {![0.75, 1, 1.25, 1.5, 2, 3].includes(zoomLevel) && (
+                  <option value={zoomLevel}>{Math.round(zoomLevel * 100)}%</option>
+                )}
+                {[0.75, 1, 1.25, 1.5, 2, 3].map((level) => (
+                  <option key={level} value={level}>
+                    {level === 1 ? "Fit page" : `${level * 100}%`}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              aria-label="Zoom in"
+              disabled={zoomLevel >= 3}
+              onClick={() => setZoomLevel(zoomLevel + 0.25)}
+            >
+              <Plus size={15} />
+            </button>
+          </div>
+          {onExpand && !editing && (
+            <button
+              className="app-button is-quiet is-icon"
+              type="button"
+              aria-label="Expand preview"
+              title="Expand preview"
+              onClick={onExpand}
+            >
+              <Maximize2 size={17} />
+            </button>
+          )}
         </div>
         <div
-          className={`${styles.insertToolbar} flex shrink-0 flex-wrap items-center gap-1`}
+          hidden={!editing}
+          className={`ui-tools ${styles.insertToolbar} flex shrink-0 flex-wrap items-center gap-1`}
           role="toolbar"
           aria-label="Add elements"
         >
           <button
             type="button"
-            className={`${buttonClass} md:hidden`}
+            className={`${buttonClass} min-[1080px]:hidden`}
             aria-expanded={panel === "layers"}
             onClick={() => {
               setEditing(true);
@@ -655,7 +742,7 @@ export default function BiodataEditor() {
           />
           <button
             type="button"
-            className={`${buttonClass} ml-auto lg:hidden`}
+            className={`${buttonClass} ml-auto min-[1080px]:hidden`}
             aria-expanded={panel === "inspector"}
             onClick={() => togglePanel("inspector")}
           >
@@ -664,19 +751,27 @@ export default function BiodataEditor() {
         </div>
         <div
           ref={viewport}
-          className={`${styles.surface} biodata-canvas-surface min-h-0 flex-1 [touch-action:pan-x_pan-y] overflow-auto p-3 outline-none focus-visible:ring-1 focus-visible:ring-yellow-500 md:p-8`}
+          className={`${styles.surface} biodata-canvas-surface focus-visible:ring-primary min-h-0 flex-1 [touch-action:pan-x_pan-y] overflow-auto p-3 outline-none focus-visible:ring-1 min-[1080px]:px-6 min-[1080px]:py-3`}
           tabIndex={0}
           role="region"
           aria-label="Biodata canvas editor"
         >
           {scene.pages.map((page, index) => (
-            <div key={page.id} className="mx-auto mb-8 w-fit last:mb-0">
-              <div className={`${styles.pageCaption} mb-3 flex items-center justify-between gap-2`}>
-                <span className="font-medium">
-                  {page.id === "photographs" ? `Page ${index + 1} · Photos` : `Page ${index + 1}`}
-                </span>
-                <span>A4 · 210 × 297 mm</span>
-              </div>
+            <div
+              key={page.id}
+              className="mx-auto mb-8 w-fit last:mb-0"
+              style={centerPage ? { marginTop: (height - zoom * PAGE_HEIGHT) / 2 } : undefined}
+            >
+              {pageLabels && (
+                <div
+                  className={`${styles.pageCaption} mb-3 flex items-center justify-between gap-2`}
+                >
+                  <span className="font-medium">
+                    {page.id === "photographs" ? `Page ${index + 1} · Photos` : `Page ${index + 1}`}
+                  </span>
+                  <span>{editing ? "A4 · 210 × 297 mm" : templateNames[template]}</span>
+                </div>
+              )}
               <div
                 data-zoom-page
                 className={`${styles.paper} overflow-hidden bg-white`}
@@ -689,7 +784,10 @@ export default function BiodataEditor() {
                   editing={editing}
                   selected={editing ? selected : null}
                   onSelect={(id) => {
-                    if (id) setEditing(true);
+                    if (!editing) {
+                      if (id) onFollow(id);
+                      return;
+                    }
                     setSelected(id);
                     container.current
                       ?.querySelector<HTMLElement>('[aria-label="Biodata canvas editor"]')
@@ -701,69 +799,98 @@ export default function BiodataEditor() {
             </div>
           ))}
         </div>
-        <div
-          className={`${styles.statusBar} flex h-9 shrink-0 items-center justify-between gap-3 px-3 text-xs md:px-4`}
-        >
-          <span role="status" className="truncate">
-            {assetState ||
-              `${scene.pages.length} ${scene.pages.length === 1 ? "page" : "pages"}${editing ? " · Drag to move · Double-click text to edit" : " · Click an element to customize"}`}
-          </span>
-          <span className="hidden max-w-52 shrink-0 truncate sm:inline">
-            {editing && selectedNode ? layerName(selectedNode) : "A4 portrait"}
-          </span>
+        <div className={styles.statusBar} data-editing={editing}>
+          {editing ? (
+            assetState ? (
+              <span role="status">{assetState}</span>
+            ) : (
+              <>
+                <span>Drag to move · Double-click text to edit</span>
+                {selectedNode && <span>{layerName(selectedNode)}</span>}
+              </>
+            )
+          ) : (
+            <>
+              <div className={styles.designSwitcher} role="group" aria-label="Preview designs">
+                <button type="button" aria-label="Previous design" onClick={() => changeDesign(-1)}>
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onDesign}
+                  aria-label={`Change design, ${templateNames[template]}`}
+                >
+                  <Palette size={17} />
+                  <span aria-live="polite">{templateNames[template]}</span>
+                  <ChevronDown size={15} />
+                </button>
+                <button type="button" aria-label="Next design" onClick={() => changeDesign(1)}>
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+              <span role="status" className={styles.pageInfo}>
+                {assetState ||
+                  `A4 · ${scene.pages.length} ${scene.pages.length === 1 ? "page" : "pages"}`}
+              </span>
+            </>
+          )}
         </div>
       </div>
       {editing && panel === "layers" && (
-        <div className="absolute inset-x-0 bottom-0 z-20 max-h-[65%] overflow-auto border-t border-neutral-300 bg-white shadow-xl md:hidden">
-          <EditorLayers />
+        <div className="ui-mobile-sheet absolute inset-x-0 bottom-0 z-20 mx-auto flex max-h-[65%] max-w-[520px] flex-col border-t bg-white shadow-xl min-[1080px]:hidden">
+          <div className="min-h-0 flex-1 overflow-auto">
+            <EditorLayers />
+          </div>
           <button
             type="button"
-            className="sticky bottom-0 w-full border-t border-neutral-200 bg-white p-2 text-xs font-medium"
+            className="text-primary w-full shrink-0 border-t bg-white p-3 text-sm font-semibold"
             onClick={() => setPanel(null)}
           >
             Close layers
           </button>
         </div>
       )}
-      <div
-        className={`${styles.inspectorFrame} ${panel === "inspector" ? "absolute inset-x-0 bottom-0 z-20 flex h-[65%] flex-col border-t border-neutral-300 shadow-xl" : "hidden"} lg:static lg:block lg:h-full lg:w-[264px] lg:shrink-0 lg:border-y-0 lg:border-l lg:border-neutral-200 lg:shadow-none`}
-      >
-        <div className="min-h-0 flex-1 lg:h-full">
-          <EditorInspector
-            node={selectedNode}
-            onDuplicate={selectedNode && !selectedNode.locked ? duplicateSelected : undefined}
-            onClear={() => setSelected(null)}
-            onRemove={
-              selectedNode && history?.present[selectedNode.id]?.addition
-                ? () => {
-                    editLayout({ type: "change", edits: { [selectedNode.id]: {} } });
-                    setSelected(null);
-                    viewport.current?.focus({ preventScroll: true });
-                  }
-                : undefined
-            }
-            onEdit={(edit) => {
-              if (selectedNode) onEdit(selectedNode, edit);
-            }}
-            onStack={(front) => {
-              if (!selectedNode || !selectedPage) return;
-              const orders = selectedPage.nodes
-                .filter((node) => !node.locked)
-                .map((node) => node.order ?? 0);
-              onEdit(selectedNode, {
-                order: front ? Math.max(...orders) + 1 : Math.min(...orders) - 1,
-              });
-            }}
-          />
-        </div>
-        <button
-          type="button"
-          className="shrink-0 border-t border-neutral-200 bg-white p-2 text-xs font-medium lg:hidden"
-          onClick={() => setPanel(null)}
+      {editing && (
+        <div
+          className={`ui-mobile-sheet ${styles.inspectorFrame} ${panel === "inspector" ? "absolute inset-x-0 bottom-0 z-20 mx-auto flex h-[65%] max-w-[520px] flex-col border-t border-neutral-300 shadow-xl" : "hidden"} min-[1080px]:static min-[1080px]:block min-[1080px]:h-full min-[1080px]:w-[312px] min-[1080px]:shrink-0 min-[1080px]:border-y-0 min-[1080px]:border-l min-[1080px]:border-neutral-200 min-[1080px]:shadow-none`}
         >
-          Close properties
-        </button>
-      </div>
+          <div className="min-h-0 flex-1 min-[1080px]:h-full">
+            <EditorInspector
+              node={selectedNode}
+              onDuplicate={selectedNode && !selectedNode.locked ? duplicateSelected : undefined}
+              onClear={() => setSelected(null)}
+              onRemove={
+                selectedNode && history?.present[selectedNode.id]?.addition
+                  ? () => {
+                      editLayout({ type: "change", edits: { [selectedNode.id]: {} } });
+                      setSelected(null);
+                      viewport.current?.focus({ preventScroll: true });
+                    }
+                  : undefined
+              }
+              onEdit={(edit) => {
+                if (selectedNode) onEdit(selectedNode, edit);
+              }}
+              onStack={(front) => {
+                if (!selectedNode || !selectedPage) return;
+                const orders = selectedPage.nodes
+                  .filter((node) => !node.locked)
+                  .map((node) => node.order ?? 0);
+                onEdit(selectedNode, {
+                  order: front ? Math.max(...orders) + 1 : Math.min(...orders) - 1,
+                });
+              }}
+            />
+          </div>
+          <button
+            type="button"
+            className="shrink-0 border-t border-neutral-200 bg-white p-2 text-xs font-medium min-[1080px]:hidden"
+            onClick={() => setPanel(null)}
+          >
+            Close properties
+          </button>
+        </div>
+      )}
     </div>
   );
 }

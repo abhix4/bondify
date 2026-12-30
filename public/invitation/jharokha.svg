@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2220" height="3208" viewBox="0 0 555 802" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <defs>
+    <g id="buti">
+      <path stroke="#367979" stroke-width="1.2" d="M0 10q1-10 0-24M0 7Q-6 0-10 1M0 4Q5-5 12-5"/>
+      <path fill="#78ab9f" d="M-1 2Q-11 2-14-7Q-4-6-1 2M1 4Q6-3 15-3Q11 6 1 4"/>
+      <path fill="#34597f" d="M0-7Q-9-10-9-19L-4-16Q-4-20 0-24Q4-20 4-16L9-19Q9-10 0-7"/>
+      <path stroke="#f3d393" d="M0-8v-9m0 9-5-6m5 6 5-6"/>
+      <circle cy="11" r="1.6" fill="#c59247"/>
+    </g>
+    <g id="bloom">
+      <path id="petal" fill="#fff7de" d="M0 0C-12-21 12-21 0 0"/>
+      <use xlink:href="#petal" transform="rotate(45)"/><use xlink:href="#petal" transform="rotate(90)"/>
+      <use xlink:href="#petal" transform="rotate(135)"/><use xlink:href="#petal" transform="rotate(180)"/>
+      <use xlink:href="#petal" transform="rotate(225)"/><use xlink:href="#petal" transform="rotate(270)"/>
+      <use xlink:href="#petal" transform="rotate(315)"/>
+      <circle r="4" fill="#ebb560"/>
+    </g>
+    <pattern id="band" width="12" height="26" patternUnits="userSpaceOnUse">
+      <path d="M6 0L11 13 6 26 1 13Z" fill="#487b93"/>
+      <circle cx="6" cy="13" r="2" fill="#ffe6ac"/>
+    </pattern>
+    <g id="left">
+      <path fill="#294c70" d="M5 5H277.5V19Q232 47 173 45Q156 63 121 61Q113 83 77 94Q81 126 42 154V178H5Z"/>
+      <path stroke="#dbb573" stroke-width="1.6" d="M33 170V150Q71 124 69 87Q102 78 115 54Q152 54 168 38Q226 38 277.5 11"/>
+      <path stroke="#45708f" stroke-width="1.5" d="M48 176V158Q87 128 84 99Q113 90 126 68Q158 68 177 52Q237 51 277.5 26"/>
+      <path stroke="#b89153" stroke-dasharray=".6 4" stroke-width="1.35" d="M53 168V160Q90 132 90 103Q116 95 130 73Q162 73 180 57Q238 56 277.5 32"/>
+      <path stroke="#f4d093" d="M16 114Q17 44 85 37Q107 32 107 17M21 51Q58 11 82 20Q73 34 46 33M41 67Q18 103 57 86Q60 79 52 81"/>
+      <path fill="#7eb4b3" d="M29 73Q39 47 64 49Q56 63 29 73M46 33Q25 35 18 20Q39 22 46 33M20 86Q7 73 16 54Q26 67 20 86M83 36Q96 25 94 14Q81 17 83 36M103 29Q119 13 154 23Q133 32 103 29"/>
+      <use xlink:href="#bloom" transform="translate(39 55) scale(1.05)"/>
+      <use xlink:href="#bloom" transform="translate(84 36) scale(.72)"/>
+      <use xlink:href="#bloom" transform="translate(23 103) scale(.62)"/>
+      <path fill="#294c70" d="M6 157H42L34 183V731L44 755H6Z"/>
+      <path stroke="#e8c485" stroke-width="2" d="M11 166H39M11 172H36M11 184H33M11 734H34M11 746H39M11 752H42"/>
+      <path stroke="#45708f" stroke-width="1.5" d="M48 176L40 184V730L50 756V780H250"/>
+      <path fill="url(#band)" d="M12 188H24V727H12Z"/>
+      <path stroke="#ccad74" stroke-width=".9" d="M28 186V730"/>
+      <use xlink:href="#buti" transform="translate(65 764) scale(.9)"/>
+      <path stroke="#bf8b41" d="M82 764H255M82 769H239"/>
+    </g>
+  </defs>
+  <rect x="5" y="5" width="545" height="792" stroke="#294c70" stroke-width="4"/>
+  <rect x="10" y="10" width="535" height="782" stroke="#c59247"/>
+  <use xlink:href="#left"/>
+  <use xlink:href="#left" transform="translate(555 0) scale(-1 1)"/>
+  <use xlink:href="#buti" transform="translate(277.5 64) scale(1.1)"/>
+  <use xlink:href="#buti" transform="translate(277.5 773)"/>
+  <path stroke="#c59247" stroke-width="2" d="M4 3H551M4 799H551"/>
+</svg>

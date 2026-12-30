@@ -1,0 +1,1667 @@
+.page {
+  --classic-accent: #ad7641;
+  --classic-line: color-mix(in srgb, currentColor 47%, transparent);
+}
+.frame {
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--wine);
+  text-align: center;
+}
+.cover {
+  --stitch: color-mix(in srgb, var(--wine) 52%, transparent);
+  --measure: min(100cqw, 590px);
+  --air: clamp(34px, 8cqw, 70px);
+  --caps: clamp(10.5px, 2.95cqw, 14px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(174cqw, 800px);
+  background-color: var(--paper);
+}
+.cover > * {
+  max-width: 100%;
+}
+.names {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  font: 400 min(16cqw, 118px)/1.04 var(--names-font);
+  letter-spacing: -0.037em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.names [data-edit] {
+  display: block;
+}
+.names i {
+  display: block;
+  font:
+    italic 0.48em/1.2 "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: 0;
+}
+.names[data-font="script"],
+.names[data-font="caveat"],
+.names[data-font="gaegu"] {
+  letter-spacing: 0;
+}
+.names[data-font="italic"] {
+  font-style: italic;
+}
+.cover .names[data-medium="true"] {
+  font-size: clamp(32px, 12.2cqw, 85px);
+}
+.cover .names[data-long="true"],
+.cover .names[data-script] {
+  font-size: clamp(26px, 8.75cqw, 66px);
+  line-height: 1.2;
+}
+.cover .names[data-script] {
+  line-height: 1.55;
+  letter-spacing: normal;
+  font-style: normal;
+}
+.greeting {
+  font:
+    500 var(--caps)/1.65 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 38ch;
+  margin-inline: auto;
+}
+.portrait {
+  display: block;
+  width: min(56cqw, 310px);
+  object-fit: cover;
+  aspect-ratio: 4/5;
+  margin: var(--air) auto;
+  outline: 1px solid var(--stitch);
+  outline-offset: 6px;
+}
+.date {
+  font:
+    400 clamp(22px, 6.6cqw, 36px)/1.27 var(--scripts),
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.023em;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums;
+}
+.town {
+  font:
+    500 var(--caps)/1.5 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.place {
+  max-width: 100%;
+  margin-inline: auto;
+}
+.place .date + .town {
+  margin-block-start: 0.55em;
+}
+
+/* Blue ink, dropped lettering, flourishes and a wide dance-floor etching. */
+.cover[data-theme="sangeet"] {
+  padding-block: min(11cqw, 76px) min(10cqw, 70px);
+  gap: min(6cqw, 32px);
+}
+.bill {
+  position: relative;
+  width: min(100%, 780px);
+  padding-inline: 10%;
+  box-sizing: border-box;
+}
+.bill .greeting {
+  font-weight: 600;
+  letter-spacing: 0.17em;
+}
+.bill .greeting[data-curved="true"] {
+  width: min(68cqw, 370px);
+  max-width: 100%;
+  position: relative;
+}
+.bill .greeting[data-curved="true"] svg {
+  font:
+    500 15.5px "DM Sans",
+    sans-serif;
+  letter-spacing: 2px;
+  overflow: visible;
+  width: 100%;
+}
+.bill .greeting[data-curved="true"] span:not([contenteditable]) {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+}
+.bill .greeting [contenteditable] + svg {
+  display: none;
+}
+.bill .names {
+  font-size: min(20cqw, 123px);
+  font-weight: 500;
+  line-height: 0.85;
+  rotate: -5deg;
+  max-width: 8em;
+}
+.bill .names [data-edit="first"] {
+  padding-inline-end: 17%;
+}
+.bill .names [data-edit="second"] {
+  padding-inline-start: 16%;
+}
+.bill .names i {
+  font-family: var(--names-font);
+  font-style: normal;
+  font-size: 0.7em;
+  margin-block: -0.21em -0.14em;
+  margin-inline-end: 2.4em;
+}
+.bill .names:is([data-long="true"], [data-script]) {
+  rotate: 0deg;
+}
+.bill .names:is([data-long="true"], [data-script]) span {
+  padding: 0;
+}
+.bill .names:is([data-long="true"], [data-script]) i {
+  margin: 0.08em auto;
+}
+.confetti {
+  position: absolute;
+  inset: 6% 0 auto;
+  pointer-events: none;
+  width: 100%;
+}
+.bill:has([data-medium="true"], [data-script]) .confetti {
+  display: none;
+}
+.ballroom {
+  width: min(105cqw, 1030px);
+  max-width: none;
+  mix-blend-mode: multiply;
+  margin: -2.4% 0 -3.6%;
+}
+.ballroom img {
+  width: 100%;
+  filter: hue-rotate(-16deg) saturate(0.88);
+}
+.signed {
+  width: min(89%, 574px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em 4%;
+}
+.signed .date {
+  font:
+    500 clamp(22px, 5.9cqw, 38px)/1.24 var(--scripts),
+    "Caveat",
+    cursive;
+}
+.signed svg {
+  width: min(6cqw, 36px);
+  rotate: -11deg;
+}
+.signed .town {
+  max-width: 100%;
+  font-size: clamp(10px, 2.65cqw, 13px);
+  letter-spacing: 0.06em;
+}
+
+/* The bridal autorickshaw runs along an old punched bus ticket. */
+.cover[data-theme="baraat"] {
+  background-color: color-mix(in srgb, var(--paper) 91%, var(--wine));
+  background-image: repeating-linear-gradient(38deg, #85362b07 0 1px, transparent 1px 5px);
+  padding: min(10cqw, 92px) min(6cqw, 64px);
+}
+.ticket {
+  --cut: min(2.7cqw, 20px);
+  display: grid;
+  position: relative;
+  width: min(100%, 560px);
+  rotate: -1.9deg;
+  color: var(--wine);
+  background: var(--paper);
+  mask:
+    radial-gradient(circle at center top, #0000 31%, #000 34%) center top/22px 16px repeat-x,
+    radial-gradient(circle at center bottom, #0000 31%, #000 34%) center bottom/22px 16px repeat-x,
+    linear-gradient(black, black) center/100% calc(100% - 30px) no-repeat;
+}
+.ticket::before {
+  content: "";
+  position: absolute;
+  inset: 16px 12px;
+  border: 1px solid;
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--stitch);
+  pointer-events: none;
+}
+.fare {
+  padding: clamp(38px, 10cqw, 62px) 9% 6%;
+}
+.fare .greeting {
+  font: 700 min(5.8cqw, 35px)/1.1 var(--heading-font);
+  rotate: -3deg;
+  letter-spacing: 0.035em;
+}
+.ride {
+  width: min(88%, 435px);
+  mix-blend-mode: multiply;
+  margin: 6% auto;
+}
+.ride img {
+  width: 100%;
+  filter: saturate(0.85) contrast(1.15);
+}
+.fare .names {
+  font-size: min(14.8cqw, 88px);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+.fare .names span,
+.fare .names i {
+  display: inline;
+}
+.fare .names i {
+  font: inherit;
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+.stub {
+  padding: 6% 9% min(11cqw, 60px);
+  position: relative;
+  border-top: 1.5px dashed;
+}
+.stub::before,
+.stub::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  width: var(--cut);
+  height: var(--cut);
+  content: "";
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 91%, var(--wine));
+  box-shadow: 0 0 0 1px;
+}
+.stub::after {
+  left: 100%;
+}
+.stub .date {
+  font-family: var(--scripts), "Instrument Serif", serif;
+  letter-spacing: 0.01em;
+  font-size: clamp(28px, 8.25cqw, 44px);
+}
+.stub .town {
+  font-weight: 700;
+  margin-top: 0.32em;
+}
+
+/* A painted floral vine around mirrored, jewelled peacocks. */
+.cover[data-theme="pichwai"] {
+  padding: min(4cqw, 32px);
+  color: var(--wine);
+  background: color-mix(in srgb, var(--paper) 91%, #867035);
+}
+.grove {
+  --vine: min(6.5cqw, 43px);
+  --ornament: min(4.25cqw, 26px);
+  position: relative;
+  background: var(--paper);
+  width: 100%;
+  padding: min(9cqw, 46px) 11% min(4cqw, 26px);
+  border: 1px solid #ab7a44;
+  outline: 1px solid #ab7a44;
+  outline-offset: 4px;
+}
+.border,
+.border::before,
+.border::after,
+.border i,
+.border i::before,
+.border i::after {
+  position: absolute;
+  pointer-events: none;
+}
+.border {
+  inset: 0;
+}
+.border::before,
+.border::after {
+  content: "";
+  inset: 0 auto 0 0;
+  width: var(--vine);
+  border-inline-end: 1px solid #ae863f88;
+  background: url("/weddings/classic/vine.svg") center/100% auto repeat-y;
+}
+.border::after {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+.border i {
+  inset: calc(var(--ornament) * 0.5) var(--vine) auto;
+  height: 1px;
+  background: linear-gradient(90deg, #bc9a51, transparent 42% 58%, #bc9a51);
+}
+.border i + i {
+  top: auto;
+  bottom: calc(var(--ornament) * 0.5);
+  background: #ae863f88;
+}
+.border i::before,
+.border i::after {
+  content: "";
+  width: var(--ornament);
+  aspect-ratio: 1;
+  border: 3px double #c49c56;
+  background: #89273b;
+  rotate: 45deg;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  scale: 0.59;
+}
+.border i::after {
+  left: 100%;
+}
+.bud {
+  width: min(22cqw, 133px);
+  margin: -6% auto min(4cqw, 18px);
+}
+.grove .greeting {
+  letter-spacing: 0.21em;
+}
+.grove .names {
+  margin: min(5cqw, 34px) auto min(6cqw, 42px);
+  font-size: min(18cqw, 122px);
+  line-height: 0.98;
+}
+.grove .names i {
+  font-size: 0.43em;
+  color: #9c7735;
+  line-height: 1.35;
+}
+.grove .town {
+  color: #284e41;
+  font-weight: 600;
+}
+.mor {
+  direction: ltr;
+  display: flex;
+  align-items: end;
+  margin: min(5cqw, 28px) auto 0;
+  width: 100%;
+  pointer-events: none;
+}
+.mor img {
+  width: 45%;
+  max-width: none;
+}
+.mor img:nth-child(2) {
+  width: 14%;
+  margin-inline: -2%;
+  margin-bottom: 1.5%;
+}
+.mor img:last-child {
+  scale: -1 1;
+}
+.grove .mor {
+  direction: ltr;
+  width: 111%;
+  margin-inline-start: -5.5%;
+}
+
+/* Fire and seven leaves, printed in vermilion on ivory. */
+.cover[data-theme="pheras"] {
+  padding-block: min(10cqw, 70px) min(5cqw, 36px);
+  border-inline: min(1.6cqw, 11px) double currentColor;
+  outline: 1px solid var(--stitch);
+  outline-offset: calc(-1 * min(3.4cqw, 20px));
+}
+.auspice {
+  width: 100%;
+  padding: 0 10%;
+  position: relative;
+}
+.sun {
+  width: min(24cqw, 140px);
+  margin: 0 auto min(5cqw, 30px);
+}
+.auspice .greeting {
+  max-width: 27ch;
+  letter-spacing: 0.155em;
+}
+.auspice .names {
+  font-size: min(19.25cqw, 126px);
+  margin: min(5cqw, 28px) auto min(7cqw, 35px);
+  font-weight: 500;
+  line-height: 0.96;
+}
+.auspice .names i {
+  font-size: 0.36em;
+  line-height: 1;
+  margin: 0.24em auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65em;
+}
+.auspice .names i::before,
+.auspice .names i::after {
+  content: "";
+  width: 1.6em;
+  height: 1px;
+  background-color: #bf742a;
+}
+.ceremony {
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  mix-blend-mode: multiply;
+}
+.flame {
+  width: min(100%, 695px);
+  filter: saturate(0.85) hue-rotate(-9deg) contrast(1.08);
+  margin-top: min(6cqw, 27px);
+}
+.ceremony:has(.portrait) {
+  mix-blend-mode: normal;
+}
+.ceremony:has(.portrait) .flame {
+  mix-blend-mode: multiply;
+}
+.ceremony .portrait {
+  margin-bottom: 0;
+}
+
+/* Individually hung strands and brass bells. */
+.garland {
+  display: flex;
+  align-items: flex-start;
+  width: min(107%, 1080px);
+  max-width: none;
+  margin-block-start: -2%;
+  flex: none;
+  direction: ltr;
+  pointer-events: none;
+}
+.garland > div {
+  width: 9.1%;
+  transform-origin: top center;
+}
+.garland img {
+  width: 94%;
+  margin: -15% auto 0;
+  display: block;
+}
+.garland img:nth-child(2n) {
+  rotate: 14deg;
+  filter: hue-rotate(-14deg) saturate(1.2);
+}
+.garland > div:nth-child(odd) img:nth-child(odd) {
+  filter: hue-rotate(10deg);
+}
+.garland svg {
+  width: 51%;
+  margin: -1.5% auto 0;
+}
+.cover[data-theme="genda"] {
+  justify-content: space-between;
+  background: radial-gradient(
+    ellipse at center,
+    var(--paper) 25%,
+    color-mix(in srgb, var(--paper) 65%, #ffb72c)
+  );
+}
+.cover[data-theme="genda"] .garland {
+  width: min(108cqw, 970px);
+}
+.saffron {
+  position: relative;
+  padding-inline: 10%;
+  margin-block: max(-23cqw, -150px) min(11cqw, 74px);
+  width: 100%;
+}
+.saffron .greeting {
+  max-width: 18ch;
+  font-weight: 600;
+}
+.saffron .names {
+  font-size: min(17.5cqw, 114px);
+  margin: min(9cqw, 56px) auto min(7cqw, 48px);
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.saffron .names i {
+  font-size: 0.41em;
+  margin: 0.23em auto;
+  line-height: 1;
+}
+.saffron .date {
+  font-weight: 500;
+}
+.saffron .town {
+  margin-top: 0.6em;
+}
+/* Overlap the edge of the paper with the painted flower bed. */
+.chaman {
+  width: min(104cqw, 1650px);
+  max-width: none;
+  height: auto;
+  margin-block: max(-16cqw, -225px) max(-2cqw, -34px);
+  flex: none;
+  pointer-events: none;
+  z-index: 2;
+}
+.cover[data-theme="genda"]::before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  background: #be3712 url("/weddings/heirloom/tile.svg") center top/min(20cqw, 166px) auto repeat;
+  background-blend-mode: soft-light;
+  z-index: -2;
+}
+.cover[data-theme="genda"]::after {
+  content: "";
+  position: absolute;
+  inset: min(9cqw, 100px) 4% min(9cqw, 102px);
+  border: 5px double #edaa39;
+  border-radius: 46% 46% 4% 4% / min(31cqw, 236px) min(31cqw, 236px) 4% 4%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--paper) 46%,
+    color-mix(in srgb, var(--paper) 65%, #ffbf44)
+  );
+  box-shadow:
+    0 0 0 2px #a52c13,
+    0 0 0 5px #ffbe45;
+  z-index: -1;
+}
+.cover[data-theme="genda"] .garland {
+  margin-top: -1%;
+  position: relative;
+  z-index: 1;
+}
+.cover[data-theme="genda"] .garland > div {
+  background: linear-gradient(#b25d16, #b25d16) center top/1px calc(100% - 4cqw) no-repeat;
+}
+.cover[data-theme="genda"] .garland > div:nth-child(even) img:nth-child(3n + 1) {
+  scale: 0.78;
+  filter: hue-rotate(-25deg);
+}
+.cover[data-theme="genda"] .garland > div:nth-child(odd) img:nth-child(2n + 1) {
+  scale: 0.78;
+}
+.cover[data-theme="genda"] .garland svg {
+  width: 55%;
+}
+.cover[data-theme="genda"] .saffron {
+  padding-inline: 13%;
+  margin-block: max(-11cqw, -95px) min(8cqw, 72px);
+}
+.saffron .greeting {
+  max-width: 21ch;
+  font-size: clamp(10px, 2.65cqw, 14px);
+}
+.saffron .names {
+  font-weight: 500;
+  margin-block: min(5.8cqw, 42px);
+}
+.saffron .names i {
+  font:
+    italic 0.55em/1 "Instrument Serif",
+    serif;
+  color: #c15e18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38em;
+}
+.saffron .names i::before,
+.saffron .names i::after {
+  content: "";
+  width: 1.3em;
+  height: 1px;
+  background: currentColor;
+}
+.saffron .date {
+  font-weight: 500;
+}
+.saffron .town {
+  font-weight: 600;
+  letter-spacing: 0.21em;
+}
+/* Lake Pichola, with a separate pen-and-ink skyline above the invitation. */
+.cover[data-theme="udaipur"] {
+  padding-top: min(10cqw, 68px);
+  align-items: stretch;
+  justify-content: space-between;
+}
+.lake {
+  position: relative;
+  z-index: 2;
+  padding: 0 6%;
+}
+.pavilion {
+  width: min(45cqw, 230px);
+  margin: 0 auto min(6cqw, 38px);
+}
+.lake .names {
+  margin: min(8cqw, 42px) auto min(9cqw, 42px);
+  font-size: min(18.8cqw, 117px);
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+}
+.lake .names i {
+  font:
+    italic 0.47em/1.2 "Instrument Serif",
+    serif;
+  color: #916839;
+  margin: 0.2em auto;
+}
+.lake .date {
+  font-family: var(--scripts), "Instrument Serif", serif;
+  letter-spacing: 0.035em;
+}
+.panorama {
+  width: 100%;
+  position: relative;
+  margin-top: max(-16cqw, -75px);
+  overflow: clip;
+  aspect-ratio: 1.42;
+  mask-image: linear-gradient(transparent, #000 46%);
+}
+.panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 94%;
+  transform-origin: 50% 75%;
+}
+
+/* Deckled portrait opposite a formal, two-line nameplate. */
+.cover[data-theme="romance"] {
+  padding: min(7cqw, 54px);
+  justify-content: center;
+  gap: min(8.5cqw, 65px);
+}
+.portraiture {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(88%, 465px);
+}
+.portraiture .portrait {
+  margin: 0 auto;
+  width: 100%;
+  aspect-ratio: 0.98;
+  outline: 1px solid var(--stitch);
+  outline-offset: 6px;
+  filter: saturate(0.76);
+}
+.ribbon {
+  width: 100%;
+  margin: auto;
+}
+.verse {
+  width: 100%;
+  position: relative;
+  max-width: 800px;
+}
+.verse .greeting {
+  letter-spacing: 0.19em;
+  font-size: var(--caps);
+}
+.verse .names {
+  margin: min(5cqw, 36px) auto min(7cqw, 44px);
+  line-height: 0.88;
+  font-size: min(21cqw, 132px);
+  text-align: start;
+  width: fit-content;
+  letter-spacing: -0.04em;
+}
+.verse .names i {
+  display: block;
+  font:
+    italic 0.55em/1.03 "Instrument Serif",
+    serif;
+  margin: -0.1em 0 -0.1em 0.55em;
+  color: #9b5451;
+}
+.verse .names [data-edit="second"] {
+  font-style: italic;
+  padding-inline-start: 1em;
+}
+.verse .names:is([data-medium="true"], [data-script]) [data-edit="second"] {
+  padding-inline-start: 0;
+}
+.verse .place {
+  border-top: 1px solid var(--stitch);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 1.5em;
+  padding-top: min(5cqw, 28px);
+  flex-wrap: wrap;
+}
+.verse .date {
+  font:
+    italic 400 clamp(21px, 6cqw, 34px)/1.2 var(--scripts),
+    "Instrument Serif",
+    serif;
+}
+.verse .town {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@container (min-width:720px) {
+  .cover {
+    min-height: min(88cqw, 880px);
+  }
+  .cover[data-theme="sangeet"] {
+    min-height: min(78cqw, 850px);
+    padding: 44px 0;
+  }
+  .bill {
+    padding: 0 65px;
+  }
+  .bill .names {
+    font-size: min(10.5cqw, 134px);
+  }
+  .bill .names span,
+  .bill .names i {
+    display: inline;
+    padding: 0 !important;
+    margin: 0;
+  }
+  .bill .names i {
+    font-size: 0.47em;
+  }
+  .bill .greeting[data-curved="true"] {
+    margin-bottom: -0.5rem;
+  }
+  .confetti {
+    inset: -25% 0 auto;
+  }
+  .ballroom {
+    width: min(100cqw, 990px);
+    margin-block: -1.5%;
+  }
+  .signed {
+    margin-top: 20px;
+  }
+  .ticket {
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    width: min(92cqw, 1000px);
+    rotate: -2.7deg;
+    mask:
+      radial-gradient(circle at left center, #0000 30%, #000 34%) left center/16px 22px repeat-y,
+      radial-gradient(circle at right center, #0000 30%, #000 34%) right center/16px 22px repeat-y,
+      linear-gradient(black, black) center/calc(100% - 30px) 100% no-repeat;
+  }
+  .ticket::before {
+    inset: 12px 16px;
+  }
+  .fare {
+    padding: 50px 7%;
+  }
+  .fare .greeting {
+    font-size: min(4cqw, 38px);
+  }
+  .fare .names {
+    font-size: min(8cqw, 92px);
+  }
+  .stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 20% 14%;
+    border-left: 2px dashed;
+    border-top: none;
+  }
+  .stub::before,
+  .stub::after {
+    top: 0;
+    left: 0;
+  }
+  .stub::after {
+    top: 100%;
+  }
+  .stub .date {
+    font-size: min(4.2cqw, 48px);
+    line-height: 0.99;
+    text-wrap: balance;
+  }
+  .stub .town {
+    font-size: min(1.24cqw, 16px);
+  }
+  .cover[data-theme="pichwai"] {
+    min-height: auto;
+    padding: min(3cqw, 38px);
+  }
+  .grove {
+    padding: 54px 12% 42px;
+  }
+  .grove .names {
+    font-size: min(12cqw, 137px);
+  }
+  .grove .names span,
+  .grove .names i {
+    display: inline;
+  }
+  .grove .names i {
+    vertical-align: middle;
+  }
+  .bud {
+    width: min(10cqw, 136px);
+    margin: -18px auto 20px;
+  }
+  .grove .mor {
+    direction: ltr;
+    width: min(54cqw, 730px);
+    margin: 32px auto 0;
+  }
+  .cover[data-theme="pheras"] {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    padding: 6% 5%;
+    min-height: min(67cqw, 825px);
+  }
+  .auspice {
+    padding: 0 6%;
+    border-right: 1px solid var(--stitch);
+  }
+  .sun {
+    width: min(10cqw, 120px);
+  }
+  .auspice .names {
+    font-size: min(10cqw, 128px);
+  }
+  .auspice .names[data-medium="true"] {
+    font-size: min(6cqw, 76px);
+  }
+  .ceremony {
+    width: 100%;
+    padding-inline-start: 3%;
+  }
+  .ceremony::before {
+    content: "";
+    display: block;
+    width: 94%;
+    aspect-ratio: 3.4;
+    background: url("/invitation/toran.webp") center/contain no-repeat;
+    mix-blend-mode: multiply;
+  }
+  .cover[data-theme="genda"] .garland {
+    width: min(105cqw, 1500px);
+    margin-bottom: 0;
+  }
+  .cover[data-theme="genda"] .saffron {
+    margin-top: max(-18cqw, -255px);
+    margin-bottom: 0;
+  }
+  .saffron .greeting {
+    max-width: 27ch;
+  }
+  .saffron .names {
+    font-size: min(11cqw, 138px);
+    margin: 3% auto;
+  }
+  .saffron .names span,
+  .saffron .names i {
+    display: inline;
+  }
+  .saffron .names i {
+    vertical-align: middle;
+  }
+  .saffron .names i::before,
+  .saffron .names i::after {
+    display: none;
+  }
+  .cover[data-theme="udaipur"] {
+    min-height: min(73cqw, 1020px);
+    padding-top: min(4.5cqw, 70px);
+  }
+  .pavilion {
+    width: min(19cqw, 270px);
+    margin-bottom: min(3cqw, 34px);
+  }
+  .lake .names {
+    font-size: min(10cqw, 138px);
+    margin: min(4cqw, 47px) auto;
+  }
+  .lake .names span,
+  .lake .names i {
+    display: inline;
+  }
+  .panorama {
+    margin-top: max(-27cqw, -340px);
+    aspect-ratio: 2.02;
+  }
+  .panorama img {
+    object-position: center 86%;
+  }
+  .cover[data-theme="romance"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 5% 7%;
+    min-height: min(68cqw, 935px);
+    gap: 9%;
+  }
+  .portraiture {
+    max-width: 680px;
+  }
+  .portraiture .portrait {
+    aspect-ratio: 4/5;
+  }
+  .verse .names {
+    font-size: min(12cqw, 172px);
+    margin: 10% auto 14%;
+    line-height: 0.92;
+  }
+  .verse .names[data-medium="true"] {
+    font-size: min(7cqw, 92px);
+  }
+  .verse .names[data-long="true"] {
+    font-size: min(5.4cqw, 76px);
+  }
+}
+
+/* Echo the cover's print inside the invitation, including photo-free stories. */
+.page[data-theme="pichwai"] {
+  --plate: url("/weddings/classic/lotus.svg");
+}
+.page[data-theme="pheras"] {
+  --plate: url("/weddings/classic/sapta.svg");
+}
+.page[data-theme="genda"] {
+  --plate: url("/weddings/classic/genda.svg");
+}
+.page[data-theme="udaipur"] {
+  --plate: url("/weddings/classic/jharokha.svg");
+  --plate-ratio: 2.2;
+}
+.page[data-theme="romance"] {
+  --plate: url("/weddings/classic/bow.svg");
+  --plate-ratio: 1.65;
+}
+.page :is([data-part="story"], [data-part="rsvp"]) h2::before {
+  content: "";
+  display: block;
+  position: relative;
+  width: calc(min(15cqw, 76px) * var(--plate-ratio, 1));
+  aspect-ratio: var(--plate-ratio, 1);
+  background: var(--plate) center/contain no-repeat;
+  margin: 0 auto min(4.5cqw, 24px);
+}
+.page:is([data-theme="sangeet"], [data-theme="baraat"])
+  :is([data-part="story"], [data-part="family"], [data-part="rsvp"])
+  h2::before {
+  content: "";
+  display: block;
+  width: min(21cqw, 115px);
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: url("/weddings/sketches.webp") var(--sketch, 0 0) / 300% 300% no-repeat;
+  margin: 0 auto min(3cqw, 18px);
+}
+.page[data-theme="baraat"] [data-part="story"] {
+  --sketch: 100% 0;
+}
+.page[data-theme="sangeet"] [data-part="family"] {
+  --sketch: 50% 0;
+}
+.page[data-theme="baraat"] [data-part="family"] {
+  --sketch: 0 100%;
+}
+.page:is([data-theme="sangeet"], [data-theme="baraat"]) [data-part="rsvp"] {
+  --sketch: 100% 100%;
+}
+.page[data-theme="sangeet"] [data-part="story"] h2 {
+  rotate: -3deg;
+}
+.page[data-theme="baraat"] [data-part="story"] h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.page[data-theme="pheras"] [data-part="story"] {
+  border-block: 4px double #bd773c85;
+}
+.page[data-theme="pichwai"] [data-part="story"] {
+  background:
+    url("/weddings/classic/vine.svg") left top/min(6cqw, 48px) auto repeat-y,
+    url("/weddings/classic/vine.svg") right top/min(6cqw, 48px) auto repeat-y;
+}
+.page[data-theme="genda"] [data-part="family"]::after {
+  content: "";
+  display: block;
+  position: relative;
+  width: min(48cqw, 245px);
+  aspect-ratio: 4;
+  background: url("/weddings/classic/genda.svg") center top/20% auto repeat-x;
+  margin: min(7cqw, 38px) auto 0;
+}
+.page[data-theme="romance"] [data-part="story"] h2 {
+  font-style: italic;
+}
+.page[data-theme="udaipur"] [data-part="family"]::after {
+  content: "";
+  display: block;
+  width: min(64cqw, 375px);
+  aspect-ratio: 2;
+  margin: min(8cqw, 42px) auto 0;
+  background: url("/invitation/pavilion.webp") center/contain no-repeat;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .panorama img {
+    scale: calc(1 + 0.17 * var(--travel, 0));
+  }
+  .page[data-live="true"] .ballroom img {
+    translate: 0 calc(var(--travel, 0) * 8%);
+  }
+  .page[data-live="true"] .ride img {
+    animation: motor 1.2s cubic-bezier(0.21, 0.9, 0.28, 1);
+  }
+  .page[data-live="true"] .ticket {
+    rotate: calc(-1.9deg + var(--travel, 0) * 4deg);
+  }
+  .page[data-live="true"] .sun {
+    rotate: calc(86deg * var(--travel, 0));
+  }
+  .page[data-live="true"] .portraiture {
+    translate: 0 calc(var(--travel, 0) * 5%);
+  }
+  .page[data-live="true"] .garland > div {
+    animation: pendulum 3.6s ease-in-out calc(var(--strand) * -360ms) infinite alternate;
+  }
+  .page[data-live="true"] .garland > div:nth-child(2n) {
+    animation-duration: 3s;
+  }
+  .page[data-live="true"] .confetti {
+    rotate: calc(var(--travel, 0) * -12deg);
+  }
+  .page[data-live="true"] .mor img:is(:first-child, :last-child) {
+    translate: calc(var(--travel, 0) * -9%) 0;
+  }
+  .page[data-live="true"] .mor img:last-child {
+    translate: calc(var(--travel, 0) * 9%) 0;
+  }
+  .page[data-live="true"] [data-part][data-seen="true"] h2::before {
+    animation: unfold 1.1s cubic-bezier(0.17, 0.7, 0.31, 1) both;
+  }
+}
+@keyframes pendulum {
+  from {
+    rotate: -2.4deg;
+  }
+  to {
+    rotate: 2.4deg;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    scale: 0.76;
+    translate: 0 -12%;
+    rotate: -12deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@keyframes motor {
+  0% {
+    translate: -9% 0;
+    rotate: -4deg;
+  }
+  55% {
+    translate: 2.8% -3%;
+    rotate: 2deg;
+  }
+  74% {
+    translate: 0.3% 0;
+    rotate: -1deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+/* Pichwai. Dyed green ground, with a pair of lotuses rising above the pond. */
+.cover[data-theme="pichwai"] {
+  background: #163f39 url("/weddings/heirloom/tile.svg") center top/min(25cqw, 180px) auto;
+  background-blend-mode: soft-light;
+  padding: min(5.25cqw, 52px);
+  min-height: min(175cqw, 920px);
+}
+.grove {
+  padding-block: min(8cqw, 48px) min(3.5cqw, 34px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  outline-color: #eab768;
+  box-shadow:
+    inset 0 0 0 4px #d9b677,
+    inset 0 0 0 6px #f8efc8,
+    0 0 0 8px #18433d;
+}
+.grove .border {
+  inset: 4px;
+}
+.grove .bud {
+  width: min(24cqw, 143px);
+  margin: 0 auto min(4cqw, 18px);
+}
+.grove .names {
+  margin-block: min(4cqw, 28px) min(4cqw, 28px);
+}
+.grove .place {
+  z-index: 1;
+  max-width: 88%;
+}
+.pond {
+  position: relative;
+  margin-top: min(11cqw, 48px);
+  width: 100%;
+}
+.pond .mor {
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  width: min(95%, 780px);
+}
+.lotuses {
+  pointer-events: none;
+  width: 32%;
+  max-width: none;
+  position: absolute;
+  left: -5.5%;
+  bottom: 0;
+  transform-origin: bottom;
+}
+.lotuses + .lotuses {
+  left: auto;
+  right: -5.5%;
+  scale: -1 1;
+}
+.pond::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -5.5%;
+  width: 111%;
+  height: 2px;
+  background: #a4854d;
+}
+.pond .mor {
+  padding-block-end: 3px;
+}
+.grove .mor img:first-child,
+.grove .mor img:last-child {
+  filter: drop-shadow(0 2px 1px #f9e9c5);
+}
+.grove .mor img:nth-child(2) {
+  margin-bottom: 6%;
+}
+@container (min-width:720px) {
+  .cover[data-theme="pichwai"] {
+    min-height: min(72cqw, 950px);
+  }
+  .lotuses {
+    width: min(26%, 240px);
+  }
+  .grove .place {
+    max-width: 55%;
+  }
+  .grove .names {
+    margin-top: min(1cqw, 20px);
+    max-width: 88%;
+  }
+  .pond .mor {
+    width: min(60%, 520px);
+  }
+  .pond {
+    margin-top: min(5cqw, 36px);
+    padding-top: min(5.2cqw, 67px);
+  }
+}
+
+/* The wedding fire. Small sparks rise from the painted altar and fade. */
+.chandrika {
+  pointer-events: none;
+  width: min(16cqw, 106px);
+  position: absolute;
+  inset-block-start: max(-11cqw, -78px);
+  inset-inline-start: 4%;
+  transform-origin: top;
+}
+.chandrika + .chandrika {
+  inset-inline-start: auto;
+  inset-inline-end: 4%;
+  scale: -1 1;
+}
+.auspice .sun {
+  width: min(25cqw, 138px);
+}
+.altar {
+  position: relative;
+  width: min(100%, 695px);
+}
+.altar i {
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 20%;
+  width: clamp(2px, 0.55cqw, 4px);
+  aspect-ratio: 0.57;
+  border-radius: 90% 10% 80% 20%;
+  background: #ed852d;
+  opacity: 0;
+}
+.cover[data-theme="pheras"] {
+  background-image: linear-gradient(#d8461614, transparent 24%, transparent 75%, #d8461612);
+  padding-bottom: min(8cqw, 50px);
+}
+.auspice .greeting {
+  max-width: 24ch;
+}
+.auspice .town {
+  font-weight: 600;
+}
+.cover[data-theme="pheras"]::before,
+.cover[data-theme="pheras"]::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: min(2.12cqw, 14px);
+  top: 0;
+  background:
+    radial-gradient(
+        circle at 50% 50%,
+        #f1ae48 0 14%,
+        transparent 16% 29%,
+        #ffc787 31% 35%,
+        transparent 37%
+      )
+      center/min(4cqw, 30px) 180% repeat-x,
+    #8c2716;
+}
+.cover[data-theme="pheras"]::after {
+  top: auto;
+  bottom: 0;
+}
+@container (min-width:720px) {
+  .cover[data-theme="pheras"] {
+    padding-block: 6%;
+  }
+  .auspice {
+    position: static;
+  }
+  .chandrika {
+    top: 0;
+    left: 2.4%;
+    width: min(9cqw, 136px);
+  }
+  .chandrika + .chandrika {
+    top: 0;
+    left: auto;
+    right: 2.4%;
+  }
+  .ceremony {
+    padding-inline: 2%;
+  }
+  .ceremony::before {
+    width: 83%;
+  }
+}
+
+/* Royal Udaipur. A golden sun and small birds behind the engraved pavilion. */
+.cover[data-theme="udaipur"] {
+  background-image: linear-gradient(#f8dabe88, transparent 24%, transparent 63%, #ffd8b984);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sky i {
+  position: absolute;
+  width: min(32cqw, 360px);
+  aspect-ratio: 218/232;
+  background: url("/weddings/print/frond.svg") center/contain no-repeat;
+  left: -6%;
+  top: -3%;
+  transform-origin: top left;
+}
+.sky i:last-child {
+  left: auto;
+  right: -6%;
+  scale: -1 1;
+  transform-origin: top center;
+}
+.swallows {
+  position: absolute;
+  width: min(12cqw, 135px);
+  top: 32%;
+  left: 5%;
+}
+.sunrise {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: min(4.2cqw, 24px);
+  width: min(53cqw, 264px);
+  mask-image: linear-gradient(#000 61%, transparent 100%);
+}
+.lake .greeting {
+  max-width: 75%;
+}
+.lake .names {
+  margin-block: min(6cqw, 31px) min(7cqw, 44px);
+}
+.lake .names i {
+  font-size: 0.52em;
+}
+.lake .town {
+  font-size: clamp(10px, 2.6cqw, 14px);
+}
+.lake .place {
+  max-width: 80%;
+}
+.lake .pavilion {
+  margin-bottom: min(5cqw, 24px);
+}
+.lake:has([data-medium="true"]) + .panorama {
+  margin-top: -7%;
+}
+.cover:has(.lake :is([data-medium="true"], [data-script])) .swallows {
+  display: none;
+}
+.panorama {
+  aspect-ratio: 1.36;
+  margin-top: max(-17cqw, -113px);
+}
+@container (min-width:720px) {
+  .panorama {
+    aspect-ratio: 2.16;
+    margin-top: max(-10cqw, -168px);
+  }
+  .swallows {
+    top: 11%;
+    left: 28%;
+    width: min(8cqw, 109px);
+  }
+  .sky i {
+    left: -2%;
+    top: -2%;
+  }
+  .sky i:last-child {
+    right: -2%;
+  }
+  .sunrise {
+    width: min(22cqw, 310px);
+    top: min(2.25cqw, 41px);
+  }
+  .lake .names {
+    max-width: 83%;
+    margin-block: min(3cqw, 38px);
+  }
+  .lake .greeting {
+    max-width: 53%;
+  }
+  .cover[data-theme="udaipur"] {
+    min-height: min(74cqw, 995px);
+  }
+}
+
+/* An uncoated, pressed-flower print with a soft linen mount. */
+.cover[data-theme="romance"] {
+  background-image: url("/weddings/fibre.svg");
+  background-blend-mode: multiply;
+}
+.portraiture {
+  width: min(84%, 540px);
+  rotate: -3deg;
+  padding: min(2.7cqw, 16px);
+  background: #fffdf7;
+  box-shadow:
+    0 2px 2px #5d2e231e,
+    0 12px 18px -10px #712a2740;
+}
+.portraiture .portrait {
+  outline: 0;
+  aspect-ratio: 1.06;
+  filter: saturate(0.77) sepia(0.05);
+}
+.portraiture:has(.ribbon) {
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  rotate: 0deg;
+}
+.sweetpea {
+  width: 38%;
+  position: absolute;
+  bottom: -7%;
+  right: -14%;
+  pointer-events: none;
+  transform-origin: bottom left;
+}
+.portraiture:has(.ribbon) .sweetpea {
+  display: none;
+}
+.verse .names {
+  max-width: 96%;
+  margin-block: min(7.6cqw, 32px) min(8cqw, 50px);
+}
+.verse .names i {
+  margin: 0 auto;
+  text-align: center;
+  transform: translateX(-26%);
+}
+.verse .names[data-long="true"] i {
+  transform: none;
+}
+@container (min-width:720px) {
+  .portraiture {
+    width: 100%;
+  }
+  .portraiture .portrait {
+    aspect-ratio: 4/5;
+  }
+  .verse .names {
+    margin-block: 10% 14%;
+  }
+  .sweetpea {
+    width: 34%;
+    right: -11%;
+  }
+}
+
+/* Pen and ink marks on the two hand-drawn invitations. */
+.bill .flourish {
+  width: min(39cqw, 206px);
+  margin: min(3cqw, 14px) auto 0;
+  rotate: -6deg;
+}
+.bill .greeting[data-curved="true"] {
+  margin-top: 2%;
+}
+.bill .confetti {
+  top: 22%;
+  width: 111%;
+  max-width: none;
+  left: -5.5%;
+}
+.cover[data-theme="sangeet"] .ballroom {
+  margin-top: -3.5%;
+}
+.seal {
+  color: var(--wine);
+  width: min(16cqw, 94px);
+  margin: 0 auto min(2.5cqw, 12px);
+  rotate: -12deg;
+}
+.ticket .stub {
+  padding-block-start: min(4cqw, 30px);
+}
+.ticket .fare {
+  padding-bottom: min(6cqw, 34px);
+}
+.ticket .greeting {
+  font-family: var(--scripts), Caveat, cursive;
+  letter-spacing: 0.045em;
+  max-width: 19ch;
+  margin-inline: auto;
+}
+@container (min-width:720px) {
+  .ticket .stub {
+    padding-block: 10%;
+  }
+  .bill .confetti {
+    top: -10%;
+    width: 114%;
+    left: -7%;
+  }
+  .bill .flourish {
+    margin-top: 1%;
+  }
+  .cover[data-theme="sangeet"] .ballroom {
+    margin-top: -1.5%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .seal {
+    animation: stampIn 0.63s 0.53s cubic-bezier(0.24, 0.79, 0.35, 1.1) both;
+  }
+  .page[data-live="true"] .flourish path {
+    animation: signature 1.25s 0.6s ease both;
+  }
+  .page[data-live="true"] .lotuses {
+    animation: growth 1.4s cubic-bezier(0.15, 0.77, 0.26, 1) both;
+  }
+  .page[data-live="true"] .grove .mor img:is(:first-child, :last-child) {
+    animation: unfurl 1.25s ease both;
+    transform-origin: bottom;
+  }
+  .page[data-live="true"] .chandrika {
+    animation: pendulum 4s infinite ease-in-out alternate;
+  }
+  .page[data-live="true"] .chandrika + .chandrika {
+    animation-delay: -4s;
+  }
+  .page[data-live="true"] .altar i {
+    animation: spark 3.5s calc(-0.44s * var(--spark)) infinite ease-out;
+  }
+  .page[data-live="true"] .chaman {
+    transform-origin: center bottom;
+    scale: calc(1 + var(--travel, 0) * 0.13);
+  }
+  .page[data-live="true"] .swallows {
+    translate: calc(var(--travel, 0) * -86%) calc(var(--travel, 0) * -82%);
+  }
+  .page[data-live="true"] .sunrise {
+    animation: sunrise 1.5s cubic-bezier(0.16, 0.86, 0.24, 1) both;
+  }
+  .page[data-live="true"] .sky i {
+    rotate: calc(-12deg * var(--travel, 0));
+    translate: 0 calc(-19% * var(--travel, 0));
+  }
+  .page[data-live="true"] .sky i:last-child {
+    rotate: calc(12deg * var(--travel, 0));
+  }
+  .page[data-live="true"] .portraiture {
+    rotate: calc(-3deg + var(--travel, 0) * 9deg);
+    animation: printIn 1.2s cubic-bezier(0.15, 0.8, 0.22, 1) both;
+  }
+  .page[data-live="true"] .sweetpea {
+    rotate: calc(-9deg * var(--travel, 0));
+    animation: growth 1.4s 0.42s cubic-bezier(0.15, 0.77, 0.26, 1) both;
+  }
+}
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    scale: 1.65;
+    rotate: -18deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes signature {
+  from {
+    stroke-dasharray: 0 540;
+  }
+  to {
+    stroke-dasharray: 540 540;
+  }
+}
+@keyframes growth {
+  from {
+    opacity: 0;
+    transform: translateY(9%) scale(0.84);
+  }
+}
+@keyframes unfurl {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(7%);
+  }
+}
+@keyframes spark {
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  23% {
+    opacity: 0.89;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translate(calc((var(--spark) - 3) * 4px), -18cqw) rotate(85deg);
+  }
+}
+@keyframes sunrise {
+  from {
+    transform: translateY(15%);
+    opacity: 0.1;
+  }
+}
+@keyframes printIn {
+  from {
+    transform: translateY(7%) rotate(4deg);
+    opacity: 0.2;
+  }
+}

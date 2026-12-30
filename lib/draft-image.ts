@@ -15,13 +15,12 @@ function readDataUrl(file: Blob): Promise<string> {
 // Use data URLs so draft images survive reload. Downsize large uploads to leave
 // room for the rest of the draft in the browser's localStorage quota.
 export async function readDraftImage(file: File): Promise<string> {
-  if (file.size <= TARGET_BYTES) return readDataUrl(file);
-
   const url = URL.createObjectURL(file);
   try {
     const image = new Image();
     image.src = url;
     await image.decode();
+    if (file.size <= TARGET_BYTES) return readDataUrl(file);
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
     if (!context) return readDataUrl(file);

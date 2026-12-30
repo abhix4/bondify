@@ -1,0 +1,152 @@
+/* Fontsource 6.0.0. Each local WOFF2 and its licence live in public/fonts/collection. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/instrument-serif.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+  src: url(/fonts/collection/instrument-serif-italic.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/bodoni-moda.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+  src: url(/fonts/collection/bodoni-moda-italic.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Italiana";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/italiana.woff2) format("woff2");
+}
+
+/* A single alias keeps the Latin faces independent. Excluding ASCII and
+   punctuation stops a space or an ampersand from loading another script. */
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-devanagari.woff2) format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-bengali.woff2) format("woff2");
+  unicode-range: U+0980-09FF;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-tamil.woff2) format("woff2");
+  unicode-range: U+0B80-0BFF;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-telugu.woff2) format("woff2");
+  unicode-range: U+0C00-0C7F;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-malayalam.woff2) format("woff2");
+  unicode-range: U+0D00-0D7F;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-gujarati.woff2) format("woff2");
+  unicode-range: U+0A80-0AFF;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-serif-gurmukhi.woff2) format("woff2");
+  unicode-range: U+0A00-0A7F;
+}
+
+@font-face {
+  font-family: "Wedding Scripts";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/collection/noto-naskh-arabic.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+.scripts {
+  --scripts: "Wedding Scripts";
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.scripts :is([dir="auto"], bdi) {
+  unicode-bidi: isolate;
+}
+
+.scripts :is([data-script="indic"], [data-script="arabic"], [dir="auto"]:dir(rtl)) {
+  letter-spacing: normal !important;
+  font-style: normal;
+  text-transform: none;
+  font-variant-ligatures: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.48;
+}
+
+.scripts [data-script="arabic"],
+.scripts [dir="auto"]:dir(rtl) {
+  line-height: 1.65;
+}
+
+/* Let a theme's explicit display font take precedence over body copy. */
+.scripts :where(p, dd, input, textarea, [data-edit="text"], [data-edit="city"]) {
+  font-family: var(--scripts), "DM Sans", sans-serif;
+}
+.scripts :where(h2, h3, dt, article b[dir="auto"]) {
+  font-family: var(--scripts), var(--heading-font, Georgia), serif;
+}
+.scripts :where([data-layer="names"]) {
+  font-family: var(--scripts), var(--names-font, Georgia), serif;
+}

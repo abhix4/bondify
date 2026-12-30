@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { readDraftImage } from "@/lib/draft-image";
 
@@ -8,14 +9,22 @@ type ImageSelectorProps = {
   images: string[];
   onChange: (update: (images: string[]) => string[]) => void;
   maxImages?: number;
+  position?: string;
 };
 
-export default function ImageSection({ images, onChange, maxImages = 4 }: ImageSelectorProps) {
+export default function ImageSection({
+  images,
+  onChange,
+  maxImages = 4,
+  position = "50",
+}: ImageSelectorProps) {
+  const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
+  const selectRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleSelect = async (files: FileList | null) => {
-    if (!files) return;
+    if (!files?.length || loading || images.length >= maxImages) return;
 
     const remaining = maxImages - images.length;
     const selectedFiles = Array.from(files).slice(0, remaining);
@@ -33,18 +42,36 @@ export default function ImageSection({ images, onChange, maxImages = 4 }: ImageS
 
   const removeImage = (index: number) => {
     onChange((current) => current.filter((_, i) => i !== index));
+    requestAnimationFrame(() => selectRef.current?.focus());
   };
 
   return (
     <div className="w-full">
       {/* Upload Button */}
       <button
+        ref={selectRef}
         type="button"
         disabled={loading || images.length >= maxImages}
         onClick={() => inputRef.current?.click()}
-        className="w-full cursor-pointer rounded-none border border-dashed border-neutral-300 bg-neutral-50 px-4 py-6 text-xs text-neutral-500 hover:bg-neutral-100"
+        onDragOver={(event) => {
+          event.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(event) => {
+          event.preventDefault();
+          setDragging(false);
+          void handleSelect(event.dataTransfer.files);
+        }}
+        className={`border-input text-secondary-foreground hover:bg-muted w-full cursor-pointer border border-dashed px-4 py-6 text-sm ${dragging ? "bg-secondary" : "bg-white"}`}
       >
-        {loading ? "Adding photos…" : `Select Photos (${images.length}/${maxImages})`}
+        <ImagePlus size={24} className="text-primary mx-auto mb-2" strokeWidth={1.5} />
+        <span className="font-medium">
+          {loading ? "Adding photos…" : `Select Photos (${images.length}/${maxImages})`}
+        </span>
+        <span className="text-muted-foreground pointer-events-none mt-1 hidden text-xs md:block">
+          or drop images here
+        </span>
       </button>
 
       <input
@@ -65,18 +92,44 @@ export default function ImageSection({ images, onChange, maxImages = 4 }: ImageS
           {images.map((src, index) => (
             <div
               key={index}
-              className="group relative aspect-[0.8] w-full overflow-hidden rounded-none border border-neutral-200"
+              className="group relative aspect-[0.8] w-full max-w-48 overflow-hidden rounded-xl border border-neutral-200"
             >
-              <img src={src} alt={`Selected ${index + 1}`} className="h-full w-full object-cover" />
+              <img
+                style={{ objectPosition: index === 0 ? `${position}% ${position}%` : undefined }}
+                src={src}
+                alt={`Selected ${index + 1}`}
+                className="h-full w-full object-cover"
+              />
 
+              {images.length > 1 &&
+                (index === 0 ? (
+                  <span className="text-primary absolute bottom-2 left-2 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium">
+                    First photo
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={loading}
+                    aria-label={`Make photo ${index + 1} first`}
+                    onClick={() => {
+                      onChange((current) => [
+                        current[index],
+                        ...current.filter((_, i) => i !== index),
+                      ]);
+                    }}
+                    className="text-foreground hover:bg-secondary absolute bottom-2 left-2 bg-white px-2.5 py-1.5 text-xs font-medium"
+                  >
+                    Make first
+                  </button>
+                ))}
               <button
                 type="button"
                 disabled={loading}
                 aria-label={`Remove photo ${index + 1}`}
                 onClick={() => removeImage(index)}
-                className="absolute top-1 right-1 rounded-none bg-black/70 px-2 py-1 text-xs text-white"
+                className="absolute top-2 right-2 grid size-8 place-items-center bg-black/70 text-white"
               >
-                ✕
+                <X size={16} />
               </button>
             </div>
           ))}

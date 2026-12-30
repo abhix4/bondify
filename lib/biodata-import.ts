@@ -12,6 +12,7 @@ const definitions: Record<keyof BiodataForm, Record<string, string[]>> = {
       "name of groom",
     ],
     "Date of Birth": ["date of birth", "dob", "birth date", "d o b"],
+    "Current City": ["current city", "city of residence", "residing in"],
     "Place of Birth": ["place of birth", "birth place", "birthplace"],
     "Time of Birth": ["time of birth", "birth time"],
     Age: ["age"],

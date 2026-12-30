@@ -1,0 +1,446 @@
+{
+  "measured": "2026-12-29T18:08:23.951Z",
+  "browser": "159.0.8154.58",
+  "platform": "linux",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "settings": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "latencyMs": 80,
+    "mbpsDown": 5,
+    "mbpsUp": 1,
+    "cpuSlowdown": 2
+  },
+  "buildId": "hdzQyxjd8aOIdG24fb9td",
+  "results": [
+    {
+      "key": "muhurtham",
+      "opened": true,
+      "lcpMs": 2284,
+      "lcpElement": "/weddings/arrival/temple-mobile.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "3462": 48,
+        "3469": 64,
+        "3476": 64,
+        "3483": 32
+      },
+      "longTasks": [
+        115,
+        58
+      ],
+      "openingMs": 2267,
+      "openingFps": 60,
+      "fcpMs": 636,
+      "ttfbMs": 175,
+      "requests": 36,
+      "initialKiB": 1567,
+      "totalKiB": 1615,
+      "jsKiB": 285,
+      "cssKiB": 57,
+      "fontKiB": 114,
+      "imageKiB": 1118,
+      "images": [
+        {
+          "file": "/weddings/arrival/mandap.webp",
+          "bytes": 247778,
+          "end": 2144,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-sketch.webp",
+          "bytes": 3260,
+          "end": 469,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 963,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-mobile.webp",
+          "bytes": 216090,
+          "end": 2228,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/fronds.webp",
+          "bytes": 74922,
+          "end": 1522,
+          "initial": true
+        },
+        {
+          "file": "/invitation/kalash.webp",
+          "bytes": 291214,
+          "end": 2816,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/meera.webp",
+          "bytes": 107352,
+          "end": 2554,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/arjun.webp",
+          "bytes": 83954,
+          "end": 2509,
+          "initial": true
+        },
+        {
+          "file": "/weddings/rings.webp",
+          "bytes": 49282,
+          "end": 7817,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 64,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "rajwada",
+      "opened": true,
+      "lcpMs": 1656,
+      "lcpElement": "/weddings/arrival/palace-mobile.webp",
+      "cls": 0.00014,
+      "shifts": [
+        {
+          "at": 938,
+          "score": 0.00014,
+          "moved": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "172": 48,
+        "179": 48,
+        "186": 48,
+        "193": 32
+      },
+      "longTasks": [
+        80,
+        55
+      ],
+      "openingMs": 2250,
+      "openingFps": 60,
+      "fcpMs": 488,
+      "ttfbMs": 82,
+      "requests": 36,
+      "initialKiB": 907,
+      "totalKiB": 1131,
+      "jsKiB": 285,
+      "cssKiB": 57,
+      "fontKiB": 138,
+      "imageKiB": 611,
+      "images": [
+        {
+          "file": "/weddings/collection/rajwada-mobile.webp",
+          "bytes": 125050,
+          "end": 1039,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-sketch.webp",
+          "bytes": 2792,
+          "end": 353,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 845,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-mobile.webp",
+          "bytes": 197020,
+          "end": 1589,
+          "initial": true
+        },
+        {
+          "file": "/weddings/hands.webp",
+          "bytes": 83338,
+          "end": 6376,
+          "initial": false
+        },
+        {
+          "file": "/weddings/rings.webp",
+          "bytes": 49282,
+          "end": 6264,
+          "initial": false
+        },
+        {
+          "file": "/weddings/terrace.webp",
+          "bytes": 96790,
+          "end": 6401,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 48,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "jaipur",
+      "opened": true,
+      "lcpMs": 1864,
+      "lcpElement": "/weddings/arrival/palace-mobile.webp",
+      "cls": 0.00013,
+      "shifts": [
+        {
+          "at": 998,
+          "score": 0.00013,
+          "moved": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "3174": 48,
+        "3181": 56,
+        "3188": 40,
+        "3195": 32
+      },
+      "longTasks": [
+        77
+      ],
+      "openingMs": 2250,
+      "openingFps": 60,
+      "fcpMs": 432,
+      "ttfbMs": 82,
+      "requests": 36,
+      "initialKiB": 1090,
+      "totalKiB": 1314,
+      "jsKiB": 285,
+      "cssKiB": 57,
+      "fontKiB": 148,
+      "imageKiB": 785,
+      "images": [
+        {
+          "file": "/weddings/arrival/night.webp",
+          "bytes": 193858,
+          "end": 1536,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-sketch.webp",
+          "bytes": 2792,
+          "end": 353,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 853,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-mobile.webp",
+          "bytes": 197020,
+          "end": 1790,
+          "initial": true
+        },
+        {
+          "file": "/invitation/pavilion.webp",
+          "bytes": 109310,
+          "end": 1889,
+          "initial": true
+        },
+        {
+          "file": "/weddings/terrace.webp",
+          "bytes": 96790,
+          "end": 6766,
+          "initial": false
+        },
+        {
+          "file": "/weddings/rings.webp",
+          "bytes": 49282,
+          "end": 6631,
+          "initial": false
+        },
+        {
+          "file": "/weddings/hands.webp",
+          "bytes": 83338,
+          "end": 6744,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 56,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "letter",
+      "opened": true,
+      "lcpMs": 596,
+      "lcpElement": "/weddings/collection/letter.webp",
+      "cls": 0.00156,
+      "shifts": [
+        {
+          "at": 1024,
+          "score": 0.00156,
+          "moved": [
+            null,
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "2677": 32,
+        "2684": 80,
+        "2691": 64,
+        "2698": 32
+      },
+      "longTasks": [
+        69
+      ],
+      "openingMs": 1933,
+      "openingFps": 59.5,
+      "fcpMs": 432,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 839,
+      "totalKiB": 839,
+      "jsKiB": 285,
+      "cssKiB": 57,
+      "fontKiB": 222,
+      "imageKiB": 236,
+      "images": [
+        {
+          "file": "/weddings/collection/letter.webp",
+          "bytes": 70870,
+          "end": 552,
+          "initial": true
+        },
+        {
+          "file": "/invitation/lotus-seal.svg",
+          "bytes": 1064,
+          "end": 346,
+          "initial": true
+        },
+        {
+          "file": "/weddings/hands.webp",
+          "bytes": 83338,
+          "end": 1506,
+          "initial": true
+        },
+        {
+          "file": "/weddings/rings.webp",
+          "bytes": 49282,
+          "end": 1454,
+          "initial": true
+        },
+        {
+          "file": "/weddings/collection/detail-letter.webp",
+          "bytes": 36716,
+          "end": 1404,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 80,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "shubh",
+      "opened": true,
+      "lcpMs": 980,
+      "lcpElement": "/invitation/bandhani.svg",
+      "cls": 0.00537,
+      "shifts": [
+        {
+          "at": 962,
+          "score": 0.0032,
+          "moved": [
+            null
+          ]
+        },
+        {
+          "at": 1210,
+          "score": 0.00217,
+          "moved": [
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "4685": 40,
+        "4692": 56,
+        "4699": 48,
+        "4706": 32
+      },
+      "longTasks": [
+        67,
+        70
+      ],
+      "openingMs": 1650,
+      "openingFps": 60,
+      "fcpMs": 480,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 988,
+      "totalKiB": 988,
+      "jsKiB": 285,
+      "cssKiB": 57,
+      "fontKiB": 255,
+      "imageKiB": 352,
+      "images": [
+        {
+          "file": "/weddings/collection/shubh.webp",
+          "bytes": 129336,
+          "end": 1001,
+          "initial": true
+        },
+        {
+          "file": "/invitation/bandhani.svg",
+          "bytes": 1204,
+          "end": 946,
+          "initial": true
+        },
+        {
+          "file": "/weddings/terrace.webp",
+          "bytes": 96790,
+          "end": 1994,
+          "initial": true
+        },
+        {
+          "file": "/weddings/rings.webp",
+          "bytes": 49282,
+          "end": 1853,
+          "initial": true
+        },
+        {
+          "file": "/weddings/hands.webp",
+          "bytes": 83338,
+          "end": 1982,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 56,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    }
+  ]
+}

@@ -1,122 +1,232 @@
 "use client";
-import { EditorSceneAtom, LayoutEditingAtom, UserAtom } from "@/atoms/user";
-
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import styles from "@/components/editor-workspace.module.css";
-import {
-  ArrowLeft,
-  Check,
-  SlidersHorizontal,
-  Download,
-  Eye,
-  ImagePlus,
-  LoaderCircle,
-  Layers,
-  Palette,
-  X,
-} from "lucide-react";
-
-import { useAtomValue, useSetAtom } from "jotai";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
+import { Provider, useAtomValue, useSetAtom } from "jotai";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Download,
+  Eye,
+  Image as Photo,
+  LoaderCircle,
+  Palette,
+  Phone,
+  ShieldCheck,
+  UserRound,
+  UsersRound,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
-
-import ImageSelector from "@/components/personalize";
+import {
+  CustomAtom,
+  EditorLayoutsAtom,
+  EditorSceneAtom,
+  LayoutEditingAtom,
+  SelectedLayerAtom,
+  TemplateAtom,
+  UserAtom,
+  UserImagesAtom,
+} from "@/atoms/user";
+import Signature from "@/components/signature";
+import BiodataPdfImport from "@/components/biodata-pdf-import";
+import EditorLayers from "@/components/editor-layers";
+import ImageLayout, { PortraitButton } from "@/components/images";
+import DocumentSettings from "@/components/personalize";
 import Templates from "@/components/templates";
 import Section from "@/components/section";
-import dynamic from "next/dynamic";
+import styles from "@/components/editor-workspace.module.css";
 import { useBiodataDraft } from "@/hooks/use-biodata-draft";
 import { useIsMobile } from "@/hooks/use-mobile";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
-import EditorLayers from "@/components/editor-layers";
-import ImageLayout from "@/components/images";
-import BiodataPdfImport from "@/components/biodata-pdf-import";
-import { mergeBiodataFields } from "@/lib/biodata-import";
+import { templates } from "@/lib/templates";
+import { fieldKey, mergeBiodataFields } from "@/lib/biodata-import";
+import { buildScene } from "@/lib/editor-scene";
+import { exampleFor } from "@/lib/example-biodata";
+
 const BiodataEditor = dynamic(() => import("@/components/biodata-editor"), {
   ssr: false,
+  loading: () => (
+    <div className="text-muted-foreground grid h-full place-content-center text-sm" role="status">
+      Preparing preview…
+    </div>
+  ),
 });
 
 const detailSections = [
-  { name: "personalDetails", label: "Personal", title: "Personal details" },
-  { name: "familyDetails", label: "Family", title: "Family details" },
-  { name: "contactDetails", label: "Contact", title: "Contact details" },
+  { id: "personalDetails", label: "Personal", title: "Personal details", icon: UserRound },
+  { id: "familyDetails", label: "Family", title: "Family details", icon: UsersRound },
+  { id: "contactDetails", label: "Contact", title: "Contact details", icon: Phone },
 ] as const;
+const steps = [
+  ...detailSections,
+  { id: "photos", label: "Photos", title: "Your photos", icon: Photo },
+  { id: "templates", label: "Design", title: "Choose a design", icon: Palette },
+] as const;
+type Step = (typeof steps)[number]["id"];
+const rows = (...labels: string[]) =>
+  labels.map((label, index) => ({ label, editorId: String(index), value: "" }));
+const defaults: BiodataForm = {
+  personalDetails: rows(
+    "Full Name",
+    "Date of Birth",
+    "Height",
+    "Education",
+    "Occupation",
+    "Current City",
+  ),
+  familyDetails: rows(
+    "Father Name",
+    "Father Occupation",
+    "Mother Name",
+    "Mother Occupation",
+    "Siblings",
+  ),
+  contactDetails: rows("Phone Number", "Resident Address", "Permanent Address"),
+};
 
 export default function CreateBiodata() {
-  const [sectionIndex, setSectionIndex] = useState(0);
-  const sidebarScroll = useRef<HTMLDivElement>(null);
-  const [downloading, setDownloading] = useState(false);
-  const [requestedPanel, setPanel] = useState<"details" | "templates" | "photos" | "layers">(
-    "details",
+  return (
+    <Provider>
+      <Workspace />
+    </Provider>
   );
-  const setUserData = useSetAtom(UserAtom);
+}
+
+function Workspace() {
+  const [step, setStep] = useState<Step>("personalDetails");
+  const current = steps.findIndex((item) => item.id === step);
+  const next = steps[current + 1];
+  const previous = steps[current - 1];
+  const details = step !== "templates" && step !== "photos";
+  const sidebarScroll = useRef<HTMLDivElement>(null);
+  const previewOpener = useRef<HTMLElement | null>(null);
+  const closingPreview = useRef(false);
+  const pendingFocus = useRef<string | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [entryApplied, setEntryApplied] = useState(false);
+  const [withSamplePhoto, setWithSamplePhoto] = useState(false);
+  const [hideExample, setHideExample] = useState(false);
+  const isMobile = useIsMobile(1080);
+  const editing = useAtomValue(LayoutEditingAtom);
+  const setEditing = useSetAtom(LayoutEditingAtom);
+  const data = useAtomValue(UserAtom);
+  const photos = useAtomValue(UserImagesAtom).url;
+  const settings = useAtomValue(CustomAtom);
   const scene = useAtomValue(EditorSceneAtom);
-  const isMobile = useIsMobile();
-  const editingLayout = useAtomValue(LayoutEditingAtom);
-  const setEditingLayout = useSetAtom(LayoutEditingAtom);
-  const panel = requestedPanel === "layers" && !editingLayout ? "details" : requestedPanel;
-
-  useEffect(() => {
-    if (!editingLayout && requestedPanel === "layers") setPanel("details");
-  }, [editingLayout, requestedPanel]);
-
-  useEffect(() => {
-    sidebarScroll.current?.scrollTo({ top: 0 });
-  }, [panel, sectionIndex]);
-
-  const { control, register, handleSubmit, watch, getValues, reset } = useForm<BiodataForm>({
-    defaultValues: {
-      personalDetails: [
-        { label: "Full Name", value: "" },
-        { label: "Date of Birth", value: "" },
-        { label: "Place of Birth", value: "" },
-        { label: "Rashi", value: "" },
-        { label: "Nakshatra", value: "" },
-        { label: "Complexion", value: "" },
-        { label: "Height", value: "" },
-        { label: "Weight", value: "" },
-      ].map((row, index) => ({ ...row, editorId: String(index) })),
-      familyDetails: [
-        { label: "Father Name", value: "" },
-        { label: "Father Occupation", value: "" },
-        { label: "Mother Name", value: "" },
-        { label: "Mother Occupation", value: "" },
-        { label: "Siblings", value: "" },
-      ].map((row, index) => ({ ...row, editorId: String(index) })),
-      contactDetails: [
-        { label: "Phone Number", value: "" },
-        { label: "Resident Address", value: "" },
-        { label: "Permanent Address", value: "" },
-      ].map((row, index) => ({ ...row, editorId: String(index) })),
-    },
+  const layouts = useAtomValue(EditorLayoutsAtom);
+  const selectedDesign = useAtomValue(TemplateAtom).name;
+  const setTemplate = useSetAtom(TemplateAtom);
+  const selectLayer = useSetAtom(SelectedLayerAtom);
+  const { control, register, watch, getValues, reset } = useForm<BiodataForm>({
+    defaultValues: defaults,
   });
-
   const draftStatus = useBiodataDraft(reset, getValues, watch);
 
-  const downloadPdf = async () => {
+  useEffect(() => {
+    const params = new URL(window.location.href).searchParams;
+    const template = templates.find(({ name }) => name === params.get("template"));
+    if (template) {
+      setTemplate({ name: template.name });
+      selectLayer(null);
+    }
+    setWithSamplePhoto(params.get("sample") === "photo");
+    if (params.get("view") === "templates") setStep("templates");
+    if (params.get("import") === "pdf") setImportOpen(true);
+    setEntryApplied(true);
+  }, [setTemplate, selectLayer]);
+
+  // Retain the deep link across route remounts until the user changes that choice.
+  useEffect(() => {
+    if (!entryApplied) return;
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    if (params.get("template") !== selectedDesign) params.delete("template");
+    if (step !== "templates") params.delete("view");
+    if (!importOpen) params.delete("import");
+    if (url.href !== window.location.href)
+      window.history.replaceState(window.history.state, "", url);
+  }, [entryApplied, selectedDesign, step, importOpen]);
+
+  useEffect(() => {
+    if (isMobile && !expanded) setEditing(false);
+  }, [isMobile, expanded, setEditing]);
+
+  const hasContent =
+    photos.length > 0 ||
+    Object.values(data)
+      .flat()
+      .some((row) => row.value.trim()) ||
+    !!(settings.headerText || settings.footerText || settings.imageUrl) ||
+    Object.values(layouts).some((layout) => Object.keys(layout.present).length > 0);
+  // The example never enters the form, layout history, draft or personal PDF.
+  const canShowExample = !hasContent && !editing;
+  const example = canShowExample && !hideExample;
+  const sampleProfile = exampleFor(selectedDesign, withSamplePhoto);
+  const preview = example
+    ? buildScene(sampleProfile.data, settings, selectedDesign, sampleProfile.photos)
+    : scene;
+
+  const focusTarget = () => {
+    const target = pendingFocus.current;
+    if (!target) return;
+    const element = target === "heading" ? heading.current : document.getElementById(target);
+    element?.focus({ preventScroll: true });
+    if (target !== "heading") element?.scrollIntoView({ block: "nearest" });
+    pendingFocus.current = null;
+  };
+  useEffect(() => {
+    sidebarScroll.current?.scrollTo({ top: 0 });
+    if (!closingPreview.current) focusTarget();
+  }, [step]);
+
+  function expandPreview() {
+    previewOpener.current =
+      document.activeElement instanceof HTMLButtonElement ? document.activeElement : null;
+    toast.dismiss("imported-fields");
+    setExpanded(true);
+  }
+
+  function go(id: Step, target = "heading") {
+    pendingFocus.current = target;
+    if (expanded) {
+      closingPreview.current = true;
+      setExpanded(false);
+    }
+    if (step === id && !expanded) focusTarget();
+    setStep(id);
+  }
+  function followNode(id: string) {
+    if (id === "profile-photo" || /^(photograph|additional-photo):/.test(id)) {
+      go("photos");
+      return;
+    }
+    const [group, rowId] = id.split(":");
+    const section = detailSections.find((item) => item.id === group);
+    if (!section) return;
+    const sampleRow = example ? sampleProfile.data[section.id][Number(rowId)] : null;
+    const index = getValues(section.id).findIndex((row, i) =>
+      sampleRow
+        ? fieldKey(row.label) === fieldKey(sampleRow.label)
+        : (row.editorId ?? String(i)) === rowId,
+    );
+    go(section.id, index < 0 ? "heading" : `${section.id}-value-${index}`);
+  }
+
+  const downloadPdf = async (sample = false) => {
     if (downloading) return;
     setDownloading(true);
     try {
-      const { exportBiodata } = await import("@/lib/export-biodata");
-      const blob = await exportBiodata(scene);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "biodata.pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const { downloadBiodata } = await import("@/lib/export-biodata");
+      await downloadBiodata(
+        sample ? preview : scene,
+        sample ? "sample-biodata.pdf" : "biodata.pdf",
+      );
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : "Unable to export PDF. Please try again.",
@@ -126,230 +236,285 @@ export default function CreateBiodata() {
     }
   };
 
-  const onSubmit = (data: BiodataForm) => setUserData(data);
+  const download = (
+    <button
+      type="button"
+      disabled={downloading}
+      className={`app-button ${styles.primaryButton}`}
+      aria-busy={downloading}
+      onClick={example ? undefined : () => downloadPdf()}
+    >
+      {downloading ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
+      <span>{downloading ? "Preparing…" : "Download PDF"}</span>
+    </button>
+  );
+  const downloadButton = !example ? (
+    download
+  ) : (
+    <Dialog.Root>
+      <Dialog.Trigger asChild>{download}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className={`ui-backdrop ${styles.downloadShade}`} />
+        <Dialog.Content className={`ui-dialog ${styles.downloadDialog}`}>
+          <Dialog.Title>Download PDF</Dialog.Title>
+          <Dialog.Description>
+            Your biodata is still blank. You can download a blank form or a sample with fictional
+            details.
+          </Dialog.Description>
+          <Dialog.Close
+            className={`app-button ${styles.downloadOption}`}
+            onClick={() => {
+              setHideExample(true);
+              void downloadPdf();
+            }}
+          >
+            <Download size={16} />
+            Download blank form
+          </Dialog.Close>
+          <Dialog.Close
+            className={`app-button is-secondary ${styles.downloadOption}`}
+            disabled={downloading}
+            onClick={() => downloadPdf(true)}
+          >
+            <Download size={16} />
+            Download sample PDF
+          </Dialog.Close>
+          <Dialog.Close
+            aria-label="Close download options"
+            className={`app-button is-icon is-quiet ${styles.iconButton}`}
+          >
+            <X size={18} />
+          </Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+  const draftLabel = {
+    saved: "Saved on this device",
+    conflict: "Saving paused",
+    error: "Unsaved changes",
+    saving: "Saving…",
+    idle: "Saves on this device",
+  }[draftStatus];
+
+  const editor = (
+    <BiodataEditor
+      example={example}
+      scene={preview}
+      canShowExample={canShowExample}
+      onToggleExample={() => setHideExample(!hideExample)}
+      onFollow={followNode}
+      onDesign={() => go("templates")}
+      onEditStart={() => setHideExample(true)}
+      onExpand={expanded ? undefined : expandPreview}
+    />
+  );
 
   return (
-    <main className={`${styles.workspace} flex h-dvh w-full flex-col overflow-hidden`}>
-      <header
-        className={`${styles.header} flex shrink-0 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-5`}
-      >
-        <div className="flex min-w-0 items-center gap-1 sm:gap-3">
-          <Link
-            href="/"
-            aria-label="Back to home"
-            className={`${styles.backLink} flex size-9 shrink-0 items-center justify-center`}
-          >
-            <ArrowLeft size={16} />
-          </Link>
-          <div className="min-w-0">
-            <h1 className="truncate text-sm font-semibold">
-              <span className="sm:hidden">Biodata</span>
-              <span className="hidden sm:inline">Marriage biodata</span>
-            </h1>
-            <p
-              role="status"
-              className={`${styles.draftStatus} truncate text-[11px]`}
-              data-saved={draftStatus === "saved"}
-            >
-              {draftStatus === "saved" && <Check size={11} aria-hidden="true" />}
-              {draftStatus === "saving"
-                ? "Saving draft…"
-                : draftStatus === "saved"
-                  ? "Draft saved on this device"
-                  : ""}
-            </p>
-          </div>
-        </div>
-        <div className={`${styles.headerActions} flex shrink-0 items-center gap-1.5 sm:gap-2`}>
+    <main className={styles.workspace}>
+      <header className={styles.header}>
+        <Signature />
+        <h1 className="sr-only">Marriage biodata editor</h1>
+        <div className={styles.headerActions}>
+          <span className={styles.draftStatus} role="status">
+            {draftStatus === "saved" ? <Check size={15} /> : <ShieldCheck size={16} />} {draftLabel}
+          </span>
           <BiodataPdfImport
+            open={importOpen}
+            setOpen={setImportOpen}
             getValues={getValues}
             onImport={(fields) => {
               reset(mergeBiodataFields(getValues(), fields, () => crypto.randomUUID()));
+              setHideExample(true);
+              go(fields[0].section);
               toast.success(
                 `Imported ${fields.length} ${fields.length === 1 ? "field" : "fields"}.`,
+                { id: "imported-fields" },
               );
             }}
           />
-          <Button
-            onClick={downloadPdf}
-            disabled={downloading}
-            className={`${styles.primaryButton} h-9 shrink-0 gap-2 px-3 text-xs sm:px-4 sm:text-sm`}
-          >
-            {downloading ? (
-              <LoaderCircle size={15} className="animate-spin" />
-            ) : (
-              <Download size={15} />
-            )}
-            <span>{downloading ? "Preparing…" : "Download PDF"}</span>
-          </Button>
+          {downloadButton}
         </div>
       </header>
-
+      {draftStatus === "conflict" && (
+        <p role="status" className="bg-secondary shrink-0 border-b px-4 py-2 text-center text-xs">
+          The saved draft changed in another tab. Download this version as a PDF before reloading.
+        </p>
+      )}
       {draftStatus === "error" && (
-        <p
-          role="status"
-          className="shrink-0 border-b border-yellow-200 bg-yellow-50 px-4 py-2 text-xs"
-        >
+        <p role="status" className="bg-secondary shrink-0 border-b px-4 py-2 text-center text-xs">
           Draft could not be saved or restored. Check browser storage or remove large photos, then
           edit again to retry.
         </p>
       )}
-      <div className={`${styles.body} flex min-h-0 flex-1`}>
+
+      <div className={styles.body} data-editing={editing && !expanded && !isMobile}>
         <aside
           aria-label="Biodata settings"
-          className={`${styles.settings} flex w-full min-w-0 shrink-0 flex-col md:w-[300px] xl:w-[340px]`}
+          className={styles.settings}
+          hidden={editing && !expanded && !isMobile}
         >
-          <div className={styles.settingsIntro}>
-            <span className={styles.eyebrow}>YOUR BIODATA STUDIO</span>
-            <h2>
-              Make it yours<span>.</span>
-            </h2>
-            <p>A thoughtful introduction starts here.</p>
-          </div>
-          <nav aria-label="Editor tools" className={styles.toolNav}>
-            {[
-              { id: "details", label: "Details", icon: SlidersHorizontal },
-              { id: "templates", label: "Design", icon: Palette },
-              { id: "photos", label: "Photos", icon: ImagePlus },
-              ...(!isMobile && editingLayout
-                ? [{ id: "layers", label: "Layers", icon: Layers }]
-                : []),
-            ].map(({ id, label, icon: Icon }) => (
+          <nav aria-label="Biodata sections" className={`ui-tools ${styles.toolNav}`}>
+            {steps.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
-                aria-pressed={panel === id}
-                onClick={() => setPanel(id as typeof requestedPanel)}
+                aria-current={step === id ? "step" : undefined}
+                onClick={() => go(id)}
               >
-                <Icon size={17} strokeWidth={1.6} />
-                <span>{label}</span>
+                <span>
+                  <Icon size={20} strokeWidth={1.8} />
+                </span>
+                {label}
               </button>
             ))}
           </nav>
-          {panel === "details" && (
-            <nav
-              aria-label="Biodata sections"
-              className={`${styles.sectionTabs} grid shrink-0 grid-cols-3`}
-            >
-              {detailSections.map(({ name, label }, index) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-current={sectionIndex === index ? "step" : undefined}
-                  onClick={() => setSectionIndex(index)}
-                  className={styles.sectionTab}
-                >
-                  {label}
-                </button>
-              ))}
-            </nav>
-          )}
-
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            <div
-              ref={sidebarScroll}
-              className={`${styles.panel} min-h-0 flex-1 overflow-y-auto overscroll-contain`}
-            >
-              <form
-                hidden={panel !== "details"}
-                onSubmit={handleSubmit(onSubmit)}
-                aria-label={detailSections[sectionIndex].title}
-                className="px-5 pt-2 pb-5"
-              >
-                <div className={styles.panelHeading}>
-                  <h2>{detailSections[sectionIndex].title}</h2>
+          <div ref={sidebarScroll} className={styles.panel}>
+            <div key={step} className={`ui-enter ${styles.panelHeading}`}>
+              <div>
+                <p className={styles.stepCount}>
+                  Step {current + 1} of {steps.length}
+                </p>
+                <h2 tabIndex={-1} ref={heading}>
+                  {steps[current].title}
+                </h2>
+                {details && (
                   <p>
-                    {sectionIndex === 0
-                      ? "A little about you, beautifully presented."
-                      : sectionIndex === 1
-                        ? "The people who make your story."
-                        : "Make it easy to get in touch."}
+                    {settings.emptyFields === "omit"
+                      ? "Leave any field blank to skip it in your PDF."
+                      : "Your PDF will also show empty fields."}
                   </p>
-                </div>
-                {detailSections.map(({ name }, index) => (
-                  <div key={name} hidden={sectionIndex !== index}>
-                    <Section name={name} control={control} register={register} />
-                  </div>
-                ))}
-              </form>
-              <div hidden={panel !== "templates"}>
-                <div className={styles.panelHeading}>
-                  <h2>Find your style</h2>
-                  <p>A frame for your story. Choose a design below.</p>
-                </div>
-                <Templates />
-                <ImageSelector />
+                )}
               </div>
-              {panel === "photos" && (
-                <>
-                  <div className={styles.panelHeading}>
-                    <h2>Your photographs</h2>
-                    <p>Bring a little more of you to the page.</p>
-                  </div>
-                  <ImageLayout />
-                </>
-              )}
-              {panel === "layers" && (
-                <>
-                  <div className={styles.panelHeading}>
-                    <h2>Document layers</h2>
-                    <p>Select an element to make it your own.</p>
-                  </div>
-                  <EditorLayers />
-                </>
-              )}
+              {step === "personalDetails" && <PortraitButton onManage={() => go("photos")} />}
             </div>
-
-            <div className={styles.panelDock}>
-              <span className={styles.previewHint}>
-                <span aria-hidden="true" />
-                {isMobile ? "Ready for a look?" : "Your preview updates as you go"}
+            <form
+              hidden={!details}
+              onSubmit={(event) => event.preventDefault()}
+              aria-label={steps[current].title}
+            >
+              {detailSections.map(({ id }) => (
+                <div key={id} className="ui-enter" hidden={step !== id}>
+                  <Section
+                    exampleRows={sampleProfile.data[id]}
+                    name={id}
+                    control={control}
+                    register={register}
+                    onEdit={() => setHideExample(true)}
+                  />
+                </div>
+              ))}
+            </form>
+            {step === "photos" && <ImageLayout />}
+            {step === "templates" && (
+              <>
+                <DocumentSettings />
+                <Templates showSample={example} withSamplePhoto={withSamplePhoto} />
+              </>
+            )}
+            {isMobile && (
+              <span className={styles.mobileSave} role="status">
+                <ShieldCheck size={14} />
+                {draftLabel}
               </span>
-              {isMobile && (
-                <Drawer
-                  onOpenChange={(open) => {
-                    if (!open) setEditingLayout(false);
-                  }}
-                >
-                  <DrawerTrigger
-                    aria-label="Preview biodata"
-                    className="ml-auto flex min-h-9 items-center gap-1.5 bg-yellow-100 px-2.5 text-xs font-medium hover:bg-yellow-200"
-                  >
-                    <Eye size={14} /> Preview
-                  </DrawerTrigger>
-                  <DrawerContent
-                    className={`${styles.workspace} ${styles.drawer} h-[94dvh] !max-h-[94dvh]`}
-                  >
-                    <DrawerHeader className="relative shrink-0 px-12 py-3">
-                      <DrawerTitle>Biodata canvas</DrawerTitle>
-                      <DrawerDescription className="sr-only">
-                        Preview your biodata or open the layout tools.
-                      </DrawerDescription>
-                      <DrawerClose
-                        aria-label="Close canvas"
-                        className="absolute top-2 right-3 rounded-none p-2 text-neutral-600 hover:bg-neutral-100"
-                      >
-                        <X size={18} />
-                      </DrawerClose>
-                    </DrawerHeader>
-                    <div className="min-h-0 flex-1 overflow-hidden">
-                      <BiodataEditor />
-                    </div>
-                  </DrawerContent>
-                </Drawer>
-              )}
-            </div>
+            )}
+          </div>
+          <div className={styles.panelDock}>
+            {previous && (!isMobile || !next) && (
+              <button
+                className={`app-button is-quiet ${styles.backButton}`}
+                onClick={() => go(previous.id)}
+              >
+                <ArrowLeft size={16} /> Back
+              </button>
+            )}
+            {isMobile && next && (
+              <button
+                type="button"
+                className={`app-button is-secondary ${styles.previewButton}`}
+                aria-label="Preview biodata"
+                onClick={expandPreview}
+              >
+                <Eye size={17} /> Preview
+              </button>
+            )}
+            {next ? (
+              <button
+                type="button"
+                className={`app-button ${styles.nextStep}`}
+                onClick={() => go(next.id)}
+              >
+                Next: {next.label} <ArrowRight size={17} />
+              </button>
+            ) : (
+              <button className={`app-button ${styles.nextStep}`} onClick={expandPreview}>
+                Review biodata <ArrowRight size={17} />
+              </button>
+            )}
           </div>
         </aside>
-        {!isMobile && (
-          <section
-            className={`${styles.canvasFrame} min-h-0 min-w-0 flex-1`}
-            aria-label="Design workspace"
-          >
-            <BiodataEditor />
-          </section>
+        {!isMobile && !expanded && (
+          <>
+            {editing && (
+              <aside className={styles.layers}>
+                <h2>Layers</h2>
+                <EditorLayers />
+              </aside>
+            )}
+            <section className={styles.canvasFrame} aria-label="Design workspace">
+              {editor}
+            </section>
+          </>
         )}
       </div>
+      <Dialog.Root
+        open={expanded}
+        onOpenChange={(open) => {
+          setExpanded(open);
+          if (!open) setEditing(false);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className={`ui-backdrop ${styles.backdrop}`} />
+          <Dialog.Content
+            className={`${styles.workspace} ${styles.fullPreview}`}
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              closingPreview.current = false;
+              if (pendingFocus.current) focusTarget();
+              else if (previewOpener.current?.isConnected)
+                previewOpener.current.focus({ preventScroll: true });
+              else
+                document
+                  .querySelector<HTMLButtonElement>(
+                    '[aria-label="Preview biodata"], [aria-label="Expand preview"]',
+                  )
+                  ?.focus();
+            }}
+          >
+            <div className={styles.previewHeader}>
+              <Dialog.Title>{example ? "Sample preview" : "Your biodata"}</Dialog.Title>
+              {downloadButton}
+              <Dialog.Close
+                aria-label="Close canvas"
+                className={`app-button is-icon is-quiet ${styles.iconButton}`}
+              >
+                <X size={19} />
+              </Dialog.Close>
+            </div>
+            <div className={`ui-enter ${styles.fullBody}`}>
+              {editing && !isMobile && (
+                <aside className={styles.layers}>
+                  <h2>Layers</h2>
+                  <EditorLayers />
+                </aside>
+              )}
+              {editor}
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </main>
   );
 }

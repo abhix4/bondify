@@ -1,0 +1,342 @@
+.page {
+  --ochre: color-mix(in srgb, #c77935 78%, var(--wine));
+  --engraving: color-mix(in srgb, var(--wine) 70%, #18447f);
+}
+.page [data-layer="cover"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: min(6cqw, 68px);
+  padding-block: min(10cqw, 50px);
+  outline: 1px solid color-mix(in srgb, var(--ochre) 55%, transparent);
+  outline-offset: max(-3.2cqw, -24px);
+  border-block: 1px solid var(--paper);
+  background: radial-gradient(
+    ellipse at center,
+    var(--paper) 30%,
+    color-mix(in srgb, var(--paper) 91%, #dbc095) 100%
+  );
+}
+.elevation {
+  width: min(85%, 610px);
+  color: var(--engraving);
+}
+.canopy,
+.plinth {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.elevation [data-layer="greeting"] {
+  font-family: var(--scripts), var(--heading-font);
+  text-transform: uppercase;
+  font-size: min(2.88cqw, 14px);
+  letter-spacing: 0.22em;
+  margin: 0 auto min(6.6cqw, 33px);
+  max-width: 40em;
+}
+.page [data-mini="false"] .elevation [data-layer="greeting"] {
+  font-size: clamp(11px, 2.88cqw, 14px);
+}
+.hall {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: min(3cqw, 20px) 20% min(8cqw, 52px);
+  min-height: min(64cqw, 320px);
+}
+.shafts {
+  position: absolute;
+  inset: -0.4px 0;
+  width: 100%;
+  height: calc(100% + 0.8px);
+  pointer-events: none;
+  stroke-width: 0.72;
+}
+.page .elevation [data-layer="names"] {
+  font-size: min(16.6cqw, 103px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  margin: 0;
+}
+.page .elevation[data-width="narrow"] [data-layer="names"] {
+  font-size: min(10.6cqw, 78px);
+}
+.page .elevation [data-layer="names"][data-long="true"] {
+  font-size: min(8cqw, 62px);
+}
+.page .elevation [data-layer="names"][data-script] {
+  line-height: 1.5;
+  font-size: min(8.8cqw, 66px);
+}
+.page .elevation [data-layer="names"] span {
+  display: block;
+}
+.page .elevation [data-layer="names"] i {
+  display: block;
+  margin: 0.22em auto 0.3em;
+  color: var(--ochre);
+  font:
+    italic 0.49em/1 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.dateline {
+  margin: min(5cqw, 28px) 3.5% 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+  align-items: center;
+  justify-content: center;
+}
+.page .dateline :is([data-layer="date"], [data-layer="city"]) {
+  margin: 0;
+  max-width: 100%;
+  font:
+    500 clamp(11px, 2.84cqw, 15px)/1.4 var(--scripts),
+    var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+@container (max-width:375px) {
+  .dateline {
+    margin-inline: 0;
+    gap: 1.2cqw 2cqw;
+  }
+  .dateline .rings {
+    width: 10.8cqw;
+  }
+}
+.page [data-layer="cover"] [data-layer="portrait"] {
+  max-width: 440px;
+  margin: 0;
+  border: 1px solid;
+  padding: 8px;
+  filter: grayscale(1);
+}
+.grove {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.rings {
+  width: min(13cqw, 88px);
+  color: var(--ochre);
+}
+.dateline:has(> svg:only-child),
+.dateline:not(:has([data-layer="city"])) .rings {
+  display: none;
+}
+.page [data-mini="true"] .dateline {
+  gap: 2cqw;
+}
+.page [data-mini="true"] .dateline [data-layer] {
+  font-size: 2.62cqw;
+}
+.page [data-mini="true"] .hall {
+  min-height: 57cqw;
+}
+.page [data-mini="true"] .elevation [data-layer="names"] {
+  font-size: 15cqw;
+}
+.page [data-mini="true"] .elevation {
+  width: 86%;
+}
+.page [data-mini="true"] .elevation [data-layer="greeting"] {
+  margin-bottom: 3cqw;
+}
+.page [data-part="countdown"] {
+  background: var(--engraving);
+}
+.page nav {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+.page section[data-part] h2 {
+  font:
+    400 clamp(13px, 3.5cqw, 18px)/1.55 var(--scripts),
+    var(--heading-font);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+.page section[data-part] h2::after {
+  display: block;
+  content: "";
+  width: 76px;
+  height: 5px;
+  background:
+    linear-gradient(var(--ochre), var(--ochre)) center/100% 1px no-repeat,
+    linear-gradient(var(--ochre), var(--ochre)) center/5px 100% no-repeat;
+  margin: 14px auto 0;
+}
+.page section[data-part="events"] article b,
+.page section[data-part="countdown"] strong {
+  font:
+    400 clamp(30px, 7.4cqw, 52px)/1.1 var(--scripts),
+    Italiana,
+    serif;
+}
+.page section[data-part="events"] article > button {
+  grid-template-columns: var(--indent) minmax(0, 1fr) 24px;
+}
+.page section[data-part="events"] button span,
+.page section[data-part="gallery"] button {
+  border-radius: 0;
+}
+.page section[data-part="story"] [data-layer="storyText"],
+.page section[data-part="family"] [data-layer="familyText"],
+.page footer[data-layer="footer"] p {
+  font:
+    400 clamp(27px, 6.8cqw, 45px)/1.3 var(--scripts),
+    "Instrument Serif",
+    Georgia,
+    serif;
+  margin-inline: auto;
+  max-width: 23em;
+  text-wrap: balance;
+}
+.page section[data-part="rsvp"] form :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+  border: 0;
+  border-bottom: 1px solid;
+  padding-inline: 0;
+  border-radius: 0;
+}
+.page section[data-part="rsvp"] form button {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.page footer[data-layer="footer"]::before {
+  display: block;
+  content: "";
+  margin: 0 auto 22px;
+  width: 102px;
+  aspect-ratio: 380/255;
+  mask: url(/weddings/collection/mandap.svg) center/contain no-repeat;
+  background: currentColor;
+}
+@container (min-width:820px) {
+  .page [data-layer="cover"] {
+    flex-direction: row;
+    min-height: min(68cqw, 818px);
+    padding-inline: 6%;
+  }
+  .page [data-layer="cover"]:has([data-layer="portrait"]) .elevation {
+    width: 52%;
+  }
+  .page [data-layer="cover"]:has([data-layer="portrait"]) .hall {
+    min-height: min(32cqw, 312px);
+  }
+  .page [data-layer="cover"]:has([data-layer="portrait"]) [data-layer="names"] {
+    font-size: min(6.8cqw, 95px);
+  }
+  .page [data-layer="cover"]:has([data-layer="portrait"]) [data-layer="names"][data-long="true"] {
+    font-size: min(4cqw, 49px);
+  }
+  .page [data-layer="cover"] [data-layer="portrait"] {
+    width: 36%;
+  }
+  .page section[data-part="events"] article button span:nth-child(2) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+    align-items: baseline;
+    gap: 1em;
+  }
+  .page section[data-part="events"] article time {
+    font-size: 15px;
+    text-align: end;
+    text-wrap: balance;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .shafts path {
+    stroke-dasharray: 1;
+    animation: trace 0.56s cubic-bezier(0.33, 0.8, 0.39, 1) both;
+  }
+  .page[data-live="true"] .grove {
+    animation: grow 0.9s 0.24s cubic-bezier(0.24, 0.72, 0.35, 1) backwards;
+  }
+  .page[data-live="true"] .crown {
+    translate: 0 calc(-13px * var(--travel, 0));
+  }
+  .page[data-live="true"] .canopy path[pathLength] {
+    stroke-dasharray: 1;
+    animation: trace 0.75s 0.32s ease-out both;
+  }
+  .page[data-live="true"] .elevation [data-layer="names"] span {
+    animation: settle 0.7s cubic-bezier(0.23, 0.79, 0.19, 1) both;
+  }
+  .page[data-live="true"] .elevation [data-layer="names"] span:last-child {
+    animation-delay: 0.14s;
+  }
+  .page[data-live="true"] .dateline,
+  .page[data-live="true"] section[data-seen="true"] h2::after {
+    animation: rule 0.53s 0.22s ease-out both;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes settle {
+  from {
+    clip-path: inset(0 0 80% 0);
+    translate: 0 0.22em;
+    letter-spacing: 0.01em;
+  }
+  to {
+    clip-path: inset(-0.5em);
+    translate: none;
+  }
+}
+@keyframes rule {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .bells {
+    animation: peal 2.4s ease-in-out both;
+    rotate: calc(7deg * var(--travel, 0));
+  }
+  .page[data-live="true"] g:nth-child(even) > .bells {
+    animation-delay: 0.19s;
+  }
+  @keyframes peal {
+    0% {
+      transform: rotate(14deg);
+    }
+    23% {
+      transform: rotate(-11deg);
+    }
+    47% {
+      transform: rotate(8deg);
+    }
+    70% {
+      transform: rotate(-4deg);
+    }
+    89% {
+      transform: rotate(1deg);
+    }
+  }
+}

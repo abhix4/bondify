@@ -1,0 +1,156 @@
+:root {
+  --ui-ease: cubic-bezier(0.22, 0.8, 0.22, 1);
+  --ui-spring: cubic-bezier(0.22, 0.8, 0.22, 1.35);
+}
+
+/* Apply to app chrome only. Never animate the document being edited. */
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-pop {
+  0% {
+    scale: 0.84;
+  }
+  55% {
+    scale: 1.12;
+  }
+}
+@keyframes ui-sheet {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.985;
+  }
+}
+
+.choice-row > button {
+  position: relative;
+}
+.choice-row > button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--coral);
+  scale: 0 1;
+}
+.choice-row > button[aria-pressed="true"]::after {
+  scale: 1;
+}
+@media (hover: hover) {
+  .choice-row > button[aria-pressed="false"]:hover::after {
+    scale: 0.5 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice-row > button::after {
+    transition: scale 280ms var(--ui-spring);
+  }
+  .choice-row > button {
+    transition: color 180ms;
+  }
+  .ui-enter {
+    animation: ui-rise 360ms var(--ui-ease) backwards;
+  }
+  .ui-grid > :nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .ui-grid > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+  .ui-grid > :nth-child(n + 4) {
+    animation-delay: 120ms;
+  }
+  .ui-grid > * {
+    animation: ui-rise 420ms var(--ui-ease) backwards;
+  }
+  .ui-dialog[data-state="open"]:not(.preview-sheet, [data-slot="sheet-content"]),
+  dialog.ui-dialog[open] {
+    animation: ui-sheet 300ms var(--ui-ease);
+  }
+  .ui-backdrop,
+  dialog.ui-dialog::backdrop {
+    animation: ui-fade 200ms ease-out;
+  }
+  .ui-heart:active svg {
+    scale: 0.86;
+  }
+  .ui-heart[aria-pressed="true"] svg {
+    animation: ui-pop 310ms var(--ui-spring);
+  }
+  .ui-tools :is(button, a):where(:not(.app-button, :disabled)) {
+    transition:
+      background-color 180ms,
+      color 180ms,
+      scale 160ms var(--ui-ease);
+  }
+  .ui-tools :is(button, a):where(:not(.app-button, :disabled)):active {
+    scale: 0.94;
+  }
+  .ui-tools button[aria-pressed="true"] > svg,
+  .ui-tools button[aria-current="step"] > span {
+    animation: ui-pop 300ms var(--ui-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog[data-slot="sheet-content"],
+  [data-slot="sheet-overlay"] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (min-height: 540px) {
+  .ui-gallery .ui-filters {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    box-shadow: 0 0 0 100vw var(--cream);
+    clip-path: inset(0 -100vw);
+    z-index: 5;
+  }
+  .ui-filters button:focus-visible {
+    outline-offset: -3px;
+  }
+  .ui-gallery .ui-grid :is(button, a) {
+    scroll-margin-top: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-intro > :is(h1, p, button) {
+    animation: ui-rise 550ms var(--ui-ease) backwards;
+  }
+  .ui-intro > p {
+    animation-delay: 90ms;
+  }
+  .ui-intro > button {
+    animation-delay: 160ms;
+  }
+  .sun-hero .sun-flowers i:nth-child(2),
+  .sun-hero .sun-flowers i:nth-child(4) {
+    animation: turn-bloom 28s linear infinite;
+  }
+  .sun-hero .sun-flowers i:nth-child(4) {
+    animation-direction: reverse;
+  }
+  @keyframes turn-bloom {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (max-width: 1079px) {
+    .ui-mobile-sheet {
+      animation: ui-sheet 260ms var(--ui-ease);
+    }
+  }
+}

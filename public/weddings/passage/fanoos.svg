@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 135 262">
+  <defs>
+    <radialGradient id="light"><stop stop-color="#fff7c8"/><stop offset=".42" stop-color="#ffb54b"/><stop offset="1" stop-color="#b74229"/></radialGradient>
+    <radialGradient id="glow"><stop stop-color="#fac049" stop-opacity=".6"/><stop offset="1" stop-color="#fac049" stop-opacity="0"/></radialGradient>
+    <g id="lamp" stroke="#efb976" stroke-width=".9">
+      <circle cy="161" r="66" stroke="none" fill="url(#glow)"/>
+      <path d="M0 0V128M0 215v18" stroke="#b47845"/>
+      <path d="M0 5V111" stroke-dasharray="1 8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M0 117l-4 9 4 8 4-8ZM0 208l-5 8 5 6 5-6ZM0 225l-2 4 2 6 2-6Z" fill="#ed9a44"/>
+      <path d="M-17 149L-21 180L-14 191H14L21 180L17 149Z" fill="url(#light)"/>
+      <path d="M0 129C-6 137-24 135-17 149H17C24 135 6 137 0 129ZM-15 191L-9 200Q-3 202 0 209Q3 202 9 200L15 191Z" fill="#65382c"/>
+      <path d="M0 131Q-9 136-9 147L-11 180L-7 191L0 206L7 191L11 180L9 147Q9 136 0 131ZM0 148V190M-17 151l8 10 9-10 9 10 8-10M-20 181H20M-19 145H19M-19 148H19M-14 193H14M-9 199H9" fill="none"/>
+      <path d="M-15 141H15M-10 196H10" stroke-dasharray=".6 4" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use xlink:href="#lamp" transform="translate(37)"/>
+  <use xlink:href="#lamp" transform="translate(101 -67)scale(.84)"/>
+</svg>

@@ -1,0 +1,843 @@
+{
+  "date": "2026-12-29T19:49:32.458Z",
+  "results": [
+    {
+      "key": "rajwada",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "uncurl",
+          "inscribe",
+          "drift",
+          "beat"
+        ],
+        "distance": "0.31",
+        "transforms": 31
+      },
+      "countdownCalendar": true,
+      "framing": "arch",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "replayAndSkip": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "hi",
+      "portrait": true,
+      "musicToggle": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "gulmohar",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "branch",
+          "scatter",
+          "fan",
+          "unfurl",
+          "settle"
+        ],
+        "distance": "0.38",
+        "transforms": 7
+      },
+      "countdownCalendar": true,
+      "framing": "pressed",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "bn",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "editorial",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "typeIn",
+          "expose",
+          "pen",
+          "proof"
+        ],
+        "distance": "0.32",
+        "transforms": 11
+      },
+      "countdownCalendar": true,
+      "framing": "diptych",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ta",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "shubh",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "seam",
+          "block",
+          "ignite",
+          "lightning",
+          "ink"
+        ],
+        "distance": "0.30",
+        "transforms": 7
+      },
+      "countdownCalendar": true,
+      "framing": "garland",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "te",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "kerala",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "sway",
+          "sunrise",
+          "fly",
+          "ferry",
+          "glint"
+        ],
+        "distance": "0.33",
+        "transforms": 22
+      },
+      "countdownCalendar": true,
+      "framing": "horizon",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ml",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "kolkata",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "trace",
+          "shoal",
+          "ink"
+        ],
+        "distance": "0.33",
+        "transforms": 45
+      },
+      "countdownCalendar": true,
+      "framing": "bloom",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "gu",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "mehfil",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "moon",
+          "rise",
+          "lightOnWater",
+          "kindleStar",
+          "swing",
+          "glow",
+          "firelight",
+          "kindle"
+        ],
+        "distance": "0.34",
+        "transforms": 7
+      },
+      "countdownCalendar": true,
+      "framing": "arch",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "pa",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "bollywood",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "slam"
+        ],
+        "distance": "0.34",
+        "transforms": 16
+      },
+      "countdownCalendar": true,
+      "framing": "reel",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ur",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "letter",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "fan",
+          "press",
+          "sign"
+        ],
+        "distance": "0.35",
+        "transforms": 13
+      },
+      "countdownCalendar": true,
+      "framing": "post",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "mr",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "haldi",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "press",
+          "strung",
+          "grow",
+          "handwritten",
+          "stamp"
+        ],
+        "distance": "0.33",
+        "transforms": 3
+      },
+      "countdownCalendar": true,
+      "framing": "pressed",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "hi",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "himalayan",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "reveal",
+          "approach",
+          "trace",
+          "rise"
+        ],
+        "distance": "0.37",
+        "transforms": 141
+      },
+      "countdownCalendar": true,
+      "framing": "horizon",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "bn",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "mandap",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "peal",
+          "trace",
+          "settle",
+          "rule",
+          "grow"
+        ],
+        "distance": "0.39",
+        "transforms": 170
+      },
+      "countdownCalendar": true,
+      "framing": "diptych",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ta",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "lotus",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "leaves",
+          "drawStalk",
+          "pond",
+          "bloom",
+          "flight",
+          "budOpen",
+          "wing"
+        ],
+        "distance": "0.31",
+        "transforms": 17
+      },
+      "countdownCalendar": true,
+      "framing": "bloom",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "te",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "storybook",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "attach",
+          "mark"
+        ],
+        "distance": "0.37",
+        "transforms": 6
+      },
+      "countdownCalendar": true,
+      "framing": "prints",
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ml",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "saanjh",
+      "errors": [],
+      "layout": [],
+      "motion": {
+        "animation": [
+          "light",
+          "dial",
+          "sunrise",
+          "sparkle",
+          "stillness"
+        ],
+        "distance": "0.35",
+        "transforms": 39
+      },
+      "countdownCalendar": true,
+      "framing": "horizon",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "gu",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "gulab",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "rise"
+        ],
+        "distance": "0.36",
+        "transforms": 43
+      },
+      "countdownCalendar": true,
+      "framing": "arch",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "pa",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "shikara",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "crossing",
+          "rise"
+        ],
+        "distance": "0.36",
+        "transforms": 51
+      },
+      "countdownCalendar": true,
+      "framing": "horizon",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ur",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "filmy",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "rise",
+          "projector",
+          "marquee"
+        ],
+        "distance": "0.33",
+        "transforms": 6
+      },
+      "countdownCalendar": true,
+      "framing": "reel",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "mr",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "noor",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "frame",
+          "rise"
+        ],
+        "distance": "0.36",
+        "transforms": 3
+      },
+      "countdownCalendar": true,
+      "framing": "diptych",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "hi",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "mayil",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "swing",
+          "light",
+          "rise",
+          "fan",
+          "feathers"
+        ],
+        "distance": "0.36",
+        "transforms": 38
+      },
+      "countdownCalendar": true,
+      "framing": "garland",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "bn",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "goa",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "rise"
+        ],
+        "distance": "0.36",
+        "transforms": 35
+      },
+      "countdownCalendar": true,
+      "framing": "post",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ta",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "sangeet",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [],
+        "distance": "0.33",
+        "transforms": 0
+      },
+      "countdownCalendar": true,
+      "framing": "prints",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "te",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "muhurtham",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "sway",
+          "inscribe",
+          "drift",
+          "beat"
+        ],
+        "distance": "0.31",
+        "transforms": 59
+      },
+      "countdownCalendar": true,
+      "framing": "garland",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "replayAndSkip": true,
+      "introductions": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ml",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "jaipur",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "sway",
+          "glow",
+          "inscribe",
+          "burst"
+        ],
+        "distance": "0.31",
+        "transforms": 20
+      },
+      "countdownCalendar": true,
+      "framing": "arch",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "replayAndSkip": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "gu",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "baraat",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "motor"
+        ],
+        "distance": "0.33",
+        "transforms": 0
+      },
+      "countdownCalendar": true,
+      "framing": "post",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "pa",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "pichwai",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "growth",
+          "unfurl"
+        ],
+        "distance": "0.33",
+        "transforms": 4
+      },
+      "countdownCalendar": true,
+      "framing": "bloom",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ur",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "pheras",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "pendulum",
+          "spark"
+        ],
+        "distance": "0.33",
+        "transforms": 0
+      },
+      "countdownCalendar": true,
+      "framing": "garland",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "mr",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "udaipur",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "sunrise"
+        ],
+        "distance": "0.33",
+        "transforms": 1
+      },
+      "countdownCalendar": true,
+      "framing": "arch",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "hi",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "genda",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "pendulum"
+        ],
+        "distance": "0.33",
+        "transforms": 0
+      },
+      "countdownCalendar": true,
+      "framing": "pressed",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "bn",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    },
+    {
+      "key": "romance",
+      "errors": [],
+      "layout": [],
+      "opening": "Partial drag, cancel and Enter",
+      "motion": {
+        "animation": [
+          "printIn"
+        ],
+        "distance": "0.33",
+        "transforms": 3
+      },
+      "countdownCalendar": true,
+      "framing": "prints",
+      "storyNavigation": true,
+      "events": true,
+      "album": true,
+      "rsvp": true,
+      "navigation": true,
+      "minimal": true,
+      "reduced": true,
+      "language": "ta",
+      "portrait": true,
+      "optional": true,
+      "ok": true
+    }
+  ],
+  "browser": "159.0.8154.58"
+}

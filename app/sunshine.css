@@ -1,0 +1,177 @@
+@font-face {
+  font-family: "Bondify Brush";
+  src: url("/fonts/caveat-brush.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --sun: #ffa609;
+  --hero-inset: clamp(10px, 2vw, 32px);
+  --hero-radius: clamp(20px, 3vw, 44px);
+  --toolbar-inset: min(var(--hero-inset), 16px);
+  --toolbar-radius: clamp(14px, 2vw, 24px);
+  --cream: #fff6e1;
+  --vanilla: #fffdf6;
+  --coral: #ed502c;
+  --rust: #b63717;
+  --cocoa: #4a2514;
+  --caramel: #80502d;
+  --honey: #ffdf9f;
+  --brush: "Bondify Brush", var(--font-outfit), sans-serif;
+  --bloom: url(/ui/bloom.svg) center / contain no-repeat;
+  --scallop: radial-gradient(50% 100% at top, var(--sun) 98%, transparent 100%) center top / 80px
+    100% repeat-x;
+}
+.signature.wordmark {
+  font-family: var(--brush);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--cocoa);
+  -webkit-text-stroke: 0.01em;
+}
+.ui-dialog.ui-dialog {
+  background-color: var(--cream);
+  color: var(--cocoa);
+  border-top: 7px solid var(--sun);
+}
+.ui-dialog.ui-dialog h2 {
+  font-family: var(--brush);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--cocoa);
+}
+.sun-hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--cocoa);
+  background: var(--sun);
+  text-align: center;
+  padding: clamp(32px, 4vw, 60px) 16px clamp(44px, 5vw, 76px);
+}
+.sun-hero::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: clamp(22px, 3vw, 40px);
+  background: var(--scallop);
+  background-repeat: round no-repeat;
+}
+.sun-hero h1 {
+  font: 700 clamp(2.5rem, 7.5vw, 6.75rem)/0.98 var(--brush);
+  color: var(--vanilla);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow: 0 4px #d9651580;
+}
+.sun-lead {
+  display: block;
+  margin-bottom: 0.12em;
+  color: var(--cocoa);
+  font-size: max(1.75rem, 0.55em);
+  text-shadow: none;
+}
+.sun-flowers {
+  position: absolute;
+  inset: 0;
+  max-width: 1500px;
+  margin-inline: auto;
+  pointer-events: none;
+  z-index: -1;
+}
+.sun-flowers i {
+  width: clamp(32px, 5.5vw, 86px);
+  background: var(--coral);
+}
+.sun-flowers i:nth-child(1) {
+  left: 8%;
+  top: 16%;
+  scale: 0.58;
+}
+.sun-flowers i:nth-child(2) {
+  left: 15%;
+  top: 47%;
+  rotate: -10deg;
+}
+.sun-flowers i:nth-child(3) {
+  left: 6%;
+  bottom: 8%;
+  scale: 0.38;
+}
+.sun-flowers i:nth-child(4) {
+  right: 17%;
+  top: 10%;
+  rotate: -12deg;
+}
+.sun-flowers i:nth-child(5) {
+  right: 6%;
+  top: 29%;
+  scale: 0.5;
+}
+.sun-flowers i:nth-child(6) {
+  right: 12%;
+  bottom: 14%;
+  scale: 0.72;
+}
+.sun-flowers i,
+.sun-title::before,
+.sun-title::after {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  mask: var(--bloom);
+  rotate: 13deg;
+}
+@media (max-width: 840px) {
+  .sun-hero::after {
+    background-size: 48px 100%;
+  }
+  .sun-hero h1 {
+    font-size: clamp(2.25rem, 11.5vw, 4.75rem);
+  }
+  .sun-flowers i:nth-child(1) {
+    left: 4%;
+    top: 1%;
+  }
+  .sun-flowers i:nth-child(2) {
+    left: 15%;
+    top: 6%;
+  }
+  .sun-flowers i:nth-child(3) {
+    left: 3%;
+    bottom: 2%;
+  }
+  .sun-flowers i:nth-child(4) {
+    right: 13%;
+    top: 4%;
+  }
+  .sun-flowers i:nth-child(5) {
+    right: 2%;
+    top: 9%;
+  }
+  .sun-flowers i:nth-child(6) {
+    right: 4%;
+    bottom: 1%;
+  }
+}
+@media (max-width: 480px) {
+  .sun-flowers i:nth-child(2) {
+    left: 10%;
+  }
+  .sun-flowers i:nth-child(4) {
+    right: 10%;
+  }
+  .sun-flowers i:nth-child(1),
+  .sun-flowers i:nth-child(5) {
+    display: none;
+  }
+}
+.ui-dialog {
+  --primary: var(--rust);
+  --muted: var(--honey);
+  --ink: var(--rust);
+  --muted-foreground: var(--caramel);
+  --border: #e9c286;
+  --foreground: var(--cocoa);
+}

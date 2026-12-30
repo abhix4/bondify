@@ -1,0 +1,304 @@
+/* The secondary content uses the invitation's own type, colour and spacing. */
+.welcome,
+.guide,
+.memories {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+section.welcome > p {
+  font: 400 clamp(22px, 5.7cqw, 34px)/1.48 var(--heading-font);
+  text-wrap: balance;
+  max-width: 35ch;
+}
+.welcome dl {
+  display: grid;
+  gap: clamp(28px, 6cqw, 58px);
+  max-width: 880px;
+  margin-inline: auto;
+}
+.welcome > p + dl {
+  margin-top: clamp(38px, 8cqw, 64px);
+}
+.welcome dt {
+  font: 400 clamp(30px, 8cqw, 46px)/1.3 var(--names-font);
+  margin-block-end: 0.45em;
+}
+.welcome dd {
+  text-wrap: pretty;
+  max-width: 46ch;
+  margin-inline: auto;
+}
+.elders:not(:first-child) {
+  margin-block-start: 1.2em;
+}
+.elders::before {
+  content: "";
+  display: block;
+  width: 3em;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  margin: 0 auto 1.2em;
+}
+.guide {
+  display: grid;
+  justify-content: center;
+  gap: clamp(28px, 6cqw, 60px);
+}
+section.guide h2 {
+  margin-block-end: 0.5em;
+  font-size: clamp(28px, 6cqw, 42px);
+}
+.guide a {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.5em;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  unicode-bidi: isolate;
+}
+.hashtag {
+  display: block;
+  margin: 1.55em auto 0;
+  font:
+    500 clamp(17px, 4.5cqw, 21px)/1.5 "DM Sans",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.memories {
+  list-style: none;
+  margin: clamp(26px, 7cqw, 62px) auto 0;
+  padding: 0;
+  text-align: start;
+  max-width: 770px;
+}
+.memories li {
+  display: grid;
+  gap: 1.3em;
+  align-items: center;
+  position: relative;
+  padding-inline-start: clamp(22px, 4cqw, 44px);
+}
+.memories li + li {
+  margin-block-start: 2.2em;
+}
+.memories li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.6em;
+  inset-inline-start: 0;
+  width: 0.47em;
+  height: 0.47em;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.memories li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  border-inline-start: 1px solid;
+  inset-inline-start: 0.22em;
+  inset-block: 1.3em -2.5em;
+  opacity: 0.3;
+}
+.memories img {
+  width: min(100%, 350px);
+  aspect-ratio: 1.35;
+  object-fit: cover;
+}
+.memories strong {
+  display: block;
+  font: 400 clamp(25px, 6cqw, 36px)/1.35 var(--heading-font);
+  margin-block-end: 0.3em;
+}
+ol.memories li p {
+  margin: 0;
+  max-width: 56ch;
+}
+@container (min-width:640px) {
+  .welcome dl:has(> div + div) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memories li:has(img) {
+    grid-template-columns: 36% minmax(0, 1fr);
+  }
+  .guide:has(> div + div) {
+    grid-template-columns: repeat(2, minmax(0, 450px));
+  }
+  .guide > div:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+fieldset.attendance {
+  display: block;
+  min-width: 0;
+}
+fieldset.attendance label:not([hidden]) {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.6em;
+  cursor: pointer;
+}
+fieldset.attendance label + label {
+  border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+fieldset.attendance label input[type="checkbox"] {
+  flex-shrink: 0;
+  padding: 0;
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0;
+  accent-color: var(--paper);
+}
+fieldset.attendance label span {
+  display: grid;
+  gap: 0.15em;
+}
+fieldset.attendance label small {
+  text-align: inherit;
+  font-size: 0.84em;
+}
+
+/* Collapsible groups keep the main editor short for simple invitations. */
+.options {
+  min-width: 0;
+  border-block-start: 1px solid var(--edge);
+  font-size: 14px;
+}
+.options summary {
+  cursor: pointer;
+  padding: 13px 0 8px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.options[open] summary {
+  margin-bottom: 0.55em;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.controls button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.controls button:first-child {
+  margin-inline-end: auto;
+}
+
+.welcome[data-illustrated="true"] h2 {
+  font: italic 500 clamp(34px, 9cqw, 58px)/1.3 var(--heading-font);
+  margin: 0 0 clamp(36px, 9cqw, 64px);
+}
+.welcome[data-illustrated="true"] > p + h2 {
+  margin-top: 1em;
+}
+.welcome[data-illustrated="true"] h2::after {
+  content: "";
+  display: block;
+  margin: 0.45em auto 0;
+  height: 1px;
+  width: 1.6em;
+  background: #af8548;
+}
+.welcome[data-illustrated="true"] dt {
+  font-style: italic;
+  margin: 0 auto 0.2em;
+  line-height: 1.4;
+}
+.welcome[data-illustrated="true"] dd {
+  text-wrap: balance;
+  max-width: 33ch;
+}
+.welcome[data-illustrated="true"] dl {
+  row-gap: 60px;
+}
+.painting {
+  position: relative;
+  display: block;
+  width: min(54cqw, 66%, 290px);
+  margin: 0 auto 26px;
+  isolation: isolate;
+}
+.painting svg {
+  position: absolute;
+  z-index: -1;
+  width: 95%;
+  top: 14%;
+  left: 42%;
+  color: #bd954d;
+}
+.painting img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 22% 1% 22% 1% / 16% 1% 16% 1%;
+  border: 6px solid #fffdf7;
+  outline: 1px solid #bc9957;
+  box-shadow: 0 10px 28px #7e4a181e;
+}
+.welcome dl > div:nth-child(2) .painting svg {
+  left: auto;
+  right: 42%;
+}
+.welcome dl > div:nth-child(2) img {
+  border-radius: 1% 22% 1% 22% / 1% 16% 1% 16%;
+}
+@container (min-width:640px) {
+  .welcome dl > div:first-child:has(+ div) .painting svg {
+    left: auto;
+    right: 42%;
+  }
+  .welcome dl > div:nth-child(2) .painting svg {
+    left: 42%;
+    right: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-live="true"] .welcome[data-illustrated="true"] [data-seen="true"] .painting {
+    animation: arrive 0.97s cubic-bezier(0.2, 0.8, 0.21, 1) backwards;
+  }
+  [data-live="true"] .welcome[data-illustrated="true"] [data-seen="true"] .painting svg {
+    animation: unfurl 1.6s cubic-bezier(0.22, 0.76, 0.2, 1) backwards;
+  }
+  [data-live="true"]
+    .welcome[data-illustrated="true"]
+    [data-seen="true"]
+    :is(dd, dt > span:last-child) {
+    display: block;
+    animation: arrive 0.88s 0.25s ease-out backwards;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+@keyframes unfurl {
+  from {
+    rotate: -42deg;
+    scale: 0.68;
+    opacity: 0;
+  }
+}

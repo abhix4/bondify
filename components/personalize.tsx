@@ -1,279 +1,239 @@
 "use client";
+
+import { useAtom, useAtomValue } from "jotai";
+import { Check, ImagePlus, Pipette, SlidersHorizontal, X } from "lucide-react";
 import { toast } from "sonner";
+import { CustomAtom, TemplateAtom } from "@/atoms/user";
+import { headingInk, templates } from "@/lib/templates";
 import { readDraftImage } from "@/lib/draft-image";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
-import { useAtom, useSetAtom } from "jotai";
-import { CustomAtom } from "@/atoms/user";
-import InfoIcon from "./svg/info";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import {
-  Select,
-  SelectItem,
-  SelectContent,
-  SelectGroup,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
-import { Color } from "./color-picker";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { Button } from "./ui/button";
+import { Color } from "./color-picker";
+import styles from "./editor-workspace.module.css";
 
-export default function ImageSelector() {
-  const setCustom = useSetAtom(CustomAtom);
-  const [customData] = useAtom(CustomAtom);
-  const preview = customData.imageUrl;
-  const handleChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = event.currentTarget.files?.[0];
-    if (!selected) return;
-    event.currentTarget.value = "";
-    try {
-      const imageUrl = await readDraftImage(selected);
-      setCustom((previous) => ({ ...previous, imageUrl }));
-    } catch {
-      toast.error("Could not read the image.");
-    }
-  };
+const inks = [
+  ["Saffron", "#b94800"],
+  ["Rose", "#99374b"],
+  ["Plum", "#6e3f79"],
+  ["Indigo", "#31426b"],
+  ["Peacock", "#14615e"],
+  ["Cocoa", "#533526"],
+];
+const fonts = [
+  ["auto", "Template default"],
+  ["DM Sans", "DM Sans"],
+  ["Eczar", "Eczar"],
+  ["Times-Roman", "Times"],
+  ["Times-Italic", "Times italic"],
+  ["Helvetica", "Helvetica"],
+  ["Helvetica-Oblique", "Helvetica italic"],
+  ["Courier", "Courier"],
+  ["Courier-Oblique", "Courier italic"],
+];
+const colors = [
+  ["backgroundColor", "Paper"],
+  ["labelColor", "Labels"],
+  ["valueColor", "Values"],
+  ["borderColor", "Border"],
+] as const;
+
+export default function DocumentSettings() {
+  const template = useAtomValue(TemplateAtom).name;
+  const [custom, setCustom] = useAtom(CustomAtom);
+  const ink = headingInk(template, custom.headerColor);
+  const colour = (key: keyof typeof custom) =>
+    custom[key] ||
+    (key === "backgroundColor"
+      ? templates.find((t) => t.name === template)?.paper || "#ffffff"
+      : key === "labelColor"
+        ? "#625856"
+        : "#282321");
+  const change = (key: keyof typeof custom, value: string) =>
+    setCustom((prev) => ({ ...prev, [key]: value }));
+  const colorPicker = (key: keyof typeof custom, title: string) => (
+    <Popover>
+      <PopoverTrigger type="button" className={styles.colorChoice} aria-label={title}>
+        {key === "headerColor" ? (
+          <Pipette size={16} />
+        ) : (
+          <>
+            <span style={{ backgroundColor: colour(key) }} />
+            {title}
+          </>
+        )}
+      </PopoverTrigger>
+      <PopoverContent align="end" className="max-w-[92vw] rounded-xl p-2">
+        <Color
+          updateColor={(color) => change(key, color)}
+          defaultColor={key === "headerColor" ? ink : colour(key)}
+        />
+      </PopoverContent>
+    </Popover>
+  );
   return (
-    <Accordion type="single" collapsible>
-      <AccordionItem value="item-1">
-        <AccordionTrigger>Document settings</AccordionTrigger>
-        <AccordionContent>
-          <div className="flex flex-col items-stretch gap-6">
-            <div>
-              <p className="text-base">Select top image</p>
-
-              <div className="relative mt-4 flex h-40 w-50 flex-col items-center justify-center border border-dashed text-black/15 transition-colors duration-200 ease-out hover:bg-black/5">
-                {!preview && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-image-plus-icon lucide-image-plus"
-                  >
-                    <path d="M16 5h6" />
-                    <path d="M19 2v6" />
-                    <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
-                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                    <circle cx="9" cy="9" r="2" />
-                  </svg>
-                )}
+    <>
+      <div className={styles.inks} role="group" aria-label="Heading colour">
+        <span>Heading colour</span>
+        {inks.map(([name, color]) => (
+          <button
+            key={color}
+            type="button"
+            aria-label={name}
+            title={name}
+            aria-pressed={ink === color}
+            style={{ color }}
+            onClick={() => change("headerColor", color)}
+          >
+            <span>{ink === color && <Check size={13} strokeWidth={3} />}</span>
+          </button>
+        ))}
+        {colorPicker("headerColor", "Custom heading colour")}
+      </div>
+      {custom.headerColor && (
+        <button
+          type="button"
+          className="text-primary mb-4 text-sm underline underline-offset-4"
+          onClick={() => change("headerColor", "")}
+        >
+          Use template heading colour
+        </button>
+      )}
+      <Accordion type="single" collapsible>
+        <AccordionItem value="document">
+          <AccordionTrigger>
+            <span className="flex items-center gap-2">
+              <SlidersHorizontal size={16} /> Document settings
+            </span>
+          </AccordionTrigger>
+          <AccordionContent>
+            <div className={styles.docSettings}>
+              <label className={styles.include}>
                 <input
-                  type="file"
-                  accept="image/*"
-                  className="absolute inset-0 opacity-0"
-                  onChange={handleChange}
+                  type="checkbox"
+                  checked={custom.emptyFields !== "omit"}
+                  onChange={(event) =>
+                    change("emptyFields", event.target.checked ? "include" : "omit")
+                  }
                 />
-                {preview && (
-                  <img src={preview} alt="preview" className="h-full w-full object-contain" />
+                Include empty fields in the PDF
+              </label>
+              <label className={styles.include}>
+                <input
+                  type="checkbox"
+                  checked={custom.spacing === "auto"}
+                  onChange={(event) => change("spacing", event.target.checked ? "auto" : "regular")}
+                />
+                Fit details on one page when possible
+              </label>
+              <div className={styles.typeSettings}>
+                <label>
+                  Font
+                  <select
+                    aria-label="Select font"
+                    value={custom.font}
+                    onChange={(event) => change("font", event.target.value)}
+                  >
+                    {fonts.map(([id, label]) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Headings
+                  <select
+                    aria-label="Heading size"
+                    value={custom.headerSize}
+                    onChange={(event) => change("headerSize", event.target.value)}
+                  >
+                    {[16, 18, 20, 22, 24].map((size) => (
+                      <option key={size} value={size}>
+                        {size} pt
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Body text
+                  <select
+                    aria-label="Body text size"
+                    value={custom.sectionSize}
+                    onChange={(event) => change("sectionSize", event.target.value)}
+                  >
+                    {[10, 12, 13, 14, 16, 18].map((size) => (
+                      <option key={size} value={size}>
+                        {size} pt
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className={styles.docColors}>
+                {colors.map(([key, label]) =>
+                  key !== "borderColor" || template === "basic" ? (
+                    <div key={key}>{colorPicker(key, label)}</div>
+                  ) : null,
                 )}
               </div>
-              <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs text-neutral-400">
-                <InfoIcon /> tap to edit [ supports png, jpg ]{" "}
-              </p>
-            </div>
-
-            <div>
-              <p className="mb-6 text-base">
-                Quotes <span className="text-xs text-neutral-400">(optional)</span>
-              </p>
-              <Label>Header text</Label>
-              <Input
-                type="text"
-                className="mt-1 rounded-none"
-                value={customData.headerText ?? ""}
-                onChange={(e) => setCustom((prev) => ({ ...prev, headerText: e.target.value }))}
-              />
-              <Label className="mt-4">Footer text</Label>
-              <Input
-                type="text"
-                className="mt-1 rounded-none"
-                value={customData.footerText ?? ""}
-                onChange={(e) => setCustom((prev) => ({ ...prev, footerText: e.target.value }))}
-              />
-            </div>
-
-            <div>
-              <p className="mb-6 text-base">Customize </p>
-              <Label>Select Font</Label>
-              {/* <Input type="text" className="mt-1 rounded-none" onChange={(e) => setCustom((prev) => ({...prev, headerText: e.target.value}))}/> */}
-              <Select
-                onValueChange={(value) => setCustom((prev) => ({ ...prev, font: value }))}
-                value={customData.font}
-              >
-                <SelectTrigger className="mt-1 w-[180px] rounded-none">
-                  <SelectValue placeholder="Select a font" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
-                  <SelectGroup>
-                    <SelectLabel>Fonts</SelectLabel>
-                    <SelectItem value="Courier">Courier</SelectItem>
-
-                    <SelectItem value="Courier-Oblique">Courier-Oblique</SelectItem>
-                    <SelectItem value="Helvetica">Helvetica</SelectItem>
-
-                    <SelectItem value="Helvetica-Oblique">Helvetica-Oblique</SelectItem>
-                    <SelectItem value="Times-Roman">Times-Roman</SelectItem>
-                    <SelectItem value="Times-Italic">Times-Italic</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-
-              <Label className="mt-4">Header Size</Label>
-              <Select
-                onValueChange={(value) => setCustom((prev) => ({ ...prev, headerSize: value }))}
-                value={customData.headerSize}
-              >
-                <SelectTrigger className="mt-1 w-[180px] rounded-none">
-                  <SelectValue placeholder="Select size" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
-                  <SelectGroup>
-                    <SelectLabel>Text size</SelectLabel>
-                    <SelectItem value="16">16</SelectItem>
-                    <SelectItem value="18">18</SelectItem>
-                    <SelectItem value="20">20</SelectItem>
-                    <SelectItem value="22">22</SelectItem>
-                    <SelectItem value="24">24</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-
-              <Label className="mt-4">Section size</Label>
-              <Select
-                onValueChange={(value) => setCustom((prev) => ({ ...prev, sectionSize: value }))}
-                value={customData.sectionSize}
-              >
-                <SelectTrigger className="mt-1 w-[180px] rounded-none">
-                  <SelectValue placeholder="Select size" />
-                </SelectTrigger>
-                <SelectContent className="rounded-none [&_[data-slot=select-item]]:rounded-none">
-                  <SelectGroup>
-                    <SelectLabel>Text size</SelectLabel>
-                    <SelectItem value="10">10</SelectItem>
-                    <SelectItem value="12">12</SelectItem>
-                    <SelectItem value="14">14</SelectItem>
-                    <SelectItem value="16">16</SelectItem>
-                    <SelectItem value="18">18</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          <p className="mt-6 text-base">Customize colors</p>
-          <div className="mt-4 grid grid-cols-1 gap-2">
-            <div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="rounded-none">
-                    Background Color{" "}
-                    <span
-                      className="h-6 w-6 border border-dashed"
-                      style={{ backgroundColor: customData.backgroundColor }}
-                    ></span>
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
-                  <Color
-                    updateColor={(color) =>
-                      setCustom((prev) => ({ ...prev, backgroundColor: color }))
-                    }
-                    defaultColor={customData.backgroundColor || ""}
+              <label>
+                Header text
+                <input
+                  type="text"
+                  placeholder="Optional blessing or title"
+                  value={custom.headerText ?? ""}
+                  onChange={(event) => change("headerText", event.target.value)}
+                />
+              </label>
+              <label>
+                Footer text
+                <input
+                  type="text"
+                  placeholder="Optional closing line"
+                  value={custom.footerText ?? ""}
+                  onChange={(event) => change("footerText", event.target.value)}
+                />
+              </label>
+              <div className="flex items-center gap-2">
+                <label className={styles.emblem}>
+                  {custom.imageUrl ? (
+                    <img src={custom.imageUrl} alt="" className="size-9 object-contain" />
+                  ) : (
+                    <ImagePlus size={18} />
+                  )}
+                  {custom.imageUrl ? "Replace top image" : "Add a symbol or image at the top"}
+                  <input
+                    type="file"
+                    aria-label="Choose top image"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={async (event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = "";
+                      if (!file) return;
+                      try {
+                        change("imageUrl", await readDraftImage(file));
+                      } catch {
+                        toast.error("Could not read the image.");
+                      }
+                    }}
                   />
-                </PopoverContent>
-              </Popover>
+                </label>
+                {custom.imageUrl && (
+                  <button
+                    type="button"
+                    className={styles.iconButton}
+                    aria-label="Remove top image"
+                    onClick={() => change("imageUrl", "")}
+                  >
+                    <X size={18} />
+                  </button>
+                )}
+              </div>
             </div>
-
-            <div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="rounded-none">
-                    Label Color
-                    <span
-                      className="h-6 w-6 border border-dashed"
-                      style={{ backgroundColor: customData.labelColor }}
-                    ></span>
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
-                  <Color
-                    updateColor={(color) => setCustom((prev) => ({ ...prev, labelColor: color }))}
-                    defaultColor={customData.labelColor || ""}
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-
-            <div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="rounded-none">
-                    Value Color
-                    <span
-                      className="h-6 w-6 border border-dashed"
-                      style={{ backgroundColor: customData.valueColor }}
-                    ></span>
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
-                  <Color
-                    updateColor={(color) => setCustom((prev) => ({ ...prev, valueColor: color }))}
-                    defaultColor={customData.valueColor || ""}
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-
-            <div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="rounded-none">
-                    Heading Color
-                    <span
-                      className="h-6 w-6 border border-dashed"
-                      style={{ backgroundColor: customData.headerColor }}
-                    ></span>
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
-                  <Color
-                    updateColor={(color) => setCustom((prev) => ({ ...prev, headerColor: color }))}
-                    defaultColor={customData.headerColor || ""}
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-
-            <div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="outline" className="rounded-none">
-                    Border Color
-                    <span
-                      className="h-6 w-6 border border-dashed"
-                      style={{ backgroundColor: customData.borderColor }}
-                    ></span>
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-80 rounded-none [&_.rcp]:rounded-none [&_.rcp-saturation]:rounded-none">
-                  <Color
-                    updateColor={(color) => setCustom((prev) => ({ ...prev, borderColor: color }))}
-                    defaultColor={customData.borderColor || ""}
-                  />
-                </PopoverContent>
-              </Popover>
-            </div>
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </>
   );
 }

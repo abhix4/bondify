@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235">
+ <defs>
+  <g id="leaf">
+   <path d="M0 0Q-13-12-23-36T-36-80Q-6-71 11-47T0 0" fill="#40623e" stroke="#64482c" stroke-width="1.3"/>
+   <path d="M-36-80Q-4-67 10-43Q17-30 0 0Q-4-51-36-80" fill="#97a34a"/>
+   <path d="M0 0Q-6-49-36-80M-4-18L10-35M-11-40L-3-59M-6-29L-22-37M-16-51L-31-60" fill="none" stroke="#d0c770" stroke-width="1.1"/>
+  </g>
+  <g id="fern">
+   <path d="M0 0Q17-62 63-132" fill="none" stroke="#315934" stroke-width="3"/>
+   <use href="#leaf" transform="translate(10 -27) rotate(6) scale(.75 .87)"/>
+   <use href="#leaf" transform="translate(11 -28) rotate(82) scale(.65 .8)"/>
+   <use href="#leaf" transform="translate(23 -59) rotate(17) scale(.63 .73)"/>
+   <use href="#leaf" transform="translate(24 -60) rotate(91) scale(.53 .68)"/>
+   <use href="#leaf" transform="translate(41 -94) rotate(26) scale(.42 .55)"/>
+   <use href="#leaf" transform="translate(42 -94) rotate(88) scale(.45 .53)"/>
+   <use href="#leaf" transform="translate(54 -116) rotate(57) scale(.4 .56)"/>
+  </g>
+  <g id="petal">
+   <path d="M0 0C-12-14-17-30-16-49Q-17-54-11-54Q-10-67-3-61Q6-70 9-58Q19-60 14-49Q17-31 0 0" fill="currentColor" stroke="#aa361c" stroke-width="1.2"/>
+   <path d="M0 0L-11-47L-4-41L-4-58L0-45L7-50L6-35L12-42Z" fill="#ba2e16" opacity=".45"/>
+   <path d="M-11-52Q-9-61-2-57Q2-62 7-56M0-13L4-36M-5-32L-7-43" stroke="#ffdf67" stroke-width="1.2" fill="none"/>
+  </g>
+  <g id="petals">
+   <use href="#petal"/><use href="#petal" transform="rotate(24)"/><use href="#petal" transform="rotate(48)"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(96)"/>
+  </g>
+  <g id="ring"><use href="#petals"/><use href="#petals" transform="rotate(120)"/><use href="#petals" transform="rotate(240)"/></g>
+  <g id="flower">
+   <circle r="55" fill="#a8380e"/>
+   <use href="#ring"/>
+   <use href="#ring" transform="rotate(12) scale(.78)" color="#ff9717"/>
+   <use href="#ring" transform="rotate(-4) scale(.55)" color="#f35019"/>
+   <circle r="21" fill="#f17c15" stroke="#a83120"/>
+   <circle r="17" fill="#b53316" stroke="#ffce28" stroke-dasharray="1.8 4.2" stroke-width="6"/>
+   <circle r="10" fill="#e84c1b" stroke="#ffad15" stroke-dasharray="3.5 1" stroke-width="4"/>
+   <circle r="5" fill="#ffd155"/>
+  </g>
+  <g id="side">
+   <use href="#fern" transform="translate(5 182) rotate(-19) scale(1.08)"/>
+   <use href="#fern" transform="translate(32 194) rotate(7) scale(.89)"/>
+   <use href="#fern" transform="translate(115 212) rotate(19) scale(.69)"/>
+   <use href="#leaf" transform="translate(105 176) rotate(29)"/>
+   <use href="#leaf" transform="translate(126 176) rotate(54)"/>
+   <use href="#fern" transform="translate(186 226) rotate(19) scale(.57)"/>
+   <use href="#leaf" transform="translate(248 226) rotate(60)"/>
+   <use href="#leaf" transform="translate(267 233) rotate(-9)"/>
+   <use href="#flower" transform="translate(0 120) rotate(22) scale(.97)" color="#ffcc32"/>
+   <use href="#flower" transform="translate(98 162) rotate(-35) scale(.88)" color="#ed4922"/>
+   <use href="#flower" transform="translate(207 210) rotate(40) scale(.9)" color="#ffcf20"/>
+   <use href="#flower" transform="translate(274 228) scale(.57)" color="#ed4722"/>
+   <use href="#flower" transform="translate(23 226) rotate(16) scale(1.1)" color="#ed5318"/>
+   <use href="#flower" transform="translate(124 247) rotate(-7)" color="#ffb618"/>
+  </g>
+ </defs>
+ <use href="#side"/>
+ <use href="#side" transform="translate(640 0) scale(-1 1)"/>
+ <use href="#flower" transform="translate(320 235) rotate(14) scale(.58)" color="#ffc834"/>
+</svg>

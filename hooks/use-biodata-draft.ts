@@ -3,64 +3,14 @@ import { useStore } from "jotai";
 import type { UseFormGetValues, UseFormReset, UseFormWatch } from "react-hook-form";
 import {
   CustomAtom,
+  contentSnapshot,
+  reconcileLayouts,
   EditorLayoutsAtom,
   TemplateAtom,
   UserAtom,
   UserImagesAtom,
 } from "@/atoms/user";
-import type { Customization, SceneEdits } from "@/lib/editor-scene";
-import { templates } from "@/lib/templates";
-
-const DRAFT_KEY = "bondify:biodata-draft";
-const sections = ["personalDetails", "familyDetails", "contactDetails"] as const;
-
-type Draft = {
-  version: 1;
-  data: BiodataForm;
-  customization: Customization;
-  template: string;
-  photos: string[];
-  layouts: Record<string, SceneEdits>;
-};
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value && typeof value === "object" && !Array.isArray(value));
-}
-
-function parseDraft(raw: string): Draft | null {
-  const draft: unknown = JSON.parse(raw);
-  if (!isRecord(draft) || draft.version !== 1) return null;
-  const { data, customization, template, photos, layouts } = draft;
-  if (
-    !isRecord(data) ||
-    !sections.every((section) => {
-      const rows = data[section];
-      return (
-        Array.isArray(rows) &&
-        rows.every(
-          (row) =>
-            isRecord(row) &&
-            typeof row.label === "string" &&
-            typeof row.value === "string" &&
-            (row.editorId === undefined || typeof row.editorId === "string"),
-        )
-      );
-    }) ||
-    !isRecord(customization) ||
-    typeof customization.imageUrl !== "string" ||
-    !Object.values(customization).every((value) => typeof value === "string") ||
-    typeof template !== "string" ||
-    !templates.some((item) => item.name === template) ||
-    !Array.isArray(photos) ||
-    !photos.every((photo) => typeof photo === "string") ||
-    !isRecord(layouts) ||
-    !Object.values(layouts).every(
-      (layout) => isRecord(layout) && Object.values(layout).every(isRecord),
-    )
-  )
-    return null;
-  return draft as Draft;
-}
+import { DRAFT_KEY, type Draft, draftSettings, parseDraft } from "@/lib/biodata-draft";
 
 export function useBiodataDraft(
   reset: UseFormReset<BiodataForm>,
@@ -68,17 +18,19 @@ export function useBiodataDraft(
   watch: UseFormWatch<BiodataForm>,
 ) {
   const store = useStore();
-  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "conflict" | "error">("idle");
 
   useEffect(() => {
     let storage: Storage | undefined;
+    let lastSaved: string | null = null;
     try {
       storage = window.localStorage;
       const raw = storage.getItem(DRAFT_KEY);
+      lastSaved = raw;
       const draft = raw ? parseDraft(raw) : null;
       if (draft) {
         reset(draft.data);
-        store.set(CustomAtom, { ...store.get(CustomAtom), ...draft.customization });
+        store.set(CustomAtom, draftSettings(draft));
         store.set(TemplateAtom, { name: draft.template });
         store.set(UserImagesAtom, { url: draft.photos });
         store.set(
@@ -120,7 +72,14 @@ export function useBiodataDraft(
             ]),
           ),
         };
-        storage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        // A second tab may have replaced or cleared this draft.
+        if (storage.getItem(DRAFT_KEY) !== lastSaved) {
+          if (report) setStatus("conflict");
+          return;
+        }
+        const json = JSON.stringify(draft);
+        storage.setItem(DRAFT_KEY, json);
+        lastSaved = json;
         pending = false;
         if (report) setStatus("saved");
       } catch {
@@ -135,14 +94,25 @@ export function useBiodataDraft(
       timer = window.setTimeout(save, 300);
     };
 
+    const snapshot = () =>
+      contentSnapshot(getValues(), store.get(UserImagesAtom).url, store.get(CustomAtom));
+    let previous = snapshot();
+    const contentChanged = () => {
+      const current = snapshot();
+      const layouts = store.get(EditorLayoutsAtom);
+      const updated = reconcileLayouts(layouts, previous, current);
+      previous = current;
+      if (layouts !== updated) store.set(EditorLayoutsAtom, updated);
+      schedule();
+    };
     const formSubscription = watch(() => {
       store.set(UserAtom, getValues());
-      schedule();
+      contentChanged();
     });
     const subscriptions = [
-      store.sub(CustomAtom, schedule),
+      store.sub(CustomAtom, contentChanged),
       store.sub(TemplateAtom, schedule),
-      store.sub(UserImagesAtom, schedule),
+      store.sub(UserImagesAtom, contentChanged),
       store.sub(EditorLayoutsAtom, schedule),
     ];
     const onPageHide = () => save();

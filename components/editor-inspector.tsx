@@ -285,11 +285,18 @@ export default function EditorInspector({
                         value={node.fontFamily}
                         onChange={(event) => onEdit({ fontFamily: event.target.value })}
                       >
-                        {["Arial", "Georgia", "Times New Roman", "Courier New", "Verdana"].map(
-                          (font) => (
-                            <option key={font}>{font}</option>
-                          ),
-                        )}
+                        {[
+                          "Alex Brush",
+                          "Eczar",
+                          "DM Sans",
+                          "Arial",
+                          "Georgia",
+                          "Times New Roman",
+                          "Courier New",
+                          "Verdana",
+                        ].map((font) => (
+                          <option key={font}>{font}</option>
+                        ))}
                       </select>
                     </Field>
                     <div className={styles.propertyGrid}>

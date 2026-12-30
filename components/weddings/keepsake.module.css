@@ -1,0 +1,255 @@
+.actions[data-date-actions] {
+  display: flex;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(28px, 6cqw, 46px) auto 0;
+  flex-wrap: wrap;
+}
+[data-part="countdown"] .actions[data-date-actions] a[download] {
+  margin: 0;
+  min-height: 45px;
+}
+.trigger,
+.tools,
+.tools > *,
+.again,
+.close {
+  font:
+    500 13px/1.3 "Wedding Scripts",
+    "DM Sans",
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  color: inherit;
+  cursor: pointer;
+}
+.trigger {
+  padding: 7px 5px;
+  border-bottom: 1px solid currentColor;
+}
+.trigger svg {
+  width: 22px;
+  overflow: visible;
+}
+.trigger:hover .note,
+.trigger:focus-visible .note {
+  transform: translateY(-4px);
+}
+dialog.viewer[data-keepsake][open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: none;
+  background: transparent;
+  color: #fffaf2;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+.viewer::backdrop {
+  background: rgba(17, 20, 16, 0.86);
+  backdrop-filter: blur(9px);
+}
+.table {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: calc(65px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+.table :is(button, a) {
+  pointer-events: auto;
+}
+.close {
+  position: absolute;
+  inset-block-start: calc(12px + env(safe-area-inset-top));
+  inset-inline-end: 15px;
+  width: 46px;
+  border: 1px solid #fff8;
+  border-radius: 50%;
+}
+.stage {
+  position: relative;
+  perspective: 1300px;
+  width: min(
+    calc(100vw - 46px),
+    calc((100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.666667),
+    546px
+  );
+  aspect-ratio: 2/3;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  transform-style: preserve-3d;
+  border: none;
+  background: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: pointer;
+  box-shadow: 0 8px 50px #0007;
+}
+.card[data-turned="true"] {
+  transform: rotateY(180deg);
+}
+.front,
+.reverse {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  backface-visibility: hidden;
+  border-radius: 3px;
+}
+.reverse {
+  transform: rotateY(180deg);
+  background: var(--paper) url(/weddings/fibre.svg);
+  background-blend-mode: multiply;
+  color: var(--wine);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10%;
+  text-align: center;
+  gap: 5%;
+  container-type: size;
+  overflow: hidden;
+  outline: 3px double currentColor;
+  outline-offset: -12px;
+}
+.reverse > * {
+  max-width: 100%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.reverse svg {
+  max-height: 10%;
+  width: 65%;
+}
+.pair {
+  font: 400 clamp(20px, 10cqw, 52px)/1.16 var(--names-font);
+  max-height: 36%;
+  overflow: auto;
+}
+.reverse time,
+.reverse > bdi:last-child {
+  font:
+    500 clamp(12px, 5cqw, 23px)/1.5 "Wedding Scripts",
+    "DM Sans",
+    sans-serif;
+}
+.reverse > bdi:last-child:not(.pair) {
+  font-weight: 400;
+  overflow: auto;
+  max-height: 33%;
+}
+.tools {
+  text-align: center;
+  flex: none;
+  min-height: 50px;
+  max-width: 100%;
+}
+.tools a,
+.tools button,
+.again {
+  min-height: 46px;
+  padding: 8px clamp(10px, 3vw, 22px);
+  border-radius: 50px;
+  text-decoration: none;
+}
+.tools a {
+  background: #fff9ed;
+  color: #2e271f;
+}
+.tools button,
+.again {
+  border: 1px solid #fffa;
+}
+.tools svg {
+  flex-shrink: 0;
+}
+.viewer :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.85s cubic-bezier(0.2, 0.67, 0.19, 1);
+  }
+  .note {
+    transition: transform 0.42s cubic-bezier(0.2, 0.75, 0.35, 1.6);
+  }
+  .stage:has(.card) {
+    animation: liftCard 0.88s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .viewer[open]::backdrop {
+    animation: darken 0.45s ease-out;
+  }
+  .spinner {
+    animation: spin 1.2s linear infinite;
+  }
+}
+@keyframes liftCard {
+  from {
+    opacity: 0;
+    transform: translateY(22%) rotate(-8deg) scale(0.72);
+  }
+}
+@keyframes darken {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@container (max-width:420px) {
+  .actions[data-date-actions] {
+    column-gap: 10px;
+  }
+  [data-part="countdown"] .actions[data-date-actions] a[download],
+  .trigger {
+    font-size: 12px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 460px) {
+  .table {
+    padding-block: 9px;
+    gap: 8px;
+  }
+  .stage {
+    width: calc((100dvh - 84px) * 0.6667);
+  }
+}
+
+.read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

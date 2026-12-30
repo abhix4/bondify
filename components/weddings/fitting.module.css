@@ -1,0 +1,204 @@
+.try {
+  margin-top: 21px;
+}
+.sheet {
+  border: none;
+  color: var(--cocoa);
+  background: #fcf9f0;
+  box-shadow: 0 18px 80px #17241849;
+  text-align: left;
+  font:
+    500 var(--ui-body)/1.45 "DM Sans",
+    sans-serif;
+  overscroll-behavior: contain;
+  --dialog-width: 522px;
+}
+.sheet::backdrop {
+  background: #11251faa;
+  backdrop-filter: blur(5px);
+}
+.sheet form {
+  position: relative;
+  background: url(/weddings/sprig.svg) no-repeat -90px -65px / 175px auto;
+}
+.sheet .close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+}
+.sheet h2 {
+  font:
+    400 var(--ui-dialog)/1.22 "Instrument Serif",
+    Georgia,
+    serif;
+  text-align: center;
+  letter-spacing: -0.035em;
+  padding: 0 30px;
+}
+.sheet p {
+  text-align: center;
+  font-weight: 400;
+  color: #606457;
+  margin: 5px 0 26px;
+}
+.sheet .pair {
+  display: flex;
+  gap: 12px;
+}
+.sheet label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 var(--ui-field-gap);
+  font-size: var(--ui-body);
+  line-height: 1.45;
+}
+.sheet small {
+  font-weight: 400;
+  color: #6d695f;
+  float: right;
+  font-size: var(--ui-caption);
+}
+.sheet input {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  appearance: none;
+  background: #fffefa;
+  border: 1px solid #ccc8b9;
+  border-radius: 5px;
+  padding: 10px 14px;
+  margin-top: 6px;
+  font-size: var(--ui-input);
+  font-weight: 400;
+  line-height: 1.45;
+  min-height: 46px;
+}
+.sheet :focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+.sheet .apply {
+  width: 100%;
+  margin-top: 5px;
+}
+.sheet .reset {
+  display: flex;
+  margin: 11px auto -4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sheet .hint {
+  font-size: var(--ui-caption);
+  margin: 14px 0 0;
+}
+@media (max-width: 900px) {
+  .edit span {
+    display: none;
+  }
+  .try {
+    margin-top: 15px;
+  }
+}
+.bar.bar {
+  gap: clamp(5px, 1.2vw, 20px);
+  z-index: 100;
+}
+.bar a {
+  text-decoration: none;
+}
+.bar .switcher,
+.bar .switcher a,
+.bar .replay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar .switcher {
+  gap: 7px;
+  margin-inline-start: clamp(10px, 4vw, 58px);
+}
+.bar .switcher span {
+  font:
+    700 var(--ui-dialog)/1.2 var(--brush),
+    Georgia,
+    serif;
+  white-space: nowrap;
+}
+.bar .switcher a,
+.bar .replay,
+.bar .edit {
+  min-width: 38px;
+  min-height: 44px;
+  border-radius: 40px;
+  cursor: pointer;
+}
+.bar .switcher a:hover,
+.bar .replay:hover {
+  background: #eeece3;
+}
+.bar :focus-visible {
+  outline-offset: 1px;
+  outline: 2px solid var(--rust);
+}
+@media (max-width: 1050px) {
+  .bar .switcher {
+    margin: 0;
+  }
+  .bar .edit span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .bar.bar {
+    padding: 6px 10px;
+    justify-content: space-between;
+  }
+  .bar .switcher {
+    margin-inline: auto;
+    gap: 0;
+  }
+  .bar.bar > a:first-child {
+    width: 34px;
+    height: 40px;
+    justify-content: center;
+  }
+  .bar.bar > a:first-child span {
+    display: none;
+  }
+  .bar.bar > a:last-child {
+    font-size: var(--ui-caption);
+    min-height: 44px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+  .bar .switcher span {
+    display: block;
+    font-size: 1.3125rem;
+  }
+}
+@media (max-width: 535px) {
+  .bar.bar {
+    gap: 2px;
+    padding-inline: 7px;
+  }
+  .bar .switcher span,
+  .bar.bar > a:last-child svg {
+    display: none;
+  }
+  .bar .switcher {
+    margin-inline: auto;
+    border-inline: 1px solid #e2e2d7;
+  }
+  .bar.bar > a:last-child {
+    font-size: var(--ui-caption);
+    padding: 0 11px;
+  }
+}
+@media (max-width: 370px) {
+  .sheet .pair {
+    display: block;
+  }
+}

@@ -1,0 +1,645 @@
+.journey {
+  --height: max(320px, calc(100svh - var(--preview-bar, 0px)));
+  --gold: #a86a22;
+}
+.journey[data-locked="true"] {
+  height: var(--height);
+  overflow: clip;
+  position: relative;
+}
+.journey[data-locked="true"]
+  :is(
+    nav,
+    [data-layer="names"],
+    [data-layer="city"],
+    [data-layer="date"],
+    [data-layer="greeting"],
+    [data-layer="portrait"]
+  ) {
+  visibility: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  isolation: isolate;
+  overflow: hidden;
+  user-select: none;
+  --cap: clamp(calc(var(--height) * 1.01), 80cqw, calc(var(--height) * 1.035));
+  --edge: #fff4e4;
+  --blue: #f9dfd9;
+  --facade: url("/weddings/arrival/palace.webp");
+  --sketch: url("/weddings/arrival/palace-sketch.webp");
+}
+.stage[data-kind="muhurtham"] {
+  --cap: clamp(calc(var(--height) * 0.855), 98cqw, calc(var(--height) * 1.03));
+  --edge: #eff9ff;
+  --blue: #c3e4f9;
+  --facade: url("/weddings/arrival/temple.webp");
+  --sketch: url("/weddings/arrival/temple-sketch.webp");
+}
+@media (max-width: 690px) {
+  .stage {
+    --facade: url("/weddings/arrival/palace-mobile.webp");
+  }
+  .stage[data-kind="muhurtham"] {
+    --facade: url("/weddings/arrival/temple-mobile.webp");
+  }
+}
+.cutout {
+  position: absolute;
+}
+.gate {
+  position: absolute;
+  width: var(--cap);
+  left: calc((100% - var(--cap)) / 2);
+  aspect-ratio: 1.5;
+  bottom: 0;
+  transform-origin: 50% 65%;
+  will-change: transform;
+}
+.stage[data-kind="muhurtham"] .gate {
+  transform-origin: 50% 67%;
+}
+.sky {
+  position: absolute;
+  inset: auto -100% 94%;
+  height: var(--height);
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 20% 60% at center bottom, var(--edge), transparent), var(--blue);
+  mask-image: linear-gradient(black calc(100% - var(--cap) * 0.04), transparent);
+}
+.masonry,
+.passage,
+.wall,
+.wing,
+.pond,
+.foreground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.wall,
+.wing,
+.pond {
+  background-image: var(--facade), var(--sketch);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-color: #e4b487;
+}
+.wing {
+  left: auto;
+  right: calc(100% - 1px);
+  width: 100%;
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+.wing:nth-child(2) {
+  left: calc(100% - 1px);
+  right: auto;
+}
+.stage[data-kind="jaipur"] {
+  --blue: #0e1830;
+  --edge: #624564;
+}
+.stage[data-kind="jaipur"] .masonry > div {
+  background-image:
+    linear-gradient(#080f27 1%, #271839bf 33%, #29101d55), var(--facade), var(--sketch);
+}
+.stage[data-kind="jaipur"] .sky {
+  background-image:
+    radial-gradient(#ffd776cc 1px, transparent 1.6px),
+    radial-gradient(#fffb 1px, transparent 1.5px), linear-gradient(#162953, #080f27);
+  background-size:
+    115px 91px,
+    179px 114px,
+    100% 100%;
+}
+.passage {
+  overflow: hidden;
+}
+.jamb {
+  position: absolute;
+  inset: 40% 37.5% 9.2%;
+  perspective: calc(var(--cap) * 0.42);
+  display: flex;
+  background:
+    linear-gradient(90deg, #290e0580, transparent 10% 90%, #290e0580),
+    linear-gradient(#250e0459, transparent 19% 88%, #36170670);
+}
+.stage[data-kind="muhurtham"] .jamb {
+  inset: 54% 44% 19.8%;
+}
+.jamb i {
+  width: 50%;
+  height: 100%;
+  background: #873f2b url("/weddings/arrival/doors.webp") left center/200% 100% no-repeat;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 0 1px #77522a,
+    0 0 12px #35201066;
+}
+.jamb i + i {
+  background-position: right;
+  transform-origin: right center;
+}
+.stage[data-kind="muhurtham"] .jamb i {
+  filter: sepia(0.42) brightness(0.55);
+}
+.pond {
+  clip-path: inset(82% 0 0);
+  mask-image: linear-gradient(transparent 82%, #000 86%);
+}
+.foreground > div {
+  background: url("/weddings/arrival/fronds.webp") center bottom/contain no-repeat;
+  position: absolute;
+  bottom: 11%;
+  width: min(55%, calc(var(--height) * 0.48));
+  aspect-ratio: 2/3;
+  left: -18%;
+  transform-origin: bottom left;
+}
+.foreground > div + div {
+  left: auto;
+  right: -18%;
+  transform-origin: bottom right;
+}
+.foreground > div + div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: scaleX(-1);
+}
+.foreground > div + div {
+  background-size: 0 0;
+}
+.foreground > div + div::after {
+  background-size: contain;
+}
+.enter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: calc(var(--cap) * 0.61);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.lintel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --ornament: url("/weddings/passage/jasmine.svg");
+}
+.stage[data-kind="jaipur"] .lintel {
+  --ornament: url("/weddings/passage/fanoos.svg");
+}
+.stage[data-kind="rajwada"] .lintel {
+  --ornament: url("/weddings/print/frond.svg");
+}
+.lintel::before,
+.lintel::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: min(22cqw, 14svh, 180px);
+  aspect-ratio: 1 / 2;
+  background: var(--ornament) top center/contain no-repeat;
+  transform-origin: 50% 0;
+}
+.lintel::before {
+  left: 0;
+}
+.lintel::after {
+  right: 0;
+  scale: -1 1;
+}
+.stage[data-kind="rajwada"] .lintel::before,
+.stage[data-kind="rajwada"] .lintel::after {
+  width: min(37cqw, 32svh);
+  top: -3svh;
+  aspect-ratio: 1;
+}
+.seal {
+  --accent: #925823;
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #692d31;
+  font-size: clamp(36px, min(19cqw, var(--height) * 0.095), 104px);
+  text-shadow: 0 2px 24px #fff9;
+}
+.stage[data-kind="muhurtham"] .seal {
+  color: #204c4b;
+  font-size: clamp(39px, min(20cqw, var(--height) * 0.105), 114px);
+}
+.stage[data-kind="jaipur"] .seal {
+  color: #fff5da;
+  --accent: #ffd88f;
+  text-shadow: 0 0 22px #fbbc6d44;
+}
+.enter:focus-visible .hint {
+  outline: 2px solid currentColor;
+  outline-offset: 7px;
+}
+.crest {
+  width: 1.58em;
+  margin-bottom: 0.1em;
+  color: var(--accent);
+}
+.monogram {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  font:
+    italic 400 1em/1.09 "Wedding Scripts",
+    "Bodoni Moda",
+    serif;
+}
+.stage[data-kind="jaipur"] .monogram {
+  font-style: normal;
+}
+.monogram i {
+  font-size: 0.5em;
+  color: var(--accent);
+}
+.seal time,
+.hint {
+  font:
+    600 clamp(10px, min(3.1cqw, 1.6svh), 14px)/1.5 "Wedding Scripts",
+    "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.seal time {
+  margin-top: 0.64em;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: min(2.6svh, 25px);
+  padding-block: 0.5em;
+  border-block: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+.hint svg {
+  width: 2.2em;
+}
+@container (min-width:710px) {
+  .stage .seal {
+    font-size: clamp(36px, 8.8svh, 96px);
+  }
+  .stage[data-kind="muhurtham"] .seal {
+    font-size: clamp(38px, 9svh, 102px);
+  }
+  .enter {
+    padding-bottom: calc(var(--cap) * 0.645);
+  }
+  .hint {
+    margin-top: min(1.7svh, 20px);
+  }
+}
+@media (max-height: 600px) {
+  .seal .crest {
+    display: none;
+  }
+  .seal .hint {
+    margin-top: 0.9em;
+  }
+}
+@media (max-height: 450px) {
+  .seal time {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lintel::before,
+  .lintel::after {
+    animation: waft 4.1s ease-in-out infinite alternate;
+  }
+  .lintel::after {
+    animation-delay: -2.6s;
+  }
+  .hint svg {
+    animation: point 2.8s ease-in-out infinite;
+  }
+  .pond {
+    animation: ripple 4s ease-in-out infinite alternate;
+  }
+  .monogram bdi,
+  .crest {
+    animation: inscribe 1.05s cubic-bezier(0.22, 0.84, 0.24, 1) backwards;
+  }
+  .monogram bdi:last-child {
+    animation-delay: 100ms;
+  }
+}
+@keyframes waft {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes point {
+  50% {
+    transform: translateX(15%);
+  }
+}
+@keyframes ripple {
+  to {
+    transform: translateX(1px) scaleX(1.012);
+    filter: brightness(1.07);
+  }
+}
+/* Keep the real interior visible through the aperture on the very first paint. */
+.journey [data-arrival-view] {
+  transform-origin: center 58%;
+}
+.journey[data-locked="true"] [data-layer="cover"] > :has(> [data-arrival-view]) {
+  translate: 0 calc(-1 * var(--lift, 0px));
+}
+.journey[data-locked="true"] [data-arrival-view] {
+  scale: 0.78;
+}
+.journey[data-locked="true"][data-theme="muhurtham"] [data-arrival-view] {
+  scale: 0.51;
+}
+.journey[data-theme="muhurtham"] > div:has(nav) {
+  background: linear-gradient(#e2f2fa 60px, var(--paper) 60px);
+}
+.journey[data-theme="muhurtham"][data-locked="true"] {
+  background: #e2f2fa;
+}
+.journey[data-locked="true"] [data-layer="cover"] > [data-layer] {
+  visibility: hidden;
+}
+.journey:not(:has(nav)) {
+  --bar: 0px;
+}
+.journey[data-theme="rajwada"] [data-layer="cover"]:not([data-mini="true"]) {
+  min-height: calc(var(--height) - var(--bar, 60px));
+}
+
+.journey nav button {
+  font-size: clamp(11px, 3cqw, 13px);
+  letter-spacing: 0.055em;
+}
+.journey nav {
+  gap: 0 min(3.2cqw, 35px);
+}
+.journey[data-theme="muhurtham"] nav:not([inert]) {
+  background: #e2f2fa;
+}
+.journey:is([data-theme="muhurtham"], [data-theme="jaipur"])
+  .interior[data-layer="cover"][data-mini="false"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(var(--height) - var(--bar, 60px));
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+.journey[data-theme="muhurtham"] .interior[data-layer="cover"][data-mini="false"] {
+  background: linear-gradient(#e2f2fa, #f8f8ed 47%, var(--paper));
+}
+.journey[data-theme="jaipur"] .interior[data-layer="cover"][data-mini="false"] {
+  background:
+    radial-gradient(#ffdf9a99 0.95px, transparent 1.25px) 9px 10px/167px 183px,
+    radial-gradient(#ffeacc99 0.8px, transparent 1px) 29px 85px/127px 217px,
+    radial-gradient(#fff9 0.55px, transparent 1px) -60px 62px/107px 157px,
+    radial-gradient(ellipse at 60% 73%, #61274544, transparent 52%),
+    linear-gradient(#091431, #1b2841 66%, var(--paper));
+}
+.journey .interior[data-layer="cover"][data-mini="false"] .inscription {
+  margin-block: auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(15px, 3svh, 42px) 7% 0;
+}
+.journey .interior[data-layer="cover"] [data-layer="greeting"] {
+  font-size: clamp(11px, 3cqw, 15px);
+  line-height: 1.52;
+  letter-spacing: 0.15em;
+}
+.journey .interior[data-layer="cover"] [data-layer="names"] {
+  font-size: clamp(46px, min(16cqw, 8.9svh), 100px);
+  margin: clamp(12px, 1.9svh, 25px) auto;
+  font-style: italic;
+  line-height: 1.04;
+}
+.journey[data-theme="jaipur"] .interior[data-layer="cover"] [data-layer="names"] {
+  font-style: normal;
+}
+.journey .interior[data-layer="cover"] [data-layer="names"][data-long="true"] {
+  font-size: clamp(28px, min(9.5cqw, 6svh), 75px);
+  line-height: 1.18;
+}
+.journey .interior[data-layer="cover"] [data-layer="names"][data-script] {
+  line-height: 1.5;
+  font-style: normal;
+}
+.journey .interior[data-layer="cover"] [data-layer="names"] span {
+  display: block;
+}
+.journey .interior [data-layer="names"] i {
+  font:
+    italic 0.44em/1 "Bodoni Moda",
+    serif;
+  color: #996127;
+  display: flex;
+  gap: 0.52em;
+  align-items: center;
+  justify-content: center;
+  margin: 0.35em 0;
+}
+.journey[data-theme="jaipur"] .interior i {
+  color: #ffce83;
+}
+.journey .interior [data-layer="names"] i::before,
+.journey .interior [data-layer="names"] i::after {
+  content: "";
+  width: 1.3em;
+  border-top: 1px solid;
+  opacity: 0.65;
+}
+.journey .interior[data-layer="cover"] [data-layer="city"] {
+  font-size: clamp(11px, 3.25cqw, 16px);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.journey .interior[data-layer="cover"] [data-layer="date"] {
+  font: 400 clamp(20px, 5.9cqw, 34px)/1.25 var(--heading-font);
+}
+.venue {
+  position: relative;
+  width: 100%;
+  height: min(49svh, 98cqw);
+  flex: none;
+  margin-top: min(3cqw, 20px);
+  overflow: visible;
+}
+.venue > img {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  width: max(100%, calc(var(--height) * 0.76));
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  mask-image: linear-gradient(transparent, black 13%);
+}
+.fronds {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.fronds::before,
+.fronds::after {
+  content: "";
+  position: absolute;
+  background: url("/weddings/arrival/fronds.webp") center/contain no-repeat;
+  width: min(47cqw, 300px);
+  aspect-ratio: 2/3;
+  bottom: 51%;
+  left: max(-22cqw, -135px);
+  transform-origin: bottom left;
+}
+.fronds::after {
+  left: auto;
+  right: max(-22cqw, -135px);
+  scale: -1 1;
+  transform-origin: bottom center;
+}
+@container (min-width:640px) {
+  .journey .interior[data-layer="cover"] [data-layer="names"] :is(span, i) {
+    display: inline;
+  }
+  .journey .interior [data-layer="names"] i::before,
+  .journey .interior [data-layer="names"] i::after {
+    display: none;
+  }
+  .journey .interior[data-layer="cover"] .inscription {
+    max-width: 1080px;
+  }
+  .venue {
+    height: min(56svh, 65cqw);
+  }
+  .venue > img {
+    object-position: 50% 39%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-live="true"] [data-layer="cover"] > :has(> [data-arrival-view]) {
+    transition: translate 0.95s cubic-bezier(0.23, 0.76, 0.26, 1);
+  }
+  .journey[data-live="true"] .venue > img {
+    transform: translateY(calc(var(--travel, 0) * 9%)) scale(calc(1 + var(--travel, 0) * 0.09));
+  }
+  .journey[data-live="true"] .fronds::before,
+  .journey[data-live="true"] .fronds::after {
+    translate: 0 calc(-35% * var(--travel, 0));
+  }
+  .journey[data-live="true"]
+    [data-layer="cover"]
+    :is(
+      [data-layer="greeting"],
+      [data-layer="date"],
+      [data-layer="city"],
+      [data-layer="names"] > *
+    ),
+  .journey[data-live="true"] nav {
+    animation: inscribe 0.8s cubic-bezier(0.19, 0.84, 0.32, 1) backwards;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="names"] span:first-child {
+    animation-delay: 0.13s;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="names"] i {
+    animation-delay: 0.24s;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="names"] span:last-child {
+    animation-delay: 0.34s;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="date"] {
+    animation-delay: 0.52s;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="city"] {
+    animation-delay: 0.61s;
+  }
+  .journey[data-live="true"] nav {
+    animation-delay: 0.66s;
+  }
+  .journey[data-live="true"] [data-layer="portrait"] {
+    animation: inscribe 1s 0.4s backwards;
+  }
+  .journey[data-live="true"] [data-layer="cover"] [data-layer="names"] span {
+    animation-duration: 1s;
+  }
+}
+@keyframes inscribe {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journey nav [aria-current="true"] {
+  text-decoration: underline;
+}
+.journey[data-locked="true"] .cue {
+  visibility: hidden;
+}
+.cue {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffffa6;
+  position: absolute;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  background: #301c1299;
+  color: white;
+  box-shadow: 0 1px 8px #2c1c1540;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-live="true"] .cue {
+    animation: inscribe 0.7s 1s backwards;
+  }
+  .journey[data-live="true"] .cue svg {
+    animation: indicate 1.7s 1.6s ease-in-out 2;
+  }
+}
+@keyframes indicate {
+  50% {
+    transform: translateY(4px);
+  }
+}

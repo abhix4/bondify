@@ -1,5 +1,9 @@
-export const PAGE_WIDTH = 595.28;
-export const PAGE_HEIGHT = 841.89;
+import { headingInk, templates } from "./templates";
+
+import { PAGE_WIDTH, PAGE_HEIGHT, fontSettings } from "./page-metrics";
+import { stationeryPages } from "./stationery";
+import type { Frame } from "./templates";
+export { PAGE_WIDTH, PAGE_HEIGHT, fontSettings };
 
 export type SceneNode = {
   id: string;
@@ -13,6 +17,10 @@ export type SceneNode = {
   fontFamily?: string;
   fontStyle?: string;
   fontSize?: number;
+  letterSpacing?: number;
+  frame?: Frame;
+  printedText?: string;
+  tintPaper?: boolean;
   fill?: string;
   stroke?: string;
   align?: "left" | "center" | "right";
@@ -22,6 +30,7 @@ export type SceneNode = {
   hidden?: boolean;
   locked?: boolean;
   fit?: "contain" | "cover" | "stretch";
+  photoPosition?: number;
 };
 export type ScenePage = { id: string; nodes: SceneNode[] };
 export type Scene = { pages: ScenePage[] };
@@ -30,6 +39,12 @@ export type NodeEdit = Partial<Omit<SceneNode, "id" | "kind" | "locked">> & {
 };
 export type SceneEdits = Record<string, NodeEdit>;
 export type Customization = {
+  edition?: "stationery";
+  originalLayouts?: string;
+  photoPlacement?: "profile" | "separate";
+  photoPosition?: string;
+  emptyFields?: "include" | "omit";
+  spacing?: "regular" | "auto";
   imageUrl: string;
   headerText?: string;
   footerText?: string;
@@ -43,30 +58,19 @@ export type Customization = {
   headerColor?: string;
 };
 
-const borders: Record<string, string> = {
-  "goth-border": "/border.png",
-  "floral-border": "/border2.png",
-  border3: "/border3.png",
-  "floral-lily": "/floral2.png",
-  "floral-lily-2": "/floral3.png",
-  "bottom-flower": "/bottomflower.png",
-  petals: "/petals.png",
-  "flowers-border": "/flowers-border.png",
-  "flowers-border2": "/flowers-border2.png",
-  christmas: "/christmas.png",
-  "minimal-flower": "/minimal-flower.png",
+export const defaultCustomization: Customization = {
+  imageUrl: "",
+  photoPlacement: "profile",
+  emptyFields: "omit",
+  spacing: "auto",
+  headerText: "",
+  footerText: "",
+  edition: "stationery",
+  font: "auto",
+  headerSize: "18",
+  sectionSize: "13",
+  borderColor: "#ffffff",
 };
-
-export function fontSettings(font = "Times-Italic") {
-  return {
-    fontFamily: font.startsWith("Courier")
-      ? "Courier New"
-      : font.startsWith("Helvetica")
-        ? "Arial"
-        : "Times New Roman",
-    fontStyle: /Italic|Oblique/.test(font) ? "italic" : "normal",
-  };
-}
 
 // This is the document model for both the interactive canvas and PDF export.
 // Coordinates use A4 points and never depend on the editor's display zoom.
@@ -77,11 +81,45 @@ export function buildScene(
   images: string[],
   edits: SceneEdits = {},
 ): Scene {
+  const design = templates.find((t) => t.name === template);
+  const fresh =
+    custom.edition === "stationery" && !custom.originalLayouts?.split(",").includes(template);
+  const render = (compact: boolean) => {
+    const pages =
+      fresh && design
+        ? stationeryPages(data, custom, design, images, edits, compact)
+        : originalPages(data, custom, template, images, edits, compact);
+    return applyEdits(pages, edits);
+  };
+  const regular = render(false);
+  // Try smaller gaps only when they could avoid a second page of details.
+  // Keep dedicated photo pages and anything manually placed on page two.
+  if (
+    custom.spacing !== "auto" ||
+    regular.pages[1]?.id !== "biodata:1" ||
+    regular.pages[2]?.id === "biodata:2" ||
+    Object.values(edits).some((edit) => edit.addition?.pageId === "biodata:1")
+  )
+    return regular;
+  const compact = render(true);
+  return compact.pages.length < regular.pages.length ? compact : regular;
+}
+
+function originalPages(
+  data: BiodataForm,
+  custom: Customization,
+  template: string,
+  images: string[],
+  edits: SceneEdits,
+  compact: boolean,
+): ScenePage[] {
   const pages: ScenePage[] = [];
   const font = fontSettings(custom.font);
   const fontSize = Number(custom.sectionSize) || 12;
   const headingSize = Number(custom.headerSize) || 18;
-  const top = ["floral-border", "border3", "petals"].includes(template) ? 145 : 85;
+  const design = templates.find((t) => t.name === template);
+  const ink = headingInk(template, custom.headerColor);
+  const top = design?.top ?? 85;
   const bottom = 740;
   let page: ScenePage;
   let y = top;
@@ -118,11 +156,11 @@ export function buildScene(
         locked: true,
       },
     ];
-    if (borders[template])
+    if (design?.border)
       nodes.push({
         id: `${id}:border`,
         kind: "image",
-        src: borders[template],
+        src: design?.border,
         x: 20,
         y: 20,
         width: PAGE_WIDTH - 40,
@@ -143,15 +181,7 @@ export function buildScene(
       });
     if (custom.footerText)
       nodes.push({
-        ...text(
-          `${id}:footer`,
-          custom.footerText,
-          85,
-          PAGE_WIDTH - 170,
-          11,
-          custom.headerColor || "#000000",
-          44,
-        ),
+        ...text(`${id}:footer`, custom.footerText, 85, PAGE_WIDTH - 170, 11, ink, 44),
         y: 755,
         align: "center",
       });
@@ -174,42 +204,83 @@ export function buildScene(
     });
     y += 72;
   }
-  if (custom.headerText) {
+  if (design?.scriptTitle && !custom.headerText) {
     page!.nodes.push({
-      ...text(
-        "header",
-        custom.headerText,
-        85,
-        PAGE_WIDTH - 170,
-        12,
-        custom.headerColor || "#000000",
-        42,
-      ),
+      ...text("header", "Marriage Biodata", 75, PAGE_WIDTH - 150, 38, ink),
+      fontFamily: "Alex Brush",
+      fontStyle: "normal",
+      align: "center",
+    });
+    y += 64;
+  } else if (custom.headerText) {
+    page!.nodes.push({
+      ...text("header", custom.headerText, 85, PAGE_WIDTH - 170, 12, ink, 42),
       align: "center",
     });
     y += 48;
+  }
+  const profile = custom.photoPlacement === "profile" && images.length > 0;
+  const profileBottom = profile ? y + 132 : 0;
+  if (profile) {
+    page!.nodes.push({
+      id: "profile-photo",
+      kind: "image",
+      src: images[0],
+      x: 393,
+      y: y + 2,
+      width: 104,
+      height: 130,
+      fit: "cover",
+      photoPosition: Math.min(100, Math.max(0, Number(custom.photoPosition ?? 50))),
+    });
   }
   const sections = [
     ["personalDetails", "Personal Details"],
     ["familyDetails", "Family Details"],
     ["contactDetails", "Contact Details"],
   ] as const;
-  for (const [key, title] of sections) {
+  // Keep the blank form visible until the first value is entered. Filtering here
+  // keeps the canvas and export identical without removing rows from the form.
+  const groups = sections.map(([key, title]) => ({
+    key,
+    title,
+    rows: data[key].map((row, index) => {
+      const rowId = row.editorId || String(index);
+      const value = edits[`${key}:${rowId}:value`]?.text ?? row.value;
+      return { row, rowId, filled: Boolean(value.trim()) };
+    }),
+  }));
+  const omitEmpty =
+    custom.emptyFields === "omit" && groups.some((group) => group.rows.some((row) => row.filled));
+  // Share the same tab stops across all sections, even below the portrait.
+  const labelWidth = profile ? 134 : 180;
+  const valueX = profile ? 249 : 305;
+  for (const { key, title, rows } of groups) {
+    const visible = omitEmpty ? rows.filter((row) => row.filled) : rows;
+    if (omitEmpty && !visible.length) continue;
     if (y + headingSize * 1.3 + 36 > bottom) newPage(`biodata:${pages.length}`);
     page!.nodes.push(
-      text(`${key}:heading`, title, 95, 405, headingSize, custom.headerColor || "#000000"),
+      text(
+        `${key}:heading`,
+        title,
+        95,
+        pages.length === 1 && y < profileBottom ? 286 : 405,
+        headingSize,
+        ink,
+      ),
     );
-    y += headingSize * 1.3 + 12;
-    data[key].forEach((row, index) => {
-      const rowId = row.editorId || String(index);
+    y += headingSize * 1.3 + (compact ? 8 : 12);
+    visible.forEach(({ row, rowId }) => {
+      const valueWidth = pages.length === 1 && y < profileBottom ? 132 : 495 - valueX;
       const lines = Math.max(
         1,
-        ...[row.label, row.value].map((value) => {
+        ...[row.label, row.value].map((value, index) => {
+          const width = index === 0 ? labelWidth : valueWidth;
           // A conservative line count reserves space for wrapping and explicit newlines.
           return value
             .split("\n")
             .reduce(
-              (sum, line) => sum + Math.max(1, Math.ceil((line.length * fontSize * 0.6) / 180)),
+              (sum, line) => sum + Math.max(1, Math.ceil((line.length * fontSize * 0.6) / width)),
               0,
             );
         }),
@@ -224,17 +295,17 @@ export function buildScene(
             95,
             405,
             headingSize,
-            custom.headerColor || "#000000",
+            ink,
           ),
         );
-        y += headingSize * 1.3 + 12;
+        y += headingSize * 1.3 + (compact ? 8 : 12);
       }
       page!.nodes.push(
         text(
           `${key}:${rowId}:label`,
           row.label,
           95,
-          180,
+          labelWidth,
           fontSize,
           custom.labelColor || "#000000",
           height,
@@ -242,7 +313,7 @@ export function buildScene(
         text(
           `${key}:${rowId}:separator`,
           ":",
-          285,
+          valueX - 20,
           10,
           fontSize,
           custom.labelColor || "#000000",
@@ -251,43 +322,67 @@ export function buildScene(
         text(
           `${key}:${rowId}:value`,
           row.value,
-          305,
-          190,
+          valueX,
+          valueWidth,
           fontSize,
           custom.valueColor || "#000000",
           height,
         ),
       );
-      y += height + 7;
+      y += height + (compact ? 4 : 7);
     });
-    y += 20;
+    if (pages.length === 1) y = Math.max(y, profileBottom);
+    y += compact ? 12 : 20;
   }
-  if (images.length) {
+  const remaining = profile ? images.slice(1) : images;
+  if (remaining.length) {
     newPage("photographs");
-    y = 60;
+    y = design?.scriptTitle && design.top ? design.top : 60;
     page!.nodes.push({
-      ...text(
-        "photographs:heading",
-        "Photographs",
-        70,
-        PAGE_WIDTH - 140,
-        18,
-        custom.headerColor || "#000000",
-      ),
+      ...text("photographs:heading", "Photographs", 70, PAGE_WIDTH - 140, 18, ink),
       align: "center",
     });
-    images.forEach((src, index) =>
+    // Drafts created before photoPlacement keep their original image coordinates.
+    const modern = !!custom.photoPlacement;
+    const centered = modern || template === "heirloom";
+    const single = centered && remaining.length === 1;
+    const photoWidth = single ? 390 : modern ? 207 : 235;
+    const photoHeight = single ? 480 : modern ? 258 : 290;
+    const startY =
+      centered && remaining.length <= 2 ? (PAGE_HEIGHT - photoHeight) / 2 : modern ? 145 : 110;
+    const margin = modern ? (PAGE_WIDTH - (photoWidth * 2 + 20)) / 2 : 55;
+    remaining.forEach((src, index) => {
+      const centre = centered && remaining.length % 2 === 1 && index === remaining.length - 1;
       page!.nodes.push({
-        id: `photograph:${index}`,
+        id: profile ? `additional-photo:${index}` : `photograph:${index}`,
         kind: "image",
         src,
-        x: 55 + (index % 2) * 250,
-        y: 110 + Math.floor(index / 2) * 310,
-        width: 235,
-        height: 290,
+        x: centre
+          ? (PAGE_WIDTH - photoWidth) / 2
+          : margin + (index % 2) * (modern ? photoWidth + 20 : 250),
+        y: startY + Math.floor(index / 2) * (photoHeight + 20),
+        width: photoWidth,
+        height: photoHeight,
         fit: "cover",
-      }),
+      });
+    });
+  }
+  return pages;
+}
+
+function applyEdits(pages: ScenePage[], edits: SceneEdits): Scene {
+  // Keep a hand-drawn note or added layer even after the details have reflowed.
+  for (const { addition } of Object.values(edits)) {
+    if (!addition || pages.some((p) => p.id === addition.pageId)) continue;
+    const id = addition.pageId;
+    if (!/^biodata:\d+$/.test(id) && id !== "photographs") continue;
+    const frame = pages[0].nodes
+      .filter((n) => n.id === "biodata:0:background" || n.id === "biodata:0:border")
+      .map((n) => ({ ...n, id: n.id.replace("biodata:0", id) }));
+    const index = pages.findIndex(
+      (p) => p.id === "photographs" || Number(p.id.split(":")[1]) > Number(id.split(":")[1]),
     );
+    pages.splice(index === -1 ? pages.length : index, 0, { id, nodes: frame });
   }
   return {
     pages: pages.map((page) => {
@@ -299,7 +394,13 @@ export function buildScene(
         nodes: [...page.nodes, ...added]
           .map((node) => {
             if (node.locked) return node;
-            const { addition, ...properties } = edits[node.id] ?? {};
+            const properties = { ...edits[node.id] };
+            delete properties.addition;
+            if (node.printedText !== undefined && !edits[node.id]?.addition) {
+              // These properties have already been measured and applied in the
+              // stationery layout, including any split across multiple pages.
+              return { ...node, x: properties.x ?? node.x, y: properties.y ?? node.y };
+            }
             return { ...node, ...properties };
           })
           .sort(

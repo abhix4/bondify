@@ -1,0 +1,353 @@
+"use client";
+
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowLeft, ArrowRight, Heart, X, ZoomIn, ZoomOut } from "lucide-react";
+import Link from "next/link";
+import ChoiceRow, { revealFirstRow } from "../ui/choice-row";
+import { useRef, useState, useEffect } from "react";
+import { styles, templateNames, templates, type Template, type DesignStyle } from "@/lib/templates";
+import { useSavedDesigns } from "@/hooks/use-saved-designs";
+import SampleDownload from "./sample-download";
+import Showcase, { DesignCard, Sample, WeddingCard, type Design } from "./showcase";
+
+type SampleProps = { name: string; withPhoto: boolean };
+
+function LargeSample({ name, withPhoto }: SampleProps) {
+  const [zoomed, setZoomed] = useState(false);
+  const area = useRef<HTMLDivElement>(null);
+  const origin = useRef({ x: 0.5, y: 0.4 });
+  useEffect(() => setZoomed(false), [name]);
+  useEffect(() => {
+    const paper = area.current!;
+    if (zoomed) {
+      paper.scrollTo(
+        paper.scrollWidth * origin.current.x - paper.clientWidth / 2,
+        paper.scrollHeight * origin.current.y - paper.clientHeight / 2,
+      );
+    }
+  }, [zoomed]);
+  return (
+    <div className="relative">
+      <div className="preview-body ui-enter" ref={area}>
+        <div className="zoom-paper" data-zoomed={zoomed}>
+          <Sample name={name} withPhoto={withPhoto} />
+          <button
+            type="button"
+            aria-label={zoomed ? "Fit page" : "Zoom in"}
+            aria-pressed={zoomed}
+            onKeyDown={(event) => {
+              if (!zoomed || !event.key.startsWith("Arrow")) return;
+              event.preventDefault();
+              event.stopPropagation();
+              const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+              const horizontal = event.key === "ArrowLeft" || event.key === "ArrowRight";
+              area.current?.scrollBy(
+                horizontal ? direction * 60 : 0,
+                horizontal ? 0 : direction * 60,
+              );
+            }}
+            onClick={(event) => {
+              if (!zoomed) {
+                const rect = event.currentTarget.getBoundingClientRect();
+                origin.current = event.detail
+                  ? {
+                      x: (event.clientX - rect.left) / rect.width,
+                      y: (event.clientY - rect.top) / rect.height,
+                    }
+                  : { x: 0.5, y: 0.4 };
+              }
+              setZoomed(!zoomed);
+            }}
+          />
+        </div>
+      </div>
+      <span className="magnifier" aria-hidden="true">
+        {zoomed ? <ZoomOut size={17} /> : <ZoomIn size={17} />}
+      </span>
+    </div>
+  );
+}
+
+function browseKey(event: React.KeyboardEvent, step: (by: number) => void) {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  }
+}
+
+function animatePreview(dialog: HTMLElement, origin: DOMRect) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const page = dialog.getBoundingClientRect();
+  const x = origin.left + origin.width / 2 - (page.left + page.width / 2);
+  const y = origin.top + origin.height / 2 - (page.top + page.height / 2);
+  const scale = Math.min(1, origin.width / page.width);
+  dialog.animate(
+    [{ transform: `translate(${x}px, ${y}px) scale(${scale})` }, { transform: "scale(1)" }],
+    { duration: 420, easing: "cubic-bezier(.22,.78,.22,1)" },
+  );
+}
+
+type Filter = DesignStyle | "All" | "Saved";
+
+export default function Collection({
+  catalogue = false,
+  weddingDesigns = [],
+}: {
+  catalogue?: boolean;
+  weddingDesigns?: Design[];
+}) {
+  const [weddings, setWeddings] = useState(weddingDesigns.length > 0);
+  const strip = useRef<HTMLDivElement>(null);
+  const previewOrigin = useRef<DOMRect | null>(null);
+  const [filter, setFilter] = useState<Filter>("All");
+  const [withPhoto, setWithPhoto] = useState(false);
+  const designLink = (name: string) =>
+    `/create?template=${name}${withPhoto ? "&sample=photo" : ""}`;
+  const togglePhoto = (
+    <label className="sample-toggle">
+      <input
+        type="checkbox"
+        role="switch"
+        aria-label="Show example photos"
+        checked={withPhoto}
+        onChange={(e) => setWithPhoto(e.currentTarget.checked)}
+      />
+      <span aria-hidden="true" />
+      Photo
+    </label>
+  );
+  const { saved, toggle } = useSavedDesigns();
+  const designs = catalogue
+    ? templates.filter(
+        (t) =>
+          filter === "All" || filter === t.style || (filter === "Saved" && saved.includes(t.name)),
+      )
+    : templates;
+
+  // Keep the preview sequence intact when a visitor removes a favourite in the dialog.
+  const previewList = useRef<string[]>([]);
+  const lastViewed = useRef("");
+  const [active, setActive] = useState<string | null>(null);
+  const savedFilter = useRef<HTMLButtonElement>(null);
+  const allFilter = useRef<HTMLButtonElement>(null);
+
+  function openPreview(name: string, origin?: DOMRect) {
+    previewOrigin.current = origin ?? null;
+    previewList.current = designs.map((t) => t.name);
+    show(name);
+  }
+
+  function show(name: string) {
+    lastViewed.current = name;
+    setActive(name);
+  }
+  function stepPreview(by: number) {
+    const list = previewList.current;
+    show(list[(list.indexOf(lastViewed.current) + by + list.length) % list.length]);
+  }
+
+  function focusSample(i: number) {
+    if (!catalogue) {
+      strip.current?.children[i]?.querySelector("button")?.focus({ preventScroll: true });
+      return;
+    }
+    const button = strip.current?.children[i]?.querySelector("button");
+    if (!button) {
+      savedFilter.current?.focus();
+      return;
+    }
+    button.focus();
+  }
+
+  function heart(name: string) {
+    const selected = saved.includes(name);
+    return (
+      <button
+        className="save-design ui-heart"
+        type="button"
+        aria-pressed={selected}
+        aria-label={`Save ${templateNames[name]}`}
+        title={selected ? "Remove from favourites" : "Save to favourites"}
+        onClick={() => {
+          if (filter === "Saved" && selected && !active)
+            savedFilter.current?.focus({ preventScroll: true });
+          toggle(name);
+        }}
+      >
+        <Heart size={19} strokeWidth={1.65} fill={selected ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+
+  function renderCard(design: Template) {
+    return (
+      <DesignCard
+        key={design.name}
+        design={design}
+        withPhoto={withPhoto}
+        href={designLink(design.name)}
+        save={catalogue && heart(design.name)}
+        onPreview={openPreview}
+        catalogue={catalogue}
+      />
+    );
+  }
+
+  return (
+    <section
+      id="templates"
+      tabIndex={-1}
+      className={catalogue ? "catalogue ui-gallery" : "collection"}
+      aria-label={weddings ? "Wedding website designs" : "Biodata templates"}
+      aria-roledescription={catalogue ? undefined : "carousel"}
+    >
+      {!catalogue && (
+        <>
+          <h2 className="sun-title">Find your design</h2>
+          <ChoiceRow className="product-switch" aria-label="Choose a collection">
+            <button aria-pressed={weddings} onClick={() => setWeddings(true)}>
+              Wedding websites
+            </button>
+            <button aria-pressed={!weddings} onClick={() => setWeddings(false)}>
+              Marriage biodata
+            </button>
+          </ChoiceRow>
+        </>
+      )}
+      {catalogue ? (
+        <>
+          <div className="gallery-tools ui-filters">
+            <ChoiceRow className="design-filters" aria-label="Filter templates">
+              {(["All", ...styles, "Saved"] as const).map((style) => (
+                <button
+                  key={style}
+                  type="button"
+                  ref={style === "Saved" ? savedFilter : style === "All" ? allFilter : undefined}
+                  aria-pressed={filter === style}
+                  onClick={(event) => {
+                    revealFirstRow(event.currentTarget);
+                    setFilter(style);
+                  }}
+                >
+                  {style === "Saved" && (
+                    <Heart size={15} fill={saved.length ? "currentColor" : "none"} />
+                  )}
+                  {style}
+                </button>
+              ))}
+              <span className="sr-only" role="status">
+                {designs.length} templates
+              </span>
+            </ChoiceRow>
+            {togglePhoto}
+          </div>
+          {designs.length === 0 && (
+            <div className="empty-saved ui-enter">
+              <Heart size={28} strokeWidth={1.4} />
+              <h2>Save a design for later</h2>
+              <p>Tap the heart beside a template to keep it in this browser.</p>
+              <button
+                type="button"
+                className="text-action"
+                onClick={() => {
+                  setFilter("All");
+                  allFilter.current?.focus();
+                }}
+              >
+                Browse all designs <ArrowRight size={16} />
+              </button>
+            </div>
+          )}
+          <div
+            className="design-grid ui-grid"
+            ref={strip}
+            onKeyDown={(event) => {
+              const item = (event.target as HTMLElement).closest("[data-design]");
+              if (!item) return;
+              const i = Array.from(strip.current!.children).indexOf(item);
+              browseKey(event, (by) => focusSample((i + by + designs.length) % designs.length));
+            }}
+          >
+            {designs.map((design) => renderCard(design))}
+          </div>
+        </>
+      ) : weddings ? (
+        <Showcase
+          key="weddings"
+          designs={weddingDesigns}
+          renderCard={(design) => <WeddingCard design={design} />}
+        />
+      ) : (
+        <Showcase
+          trackRef={strip}
+          previewOpen={active !== null}
+          designs={templates}
+          renderCard={renderCard}
+        />
+      )}
+      <Dialog.Root
+        open={active !== null}
+        onOpenChange={(open) => {
+          if (!open) setActive(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Overlay className="preview-veil" />
+          <Dialog.Content
+            className="ui-dialog preview-sheet"
+            aria-describedby={undefined}
+            onOpenAutoFocus={(event) => {
+              if (previewOrigin.current)
+                animatePreview(event.target as HTMLElement, previewOrigin.current);
+            }}
+            onCloseAutoFocus={(e) => {
+              e.preventDefault();
+              focusSample(designs.findIndex((t) => t.name === lastViewed.current));
+            }}
+            onKeyDown={(event) => browseKey(event, stepPreview)}
+          >
+            {active && (
+              <>
+                <div className="preview-title">
+                  <Dialog.Title aria-live="polite">{templateNames[active]}</Dialog.Title>
+                  {heart(active)}
+                  <Dialog.Close className="app-button is-icon is-quiet" aria-label="Close preview">
+                    <X size={18} />
+                  </Dialog.Close>
+                </div>
+                <LargeSample key={active} name={active} withPhoto={withPhoto} />
+                <div className="preview-options">
+                  {previewList.current.length > 1 && (
+                    <button
+                      className="app-button is-icon is-secondary"
+                      aria-label="Previous design"
+                      onClick={() => stepPreview(-1)}
+                    >
+                      <ArrowLeft size={18} />
+                    </button>
+                  )}
+                  <Link className="app-button" href={designLink(active)}>
+                    Use this design <ArrowRight size={17} />
+                  </Link>
+                  {previewList.current.length > 1 && (
+                    <button
+                      className="app-button is-icon is-secondary"
+                      aria-label="Next design"
+                      onClick={() => stepPreview(1)}
+                    >
+                      <ArrowRight size={18} />
+                    </button>
+                  )}
+                </div>
+                <div className="preview-download">
+                  {togglePhoto}
+                  <SampleDownload template={active} withPhoto={withPhoto} />
+                </div>
+              </>
+            )}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </section>
+  );
+}

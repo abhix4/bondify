@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wedding collection · Bondify.art</title>
+  <style>
+    @font-face {
+      font-family: Instrument;
+      src: url("../../public/fonts/collection/instrument-serif.woff2");
+    }
+    @font-face {
+      font-family: Outfit;
+      src: url("../../public/fonts/outfit.woff2");
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f0e7;
+      color: #372916;
+      font:
+        16px/1.5 Outfit,
+        sans-serif;
+    }
+    main {
+      display: grid;
+      min-height: 100svh;
+      grid-template-columns: minmax(300px, 28%) 1fr;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 3vw, 60px);
+      gap: 24px;
+      justify-content: center;
+    }
+    h1 {
+      font:
+        400 clamp(44px, 4.7vw, 84px)/1 Instrument,
+        Georgia,
+        serif;
+      margin: 10px 0;
+      text-wrap: balance;
+    }
+    p {
+      margin: 0;
+      color: #5e4c38;
+    }
+    small {
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: #8d382b;
+    }
+    button,
+    select {
+      min-height: 44px;
+      font: inherit;
+      background: none;
+      color: inherit;
+      border: 1px solid #a89178;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 0;
+    }
+    select {
+      width: 100%;
+      margin-top: 6px;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button[aria-pressed="true"] {
+      color: #fff9ee;
+      background: #782d24;
+      border-color: #782d24;
+    }
+    a {
+      color: #7a3028;
+      text-underline-offset: 5px;
+      padding-block: 8px;
+    }
+    .links {
+      display: grid;
+      font-size: 14px;
+      border-top: 1px solid #d6cbbb;
+      padding-top: 8px;
+    }
+    .row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      margin-inline: auto;
+    }
+    section {
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      max-height: 100dvh;
+      overflow-y: auto;
+      padding: clamp(12px, 2.4vw, 42px);
+      background: #ded3c3;
+    }
+    img,
+    video {
+      display: block;
+      width: min(100%, 390px);
+      height: auto;
+      box-shadow: 0 2px 16px #371e111c;
+    }
+    img[data-wide="true"] {
+      width: 100%;
+    }
+    video {
+      aspect-ratio: 390/844;
+      max-height: 94dvh;
+      object-fit: contain;
+      background: #120e09;
+    }
+    @media (max-width: 760px) {
+      main {
+        display: block;
+      }
+      aside {
+        gap: 12px;
+      }
+      section {
+        max-height: none;
+      }
+      p {
+        font-size: 15px;
+      }
+      .links {
+        display: grid;
+        font-size: 14px;
+        border-top: 1px solid #d6cbbb;
+        padding-top: 8px;
+      }
+      .row {
+        justify-content: space-between;
+      }
+      label {
+        display: block;
+      }
+      button {
+        padding-inline: 9px;
+      }
+      video {
+        max-height: none;
+      }
+    }
+  </style>
+  <main>
+    <aside>
+      <div>
+        <small>Bondify.art · Wedding collection</small>
+        <h1></h1>
+        <p></p>
+      </div>
+      <label
+        >Invitation<select
+        ></select
+      ></label>
+      <nav aria-label="Format">
+        <button data-view="motion" aria-pressed="true">Film</button>
+        <button data-view="390" aria-pressed="false">Phone</button>
+        <button data-view="1440" aria-pressed="false">Desktop</button>
+        <button data-view="card" aria-pressed="false">Card</button>
+        <button data-view="draft" aria-pressed="false">Draft</button>
+      </nav>
+      <div class="row">
+        <button id="previous">Previous</button><output aria-live="polite"></output
+        ><button id="next">Next</button>
+      </div>
+      <div class="links">
+        <a id="preview">Try the live preview locally ↗</a>
+        <a href="motion/interactions.mp4">See six interactions</a>
+        <a href="motion/openings.mp4">Watch all 18 openings</a>
+        <a href="http://localhost:3000/weddings">Try your names in the gallery ↗</a>
+      </div>
+    </aside>
+    <section aria-label="Preview" tabindex="0"></section>
+  </main>
+  <script>
+    const designs = [
+      [
+        "muhurtham",
+        "Muhurtham",
+        "Walk through the temple to the mandap, then scroll to meet Meera and Arjun.",
+      ],
+      ["jaipur", "Jaipur Nights", "Watch the procession appear through a moonlit gateway."],
+      ["rajwada", "Rajwada", "Rose sandstone doors open onto a miniature palace garden."],
+      ["gulmohar", "Gulmohar", "Scarlet branches unfold across warm botanical paper."],
+      [
+        "editorial",
+        "The Wedding Editorial",
+        "Move across the print or tap to see the portrait in colour.",
+      ],
+      [
+        "shubh",
+        "Shubh Vivah",
+        "A vermilion block print unfolds along the seams of the invitation.",
+      ],
+      ["kerala", "Kerala", "A kasavu-inspired edge and a slow reveal across the backwaters."],
+      ["kolkata", "Kolkata", "Alpana lines trace a crimson and ivory bookplate."],
+      ["mehfil", "Mehfil", "Candlelight fills a midnight arch as the evening begins."],
+      [
+        "bollywood",
+        "The Bollywood Premiere",
+        "Open the ticket, then tap the fan on the stub to keep a miniature poster.",
+      ],
+      ["letter", "The Love Letter", "Lift the sealed flap, then tap the postage stamp for the keepsake."],
+      ["haldi", "Haldi & Marigold", "A bright marigold curtain and a scalloped pink paper frame."],
+      ["himalayan", "The Himalayan Wedding", "Mountain mist gives way to layers of pine forest."],
+      ["mandap", "Modern Mandap", "Four fine strokes draw a canopy over a typographic invitation."],
+      ["lotus", "Pichwai", "Painted lotuses and paired herons emerge from a green pond."],
+      ["storybook", "Our Story", "Swipe the taped print to turn through the photographs, then follow the handwritten timeline."],
+      ["saanjh", "Saanjh", "Tap the moon on the dial to light the stars over the lake."],
+      ["gulab", "Gulab Mahal", "Slide apart the floral panels to reveal a rose block print."],
+      ["shikara", "Kashmir Letters", "Turn a postcard over to find a lone boat on the lake."],
+      ["filmy", "Filmy Shaadi", "Slide the cinema ticket to unveil a scooter poster."],
+      ["noor", "Noor", "Part the monochrome print and swipe through a pair of portraits."],
+      ["mayil", "Mayil", "Turn the rangoli to reveal an engraved peacock."],
+      ["goa", "Goa Calling", "Send the boarding pass flying over a sunlit postcard."],
+      ["sangeet", "Blue Sangeet", "Open a blue-ink envelope to join the dancers."],
+      ["baraat", "Shaadi Express", "Unfold a pink print with a hand-drawn wedding auto."],
+      ["pichwai", "Pichwai Garden", "Part the garden doors to meet two peacocks."],
+      ["pheras", "Saat Phere", "Open the vermilion doors to a courtyard of lamps."],
+      ["udaipur", "Royal Udaipur", "Step through the arch above the lake."],
+      ["genda", "Genda", "Draw back the marigold garlands."],
+      ["romance", "Modern Romance", "Untie a bow to reveal a garden portrait."],
+    ];
+    const select = document.querySelector("select");
+    const frame = document.querySelector("section");
+    const buttons = document.querySelectorAll("nav button");
+    let mode = "motion";
+    for (const [key, name] of designs) select.add(new Option(name, key));
+    select.value = designs.find(([key]) => key === location.hash.slice(1))?.[0] || designs[0][0];
+    function show() {
+      const i = select.selectedIndex;
+      const [key, name, description] = designs[i];
+      document.querySelector("h1").textContent = name;
+      document.querySelector("p").textContent = description;
+      document.querySelector("#preview").href = "http://localhost:3000/weddings/preview/" + key;
+      document.querySelector("output").textContent =
+        String(i + 1).padStart(2, "0") + " / " + designs.length;
+      for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.view === mode));
+      const film = mode === "motion";
+      const el = document.createElement(film ? "video" : "img");
+      if (film) {
+        el.controls = true;
+        el.playsInline = true;
+        el.preload = "metadata";
+        el.setAttribute("aria-label", name + " mobile walkthrough");
+        el.poster =
+          "screens/" +
+          key +
+          ([
+            "muhurtham",
+            "jaipur",
+            "rajwada",
+            "letter",
+            "shubh",
+            "gulab",
+            "shikara",
+            "filmy",
+            "noor",
+            "mayil",
+            "goa",
+            "sangeet",
+            "baraat",
+            "pichwai",
+            "pheras",
+            "udaipur",
+            "genda",
+            "romance",
+          ].includes(key)
+            ? "-opening"
+            : "-375") +
+          ".jpg";
+        el.src = "motion/" + key + ".mp4";
+      } else if (mode === "card") {
+        el.alt = name + " invitation card";
+        el.src = "screens/cards/" + key + ".jpg";
+      } else {
+        el.dataset.wide = mode === "1440";
+        el.alt =
+          name +
+          (mode === "draft" ? " with long names and a photo in the editor" : " full invitation");
+        el.src = "screens/" + key + "-" + mode + ".jpg";
+      }
+      frame.replaceChildren(el);
+      frame.scrollTop = 0;
+    }
+    function move(step) {
+      select.selectedIndex = (select.selectedIndex + step + designs.length) % designs.length;
+      show();
+    }
+    document.querySelector("#previous").onclick = () => move(-1);
+    document.querySelector("#next").onclick = () => move(1);
+    select.onchange = show;
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("select,video"))
+        return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        move(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    for (const b of buttons)
+      b.onclick = () => {
+        mode = b.dataset.view;
+        show();
+      };
+    show();
+  </script>
+</html>

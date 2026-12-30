@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144" fill="none" stroke-linejoin="round">
+  <defs>
+    <g id="bloom">
+      <path id="petal" d="M0 0Q-13-6-12-14Q-10-22-5-18Q-3-25 1-24Q7-25 6-18Q12-23 13-14Q13-5 0 0" fill="#cf4145" stroke="#9d383a"/>
+      <use href="#petal" transform="rotate(-66) scale(.8)"/>
+      <use href="#petal" transform="rotate(66) scale(.8)"/>
+      <path d="M-16-7Q-10-7-6-4Q-4-12 0-15Q4-12 6-4Q11-7 16-7Q8 0 0 0Q-9-1-16-7" fill="#ffb37c"/>
+      <path d="M0-22V-8M-5-16L-2-9M6-17L3-9M-11-14L-6-9M11-14L7-9" stroke="#ffc588"/>
+      <path d="M-9-2Q0 4 9-2Q2 10-9-2" fill="#486a4d"/>
+    </g>
+    <path id="leaf" d="M0 0Q-2-18-20-20Q-17-2 0 0Z" fill="#366654"/>
+    <g id="stem">
+      <path d="M60 98Q57 67 26 55M34 59Q30 45 39 39M49 73Q31 67 12 83M54 70Q53 54 45 42M35 73Q32 84 22 92" stroke="#46664e" stroke-width="1.6"/>
+      <use href="#leaf" transform="translate(36 61) rotate(60) scale(.68)"/>
+      <use href="#leaf" transform="translate(30 58) rotate(-41) scale(.65)"/>
+      <use href="#leaf" transform="translate(29 73) rotate(-24)"/>
+      <use href="#leaf" transform="translate(52 76) rotate(-54) scale(.85)"/>
+      <use href="#leaf" transform="translate(53 67) rotate(22) scale(.66)"/>
+      <use href="#leaf" transform="translate(40 72) rotate(-39) scale(.58)"/>
+      <use href="#leaf" transform="translate(39 41) rotate(19) scale(.54)"/>
+      <use href="#bloom" transform="translate(29 57) rotate(-41) scale(.68)"/>
+      <use href="#bloom" transform="translate(18 78) rotate(-126) scale(.45)"/>
+      <use href="#bloom" transform="translate(40 41) rotate(-26) scale(.49)"/>
+    </g>
+    <g id="rosette">
+      <path d="M0-5Q-4-2 0 0Q4-2 0-5M-5 0Q-2 4 0 0Q-2-4-5 0M0 5Q4 2 0 0Q-4 2 0 5M5 0Q2-4 0 0Q2 4 5 0" fill="#fdf4d8"/>
+      <circle r="1.7" fill="#f1ba65"/>
+    </g>
+  </defs>
+  <path d="M0 119H120V144H0" fill="#df9978"/>
+  <path d="M0 135H120M0 139H120" stroke="#fff5d1"/>
+  <ellipse cx="60" cy="123" rx="46" ry="6" fill="#973736" opacity=".6"/>
+  <use href="#stem"/>
+  <use href="#stem" transform="translate(120) scale(-1 1)"/>
+  <path d="M59 87Q62 71 60 42" stroke="#356b5c" stroke-width="2"/>
+  <use href="#bloom" transform="translate(60 44) scale(1.1)"/>
+  <use href="#bloom" transform="translate(61 75) rotate(14) scale(.86)"/>
+  <path d="M43 80Q51 89 44 94C17 109 47 117 49 121L45 125H75L71 121C73 117 103 109 76 94Q69 89 77 80Z" fill="#237876" stroke="#245557" stroke-width="1.7"/>
+  <path d="M41 80H79M44 86H76M44 94H76M36 102H84M38 112H82M47 119H73M44 125H76" stroke="#f8c96e" stroke-width="2"/>
+  <path d="M47 90H73M40 98H80M40 115H80" stroke="#f9e0ab" stroke-dasharray="2 3" stroke-width="3"/>
+  <use href="#rosette" x="60" y="107"/>
+  <use href="#rosette" x="47" y="107"/>
+  <use href="#rosette" x="73" y="107"/>
+  <use href="#bloom" transform="translate(29 121) rotate(-71) scale(.54)"/>
+  <use href="#bloom" transform="translate(95 127) rotate(71) scale(.48)"/>
+</svg>

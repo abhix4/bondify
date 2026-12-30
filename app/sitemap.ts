@@ -6,6 +6,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // Core pages
     {
+      url: "https://bondify.art/weddings",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://bondify.art/templates",
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: "https://bondify.art/",
       lastModified: lastMod,
       changeFrequency: "weekly",

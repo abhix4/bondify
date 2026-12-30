@@ -29,11 +29,11 @@ function AccordionTrigger({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="flex border-b px-6 py-6 transition-colors duration-200 ease-in-out hover:bg-neutral-50 [&[data-state=open]]:text-yellow-500">
+    <AccordionPrimitive.Header className="hover:bg-muted [&[data-state=open]]:text-primary flex border-b px-6 py-6 transition-colors duration-200 ease-in-out">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "focus-visible:border-ring focus-visible:ring-ring/50 flex h-6 flex-1 cursor-pointer items-start justify-between gap-4 rounded-md text-left text-lg transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-yellow-500",
+          "focus-visible:border-ring focus-visible:ring-ring/50 [&[data-state=open]>svg]:text-primary flex h-6 flex-1 cursor-pointer items-start justify-between gap-4 rounded-md text-left text-lg transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180",
           className,
         )}
         {...props}

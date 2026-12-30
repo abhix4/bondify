@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144" fill="none" stroke-linejoin="round">
+  <defs>
+    <g id="star">
+      <path d="M0-8L2-2L7 0L2 2L0 8L-2 2L-7 0L-2-2Z" fill="#cd8833"/>
+    </g>
+    <g id="tassel">
+      <path d="M0 0L1 15" stroke="#8d4441" stroke-width="1.5"/>
+      <path d="M-4 24Q1 3 7 24L4 25L3 21V26L0 25L-1 22L-2 25Z" fill="#d44d3d"/>
+      <circle cy="12" cx="1" r="4" fill="#e8a432" stroke="#8d4441"/>
+      <path d="M-2 12H4" stroke="#fff5c0"/>
+    </g>
+    <g id="flower">
+      <circle r="9" fill="#eca53d"/>
+      <circle r="6" fill="none" stroke="#c05430" stroke-width="5" stroke-dasharray="2 2"/>
+      <circle r="3" fill="#ffd683"/>
+    </g>
+  </defs>
+  <circle cx="60" cy="73" r="49" fill="#ffeac3"/>
+  <use href="#star" x="60" y="15"/>
+  <use href="#star" x="24" y="40"/>
+  <use href="#star" x="86" y="34"/>
+  <use href="#star" x="10" y="67"/>
+  <use href="#star" x="101" y="91"/>
+  <path d="M26 88C22 27 54 28 70 50" stroke="#2b584f" stroke-width="6"/>
+  <path d="M26 88C22 27 54 28 70 50" stroke="#f7bf60" stroke-width="2" stroke-dasharray="2 4"/>
+  <g transform="translate(56 76) rotate(-24)">
+    <path d="M-35-27C-52-27-52 27-35 27H31V-27Z" fill="#b33f33" stroke="#7b332c" stroke-width="1.6"/>
+    <path d="M-39-16H31V16H-39Q-45 0-39-16" fill="#df7346"/>
+    <path d="M-34-26C-44-17-44 16-34 26M-25-26C-36-17-36 16-25 26M8-26C-3-17-3 16 8 26" stroke="#28635a" stroke-width="4"/>
+    <path d="M-35-26L-26 26L-16-26L-6 26L4-26L13 26L21-26L28 25" stroke="#fff7c5" stroke-width="2.1"/>
+    <path d="M-38-25H31M-38 25H31" stroke="#efb157" stroke-width="2"/>
+    <ellipse cx="32" rx="14" ry="27" fill="#fcdaa2" stroke="#833e30" stroke-width="2"/>
+    <ellipse cx="32" rx="12" ry="24" stroke="#256454" stroke-width="2"/>
+    <ellipse cx="32" rx="5" ry="9" fill="#783e38"/>
+    <path d="M32 2L53-16M-32-1L-31-38" stroke-linecap="round" stroke="#71392b" stroke-width="3.5"/>
+    <use href="#tassel" transform="translate(-30 21) rotate(18)"/>
+    <use href="#tassel" transform="translate(-23 24) rotate(4) scale(.8)"/>
+    <use href="#tassel" transform="translate(27 25) rotate(20)"/>
+  </g>
+  <path d="M0 142Q4 124 24 123Q21 138 0 142M92 138Q101 117 120 119Q113 133 92 138M74 142Q87 130 109 139" fill="#30725a"/>
+  <use href="#flower" x="60" y="135"/>
+  <use href="#flower" x="89" y="128"/>
+  <use href="#flower" x="72" y="130"/>
+  <use href="#flower" x="104" y="138"/>
+  <use href="#flower" x="29" y="139"/>
+  <use href="#flower" x="15" y="142"/>
+  <use href="#flower" x="44" y="140"/>
+  <use href="#flower" x="79" y="142"/>
+  <use href="#flower" x="116" y="130"/>
+</svg>
