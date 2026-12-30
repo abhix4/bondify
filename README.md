@@ -1,6 +1,10 @@
 # Biodata editor
 
-Next.js, React Hook Form, Jotai, and React Konva.
+Create and customise Indian wedding biodata and interactive wedding invitations in the browser. Built with Next.js, React Hook Form, Jotai, React Konva, Motion, and Supabase.
+
+![Wedding design gallery](docs/weddings/phones.jpg)
+
+## Getting started
 
 ```sh
 npm install
@@ -30,14 +34,6 @@ PDF pages are raster images: they match the canvas, but text is not selectable.
 The form, customization, photos, and current layouts autosave to localStorage and
 are restored when you reload. Undo and redo history stays in memory.
 
-## Checks
-
-```sh
-npm run test:editor
-npx tsc --noEmit
-npm run build
-```
-
 ## Wedding websites
 
 Visit [the gallery](http://localhost:3000/weddings) to compare all 30 wedding designs.
@@ -47,6 +43,9 @@ links to every interactive preview, desktop and phone capture, full walkthrough,
 creative review, test results and instructions for adding designs.
 
 The [24-second film](docs/weddings/motion/collection.mp4) compares twelve designs.
+
+### Opening sequences
+
 **Interactive** filters for the eighteen invitations that open with a gesture.
 Blue Sangeet and Shaadi Express use illustrated stationery. Pichwai Garden,
 Saat Phere and Royal Udaipur open through folding doors. Genda has a marigold
@@ -67,10 +66,11 @@ events to a calendar, and swipe through photos or use the arrow keys.
 Select the gallery in the editor to switch from a swipeable stack to a grid.
 Noor uses the couple's own cover photo. Sample portraits stay in the previews.
 
-The editor at `/weddings/create`
-saves drafts and compressed photos in the browser's separate `bondify-weddings`
-IndexedDB database. Anyone using the same browser profile can access local
-drafts. The biodata editor and its localStorage data are independent.
+### Drafts
+
+The editor at `/weddings/create` saves drafts and compressed photos in the browser's
+separate `bondify-weddings` IndexedDB database. Anyone using the same browser profile
+can access local drafts. The biodata editor and its localStorage data are independent.
 
 ### Enable publishing
 
@@ -100,8 +100,8 @@ manages links and replies. The share URL uses the current site's origin.
 Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for social preview images.
 Couples can opt in to sharing their names in the preview. The image uses the
 theme illustration and excludes uploaded photos. Third-party messaging apps
-may keep cached previews. Each link keeps its original address when republished. Local edits stay on
-the device until the next publish. All times are in India Standard Time.
+may keep cached previews. Each link keeps its original address when republished.
+Local edits stay on the device until the next publish. All times are in India Standard Time.
 
 Guest links at `/w/<slug>` are unlisted. Anyone with the link can open the
 invitation and submit a reply when RSVP is enabled. The server strips hidden
@@ -109,15 +109,6 @@ sections before rendering. Unpublishing closes the page and replies. Previously
 issued signed photo URLs can work for up to one hour. Deleting removes the
 invitation and replies, requests photo removal, and clears the draft on the
 current browser. Check server logs for storage cleanup failures.
-
-### Verification
-
-Run `npm run test:weddings`, `npm run test:editor`, `npx tsc --noEmit` and
-`npm run build`. Run [the SQL checks](tests/weddings.sql) in a disposable
-migrated Supabase project. The checks run in a rolled-back transaction.
-For a publishing smoke test, publish with a photo, open the link in another
-browser, send an RSVP, verify its headcount in the owner's dashboard, then
-unpublish and confirm the guest page is unavailable.
 
 ### Editing the wedding design
 
@@ -127,12 +118,16 @@ cancel an inline edit. Use the Design panel for exact values. On small screens
 the panels open from the bottom toolbar. Content contains the event and photo
 forms. The guest preview omits empty fields and editor placeholders.
 
-- V selects, H pans, and holding Space temporarily pans.
-- T adds text, R a rectangle, O an ellipse, F a heart, and I an image.
-- Arrow keys nudge the selected layer. Shift increases the step tenfold.
-  Hold Alt while dragging to skip centre snapping.
-- Ctrl/Cmd+D duplicates an added layer. Delete removes it. Ctrl/Cmd+Z
-  undoes a change and Ctrl/Cmd+Shift+Z redoes it.
+| Action | Shortcut |
+| --- | --- |
+| Select | `V` |
+| Pan | `H`, or hold `Space` |
+| Add text / rectangle / ellipse / heart / image | `T` / `R` / `O` / `F` / `I` |
+| Nudge layer | Arrow keys (`Shift` for 10×) |
+| Skip centre snapping | Hold `Alt` while dragging |
+| Duplicate added layer | `Ctrl/Cmd+D` |
+| Delete layer | `Delete` |
+| Undo / redo | `Ctrl/Cmd+Z` / `Ctrl/Cmd+Shift+Z` |
 
 Built-in text and portrait offsets use a 390px reference width. Added layers
 use percentages relative to their section. Drag them across section boundaries
@@ -140,3 +135,19 @@ or change their parent in Design. Check both phone and desktop previews before
 publishing, especially when overlapping layers. Up to 32 added layers and
 seven photos across the whole invitation are supported. Layout settings save
 with the invitation. Undo history lasts for the current editing session.
+
+## Checks
+
+```sh
+npm run test:editor
+npm run test:weddings
+npx tsc --noEmit
+npm run build
+```
+
+Run [the SQL checks](tests/weddings.sql) in a disposable migrated Supabase
+project. The checks run in a rolled-back transaction.
+
+For a publishing smoke test, publish with a photo, open the link in another
+browser, send an RSVP, verify its headcount in the owner's dashboard, then
+unpublish and confirm the guest page is unavailable.
