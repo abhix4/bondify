@@ -1,0 +1,739 @@
+{
+  "measured": "2026-12-29T20:02:43.067Z",
+  "browser": "159.0.8154.58",
+  "platform": "linux",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "settings": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "latencyMs": 80,
+    "mbpsDown": 5,
+    "mbpsUp": 1,
+    "cpuSlowdown": 2
+  },
+  "buildId": "avW2JEjTg5iDXhFrhmIfq",
+  "results": [
+    {
+      "key": "haldi",
+      "opened": false,
+      "lcpMs": 1244,
+      "lcpElement": "/weddings/folklore/haldi-block.svg",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "2584": 416,
+        "2591": 112,
+        "2598": 32
+      },
+      "timing": [
+        {
+          "id": 2584,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 356,
+          "handler": 2,
+          "untilPaint": 59
+        },
+        {
+          "id": 2584,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 358,
+          "handler": 0,
+          "untilPaint": 57
+        },
+        {
+          "id": 2584,
+          "action": "events",
+          "event": "click",
+          "wait": 375,
+          "handler": 5,
+          "untilPaint": 36
+        },
+        {
+          "id": 2591,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 18,
+          "handler": 1,
+          "untilPaint": 93
+        },
+        {
+          "id": 2591,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 21,
+          "handler": 0,
+          "untilPaint": 91
+        },
+        {
+          "id": 2591,
+          "action": "events",
+          "event": "click",
+          "wait": 34,
+          "handler": 11,
+          "untilPaint": 67
+        },
+        {
+          "id": 2598,
+          "action": "rsvp",
+          "event": "click",
+          "wait": 21,
+          "handler": 6,
+          "untilPaint": 5
+        }
+      ],
+      "longTasks": [
+        98,
+        170,
+        154,
+        68,
+        67,
+        74,
+        119,
+        54
+      ],
+      "fcpMs": 644,
+      "ttfbMs": 89,
+      "requests": 44,
+      "initialKiB": 956,
+      "totalKiB": 956,
+      "jsKiB": 320,
+      "cssKiB": 101,
+      "fontKiB": 183,
+      "imageKiB": 311,
+      "images": [
+        {
+          "file": "/weddings/print/genda.svg",
+          "bytes": 825,
+          "end": 965,
+          "initial": true
+        },
+        {
+          "file": "/weddings/occasions/spray.svg",
+          "bytes": 986,
+          "end": 1189,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 881,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/mayura.svg",
+          "bytes": 1742,
+          "end": 897,
+          "initial": true
+        },
+        {
+          "file": "/weddings/folklore/haldi-block.svg",
+          "bytes": 892,
+          "end": 967,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/strings.svg",
+          "bytes": 885,
+          "end": 977,
+          "initial": true
+        },
+        {
+          "file": "/weddings/folklore/geru.svg",
+          "bytes": 936,
+          "end": 982,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flowers.webp",
+          "bytes": 171744,
+          "end": 1848,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 1603,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 1728,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 416,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "saanjh",
+      "opened": false,
+      "lcpMs": 824,
+      "lcpElement": "/weddings/collection/saanjh.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "9497": 208,
+        "9504": 104,
+        "9511": 48
+      },
+      "timing": [
+        {
+          "id": 9497,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 119,
+          "handler": 1,
+          "untilPaint": 40
+        },
+        {
+          "id": 9497,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 120,
+          "handler": 0,
+          "untilPaint": 39
+        },
+        {
+          "id": 9497,
+          "action": "events",
+          "event": "click",
+          "wait": 151,
+          "handler": 21,
+          "untilPaint": 36
+        },
+        {
+          "id": 9504,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 13,
+          "handler": 1,
+          "untilPaint": 91
+        },
+        {
+          "id": 9504,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 14,
+          "handler": 0,
+          "untilPaint": 90
+        },
+        {
+          "id": 9504,
+          "action": "events",
+          "event": "click",
+          "wait": 21,
+          "handler": 9,
+          "untilPaint": 75
+        },
+        {
+          "id": 9511,
+          "action": "rsvp",
+          "event": "click",
+          "wait": 18,
+          "handler": 27,
+          "untilPaint": 3
+        }
+      ],
+      "longTasks": [
+        125,
+        87,
+        53,
+        52,
+        65
+      ],
+      "fcpMs": 788,
+      "ttfbMs": 83,
+      "requests": 38,
+      "initialKiB": 827,
+      "totalKiB": 827,
+      "jsKiB": 320,
+      "cssKiB": 101,
+      "fontKiB": 170,
+      "imageKiB": 195,
+      "images": [
+        {
+          "file": "/weddings/collection/saanjh.webp",
+          "bytes": 55674,
+          "end": 515,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/lake.webp",
+          "bytes": 73648,
+          "end": 1482,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/dusk.webp",
+          "bytes": 34816,
+          "end": 1338,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 1321,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 208,
+      "scrollFps": 59.1,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "muhurtham",
+      "opened": true,
+      "lcpMs": 2200,
+      "lcpElement": "/weddings/arrival/temple-mobile.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "7071": 240,
+        "7078": 240,
+        "7085": 224,
+        "7092": 88
+      },
+      "timing": [
+        {
+          "id": 7071,
+          "action": "BUTTON",
+          "event": "pointerdown",
+          "wait": 21,
+          "handler": 2,
+          "untilPaint": 1
+        },
+        {
+          "id": 7071,
+          "action": "BUTTON",
+          "event": "pointerup",
+          "wait": 23,
+          "handler": 1,
+          "untilPaint": 1
+        },
+        {
+          "id": 7071,
+          "action": "BUTTON",
+          "event": "click",
+          "wait": 37,
+          "handler": 2,
+          "untilPaint": 201
+        },
+        {
+          "id": 7078,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 115,
+          "handler": 2,
+          "untilPaint": 123
+        },
+        {
+          "id": 7078,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 117,
+          "handler": 0,
+          "untilPaint": 123
+        },
+        {
+          "id": 7078,
+          "action": "events",
+          "event": "click",
+          "wait": 125,
+          "handler": 43,
+          "untilPaint": 72
+        },
+        {
+          "id": 7085,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 30,
+          "handler": 1,
+          "untilPaint": 192
+        },
+        {
+          "id": 7085,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 33,
+          "handler": 0,
+          "untilPaint": 192
+        },
+        {
+          "id": 7085,
+          "action": "events",
+          "event": "click",
+          "wait": 40,
+          "handler": 7,
+          "untilPaint": 177
+        },
+        {
+          "id": 7092,
+          "action": "rsvp",
+          "event": "pointerdown",
+          "wait": 29,
+          "handler": 1,
+          "untilPaint": 59
+        },
+        {
+          "id": 7092,
+          "action": "rsvp",
+          "event": "pointerup",
+          "wait": 30,
+          "handler": 0,
+          "untilPaint": 58
+        },
+        {
+          "id": 7092,
+          "action": "rsvp",
+          "event": "click",
+          "wait": 38,
+          "handler": 39,
+          "untilPaint": 11
+        }
+      ],
+      "longTasks": [
+        135,
+        97,
+        116,
+        58,
+        81,
+        55,
+        132,
+        85,
+        55,
+        58,
+        58,
+        52,
+        55,
+        57,
+        55,
+        53,
+        63,
+        50,
+        51,
+        51,
+        53,
+        57,
+        68,
+        54,
+        62,
+        83,
+        66,
+        78,
+        81,
+        65,
+        69,
+        63,
+        77,
+        59,
+        58,
+        51,
+        50,
+        75,
+        173,
+        75,
+        122,
+        56,
+        52,
+        51,
+        55,
+        102,
+        56,
+        55,
+        61,
+        67,
+        56,
+        53,
+        51,
+        52,
+        55,
+        148,
+        89,
+        98,
+        54,
+        54,
+        51,
+        59,
+        51,
+        59,
+        58,
+        94,
+        83,
+        84,
+        80,
+        55,
+        56
+      ],
+      "openingMs": 2300,
+      "openingFps": 15.7,
+      "fcpMs": 960,
+      "ttfbMs": 83,
+      "requests": 43,
+      "initialKiB": 1613,
+      "totalKiB": 1858,
+      "jsKiB": 320,
+      "cssKiB": 101,
+      "fontKiB": 136,
+      "imageKiB": 1258,
+      "images": [
+        {
+          "file": "/weddings/arrival/mandap.webp",
+          "bytes": 247778,
+          "end": 1862,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-sketch.webp",
+          "bytes": 3260,
+          "end": 578,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 1085,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-mobile.webp",
+          "bytes": 216090,
+          "end": 2145,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/fronds.webp",
+          "bytes": 74922,
+          "end": 1843,
+          "initial": true
+        },
+        {
+          "file": "/weddings/passage/jasmine.svg",
+          "bytes": 1212,
+          "end": 1364,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/padma.svg",
+          "bytes": 1199,
+          "end": 1953,
+          "initial": true
+        },
+        {
+          "file": "/invitation/kalash.webp",
+          "bytes": 291214,
+          "end": 2856,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/kasavu.webp",
+          "bytes": 45962,
+          "end": 2349,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 2498,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/temple.webp",
+          "bytes": 250592,
+          "end": 8318,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 240,
+      "scrollFps": 58.2,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "baraat",
+      "opened": true,
+      "lcpMs": 1496,
+      "lcpElement": "/weddings/baraat.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "9714": 88,
+        "9721": 64,
+        "9728": 72,
+        "9735": 32
+      },
+      "timing": [
+        {
+          "id": 9714,
+          "action": "BUTTON",
+          "event": "pointerdown",
+          "wait": 24,
+          "handler": 2,
+          "untilPaint": 0
+        },
+        {
+          "id": 9714,
+          "action": "BUTTON",
+          "event": "pointerup",
+          "wait": 26,
+          "handler": 0,
+          "untilPaint": 0
+        },
+        {
+          "id": 9714,
+          "action": "BUTTON",
+          "event": "click",
+          "wait": 38,
+          "handler": 4,
+          "untilPaint": 47
+        },
+        {
+          "id": 9721,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 28,
+          "handler": 1,
+          "untilPaint": 35
+        },
+        {
+          "id": 9721,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 29,
+          "handler": 0,
+          "untilPaint": 35
+        },
+        {
+          "id": 9721,
+          "action": "events",
+          "event": "click",
+          "wait": 35,
+          "handler": 2,
+          "untilPaint": 27
+        },
+        {
+          "id": 9728,
+          "action": "events",
+          "event": "pointerdown",
+          "wait": 30,
+          "handler": 2,
+          "untilPaint": 41
+        },
+        {
+          "id": 9728,
+          "action": "events",
+          "event": "pointerup",
+          "wait": 32,
+          "handler": 0,
+          "untilPaint": 40
+        },
+        {
+          "id": 9728,
+          "action": "events",
+          "event": "click",
+          "wait": 39,
+          "handler": 8,
+          "untilPaint": 25
+        },
+        {
+          "id": 9735,
+          "action": "rsvp",
+          "event": "pointerdown",
+          "wait": 12,
+          "handler": 1,
+          "untilPaint": 3
+        },
+        {
+          "id": 9735,
+          "action": "rsvp",
+          "event": "pointerup",
+          "wait": 13,
+          "handler": 0,
+          "untilPaint": 3
+        },
+        {
+          "id": 9735,
+          "action": "rsvp",
+          "event": "click",
+          "wait": 19,
+          "handler": 2,
+          "untilPaint": 12
+        }
+      ],
+      "longTasks": [
+        250,
+        224,
+        91
+      ],
+      "openingMs": 1517,
+      "openingFps": 54.7,
+      "fcpMs": 1096,
+      "ttfbMs": 84,
+      "requests": 41,
+      "initialKiB": 1297,
+      "totalKiB": 1297,
+      "jsKiB": 320,
+      "cssKiB": 101,
+      "fontKiB": 205,
+      "imageKiB": 630,
+      "images": [
+        {
+          "file": "/weddings/baraat.webp",
+          "bytes": 115502,
+          "end": 882,
+          "initial": true
+        },
+        {
+          "file": "/weddings/sketches.webp",
+          "bytes": 91236,
+          "end": 1881,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 1162,
+          "initial": true
+        },
+        {
+          "file": "/weddings/passage/mark.svg",
+          "bytes": 873,
+          "end": 1171,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 1702,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 2022,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 2302,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 88,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    }
+  ]
+}

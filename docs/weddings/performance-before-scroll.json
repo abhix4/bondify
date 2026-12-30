@@ -1,0 +1,2084 @@
+{
+  "measured": "2026-12-29T18:47:14.036Z",
+  "browser": "159.0.8154.58",
+  "platform": "linux",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+  "settings": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "latencyMs": 80,
+    "mbpsDown": 5,
+    "mbpsUp": 1,
+    "cpuSlowdown": 2
+  },
+  "buildId": "RdIKzzZrD6iT3YS-_5L3y",
+  "results": [
+    {
+      "key": "rajwada",
+      "opened": true,
+      "lcpMs": 1708,
+      "lcpElement": "/weddings/arrival/palace-mobile.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "945": 48,
+        "952": 88,
+        "959": 64,
+        "966": 64
+      },
+      "longTasks": [
+        97,
+        56
+      ],
+      "openingMs": 2250,
+      "openingFps": 60,
+      "fcpMs": 572,
+      "ttfbMs": 83,
+      "requests": 38,
+      "initialKiB": 935,
+      "totalKiB": 1516,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 138,
+      "imageKiB": 968,
+      "images": [
+        {
+          "file": "/weddings/collection/rajwada-mobile.webp",
+          "bytes": 125050,
+          "end": 983,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-sketch.webp",
+          "bytes": 2792,
+          "end": 455,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 985,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-mobile.webp",
+          "bytes": 197020,
+          "end": 1638,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 6804,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 6596,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/portal.webp",
+          "bytes": 317896,
+          "end": 7041,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 88,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "gulmohar",
+      "opened": false,
+      "lcpMs": 944,
+      "lcpElement": "/weddings/collection/gulmohar.webp",
+      "cls": 0.00037,
+      "shifts": [
+        {
+          "at": 1418,
+          "score": 0.00037,
+          "moved": [
+            "countdown",
+            "countdown",
+            "countdown",
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "8529": 128,
+        "8536": 80,
+        "8543": 80
+      },
+      "longTasks": [
+        57
+      ],
+      "fcpMs": 476,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 690,
+      "totalKiB": 945,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 158,
+      "imageKiB": 378,
+      "images": [
+        {
+          "file": "/weddings/collection/gulmohar.webp",
+          "bytes": 126126,
+          "end": 895,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 3485,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 3737,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 3552,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 128,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "editorial",
+      "opened": false,
+      "lcpMs": 700,
+      "lcpElement": "/weddings/photographs/vows.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "3256": 88,
+        "3263": 40,
+        "3270": 32
+      },
+      "longTasks": [
+        56,
+        61
+      ],
+      "fcpMs": 464,
+      "ttfbMs": 82,
+      "requests": 36,
+      "initialKiB": 981,
+      "totalKiB": 981,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 187,
+      "imageKiB": 386,
+      "images": [
+        {
+          "file": "/weddings/photographs/vows.webp",
+          "bytes": 82652,
+          "end": 680,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 1542,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 1597,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 1715,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 88,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "shubh",
+      "opened": true,
+      "lcpMs": 992,
+      "lcpElement": "/invitation/bandhani.svg",
+      "cls": 0.01774,
+      "shifts": [
+        {
+          "at": 982,
+          "score": 0.0154,
+          "moved": [
+            "family",
+            "names",
+            "greeting",
+            "cover",
+            "cover"
+          ]
+        },
+        {
+          "at": 1169,
+          "score": 0.00234,
+          "moved": [
+            "names",
+            null,
+            null,
+            "cover"
+          ]
+        }
+      ],
+      "interactions": {
+        "3428": 40,
+        "3435": 80,
+        "3442": 64,
+        "3449": 64
+      },
+      "longTasks": [
+        68,
+        63
+      ],
+      "openingMs": 1650,
+      "openingFps": 60,
+      "fcpMs": 500,
+      "ttfbMs": 82,
+      "requests": 38,
+      "initialKiB": 1059,
+      "totalKiB": 1059,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 279,
+      "imageKiB": 372,
+      "images": [
+        {
+          "file": "/weddings/collection/shubh.webp",
+          "bytes": 129336,
+          "end": 993,
+          "initial": true
+        },
+        {
+          "file": "/invitation/bandhani.svg",
+          "bytes": 1204,
+          "end": 967,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flame.webp",
+          "bytes": 82648,
+          "end": 2102,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/vows.webp",
+          "bytes": 82652,
+          "end": 2100,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 2121,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 80,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "kerala",
+      "opened": false,
+      "lcpMs": 888,
+      "lcpElement": "/weddings/collection/kerala.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "5912": 192,
+        "5919": 96,
+        "5926": 80
+      },
+      "longTasks": [
+        69
+      ],
+      "fcpMs": 472,
+      "ttfbMs": 82,
+      "requests": 33,
+      "initialKiB": 709,
+      "totalKiB": 709,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 141,
+      "imageKiB": 159,
+      "images": [
+        {
+          "file": "/weddings/collection/kerala.webp",
+          "bytes": 115628,
+          "end": 844,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/frond.svg",
+          "bytes": 1226,
+          "end": 765,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/kasavu.webp",
+          "bytes": 45962,
+          "end": 1266,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 192,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "kolkata",
+      "opened": false,
+      "lcpMs": 548,
+      "lcpElement": "names",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "670": 184,
+        "677": 80,
+        "684": 80
+      },
+      "longTasks": [
+        87,
+        86
+      ],
+      "fcpMs": 548,
+      "ttfbMs": 84,
+      "requests": 36,
+      "initialKiB": 654,
+      "totalKiB": 985,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 243,
+      "imageKiB": 332,
+      "images": [
+        {
+          "file": "/weddings/collection/alpana.svg",
+          "bytes": 842,
+          "end": 867,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flowers.webp",
+          "bytes": 171744,
+          "end": 3919,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 3780,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/vows.webp",
+          "bytes": 82652,
+          "end": 3775,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 184,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "mehfil",
+      "opened": false,
+      "lcpMs": 704,
+      "lcpElement": "/weddings/print/charminar.svg",
+      "cls": 0.00004,
+      "shifts": [
+        {
+          "at": 5415,
+          "score": 0.00004,
+          "moved": [
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "9429": 176,
+        "9436": 80,
+        "9443": 80
+      },
+      "longTasks": [
+        52,
+        62
+      ],
+      "fcpMs": 452,
+      "ttfbMs": 82,
+      "requests": 37,
+      "initialKiB": 578,
+      "totalKiB": 1324,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 166,
+      "imageKiB": 750,
+      "images": [
+        {
+          "file": "/weddings/print/charminar.svg",
+          "bytes": 1893,
+          "end": 182,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/deccan.svg",
+          "bytes": 1010,
+          "end": 358,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 4411,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 4074,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/portal.webp",
+          "bytes": 317896,
+          "end": 4481,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 176,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "bollywood",
+      "opened": false,
+      "lcpMs": 1640,
+      "lcpElement": "/weddings/collection/bollywood.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "3660": 120,
+        "3667": 48,
+        "3674": 32
+      },
+      "longTasks": [
+        354,
+        60
+      ],
+      "fcpMs": 796,
+      "ttfbMs": 82,
+      "requests": 33,
+      "initialKiB": 1130,
+      "totalKiB": 1130,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 113,
+      "imageKiB": 609,
+      "images": [
+        {
+          "file": "/weddings/collection/bollywood.webp",
+          "bytes": 229434,
+          "end": 1585,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 1996,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flame.webp",
+          "bytes": 82648,
+          "end": 1716,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 1505,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 120,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "letter",
+      "opened": true,
+      "lcpMs": 580,
+      "lcpElement": "/weddings/collection/letter.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "258": 32,
+        "265": 200,
+        "272": 80,
+        "279": 80
+      },
+      "longTasks": [
+        62,
+        50
+      ],
+      "openingMs": 1933,
+      "openingFps": 60,
+      "fcpMs": 476,
+      "ttfbMs": 82,
+      "requests": 37,
+      "initialKiB": 1007,
+      "totalKiB": 1007,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 222,
+      "imageKiB": 376,
+      "images": [
+        {
+          "file": "/weddings/collection/letter.webp",
+          "bytes": 70870,
+          "end": 528,
+          "initial": true
+        },
+        {
+          "file": "/invitation/lotus-seal.svg",
+          "bytes": 1064,
+          "end": 447,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 1344,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 1680,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 1793,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 200,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "haldi",
+      "opened": false,
+      "lcpMs": 1140,
+      "lcpElement": "/weddings/print/mayura.svg",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "8958": 576,
+        "8965": 296,
+        "8972": 56
+      },
+      "longTasks": [
+        194,
+        76,
+        71,
+        136,
+        141,
+        205,
+        213,
+        224,
+        123,
+        125,
+        148,
+        142,
+        239,
+        234,
+        219,
+        125,
+        131
+      ],
+      "fcpMs": 640,
+      "ttfbMs": 82,
+      "requests": 37,
+      "initialKiB": 899,
+      "totalKiB": 899,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 183,
+      "imageKiB": 307,
+      "images": [
+        {
+          "file": "/weddings/print/genda.svg",
+          "bytes": 825,
+          "end": 864,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/mayura.svg",
+          "bytes": 1742,
+          "end": 881,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 1384,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 1493,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flowers.webp",
+          "bytes": 171744,
+          "end": 1697,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 576,
+      "scrollFps": 49.1,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "himalayan",
+      "opened": false,
+      "lcpMs": 504,
+      "lcpElement": "/weddings/collection/himalayan.webp",
+      "cls": 0.00028,
+      "shifts": [
+        {
+          "at": 1372,
+          "score": 0.00028,
+          "moved": [
+            "countdown",
+            "countdown",
+            "countdown",
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "3807": 184,
+        "3814": 48,
+        "3821": 32
+      },
+      "longTasks": [
+        52,
+        78,
+        55
+      ],
+      "fcpMs": 504,
+      "ttfbMs": 82,
+      "requests": 32,
+      "initialKiB": 698,
+      "totalKiB": 698,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 139,
+      "imageKiB": 149,
+      "images": [
+        {
+          "file": "/weddings/collection/himalayan.webp",
+          "bytes": 46782,
+          "end": 440,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/twilight.webp",
+          "bytes": 105676,
+          "end": 1265,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 184,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "mandap",
+      "opened": false,
+      "lcpMs": 452,
+      "lcpElement": "events",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "8702": 224,
+        "8709": 40,
+        "8716": 32
+      },
+      "longTasks": [
+        58,
+        72,
+        50,
+        52
+      ],
+      "fcpMs": 452,
+      "ttfbMs": 82,
+      "requests": 32,
+      "initialKiB": 641,
+      "totalKiB": 641,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 126,
+      "imageKiB": 105,
+      "images": [
+        {
+          "file": "/weddings/collection/mandap.svg",
+          "bytes": 920,
+          "end": 911,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 1185,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 224,
+      "scrollFps": 59.1,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "lotus",
+      "opened": false,
+      "lcpMs": 1136,
+      "lcpElement": "/weddings/collection/lotus.webp",
+      "cls": 0.00028,
+      "shifts": [
+        {
+          "at": 987,
+          "score": 0.00028,
+          "moved": [
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "4279": 200,
+        "4286": 80,
+        "4293": 64
+      },
+      "longTasks": [
+        62,
+        75
+      ],
+      "fcpMs": 504,
+      "ttfbMs": 82,
+      "requests": 36,
+      "initialKiB": 1345,
+      "totalKiB": 1345,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 162,
+      "imageKiB": 772,
+      "images": [
+        {
+          "file": "/weddings/collection/lotus.webp",
+          "bytes": 144906,
+          "end": 1026,
+          "initial": true
+        },
+        {
+          "file": "/weddings/print/padma.svg",
+          "bytes": 1199,
+          "end": 1180,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 1794,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 2046,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/plumes.webp",
+          "bytes": 367588,
+          "end": 2365,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 200,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "storybook",
+      "opened": false,
+      "lcpMs": 804,
+      "lcpElement": "/weddings/terrace.webp",
+      "cls": 0.08592,
+      "shifts": [
+        {
+          "at": 1068,
+          "score": 0.08592,
+          "moved": [
+            "story",
+            null,
+            null,
+            null,
+            "cover"
+          ]
+        }
+      ],
+      "interactions": {
+        "7251": 112,
+        "7258": 48,
+        "7265": 32
+      },
+      "longTasks": [
+        77,
+        66
+      ],
+      "fcpMs": 520,
+      "ttfbMs": 83,
+      "requests": 34,
+      "initialKiB": 868,
+      "totalKiB": 868,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 166,
+      "imageKiB": 293,
+      "images": [
+        {
+          "file": "/weddings/terrace.webp",
+          "bytes": 96790,
+          "end": 767,
+          "initial": true
+        },
+        {
+          "file": "/weddings/collection/memory-1.webp",
+          "bytes": 67062,
+          "end": 885,
+          "initial": true
+        },
+        {
+          "file": "/weddings/collection/memory-2.webp",
+          "bytes": 79082,
+          "end": 1529,
+          "initial": true
+        },
+        {
+          "file": "/weddings/collection/memory-3.webp",
+          "bytes": 57500,
+          "end": 1519,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 112,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "saanjh",
+      "opened": false,
+      "lcpMs": 500,
+      "lcpElement": "/weddings/collection/saanjh.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "2308": 144,
+        "2315": 48,
+        "2322": 32
+      },
+      "longTasks": [
+        61,
+        63
+      ],
+      "fcpMs": 476,
+      "ttfbMs": 82,
+      "requests": 34,
+      "initialKiB": 705,
+      "totalKiB": 705,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 170,
+      "imageKiB": 126,
+      "images": [
+        {
+          "file": "/weddings/collection/saanjh.webp",
+          "bytes": 55674,
+          "end": 469,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/lake.webp",
+          "bytes": 73648,
+          "end": 1283,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 144,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "gulab",
+      "opened": true,
+      "lcpMs": 1516,
+      "lcpElement": "/weddings/gulab.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "8767": 40,
+        "8774": 112,
+        "8781": 72,
+        "8788": 64
+      },
+      "longTasks": [
+        72,
+        60,
+        57
+      ],
+      "openingMs": 1850,
+      "openingFps": 60,
+      "fcpMs": 516,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 1091,
+      "totalKiB": 1617,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 119,
+      "imageKiB": 1088,
+      "images": [
+        {
+          "file": "/weddings/gulab.webp",
+          "bytes": 255860,
+          "end": 1482,
+          "initial": true
+        },
+        {
+          "file": "/invitation/lotus-seal.svg",
+          "bytes": 1064,
+          "end": 446,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 746,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/portal.webp",
+          "bytes": 317896,
+          "end": 1929,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 6897,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/plumes.webp",
+          "bytes": 367588,
+          "end": 7217,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 112,
+      "scrollFps": 58.2,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "shikara",
+      "opened": true,
+      "lcpMs": 552,
+      "lcpElement": "/weddings/photographs/mist.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "4782": 48,
+        "4789": 120,
+        "4796": 64,
+        "4803": 64
+      },
+      "longTasks": [
+        73
+      ],
+      "openingMs": 1600,
+      "openingFps": 60,
+      "fcpMs": 484,
+      "ttfbMs": 82,
+      "requests": 33,
+      "initialKiB": 904,
+      "totalKiB": 939,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 119,
+      "imageKiB": 411,
+      "images": [
+        {
+          "file": "/weddings/shikara.webp",
+          "bytes": 268708,
+          "end": 1576,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/mist.webp",
+          "bytes": 10370,
+          "end": 501,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/twilight.webp",
+          "bytes": 105676,
+          "end": 1624,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/shikara.webp",
+          "bytes": 35928,
+          "end": 5545,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 120,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "filmy",
+      "opened": true,
+      "lcpMs": 1480,
+      "lcpElement": "/weddings/filmy-small.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "4662": 48,
+        "4669": 88,
+        "4676": 48,
+        "4683": 32
+      },
+      "longTasks": [
+        80
+      ],
+      "openingMs": 1350,
+      "openingFps": 60,
+      "fcpMs": 456,
+      "ttfbMs": 83,
+      "requests": 34,
+      "initialKiB": 802,
+      "totalKiB": 1072,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 129,
+      "imageKiB": 534,
+      "images": [
+        {
+          "file": "/weddings/filmy-small.webp",
+          "bytes": 234782,
+          "end": 1423,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 749,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 1383,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 5818,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 88,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "noor",
+      "opened": true,
+      "lcpMs": 468,
+      "lcpElement": "/weddings/photographs/sunlight.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "9912": 32,
+        "9919": 104,
+        "9926": 48,
+        "9933": 32
+      },
+      "longTasks": [
+        105,
+        74
+      ],
+      "openingMs": 1350,
+      "openingFps": 60,
+      "fcpMs": 468,
+      "ttfbMs": 82,
+      "requests": 33,
+      "initialKiB": 821,
+      "totalKiB": 821,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 139,
+      "imageKiB": 273,
+      "images": [
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 422,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 1382,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/lake.webp",
+          "bytes": 73648,
+          "end": 1782,
+          "initial": true
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 104,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "mayil",
+      "opened": true,
+      "lcpMs": 936,
+      "lcpElement": "/weddings/fibre.svg",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "6646": 48,
+        "6653": 136,
+        "6660": 96,
+        "6667": 80
+      },
+      "longTasks": [
+        63,
+        97,
+        57
+      ],
+      "openingMs": 1350,
+      "openingFps": 60,
+      "fcpMs": 472,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 801,
+      "totalKiB": 1297,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 129,
+      "imageKiB": 758,
+      "images": [
+        {
+          "file": "/weddings/mayil.webp",
+          "bytes": 221418,
+          "end": 1450,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 810,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/kasavu.webp",
+          "bytes": 45962,
+          "end": 1243,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flame.webp",
+          "bytes": 82648,
+          "end": 5704,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/gopuram.webp",
+          "bytes": 425236,
+          "end": 6254,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 136,
+      "scrollFps": 59.1,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "goa",
+      "opened": true,
+      "lcpMs": 1972,
+      "lcpElement": "/weddings/photographs/konkan.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "6868": 48,
+        "6875": 112,
+        "6882": 80,
+        "6889": 80
+      },
+      "longTasks": [
+        69
+      ],
+      "openingMs": 1350,
+      "openingFps": 60,
+      "fcpMs": 468,
+      "ttfbMs": 82,
+      "requests": 34,
+      "initialKiB": 1157,
+      "totalKiB": 1235,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 114,
+      "imageKiB": 712,
+      "images": [
+        {
+          "file": "/weddings/goa.webp",
+          "bytes": 259144,
+          "end": 1820,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/konkan.webp",
+          "bytes": 227340,
+          "end": 1921,
+          "initial": true
+        },
+        {
+          "file": "/weddings/fibre.svg",
+          "bytes": 595,
+          "end": 735,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/golden.webp",
+          "bytes": 162194,
+          "end": 2041,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/coast.webp",
+          "bytes": 79410,
+          "end": 6130,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 112,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "sangeet",
+      "opened": true,
+      "lcpMs": 1572,
+      "lcpElement": "/weddings/sangeet.webp",
+      "cls": 0.00852,
+      "shifts": [
+        {
+          "at": 1086,
+          "score": 0.00852,
+          "moved": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "7582": 48,
+        "7589": 112,
+        "7596": 64,
+        "7603": 64
+      },
+      "longTasks": [
+        87,
+        61
+      ],
+      "openingMs": 1783,
+      "openingFps": 60,
+      "fcpMs": 532,
+      "ttfbMs": 82,
+      "requests": 34,
+      "initialKiB": 886,
+      "totalKiB": 1243,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 147,
+      "imageKiB": 687,
+      "images": [
+        {
+          "file": "/weddings/sangeet.webp",
+          "bytes": 245798,
+          "end": 1532,
+          "initial": true
+        },
+        {
+          "file": "/weddings/sketches.webp",
+          "bytes": 91236,
+          "end": 1549,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 6087,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 5734,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 5727,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 112,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "muhurtham",
+      "opened": true,
+      "lcpMs": 2204,
+      "lcpElement": "/weddings/arrival/temple-mobile.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "9439": 64,
+        "9446": 128,
+        "9453": 112,
+        "9460": 64
+      },
+      "longTasks": [
+        82,
+        66,
+        53
+      ],
+      "openingMs": 2250,
+      "openingFps": 58.2,
+      "fcpMs": 528,
+      "ttfbMs": 83,
+      "requests": 38,
+      "initialKiB": 1536,
+      "totalKiB": 1781,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 114,
+      "imageKiB": 1256,
+      "images": [
+        {
+          "file": "/weddings/arrival/mandap.webp",
+          "bytes": 247778,
+          "end": 1932,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-sketch.webp",
+          "bytes": 3260,
+          "end": 465,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 997,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/temple-mobile.webp",
+          "bytes": 216090,
+          "end": 2126,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/fronds.webp",
+          "bytes": 74922,
+          "end": 1413,
+          "initial": true
+        },
+        {
+          "file": "/invitation/kalash.webp",
+          "bytes": 291214,
+          "end": 2668,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/kasavu.webp",
+          "bytes": 45962,
+          "end": 2154,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 2380,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/temple.webp",
+          "bytes": 250592,
+          "end": 8116,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 128,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "jaipur",
+      "opened": true,
+      "lcpMs": 1896,
+      "lcpElement": "/weddings/arrival/palace-mobile.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "1042": 48,
+        "1049": 88,
+        "1056": 80,
+        "1063": 80
+      },
+      "longTasks": [
+        54,
+        70
+      ],
+      "openingMs": 2250,
+      "openingFps": 60,
+      "fcpMs": 496,
+      "ttfbMs": 83,
+      "requests": 36,
+      "initialKiB": 1105,
+      "totalKiB": 1345,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 135,
+      "imageKiB": 801,
+      "images": [
+        {
+          "file": "/weddings/arrival/night.webp",
+          "bytes": 193858,
+          "end": 1461,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-sketch.webp",
+          "bytes": 2792,
+          "end": 457,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/doors.webp",
+          "bytes": 71360,
+          "end": 984,
+          "initial": true
+        },
+        {
+          "file": "/weddings/arrival/palace-mobile.webp",
+          "bytes": 197020,
+          "end": 1805,
+          "initial": true
+        },
+        {
+          "file": "/invitation/pavilion.webp",
+          "bytes": 109310,
+          "end": 1918,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pink.webp",
+          "bytes": 246116,
+          "end": 6889,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 88,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "baraat",
+      "opened": true,
+      "lcpMs": 892,
+      "lcpElement": "/weddings/baraat.webp",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "7181": 40,
+        "7188": 120,
+        "7195": 80,
+        "7202": 80
+      },
+      "longTasks": [
+        68
+      ],
+      "openingMs": 1783,
+      "openingFps": 60,
+      "fcpMs": 460,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 745,
+      "totalKiB": 1173,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 135,
+      "imageKiB": 629,
+      "images": [
+        {
+          "file": "/weddings/baraat.webp",
+          "bytes": 115502,
+          "end": 829,
+          "initial": true
+        },
+        {
+          "file": "/weddings/sketches.webp",
+          "bytes": 91236,
+          "end": 1331,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 5694,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/arches.webp",
+          "bytes": 275922,
+          "end": 5968,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 5557,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 120,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "pichwai",
+      "opened": true,
+      "lcpMs": 456,
+      "lcpElement": "names",
+      "cls": 0,
+      "shifts": [],
+      "interactions": {
+        "4212": 64,
+        "4219": 128,
+        "4226": 64,
+        "4233": 64
+      },
+      "longTasks": [
+        56,
+        96
+      ],
+      "openingMs": 1783,
+      "openingFps": 60,
+      "fcpMs": 456,
+      "ttfbMs": 82,
+      "requests": 37,
+      "initialKiB": 682,
+      "totalKiB": 1196,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 148,
+      "imageKiB": 639,
+      "images": [
+        {
+          "file": "/weddings/classic/mor.svg",
+          "bytes": 1913,
+          "end": 184,
+          "initial": true
+        },
+        {
+          "file": "/weddings/classic/lotus.svg",
+          "bytes": 1015,
+          "end": 359,
+          "initial": true
+        },
+        {
+          "file": "/weddings/classic/vine.svg",
+          "bytes": 905,
+          "end": 738,
+          "initial": true
+        },
+        {
+          "file": "/invitation/peacocks.webp",
+          "bytes": 124982,
+          "end": 1302,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/plumes.webp",
+          "bytes": 367588,
+          "end": 6171,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 5706,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/lake.webp",
+          "bytes": 73648,
+          "end": 5727,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 128,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "pheras",
+      "opened": true,
+      "lcpMs": 864,
+      "lcpElement": "/invitation/bandhani.svg",
+      "cls": 0.00099,
+      "shifts": [
+        {
+          "at": 1279,
+          "score": 0.00092,
+          "moved": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": 1596,
+          "score": 0.00008,
+          "moved": [
+            "countdown",
+            "countdown",
+            "countdown",
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "5327": 72,
+        "5334": 112,
+        "5341": 64,
+        "5348": 64
+      },
+      "longTasks": [
+        72
+      ],
+      "openingMs": 1783,
+      "openingFps": 56.6,
+      "fcpMs": 448,
+      "ttfbMs": 82,
+      "requests": 37,
+      "initialKiB": 1186,
+      "totalKiB": 1430,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 189,
+      "imageKiB": 832,
+      "images": [
+        {
+          "file": "/weddings/classic/sapta.svg",
+          "bytes": 905,
+          "end": 180,
+          "initial": true
+        },
+        {
+          "file": "/invitation/pheras.webp",
+          "bytes": 308242,
+          "end": 1851,
+          "initial": true
+        },
+        {
+          "file": "/invitation/kalash.webp",
+          "bytes": 291214,
+          "end": 2089,
+          "initial": true
+        },
+        {
+          "file": "/invitation/bandhani.svg",
+          "bytes": 1204,
+          "end": 836,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/vows.webp",
+          "bytes": 82652,
+          "end": 6402,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/rice.webp",
+          "bytes": 84730,
+          "end": 6409,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/flame.webp",
+          "bytes": 82648,
+          "end": 6407,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 112,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "udaipur",
+      "opened": true,
+      "lcpMs": 1904,
+      "lcpElement": "/weddings/udaipur.webp",
+      "cls": 0.00092,
+      "shifts": [
+        {
+          "at": 1373,
+          "score": 0.00089,
+          "moved": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": 1751,
+          "score": 0.00003,
+          "moved": [
+            "countdown",
+            "countdown",
+            "countdown",
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "2912": 64,
+        "2919": 136,
+        "2926": 80,
+        "2933": 80
+      },
+      "longTasks": [
+        53,
+        65,
+        50
+      ],
+      "openingMs": 1783,
+      "openingFps": 59.4,
+      "fcpMs": 480,
+      "ttfbMs": 82,
+      "requests": 36,
+      "initialKiB": 1043,
+      "totalKiB": 1115,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 224,
+      "imageKiB": 482,
+      "images": [
+        {
+          "file": "/weddings/classic/jharokha.svg",
+          "bytes": 1168,
+          "end": 445,
+          "initial": true
+        },
+        {
+          "file": "/weddings/udaipur.webp",
+          "bytes": 309238,
+          "end": 1841,
+          "initial": true
+        },
+        {
+          "file": "/invitation/pavilion.webp",
+          "bytes": 109310,
+          "end": 1853,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/lake.webp",
+          "bytes": 73648,
+          "end": 5862,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 136,
+      "scrollFps": 60,
+      "p95FrameMs": 16.8,
+      "errors": []
+    },
+    {
+      "key": "genda",
+      "opened": true,
+      "lcpMs": 488,
+      "lcpElement": "names",
+      "cls": 0.00099,
+      "shifts": [
+        {
+          "at": 1123,
+          "score": 0.00092,
+          "moved": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "at": 1371,
+          "score": 0.00007,
+          "moved": [
+            "countdown",
+            "countdown",
+            "countdown",
+            "countdown"
+          ]
+        }
+      ],
+      "interactions": {
+        "8782": 48,
+        "8789": 144,
+        "8796": 72,
+        "8803": 64
+      },
+      "longTasks": [
+        50,
+        69,
+        59
+      ],
+      "openingMs": 1783,
+      "openingFps": 60,
+      "fcpMs": 488,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 618,
+      "totalKiB": 920,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 208,
+      "imageKiB": 303,
+      "images": [
+        {
+          "file": "/weddings/classic/genda.svg",
+          "bytes": 829,
+          "end": 178,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/flowers.webp",
+          "bytes": 171744,
+          "end": 5703,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/flame.webp",
+          "bytes": 82648,
+          "end": 5562,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 5470,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 144,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    },
+    {
+      "key": "romance",
+      "opened": true,
+      "lcpMs": 1028,
+      "lcpElement": "/weddings/photographs/canopy.webp",
+      "cls": 0.00456,
+      "shifts": [
+        {
+          "at": 912,
+          "score": 0.00384,
+          "moved": [
+            "names",
+            null,
+            null
+          ]
+        },
+        {
+          "at": 925,
+          "score": 0.00072,
+          "moved": [
+            null
+          ]
+        }
+      ],
+      "interactions": {
+        "1481": 48,
+        "1488": 80,
+        "1495": 64,
+        "1502": 64
+      },
+      "longTasks": [
+        64
+      ],
+      "openingMs": 1783,
+      "openingFps": 60,
+      "fcpMs": 444,
+      "ttfbMs": 82,
+      "requests": 35,
+      "initialKiB": 653,
+      "totalKiB": 908,
+      "jsKiB": 291,
+      "cssKiB": 78,
+      "fontKiB": 139,
+      "imageKiB": 360,
+      "images": [
+        {
+          "file": "/weddings/classic/bow.svg",
+          "bytes": 1046,
+          "end": 177,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/canopy.webp",
+          "bytes": 106430,
+          "end": 938,
+          "initial": true
+        },
+        {
+          "file": "/weddings/photographs/pearls.webp",
+          "bytes": 170874,
+          "end": 5579,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/marigolds.webp",
+          "bytes": 55008,
+          "end": 5394,
+          "initial": false
+        },
+        {
+          "file": "/weddings/photographs/sunlight.webp",
+          "bytes": 35364,
+          "end": 5332,
+          "initial": false
+        }
+      ],
+      "overflow": false,
+      "worstInteractionMs": 80,
+      "scrollFps": 60,
+      "p95FrameMs": 16.7,
+      "errors": []
+    }
+  ]
+}
