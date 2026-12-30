@@ -10,6 +10,7 @@ import {
 } from "@/atoms/user";
 import { useSavedDesigns } from "@/hooks/use-saved-designs";
 import { Check, Heart } from "lucide-react";
+import DesignFrame from "./design-frame";
 import TemplatePreview from "./template-preview";
 import { buildScene } from "@/lib/editor-scene";
 import { exampleFor } from "@/lib/example-biodata";
@@ -34,14 +35,13 @@ export default function Templates({
     (a, b) => Number(saved.includes(b.name)) - Number(saved.includes(a.name)),
   );
   return (
-    <div className={styles.templateGrid}>
+    <div className={`ui-grid ${styles.templateGrid}`}>
       {ordered.map((temp) => {
         const sample = exampleFor(temp.name, withSamplePhoto);
         return (
           <div key={temp.name} className="relative min-w-0 text-left">
-            <div
-              className={`${styles.templateCard} relative flex aspect-[0.76] items-center justify-center overflow-hidden p-2 transition`}
-            >
+            <div className={styles.templateCard}>
+              <DesignFrame className={styles.designFrame} />
               <TemplatePreview
                 page={
                   buildScene(
@@ -55,9 +55,9 @@ export default function Templates({
               />
               {temp.name === template.name && (
                 <span
-                  className={`${styles.templateCheck} absolute top-2 right-2 flex size-5 items-center justify-center`}
+                  className={`${styles.templateCheck} absolute top-2 right-2 flex size-6 items-center justify-center`}
                 >
-                  <Check size={11} />
+                  <Check size={15} />
                 </span>
               )}
             </div>
@@ -65,11 +65,7 @@ export default function Templates({
               {saved.includes(temp.name) && (
                 <Heart size={13} aria-hidden="true" className="fill-primary text-primary" />
               )}
-              <span
-                className={`truncate text-sm ${temp.name === template.name ? "font-semibold text-neutral-900" : "text-neutral-700"}`}
-              >
-                {templateNames[temp.name]}
-              </span>
+              <span className={styles.templateTitle}>{templateNames[temp.name]}</span>
             </div>
             <button
               type="button"

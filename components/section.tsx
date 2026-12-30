@@ -260,7 +260,7 @@ export default function Section({
       {removed?.index === fields.length && undoRow}
       <div className={styles.formTools}>
         <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger ref={addButton} className={styles.addField}>
+          <PopoverTrigger ref={addButton} className="app-button is-small is-secondary">
             <Plus size={16} /> Add field <ChevronDown size={14} />
           </PopoverTrigger>
           <PopoverContent
@@ -276,7 +276,11 @@ export default function Section({
               }
             }}
           >
-            <button type="button" className={styles.customButton} onClick={() => addField()}>
+            <button
+              type="button"
+              className="app-button is-secondary is-small w-full"
+              onClick={() => addField()}
+            >
               <PencilLine size={16} /> Custom field
             </button>
             {options.map(({ group, items }) =>
@@ -284,7 +288,12 @@ export default function Section({
                 <div key={group}>
                   <h3>{group}</h3>
                   {items.map((label) => (
-                    <button key={label} type="button" onClick={() => addField(label)}>
+                    <button
+                      key={label}
+                      className="app-button is-small is-quiet"
+                      type="button"
+                      onClick={() => addField(label)}
+                    >
                       <Plus size={14} />
                       {label}
                     </button>
@@ -296,7 +305,7 @@ export default function Section({
         </Popover>
         {fields.length > 0 && (
           <button
-            className={styles.editFields}
+            className={editing ? "app-button is-small" : "app-button is-small is-quiet"}
             type="button"
             aria-pressed={editing}
             onClick={() => {

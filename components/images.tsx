@@ -43,18 +43,6 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
         aria-label={first ? "Edit photos" : "Add photo"}
         onClick={first ? onManage : () => input.current?.click()}
       >
-        <svg
-          viewBox="0 0 88 100"
-          fill="none"
-          aria-hidden="true"
-          stroke="currentColor"
-          strokeLinecap="round"
-        >
-          <path
-            d={`M8 8 ${"q3-5 6 0t6 0 ".repeat(6)} ${"q5 3 0 6t0 6 ".repeat(7)} ${"q-3 5-6 0t-6 0 ".repeat(6)} ${"q-5-3 0-6t0-6 ".repeat(7)}Z`}
-          />
-          <path d="M11 11l66 1-.5 76.5-65 1Z" strokeWidth=".7" />
-        </svg>
         {first ? (
           <>
             <img src={first} alt="" style={{ objectPosition: `${position}% ${position}%` }} />
@@ -80,7 +68,7 @@ export default function ImageLayout() {
   const [userImage, setUserImage] = useAtom(UserImagesAtom);
   const profile = custom.photoPlacement === "profile";
   return (
-    <div className={styles.photoPanel}>
+    <div className={`ui-enter ${styles.photoPanel}`}>
       <p>Add up to four photos. Choose which one appears first.</p>
       <ImageSection
         images={userImage.url}

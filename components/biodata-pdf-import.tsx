@@ -140,21 +140,21 @@ export default function BiodataPdfImport({
           type="button"
           aria-label="Import PDF"
           title="Import PDF"
-          className="text-foreground hover:border-primary hover:bg-muted flex h-9 items-center gap-1.5 border border-neutral-200 px-2.5 text-xs font-medium sm:text-sm"
+          className="app-button is-secondary"
         >
           <FileUp size={15} /> <span className="hidden min-[370px]:inline">Import PDF</span>
         </button>
       </SheetTrigger>
-      <SheetContent className="w-full gap-0 rounded-none sm:max-w-lg">
-        <SheetHeader className="shrink-0 border-b border-neutral-200 px-4 py-5 pr-12 sm:px-6">
-          <SheetTitle className="signature text-3xl sm:text-4xl">Import biodata PDF</SheetTitle>
+      <SheetContent side="bottom" className="ui-dialog import-dialog gap-0">
+        <SheetHeader className="shrink-0 border-b border-neutral-200 p-0 pr-10 pb-4">
+          <SheetTitle className="signature">Import biodata PDF</SheetTitle>
           <SheetDescription>
             {fields.length
               ? "Check the extracted values before adding them to your biodata."
               : "Fill in your details from an existing biodata PDF."}
           </SheetDescription>
         </SheetHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6">
+        <div className="py-4">
           <input
             ref={input}
             type="file"
@@ -189,31 +189,32 @@ export default function BiodataPdfImport({
               onDrop={onDrop}
             >
               <FileUp size={24} className="text-muted-foreground mx-auto mb-3" />
-              <Button
-                type="button"
-                className="bg-primary rounded-sm text-white hover:bg-[var(--burnt-orange)]"
-                onClick={() => input.current?.click()}
-              >
+              <Button type="button" onClick={() => input.current?.click()}>
                 Choose PDF
               </Button>
-              <p className="text-muted-foreground mt-2 hidden text-xs sm:block">
+              <p className="text-muted-foreground mt-2 hidden text-[0.8125rem] sm:block">
                 Or drop a PDF here
               </p>
-              <p className="text-muted-foreground mt-4 text-xs">Up to 10 pages and 20 MB</p>
+              <p className="text-muted-foreground mt-4 text-[0.8125rem]">
+                Up to 10 pages and 20 MB
+              </p>
             </div>
           )}
 
           {filename && (
             <div className="bg-muted flex min-w-0 items-center gap-2.5 border border-neutral-200 p-2.5">
               <FileText size={17} className="text-muted-foreground shrink-0" />
-              <span className="min-w-0 flex-1 truncate text-sm font-medium" title={filename}>
+              <span
+                className="min-w-0 flex-1 text-sm font-medium [overflow-wrap:anywhere]"
+                title={filename}
+              >
                 {filename}
               </span>
               {reading ? (
                 <button
                   type="button"
                   onClick={resetImport}
-                  className="shrink-0 px-2 py-1.5 text-xs font-medium hover:bg-neutral-200"
+                  className="shrink-0 px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-neutral-200"
                 >
                   Cancel reading
                 </button>
@@ -221,7 +222,7 @@ export default function BiodataPdfImport({
                 <button
                   type="button"
                   onClick={() => input.current?.click()}
-                  className="shrink-0 px-2 py-1.5 text-xs font-medium hover:bg-neutral-200"
+                  className="shrink-0 px-2 py-1.5 text-[0.8125rem] font-medium hover:bg-neutral-200"
                 >
                   Change file
                 </button>
@@ -247,7 +248,7 @@ export default function BiodataPdfImport({
             </p>
           )}
           {!filename && (
-            <p className="text-muted-foreground mt-3 text-xs leading-5">
+            <p className="text-muted-foreground mt-3 text-[0.8125rem] leading-5">
               The file stays in your browser. For scanned pages, clear English text works best.
             </p>
           )}
@@ -259,7 +260,7 @@ export default function BiodataPdfImport({
                 <div className="flex gap-1">
                   <button
                     type="button"
-                    className="text-foreground hover:bg-secondary px-2 py-1.5 text-xs font-medium"
+                    className="text-foreground hover:bg-secondary px-2 py-1.5 text-[0.8125rem] font-medium"
                     onClick={() => setSelected(new Set(newFields.map((field) => field.id)))}
                     disabled={!newFields.length}
                   >
@@ -267,7 +268,7 @@ export default function BiodataPdfImport({
                   </button>
                   <button
                     type="button"
-                    className="text-foreground hover:bg-secondary px-2 py-1.5 text-xs font-medium disabled:opacity-40"
+                    className="text-foreground hover:bg-secondary px-2 py-1.5 text-[0.8125rem] font-medium disabled:opacity-40"
                     onClick={() => setSelected(new Set())}
                     disabled={!selected.size}
                   >
@@ -276,7 +277,7 @@ export default function BiodataPdfImport({
                 </div>
               </div>
               {hasConflict && (
-                <p className="border-primary bg-muted text-foreground border-l-2 px-3 py-2 text-xs leading-5">
+                <p className="border-primary bg-muted text-foreground border-l-2 px-3 py-2 text-[0.8125rem] leading-5">
                   Existing values are skipped by default. Check a field to replace its current
                   value.
                 </p>
@@ -286,7 +287,7 @@ export default function BiodataPdfImport({
                 if (!rows.length) return null;
                 return (
                   <fieldset key={section.id}>
-                    <legend className="text-foreground mb-2 text-xs font-semibold">
+                    <legend className="text-foreground mb-2 text-[0.8125rem] font-semibold">
                       {section.label}
                     </legend>
                     <div className="divide-y divide-neutral-200 border border-neutral-200">
@@ -332,7 +333,7 @@ export default function BiodataPdfImport({
                               }}
                             />
                             {field.existing && (
-                              <p className="text-muted-foreground text-xs break-words">
+                              <p className="text-muted-foreground text-[0.8125rem] break-words">
                                 Current: {field.existing}
                               </p>
                             )}
@@ -347,22 +348,17 @@ export default function BiodataPdfImport({
           )}
         </div>
         {!!fields.length && (
-          <div className="shrink-0 border-t border-neutral-200 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
-            <p className="text-muted-foreground mb-2 text-xs" aria-live="polite">
+          <div className="shrink-0 border-t border-neutral-200 bg-white pt-3">
+            <p className="text-muted-foreground mb-2 text-[0.8125rem]" aria-live="polite">
               {ready.length} of {fields.length} fields ready to fill
             </p>
             <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                className="rounded-none"
-                onClick={() => changeOpen(false)}
-              >
+              <Button type="button" variant="outline" onClick={() => changeOpen(false)}>
                 Cancel
               </Button>
               <Button
                 type="button"
-                className="bg-primary flex-1 rounded-sm text-white hover:bg-[var(--burnt-orange)]"
+                className="flex-1"
                 disabled={!ready.length}
                 onClick={() => {
                   onImport(

@@ -33,7 +33,7 @@ export default function EditorLayers() {
         const labels = new Map(page.nodes.map((node) => [node.id, node.text]));
         return (
           <details key={page.id} open>
-            <summary className="text-foreground hover:bg-secondary cursor-pointer rounded-none px-2 py-2 text-xs font-semibold">
+            <summary className="text-foreground hover:bg-secondary cursor-pointer rounded-none px-2 py-2 text-[0.8125rem] font-semibold">
               <File size={13} className="mx-1 inline" /> Page {index + 1}
               {page.id === "photographs" ? " · Photos" : ""}
             </summary>
@@ -56,7 +56,7 @@ export default function EditorLayers() {
                       aria-pressed={selected === node.id}
                       onClick={() => select(node.id)}
                       title={label}
-                      className="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-xs"
+                      className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2 px-2 py-1.5 text-left text-[0.8125rem]"
                     >
                       <Icon size={13} className="shrink-0" />
                       <span className={`truncate ${node.hidden ? "opacity-50" : ""}`}>{label}</span>
@@ -68,7 +68,7 @@ export default function EditorLayers() {
                         type="button"
                         title={node.hidden ? "Show layer" : "Hide layer"}
                         aria-label={`${node.hidden ? "Show" : "Hide"} ${label}`}
-                        className="hover:bg-secondary grid size-9 shrink-0 place-items-center"
+                        className="hover:bg-secondary grid size-[44px] shrink-0 place-items-center"
                         onClick={() =>
                           change({
                             type: "change",

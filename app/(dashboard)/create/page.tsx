@@ -112,7 +112,7 @@ function Workspace() {
   const [entryApplied, setEntryApplied] = useState(false);
   const [withSamplePhoto, setWithSamplePhoto] = useState(false);
   const [hideExample, setHideExample] = useState(false);
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile(1080);
   const editing = useAtomValue(LayoutEditingAtom);
   const setEditing = useSetAtom(LayoutEditingAtom);
   const data = useAtomValue(UserAtom);
@@ -240,7 +240,7 @@ function Workspace() {
     <button
       type="button"
       disabled={downloading}
-      className={styles.primaryButton}
+      className={`app-button ${styles.primaryButton}`}
       aria-busy={downloading}
       onClick={example ? undefined : () => downloadPdf()}
     >
@@ -254,15 +254,15 @@ function Workspace() {
     <Dialog.Root>
       <Dialog.Trigger asChild>{download}</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className={styles.downloadShade} />
-        <Dialog.Content className={styles.downloadDialog}>
+        <Dialog.Overlay className={`ui-backdrop ${styles.downloadShade}`} />
+        <Dialog.Content className={`ui-dialog ${styles.downloadDialog}`}>
           <Dialog.Title>Download PDF</Dialog.Title>
           <Dialog.Description>
             Your biodata is still blank. You can download a blank form or a sample with fictional
             details.
           </Dialog.Description>
           <Dialog.Close
-            className={styles.downloadOption}
+            className={`app-button ${styles.downloadOption}`}
             onClick={() => {
               setHideExample(true);
               void downloadPdf();
@@ -272,14 +272,17 @@ function Workspace() {
             Download blank form
           </Dialog.Close>
           <Dialog.Close
-            className={styles.downloadOption}
+            className={`app-button is-secondary ${styles.downloadOption}`}
             disabled={downloading}
             onClick={() => downloadPdf(true)}
           >
             <Download size={16} />
             Download sample PDF
           </Dialog.Close>
-          <Dialog.Close aria-label="Close download options" className={styles.iconButton}>
+          <Dialog.Close
+            aria-label="Close download options"
+            className={`app-button is-icon is-quiet ${styles.iconButton}`}
+          >
             <X size={18} />
           </Dialog.Close>
         </Dialog.Content>
@@ -351,30 +354,35 @@ function Workspace() {
           className={styles.settings}
           hidden={editing && !expanded && !isMobile}
         >
-          <nav aria-label="Biodata sections" className={styles.toolNav}>
+          <nav aria-label="Biodata sections" className={`ui-tools ${styles.toolNav}`}>
             {steps.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
                 aria-current={step === id ? "step" : undefined}
-                onClick={() => setStep(id)}
+                onClick={() => go(id)}
               >
-                <Icon size={20} strokeWidth={1.65} />
+                <span>
+                  <Icon size={20} strokeWidth={1.8} />
+                </span>
                 {label}
               </button>
             ))}
           </nav>
           <div ref={sidebarScroll} className={styles.panel}>
-            <div className={styles.panelHeading}>
+            <div key={step} className={`ui-enter ${styles.panelHeading}`}>
               <div>
+                <p className={styles.stepCount}>
+                  Step {current + 1} of {steps.length}
+                </p>
                 <h2 tabIndex={-1} ref={heading}>
                   {steps[current].title}
                 </h2>
                 {details && (
                   <p>
                     {settings.emptyFields === "omit"
-                      ? "Only filled details appear in your PDF."
-                      : "Your PDF includes blank fields."}
+                      ? "Leave any field blank to skip it in your PDF."
+                      : "Your PDF will also show empty fields."}
                   </p>
                 )}
               </div>
@@ -386,7 +394,7 @@ function Workspace() {
               aria-label={steps[current].title}
             >
               {detailSections.map(({ id }) => (
-                <div key={id} hidden={step !== id}>
+                <div key={id} className="ui-enter" hidden={step !== id}>
                   <Section
                     exampleRows={sampleProfile.data[id]}
                     name={id}
@@ -413,14 +421,17 @@ function Workspace() {
           </div>
           <div className={styles.panelDock}>
             {previous && (!isMobile || !next) && (
-              <button className={styles.backButton} onClick={() => go(previous.id)}>
+              <button
+                className={`app-button is-quiet ${styles.backButton}`}
+                onClick={() => go(previous.id)}
+              >
                 <ArrowLeft size={16} /> Back
               </button>
             )}
             {isMobile && next && (
               <button
                 type="button"
-                className={styles.previewButton}
+                className={`app-button is-secondary ${styles.previewButton}`}
                 aria-label="Preview biodata"
                 onClick={expandPreview}
               >
@@ -428,11 +439,15 @@ function Workspace() {
               </button>
             )}
             {next ? (
-              <button type="button" className={styles.nextStep} onClick={() => go(next.id)}>
-                {next.id === "photos" ? "Add photos" : next.title} <ArrowRight size={17} />
+              <button
+                type="button"
+                className={`app-button ${styles.nextStep}`}
+                onClick={() => go(next.id)}
+              >
+                Next: {next.label} <ArrowRight size={17} />
               </button>
             ) : (
-              <button className={styles.nextStep} onClick={expandPreview}>
+              <button className={`app-button ${styles.nextStep}`} onClick={expandPreview}>
                 Review biodata <ArrowRight size={17} />
               </button>
             )}
@@ -460,7 +475,7 @@ function Workspace() {
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className={styles.backdrop} />
+          <Dialog.Overlay className={`ui-backdrop ${styles.backdrop}`} />
           <Dialog.Content
             className={`${styles.workspace} ${styles.fullPreview}`}
             aria-describedby={undefined}
@@ -481,11 +496,14 @@ function Workspace() {
             <div className={styles.previewHeader}>
               <Dialog.Title>{example ? "Sample preview" : "Your biodata"}</Dialog.Title>
               {downloadButton}
-              <Dialog.Close aria-label="Close canvas" className={styles.iconButton}>
+              <Dialog.Close
+                aria-label="Close canvas"
+                className={`app-button is-icon is-quiet ${styles.iconButton}`}
+              >
                 <X size={19} />
               </Dialog.Close>
             </div>
-            <div className={styles.fullBody}>
+            <div className={`ui-enter ${styles.fullBody}`}>
               {editing && !isMobile && (
                 <aside className={styles.layers}>
                   <h2>Layers</h2>
