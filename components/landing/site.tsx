@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import HomeHeader from "./home-header";
 import Signature from "../signature";
 import "./site.css";
 
@@ -8,33 +9,26 @@ export default function Site({ children, home = false }: { children: ReactNode; 
   return (
     <div id="top" className={home ? "invitation home" : "invitation"}>
       <div className="stationery">
-        <header>
-          <nav className="menu" aria-label="Main">
-            <Signature />
-            {home ? (
-              <>
-                <a href="#templates">Templates</a>
-                <a className="steps-link" href="#how-it-works">
-                  How it works
-                </a>
-              </>
-            ) : (
-              <>
-                <Link href="/templates">Templates</Link>
-                <Link className="steps-link" href="/#how-it-works">
-                  How it works
-                </Link>
-              </>
-            )}
-            <Link href="/weddings">Weddings</Link>
-            <Link className="guides-link" href="/blogs">Guides</Link>
-            {!home && (
-              <Link href="/create" className="editor-link">
+        {home ? (
+          <HomeHeader />
+        ) : (
+          <header>
+            <nav className="menu" aria-label="Main">
+              <Signature />
+              <Link href="/templates">Templates</Link>
+              <Link className="steps-link" href="/#how-it-works">
+                How it works
+              </Link>
+              <Link href="/weddings">Weddings</Link>
+              <Link className="guides-link" href="/blogs">
+                Guides
+              </Link>
+              <Link href="/create" className="editor-link app-button is-secondary">
                 Open editor <span aria-hidden="true">↗</span>
               </Link>
-            )}
-          </nav>
-        </header>
+            </nav>
+          </header>
+        )}
         <main>{children}</main>
         <footer className="colophon">
           {!home && (
@@ -52,10 +46,10 @@ export default function Site({ children, home = false }: { children: ReactNode; 
           <Signature />
           <nav aria-label="Footer">
             <div>
-              <strong>Make a biodata</strong>
-              <Link href="/create">Open editor</Link>
-              <Link href="/weddings">Wedding websites</Link>
-              <Link href="/templates">Templates</Link>
+              <strong>Create with Bondify</strong>
+              <Link href="/create">Marriage biodata</Link>
+              <Link href="/weddings/create">Wedding website</Link>
+              <Link href="/weddings/dashboard">My invitations</Link>
             </div>
             <div>
               <strong>About Bondify</strong>

@@ -1,8 +1,8 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, Download, FileUp, LockKeyhole } from "lucide-react";
-import Image from "next/image";
+import { Download, Globe, FileText } from "lucide-react";
+import { HeroTitle } from "./sunshine";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DRAFT_KEY, draftSettings, hasDraftContent, parseDraft } from "@/lib/biodata-draft";
@@ -62,7 +62,7 @@ function FreshStart() {
       <Dialog.Trigger type="button">Start fresh</Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="preview-veil" />
-        <Dialog.Content className="fresh-dialog">
+        <Dialog.Content className="ui-dialog fresh-dialog">
           <Dialog.Title>Start a new biodata?</Dialog.Title>
           <Dialog.Description>
             This will delete the current draft and its photos from this browser. You can download a
@@ -78,9 +78,9 @@ function FreshStart() {
           </button>
           {error && <p role="alert">{error}</p>}
           <div>
-            <Dialog.Close className="import-button">Keep draft</Dialog.Close>
+            <Dialog.Close className="app-button is-secondary">Keep draft</Dialog.Close>
             <button
-              className="ink-button"
+              className="app-button is-danger"
               type="button"
               disabled={busy || !snapshot}
               onClick={clear}
@@ -115,44 +115,25 @@ export default function Start() {
     };
   }, []);
   return (
-    <section className="welcome">
-      <Image
-        src="/invitation/peacocks.webp"
-        width={2206}
-        height={713}
-        alt=""
-        className="sketch"
-        loading="eager"
-        unoptimized
-      />
-      <h1>
-        {resume ? "Edit your" : "Create your"} <span className="signature">marriage biodata</span>
-      </h1>
+    <section className="welcome sun-hero">
+      <HeroTitle lead="From introductions" title="to invitations" />
       <p className="promise">
-        {resume
-          ? "Update your details, try a different design or download your PDF."
-          : "Add your details and download a free PDF to share with family."}
+        Share your marriage biodata as a PDF or invite guests and collect RSVPs with a wedding
+        website.
       </p>
       <div className="start-actions">
-        <Link className="ink-button" href="/create">
-          {resume ? "Continue biodata" : "Create my biodata"} <ArrowRight size={18} />
+        <Link className="app-button is-large" href="/create">
+          <FileText size={18} /> {resume ? "Continue biodata" : "Create biodata"}
         </Link>
-        <Link className="import-button" href="/create?import=pdf">
-          <FileUp size={17} /> Import PDF
+        <Link className="app-button is-large is-secondary" href="/weddings/create">
+          <Globe size={18} /> Create wedding website
         </Link>
       </div>
-      <div className="privacy-note">
-        <LockKeyhole size={13} />
-        {resume ? (
-          <>
-            Draft saved in this browser <span>·</span> <FreshStart />
-          </>
-        ) : (
-          <>
-            No sign-up <span>·</span> Your details stay on this device
-          </>
-        )}
-      </div>
+      {resume && (
+        <div className="privacy-note">
+          Biodata saved in this browser <span>·</span> <FreshStart />
+        </div>
+      )}
     </section>
   );
 }

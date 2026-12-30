@@ -14,7 +14,7 @@ export default function GuideLayout({ children }: { children: React.ReactNode })
       </nav>
       {children}
       <nav className="endnotes" aria-label="More from Bondify">
-        <Link className="ink-button" href="/create">
+        <Link className="app-button" href="/create">
           Create my biodata <ArrowRight size={16} />
         </Link>
         <Link href="/templates">Browse templates</Link>

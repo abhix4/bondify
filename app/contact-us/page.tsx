@@ -7,7 +7,7 @@ export default function ContactUs() {
       <header className="page-title">
         <h1 className="signature">Get in touch</h1>
         <p>Stuck on a download or have a design in mind? Write to us.</p>
-        <a className="ink-button" href="mailto:hello@bondify.art">
+        <a className="app-button" href="mailto:hello@bondify.art">
           <Mail size={18} /> hello@bondify.art
         </a>
       </header>

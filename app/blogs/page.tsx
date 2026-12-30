@@ -8,7 +8,7 @@ export default function Page() {
   const [[first, title], ...otherGuides] = guides;
   return (
     <>
-      <header className="page-title">
+      <header className="page-title catalogue-title">
         <h1 className="signature">Biodata guides</h1>
         <p>Find the words, photos and format for a first introduction.</p>
       </header>
@@ -40,7 +40,7 @@ export default function Page() {
             </Link>
           ))}
         </div>
-        <Link className="ink-button" href="/create">
+        <Link className="app-button" href="/create">
           Create my biodata <ArrowRight size={17} />
         </Link>
       </section>

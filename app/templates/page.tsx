@@ -12,7 +12,7 @@ export const metadata = {
 export default function TemplatesPage() {
   return (
     <Site>
-      <header className="page-title">
+      <header className="page-title catalogue-title">
         <h1 className="signature">Biodata templates</h1>
         <p>
           All {templates.length} designs are free. Save your favourites to see them first in the

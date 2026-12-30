@@ -11,7 +11,7 @@ export default function PricingPage() {
           All {templates.length} designs in the current gallery are free, including the finished
           PDF.
         </p>
-        <Link href="/templates" className="ink-button">
+        <Link href="/templates" className="app-button">
           Browse free templates <ArrowRight size={16} />
         </Link>
       </header>

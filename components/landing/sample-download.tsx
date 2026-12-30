@@ -17,7 +17,7 @@ export default function SampleDownload({
     <button
       type="button"
       disabled={busy}
-      className="text-action"
+      className="app-button is-secondary"
       onClick={async () => {
         setBusy(true);
         try {

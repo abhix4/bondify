@@ -6,7 +6,7 @@ export default function NotFound() {
     <Site>
       <section className="guide-index">
         <h1>Page not found</h1>
-        <Link className="ink-button" href="/">
+        <Link className="app-button" href="/">
           Back to home
         </Link>
       </section>

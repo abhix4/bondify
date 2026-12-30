@@ -1,0 +1,286 @@
+.section {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  margin: var(--ribbon-gap) auto 0;
+  scroll-margin-top: 32px;
+}
+.grid {
+  --pad: clamp(28px, 3.2vw, 44px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "wedding wedding invitations" "import biodata biodata";
+  gap: clamp(16px, 1.6vw, 24px);
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--cocoa);
+}
+.grid > * {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: var(--pad);
+  display: flex;
+}
+.grid article {
+  min-height: clamp(264px, 23vw, 310px);
+  align-items: center;
+  justify-content: space-between;
+}
+.wedding {
+  grid-area: wedding;
+  background: #ffe0ce;
+  --accent: var(--coral);
+}
+.biodata {
+  grid-area: biodata;
+  background: #ffe7ab;
+  --accent: #ed8b00;
+  flex-direction: row-reverse;
+}
+.copy {
+  width: 54%;
+  z-index: 1;
+}
+.grid h3 {
+  font: 700 clamp(2rem, 3.35vw, 2.85rem)/1.04 var(--brush);
+  letter-spacing: -0.025em;
+}
+.grid p {
+  margin-top: 14px;
+  line-height: 1.55;
+  max-width: 32ch;
+  text-wrap: pretty;
+}
+.grid article :global(.app-button) {
+  margin-top: 26px;
+}
+.visual {
+  position: absolute;
+  width: 44%;
+  inset: 0 0 0 auto;
+}
+.biodata .visual {
+  left: 0;
+}
+.visual::before,
+.visual::after {
+  content: "";
+  position: absolute;
+  aspect-ratio: 1;
+}
+.visual::before {
+  width: 115%;
+  top: 14%;
+  left: -6%;
+  mask: url(/ui/rosette.svg) center / contain no-repeat;
+  background: var(--accent);
+  opacity: 0.22;
+}
+.visual::after {
+  top: 8%;
+  left: 2%;
+  width: 20%;
+  mask: var(--bloom);
+  background: var(--accent);
+  rotate: -15deg;
+}
+.biodata .visual::after {
+  left: 74%;
+  rotate: 12deg;
+}
+.phone,
+.paper {
+  position: absolute;
+  top: 16%;
+  width: 65%;
+  left: 18%;
+  transform: rotate(9deg);
+  box-shadow: 0 9px 24px #612b1d30;
+}
+.phone {
+  background: var(--cocoa);
+  border-radius: 14% / 10%;
+  padding: 2%;
+}
+.phone img {
+  width: 100%;
+  border-radius: 12% / 8%;
+}
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 30%;
+  height: 3%;
+  top: 4%;
+  left: 35%;
+  border-radius: 99px;
+  background: var(--cocoa);
+}
+.paper {
+  width: 70%;
+  left: 15%;
+  transform: rotate(-9deg);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--vanilla);
+  box-shadow: 0 6px 16px #63310a20;
+  rotate: 14deg;
+}
+.grid > a {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: calc(var(--pad) * 0.8);
+}
+.grid > a h3 {
+  font-size: clamp(1.6rem, 2.45vw, 2.1rem);
+}
+.grid > a p {
+  margin-top: 8px;
+}
+.invitations {
+  grid-area: invitations;
+  background: var(--sun);
+}
+.import {
+  grid-area: import;
+  background: var(--rust);
+  color: var(--vanilla);
+}
+.grid > .invitations:is(:hover, :focus-visible) {
+  background: var(--honey);
+  color: var(--cocoa);
+}
+.grid > .import:is(:hover, :focus-visible) {
+  background: var(--cocoa);
+  color: var(--vanilla);
+}
+.art {
+  width: clamp(92px, 9vw, 122px);
+}
+.arrow {
+  position: absolute;
+  top: calc(var(--pad) * 0.8);
+  right: calc(var(--pad) * 0.8);
+  background: var(--vanilla);
+  color: var(--cocoa);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art,
+  .phone,
+  .paper,
+  .arrow {
+    transition: translate 0.25s ease;
+  }
+  .grid > a:hover .arrow {
+    translate: 3px -3px;
+  }
+  .grid > a:hover .art,
+  .grid article:hover :is(.phone, .paper) {
+    translate: 0 -6px;
+  }
+}
+@media (max-width: 800px) {
+  .section {
+    max-width: 650px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "wedding wedding" "biodata biodata" "invitations import";
+  }
+  .grid > * {
+    border-radius: 24px;
+  }
+  .grid article {
+    min-height: 244px;
+  }
+  .grid > a {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    --pad: clamp(18px, 5vw, 26px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "wedding" "invitations" "biodata" "import";
+    gap: 12px;
+  }
+  .grid article {
+    min-height: 226px;
+    flex-direction: row;
+  }
+  .grid h3 {
+    font-size: var(--ui-collection);
+  }
+  .copy {
+    width: 62%;
+  }
+  .grid p {
+    margin-top: 10px;
+  }
+  .grid article :global(.app-button) {
+    margin-top: 18px;
+    padding: 9px 12px;
+    font-size: var(--ui-support);
+  }
+  .grid .visual {
+    left: auto;
+    right: -6%;
+    width: 46%;
+  }
+  .visual::before {
+    width: 135%;
+    top: 21%;
+    left: -14%;
+  }
+  .visual::after,
+  .biodata .visual::after {
+    left: 5%;
+    width: 19%;
+  }
+  .phone,
+  .paper {
+    top: 23%;
+    width: 81%;
+    left: 12%;
+  }
+  .grid > a {
+    align-items: center;
+    flex-direction: row;
+    gap: 12px;
+    padding: var(--pad);
+  }
+  .art {
+    width: 18%;
+    flex: none;
+  }
+  .grid > a h3 {
+    font-size: var(--ui-dialog);
+  }
+  .grid > a p {
+    font-size: var(--ui-support);
+    margin-top: 4px;
+  }
+  .arrow {
+    position: static;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 390px) {
+  .grid article :global(.app-button) svg {
+    display: none;
+  }
+  .grid article :global(.app-button) {
+    padding-inline: 10px;
+  }
+}
