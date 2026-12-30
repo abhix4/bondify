@@ -85,7 +85,7 @@ export function Login() {
         </label>
       )}
       {error && <p role="alert">{error}</p>}
-      <button className={css.action} disabled={busy}>
+      <button className={`app-button ${css.action}`} disabled={busy}>
         {busy ? "Please wait…" : sent ? "Verify code" : "Email me a code"}
       </button>
       {sent && (

@@ -29,7 +29,7 @@ function Share({ site }: { site: Website }) {
         </a>
         <div className={css.buttons}>
           <button
-            className={css.secondary}
+            className={`app-button is-secondary ${css.secondary}`}
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(url);
@@ -43,7 +43,7 @@ function Share({ site }: { site: Website }) {
             Copy link
           </button>
           <a
-            className={css.secondary}
+            className={`app-button is-secondary ${css.secondary}`}
             target="_blank"
             rel="noreferrer"
             href={"https://wa.me/?text=" + encodeURIComponent(message)}
@@ -51,7 +51,7 @@ function Share({ site }: { site: Website }) {
             <Send size={15} />
             WhatsApp
           </a>
-          <button onClick={download} className={css.secondary}>
+          <button onClick={download} className={`app-button is-secondary ${css.secondary}`}>
             <Download size={15} />
             Save QR
           </button>
@@ -201,13 +201,13 @@ export default function Dashboard() {
     <div className={css.studio}>
       <header className={css.bar}>
         <Signature />
-        <Link className={css.action} href="/weddings">
+        <Link className={`app-button ${css.action}`} href="/weddings">
           <Plus size={17} />
           New invitation
         </Link>
       </header>
       <main className={css.dashboard}>
-        <h1>My invitations</h1>
+        <h1 className="ui-enter">My invitations</h1>
         {session && (
           <p>
             {session.user.email} ·{" "}
@@ -219,7 +219,7 @@ export default function Dashboard() {
         {error && <p role="alert">{error}</p>}
         {(!drafts || busy || session === undefined) && <p role="status">Loading invitations…</p>}
         {published && sites.some((site) => site.id === published) && (
-          <p role="status" className={css.notice}>
+          <p role="status" className={`ui-enter ${css.notice}`}>
             Your invitation is live. Share the link or download your QR code below.
           </p>
         )}
@@ -229,7 +229,7 @@ export default function Dashboard() {
             .map((site) => {
               const pending = drafts?.find((item) => item.id === site.id);
               return (
-                <article key={site.id}>
+                <article className="ui-enter" key={site.id}>
                   <p>
                     {site.published ? "Published" : "Offline"}
                     {pending && " · Unpublished edits on this device"}
@@ -238,7 +238,10 @@ export default function Dashboard() {
                   {site.published && <Share site={site} />}
                   <Replies id={site.id} />
                   <div className={css.buttons}>
-                    <Link className={css.action} href={"/weddings/create?id=" + site.id}>
+                    <Link
+                      className={`app-button ${css.action}`}
+                      href={"/weddings/create?id=" + site.id}
+                    >
                       {site.published ? "Edit" : "Edit & republish"}
                     </Link>
                     {pending && (
@@ -263,11 +266,11 @@ export default function Dashboard() {
               );
             })}
         {local?.map((draft) => (
-          <article key={draft.id}>
+          <article className="ui-enter" key={draft.id}>
             <p>Draft on this device</p>
             <h2>{title(draft)}</h2>
             <div className={css.buttons}>
-              <Link className={css.action} href={"/weddings/create?id=" + draft.id}>
+              <Link className={`app-button ${css.action}`} href={"/weddings/create?id=" + draft.id}>
                 Continue editing
               </Link>
               <button className={css.link} onClick={() => discard(draft.id)}>

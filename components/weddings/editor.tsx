@@ -1,23 +1,25 @@
 "use client";
+import { readDetails, withDetails } from "@/lib/weddings/try-on";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, ArrowRight, Eye, Monitor, Smartphone, X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import {
   emptyInvitation,
+  guestView,
   idSchema,
   invitationSchema,
   slugSchema,
   suggestedSlug,
   themeList,
   type Draft,
-  type Invitation,
   type Website,
 } from "@/lib/weddings/model";
 import { readDraft, removeDraft, saveDraft } from "@/lib/weddings/local";
 import { Login, ownerRequest, signOut, useAccount } from "./account";
-import Fields, { tabs, type Tab } from "./fields";
+import Workspace from "./workspace";
+import type { Tab } from "./fields";
 import InvitationPage from "./invitation";
 import css from "./studio.module.css";
 
@@ -55,9 +57,13 @@ function Publish({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className={css.overlay} />
-        <Dialog.Content className={css.dialog}>
-          <Dialog.Close className={css.cross} aria-label="Close" disabled={busy}>
+        <Dialog.Overlay className={`ui-backdrop ${css.overlay}`} />
+        <Dialog.Content className={`ui-dialog ${css.dialog}`}>
+          <Dialog.Close
+            className={`app-button is-icon is-quiet ${css.cross}`}
+            aria-label="Close"
+            disabled={busy}
+          >
             <X />
           </Dialog.Close>
           <Dialog.Title>Publish your invitation</Dialog.Title>
@@ -100,7 +106,11 @@ function Publish({
                 </button>
               </p>
               {error && <p role="alert">{error}</p>}
-              <button className={css.action} disabled={busy || !valid} onClick={publish}>
+              <button
+                className={`app-button ${css.action}`}
+                disabled={busy || !valid}
+                onClick={publish}
+              >
                 {busy ? "Publishing…" : draft.revision ? "Publish changes" : "Publish website"}
               </button>
             </>
@@ -121,11 +131,7 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [modal, setModal] = useState<"publish" | "preview">();
-  const [tab, setTab] = useState<Tab>("Details");
-  const [busy, setBusy] = useState(false);
-  const [narrow, setNarrow] = useState(true);
-  const form = useRef<HTMLDivElement>(null);
-  const view = useRef<HTMLDivElement>(null);
+  const [issue, setIssue] = useState<{ tab: Tab; message: string }>();
   const lastSave = useRef(0);
 
   useEffect(() => {
@@ -137,7 +143,12 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
           id: crypto.randomUUID(),
           revision: null,
           slug: "",
-          invitation: emptyInvitation(key),
+          invitation: withDetails(
+            emptyInvitation(key),
+            new URLSearchParams(window.location.search).get("personal") === "1"
+              ? readDetails()
+              : null,
+          ),
         });
         return;
       }
@@ -170,33 +181,24 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
         setStatus("Couldn’t save. Keep this tab open.");
       });
   }
-  function go(next: Tab) {
-    setTab(next);
-    setError("");
-    form.current?.scrollTo(0, 0);
-    const preview = view.current;
-    if (preview) {
-      if (next === "Events")
-        preview.querySelector('[data-part="events"]')?.scrollIntoView({ block: "start" });
-      else preview.scrollTo(0, 0);
-    }
-  }
   function review() {
     if (!draft) return;
     const result = invitationSchema.safeParse(draft.invitation);
     if (result.success) {
-      setError("");
+      setIssue(undefined);
       setModal("publish");
       return;
     }
     const field = result.error.issues[0].path[0];
     const events = field === "ceremony" || field === "events";
-    go(events ? "Events" : "Details");
-    setError(
-      events
+    setIssue({
+      tab: events ? "Events" : field === "photos" ? "Photos" : "Details",
+      message: events
         ? "Add a name, valid date, time and full venue for every event."
-        : "Add both partners’ names to publish.",
-    );
+        : field === "photos"
+          ? "Use up to seven photos."
+          : "Add both partners’ names to publish.",
+    });
   }
   if (!draft)
     return (
@@ -208,74 +210,20 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
       </main>
     );
   const data = draft.invitation;
-  const index = tabs.indexOf(tab);
-  function change(patch: Partial<Invitation>) {
-    if (!draft) return;
-    setError("");
-    update({ ...draft, invitation: { ...draft.invitation, ...patch } });
-  }
   return (
-    <main className={css.workspace}>
-      <header className={css.tools}>
-        <Link aria-label="My invitations" href="/weddings/dashboard">
-          <ArrowLeft size={18} />
-          <span>My invitations</span>
-        </Link>
-        <div>
-          <h1>Wedding website</h1>
-          <p role="status">{status || "Saves on this device"}</p>
-        </div>
-        <button className={css.secondary} onClick={() => setModal("preview")}>
-          <Eye size={16} /> Preview
-        </button>
-        <button className={css.action} disabled={busy} onClick={review}>
-          Publish
-        </button>
-      </header>
-      <div className={css.side}>
-        <nav aria-label="Invitation editor">
-          {tabs.map((item) => (
-            <button key={item} disabled={busy} aria-pressed={item === tab} onClick={() => go(item)}>
-              {item}
-            </button>
-          ))}
-        </nav>
-        <div className={css.panel} ref={form}>
-          {error && <p role="alert">{error}</p>}
-          <Fields tab={tab} change={change} data={data} busy={busy} setBusy={setBusy} />
-        </div>
-        <div className={css.next}>
-          <button
-            className={css.link}
-            disabled={busy || !index}
-            onClick={() => go(tabs[index - 1])}
-          >
-            <ArrowLeft size={16} />
-            Back
-          </button>
-          <button
-            className={css.action}
-            disabled={busy}
-            onClick={() => (index === tabs.length - 1 ? setModal("preview") : go(tabs[index + 1]))}
-          >
-            {tabs[index + 1] || "Preview"} <ArrowRight size={16} />
-          </button>
-        </div>
-      </div>
-      <div className={css.stage}>
-        <div>
-          Live preview
-          <button aria-label="Phone preview" aria-pressed={narrow} onClick={() => setNarrow(true)}>
-            <Smartphone size={18} />
-          </button>
-          <button aria-label="Wide preview" aria-pressed={!narrow} onClick={() => setNarrow(false)}>
-            <Monitor size={18} />
-          </button>
-        </div>
-        <div className={css.device} data-narrow={narrow} ref={view}>
-          <InvitationPage data={data} />
-        </div>
-      </div>
+    <>
+      <Workspace
+        data={data}
+        save={(invitation) => {
+          setIssue(undefined);
+          update({ ...draft, invitation });
+        }}
+        status={status}
+        issue={issue}
+        disabled={!!modal}
+        preview={() => setModal("preview")}
+        publish={review}
+      />
       {modal === "publish" && (
         <Publish draft={draft} update={update} close={() => setModal(undefined)} />
       )}
@@ -286,16 +234,27 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className={css.overlay} />
-          <Dialog.Content className={css.fullPreview} aria-describedby={undefined}>
+          <Dialog.Overlay className={`ui-backdrop ${css.overlay}`} />
+          <Dialog.Content
+            className={`ui-enter ${css.fullPreview}`}
+            aria-describedby={undefined}
+            onEscapeKeyDown={(event) => {
+              // Radix captures Escape before the browser handles the nested photo viewer.
+              const viewer =
+                event.target instanceof Element && event.target.closest("dialog[open]");
+              if (viewer instanceof HTMLDialogElement) {
+                event.preventDefault();
+                viewer.close();
+              }
+            }}
+          >
             <header className={css.previewBar}>
-              <Dialog.Close>
+              <Dialog.Close className="app-button is-small is-quiet">
                 <ArrowLeft size={16} /> Edit
               </Dialog.Close>
               <Dialog.Title>Guest preview</Dialog.Title>
               <button
-                className={css.action}
-                disabled={busy}
+                className={`app-button ${css.action}`}
                 onClick={() => {
                   setModal(undefined);
                   review();
@@ -304,10 +263,10 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
                 Publish
               </button>
             </header>
-            <InvitationPage data={data} open={false} />
+            <InvitationPage data={guestView(data)} open={false} />
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-    </main>
+    </>
   );
 }
