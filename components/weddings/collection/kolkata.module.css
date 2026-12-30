@@ -1,0 +1,382 @@
+.page {
+  --inkrule: color-mix(in srgb, var(--wine) 72%, var(--paper));
+  --sprig: url(/weddings/collection/alpana.svg);
+  --kantha: repeating-linear-gradient(90deg, #f4bc64 0 4px, transparent 4px 8px);
+  --ruby-seam: repeating-linear-gradient(#e5a54a 0 2px, var(--wine) 2px 6px);
+  --weft: repeating-linear-gradient(-5deg, transparent 0 3px, #8f29050a 3px 4px);
+}
+.page [data-layer="cover"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  min-height: min(156cqw, 960px);
+  background-color: var(--paper);
+  background-image: var(--weft);
+  border: 0;
+}
+.page [data-layer="cover"]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-inline: 3px double var(--wine);
+  inset: 0 min(5cqw, 26px);
+}
+.page [data-layer="cover"][data-mini="true"] {
+  height: 148cqw;
+  min-height: 0;
+}
+.crown {
+  flex: none;
+  display: block;
+  pointer-events: none;
+  width: min(100%, 510px);
+  position: relative;
+}
+.crown:last-of-type {
+  transform: rotate(180deg);
+}
+.leaf {
+  position: relative;
+  width: 80%;
+  max-width: 780px;
+  margin: auto;
+  text-wrap: balance;
+  padding-block: min(6cqw, 39px);
+}
+.leaf [data-layer="greeting"] {
+  margin-inline: auto;
+  max-width: 25em;
+  font:
+    400 min(4.25cqw, 23px)/1.55 "Wedding Scripts",
+    "Cormorant Garamond",
+    serif;
+  letter-spacing: 0.05em;
+}
+.page .leaf [data-layer="names"] {
+  display: block;
+  font: 400 min(15.5cqw, 98px)/1.06 var(--names-font);
+  letter-spacing: -0.04em;
+  margin: min(3.5cqw, 25px) auto min(4.3cqw, 32px);
+}
+.page .leaf [data-layer="names"]:is([data-script="indic"], [data-script="arabic"]) {
+  font-size: min(12.4cqw, 79px);
+  line-height: 1.43;
+  letter-spacing: normal;
+}
+.page .leaf [data-layer="names"][data-long="true"] {
+  font-size: min(8.8cqw, 56px);
+}
+.leaf [data-layer="names"] i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65em;
+  font:
+    italic 400 min(6.5cqw, 42px)/1.02 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.leaf [data-layer="names"] i::before,
+.leaf [data-layer="names"] i::after {
+  content: "";
+  background:
+    radial-gradient(circle closest-side, currentColor 74%, transparent) left center/.3em 0.3em
+      no-repeat,
+    linear-gradient(#d89026, #d89026) center/100% 1px no-repeat;
+  width: 2.1em;
+  height: 0.32em;
+}
+.page .leaf [data-layer="portrait"] {
+  display: block;
+  margin: 2em auto;
+  width: min(52cqw, 296px);
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  outline: 4px double;
+  outline-offset: 6px;
+  border-radius: 50%;
+}
+.leaf [data-layer="date"] {
+  font:
+    400 min(5.55cqw, 31px)/1.45 "Wedding Scripts",
+    "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: 0.04em;
+}
+.leaf [data-layer="city"] {
+  font-size: min(4cqw, 20px);
+  margin-top: min(0.7cqw, 6px);
+  line-height: 1.55;
+}
+.page [data-mini="true"] .leaf {
+  padding-block: 0;
+}
+.page [data-mini="true"] .leaf [data-layer="names"] {
+  margin-block: 2.5cqw;
+}
+.page [data-part] h2 {
+  letter-spacing: 0;
+  font: 400 clamp(28px, 7.4cqw, 51px)/1.46 var(--heading-font);
+}
+.page [data-part="family"] [data-layer="familyText"],
+.page [data-part="story"] [data-layer="storyText"],
+.page footer [data-layer="closing"] {
+  font:
+    400 clamp(22px, 5.8cqw, 31px)/1.58 "Wedding Scripts",
+    "Cormorant Garamond",
+    serif;
+  text-wrap: balance;
+  max-width: 31ch;
+}
+.page [data-part="events"] h2::before,
+.page [data-part="family"] h2::after,
+.page [data-part="story"] h2::before,
+.page footer [data-layer="closing"]::before {
+  content: "";
+  display: block;
+  height: auto;
+  aspect-ratio: 260/48;
+  width: min(48cqw, 216px);
+  margin: 0 auto min(4cqw, 26px);
+  mask: var(--sprig) center/contain no-repeat;
+  background-color: currentColor;
+}
+.page [data-part="family"] h2::after {
+  margin: min(4cqw, 26px) auto 0;
+}
+.page [data-part] > :is(span, svg)[aria-hidden="true"] {
+  display: none;
+}
+.page [data-part="family"] {
+  color: var(--paper);
+  background-color: var(--wine);
+  border-top: none;
+  outline: 3px double var(--paper);
+  outline-offset: -12px;
+}
+.page [data-part="events"] article {
+  border-top: 3px double var(--inkrule);
+  border-top-color: color-mix(in srgb, var(--wine) 55%, #e4a029);
+}
+.page [data-part="events"] article b {
+  font: 400 clamp(27px, 6.8cqw, 43px)/1.32 var(--heading-font);
+}
+.page [data-part="events"] article button span:first-child {
+  font:
+    italic 400 clamp(20px, 5.4cqw, 30px)/1.3 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.page [data-part="rsvp"] {
+  outline: 3px double var(--paper);
+  outline-offset: -12px;
+}
+.page [data-part="rsvp"] form button {
+  border-radius: 0;
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.page [data-layer="cover"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--ruby-seam) left center/min(1cqw, 6px) 100% no-repeat,
+    var(--ruby-seam) right center/min(1cqw, 6px) 100% no-repeat,
+    linear-gradient(90deg, var(--wine) min(4cqw, 20px), transparent 0) left center/50% 100%
+      no-repeat,
+    linear-gradient(-90deg, var(--wine) min(4cqw, 20px), transparent 0) right center/50% 100%
+      no-repeat;
+}
+.pair {
+  display: block;
+  width: min(39cqw, 204px);
+  margin: 0 auto min(4cqw, 20px);
+}
+.page .leaf [data-layer="names"][data-script="indic"] {
+  font-size: min(14.5cqw, 93px);
+  line-height: 1.25;
+}
+.leaf [data-layer="names"] i::after {
+  rotate: 180deg;
+}
+.page [data-mini="true"] .pair {
+  display: none;
+}
+.page [data-part="family"],
+.page [data-part="rsvp"] {
+  background-image: var(--kantha), var(--kantha);
+  background-repeat: repeat-x;
+  background-position:
+    center 7px,
+    center calc(100% - 7px);
+  background-size: 100% 1px;
+}
+.page [data-part="story"],
+.page [data-part="events"] {
+  background-image: var(--weft);
+}
+@keyframes shoal {
+  from {
+    transform: translate(53px, -3px) rotate(-4deg);
+    opacity: 0;
+  }
+  45% {
+    transform: translate(13px, 4px) rotate(2deg);
+  }
+}
+@container (min-width:760px) {
+  .page [data-layer="cover"] {
+    min-height: min(69cqw, 860px);
+  }
+  .page [data-layer="cover"]::before {
+    border-block: 3px double var(--inkrule);
+    inset: 30px 0;
+    border-inline: 0;
+  }
+  .crown {
+    top: 50%;
+    left: 0;
+    transform: translate(-50%, -50%) rotate(-90deg) translateY(50%);
+    position: absolute;
+    width: min(62cqw, 820px);
+  }
+  .crown:last-of-type {
+    right: 0;
+    left: auto;
+    transform: translate(50%, -50%) rotate(90deg) translateY(50%);
+  }
+  .leaf {
+    width: 49%;
+    padding-block: min(8cqw, 86px);
+  }
+  .page .leaf [data-layer="names"] {
+    font-size: min(10cqw, 132px);
+  }
+  .page .leaf [data-layer="names"]:is([data-script="indic"], [data-script="arabic"]) {
+    font-size: min(7.3cqw, 93px);
+  }
+  .page .leaf [data-layer="names"][data-long="true"] {
+    font-size: min(5.2cqw, 64px);
+  }
+  .page [data-layer="cover"]::after {
+    background:
+      var(--kantha) top/auto 3px repeat-x,
+      var(--kantha) bottom/auto 3px repeat-x,
+      linear-gradient(
+        var(--wine) 23px,
+        transparent 23px,
+        transparent calc(100% - 23px),
+        var(--wine) calc(100% - 23px)
+      );
+  }
+  .page .leaf [data-layer="names"][data-script="indic"] {
+    font-size: min(7.6cqw, 105px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .crown path[pathLength] {
+    stroke-dasharray: 1;
+    animation: trace 1.16s cubic-bezier(0.32, 0.19, 0.18, 1) backwards;
+  }
+  .page[data-live="true"] .crown g:nth-child(odd) path[pathLength] {
+    animation-delay: 0.12s;
+  }
+  .page[data-live="true"] .crown:last-of-type path[pathLength] {
+    animation-delay: 0.22s;
+  }
+  .page[data-live="true"] [data-part][data-seen="true"] h2::before,
+  .page[data-live="true"] [data-part][data-seen="true"] h2::after {
+    animation: ink 0.82s ease-out both;
+  }
+  .page[data-live="true"] .fish {
+    animation: shoal 1.45s cubic-bezier(0.18, 0.65, 0.39, 1) backwards;
+    translate: calc(15px * var(--travel, 0)) 0;
+  }
+  .page[data-live="true"] .pair {
+    overflow: visible;
+  }
+}
+@container (max-width:759px) {
+  .page .leaf [data-layer="names"][data-long="true"] {
+    font-size: min(8.3cqw, 55px);
+  }
+}
+.shells {
+  pointer-events: none;
+  position: absolute;
+  inset: min(17cqw, 82px) min(7.2cqw, 32px);
+}
+.shells svg {
+  position: absolute;
+  width: min(12cqw, 67px);
+}
+.shells svg:first-child {
+  top: 0;
+  left: 0;
+}
+.shells svg:nth-child(2) {
+  top: 0;
+  right: 0;
+  scale: -1 1;
+}
+.shells svg:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  scale: 1 -1;
+}
+.shells svg:last-child {
+  bottom: 0;
+  right: 0;
+  scale: -1 -1;
+}
+@container (min-width:760px) {
+  .shells {
+    inset: 43px min(9cqw, 150px);
+  }
+  .shells svg {
+    width: min(7cqw, 108px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .shells path[pathLength] {
+    stroke-dasharray: 1;
+    animation: trace 1.35s cubic-bezier(0.24, 0.32, 0.26, 1) both;
+  }
+  .page[data-live="true"] .crown:first-of-type {
+    translate: 0 calc(-11% * var(--travel, 0));
+  }
+  .page[data-live="true"] .crown:last-of-type {
+    translate: 0 calc(11% * var(--travel, 0));
+  }
+  .page[data-live="true"] .leaf [data-layer="names"] i::before,
+  .page[data-live="true"] .leaf [data-layer="names"] i::after {
+    animation: ink 0.94s 0.16s ease-out backwards;
+  }
+  @container (min-width:760px) {
+    .page[data-live="true"] .crown:first-of-type {
+      translate: calc(-12% * var(--travel, 0)) 0;
+    }
+    .page[data-live="true"] .crown:last-of-type {
+      translate: calc(12% * var(--travel, 0)) 0;
+    }
+  }
+}

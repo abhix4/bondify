@@ -1,0 +1,723 @@
+.chapter {
+  --glide: cubic-bezier(0.19, 0.72, 0.16, 1);
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chapter [data-layer="storyText"] {
+  text-wrap: balance;
+}
+
+.album {
+  position: relative;
+  width: min(100%, 620px);
+  margin: 0 auto clamp(25px, 6cqw, 48px);
+  isolation: isolate;
+  user-select: none;
+}
+.stage {
+  position: relative;
+  pointer-events: none;
+}
+.mount {
+  position: relative;
+  margin-inline: auto;
+}
+.exposure,
+.print,
+.print img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.print {
+  opacity: 0;
+  overflow: hidden;
+}
+.print img {
+  position: relative;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.print[data-slot="front"] {
+  opacity: 1;
+  z-index: 2;
+}
+.controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  z-index: 4;
+}
+.controls button {
+  width: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  touch-action: pan-y pinch-zoom;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.controls button:focus-visible {
+  outline: 1px dashed currentColor;
+  outline-offset: 3px;
+}
+.controls button svg {
+  height: clamp(44px, 10cqw, 54px);
+  width: auto;
+  border-radius: 50%;
+}
+.controls button:last-child {
+  justify-content: flex-end;
+}
+.controls button:first-child svg {
+  scale: -1 1;
+}
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The frame, filigree and mobile pendants have independent pivots. */
+.chapter:is([data-framing="arch"], [data-framing="garland"]) .album {
+  max-width: 510px;
+  padding-block: min(4cqw, 24px);
+}
+.chapter:is([data-framing="arch"], [data-framing="garland"]) .mount {
+  width: 58%;
+  aspect-ratio: 3/4;
+}
+.carving,
+.petals {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  color: var(--frame, currentColor);
+}
+.chain {
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+[data-theme="mehfil"] .chapter {
+  --frame: #dfb665;
+}
+[data-theme="rajwada"] .chapter {
+  --frame: #b87c3b;
+}
+[data-theme="udaipur"] .chapter {
+  --frame: #507b83;
+}
+[data-theme="muhurtham"] .chapter {
+  --frame: #b9792c;
+}
+[data-theme="mayil"] .chapter {
+  --frame: #d5ad60;
+}
+[data-theme="pheras"] .chapter {
+  --frame: #ae6428;
+}
+[data-theme="jaipur"] .chapter {
+  --frame: #edbd77;
+}
+[data-theme="gulab"] .chapter {
+  --frame: #d6ae77;
+}
+.chapter:is([data-framing="arch"], [data-framing="garland"]) .controls button svg {
+  position: relative;
+  top: 15%;
+}
+.chapter[data-framing="garland"] .mount::after {
+  position: absolute;
+  inset: auto -20% -15% auto;
+  z-index: 3;
+  width: 53%;
+  aspect-ratio: 1;
+  background: url("/weddings/print/padma.svg") center/contain no-repeat;
+  content: "";
+}
+[data-theme="mayil"] .chapter[data-framing="garland"] .mount::after {
+  background-image: url("/weddings/classic/mor.svg");
+  width: 58%;
+  right: -23%;
+  bottom: -13%;
+}
+.chapter[data-framing="bloom"] .album {
+  max-width: 540px;
+}
+.chapter[data-framing="bloom"] .mount {
+  width: 74%;
+  aspect-ratio: 1;
+}
+.petals {
+  transform-origin: 50% 50%;
+}
+.chapter[data-framing="bloom"] .exposure {
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.chapter[data-framing="bloom"] .print img {
+  object-position: center;
+}
+
+/* Hand-mounted photographs, cancellation stamp and paper corners. */
+.chapter:is([data-framing="prints"], [data-framing="pressed"], [data-framing="post"]) .mount {
+  width: 80%;
+  aspect-ratio: 1.29;
+}
+.chapter:is([data-framing="prints"], [data-framing="pressed"], [data-framing="post"]) .print {
+  --rotation: -7deg;
+  inset: 6% auto auto 4%;
+  width: 56%;
+  height: 84%;
+  padding: min(1.4cqw, 10px);
+  border: 1px solid #a1967b61;
+  background: #fffcf6;
+  box-shadow:
+    0 1px 1px #4426193b,
+    1px 3px 6px #512c1d21,
+    0 10px 14px -9px #44261945;
+  transform: translate(31%, 4%) rotate(1deg);
+}
+.chapter:is([data-framing="prints"], [data-framing="pressed"], [data-framing="post"])
+  .print[data-slot="front"] {
+  transform: rotate(var(--rotation));
+}
+.chapter:is([data-framing="prints"], [data-framing="pressed"], [data-framing="post"])
+  .print[data-slot="next"] {
+  transform: translate(67%, 9%) rotate(8deg);
+  opacity: 1;
+}
+.chapter:is([data-framing="prints"], [data-framing="pressed"], [data-framing="post"])
+  [data-single="true"]
+  .print {
+  left: 14%;
+  width: 72%;
+  height: 94%;
+  transform: rotate(-3deg);
+}
+.chapter[data-framing="prints"] .print {
+  padding-bottom: min(5cqw, 29px);
+}
+.chapter[data-framing="prints"] .print::after {
+  position: absolute;
+  content: "";
+  inset: auto 3% 3% 3%;
+  border-bottom: 1px solid #a987642e;
+}
+.chapter[data-framing="prints"] .mount::after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 12%;
+  top: -1%;
+  left: 12%;
+  transform: rotate(-12deg);
+  background: repeating-linear-gradient(80deg, #d1ac6c82 0 1px, #e5cb9eac 1px 3px);
+  clip-path: polygon(
+    0 0,
+    99% 0,
+    100% 30%,
+    98% 45%,
+    100% 75%,
+    98% 100%,
+    0 100%,
+    1% 85%,
+    0 74%,
+    2% 60%,
+    0 36%,
+    1% 28%
+  );
+  z-index: 3;
+}
+.chapter[data-framing="prints"] [data-single="true"] .mount::after {
+  left: 32%;
+}
+.pen,
+.postmark,
+.sprig {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  inset: auto 0 0 auto;
+  z-index: 3;
+}
+.pen {
+  bottom: -4%;
+}
+.postmark {
+  width: 37%;
+  top: -2%;
+  right: -4%;
+  rotate: 14deg;
+  opacity: 0.95;
+}
+.chapter[data-framing="post"] .print {
+  --rotation: -5deg;
+  border: 0;
+  padding: min(2.4cqw, 15px);
+  mask:
+    linear-gradient(black 0 0) center/calc(100% - 8px) calc(100% - 8px) no-repeat,
+    radial-gradient(circle at center, black 0 65%, transparent 68%) left top / 10px 10px round;
+}
+.chapter[data-framing="post"] .exposure {
+  filter: drop-shadow(0 3px 3px #42231830);
+}
+.chapter[data-framing="pressed"] .controls button svg {
+  position: relative;
+  top: -15%;
+}
+.chapter[data-framing="prints"] .controls button svg {
+  position: relative;
+  top: 9%;
+}
+.chapter[data-framing="pressed"] .print {
+  border: 0;
+  padding: min(0.9cqw, 6px);
+  border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px;
+}
+.chapter[data-framing="pressed"] .print img {
+  border-radius: inherit;
+}
+.chapter[data-framing="pressed"] .album .sprig {
+  width: 27%;
+  inset: auto auto -8% 6%;
+  rotate: -12deg;
+  color: #446343;
+  filter: drop-shadow(1px 1px 0 #fff7d5);
+}
+.chapter[data-framing="pressed"] .sprig path:nth-of-type(4) {
+  fill: #e99923;
+  fill-opacity: 1;
+  stroke: #973519;
+}
+[data-theme="gulmohar"] .chapter .sprig path:nth-of-type(4) {
+  fill: #dc5935;
+}
+
+@container (min-width:760px) {
+  [data-theme="himalayan"] .chapter[data-framing="horizon"] .album {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+/* Perforations stay registered to the reel while the frames advance. */
+.chapter[data-framing="reel"] .album,
+.chapter[data-framing="horizon"] .album {
+  width: min(100cqw, 1000px);
+  margin-inline: calc(50% - min(50cqw, 500px));
+}
+/* Leave space for the film corners when it turns, even on narrow screens. */
+.chapter[data-framing="reel"] .album {
+  width: min(97cqw, 1000px);
+  margin-inline: calc(50% - min(48.5cqw, 500px));
+  rotate: -2deg;
+}
+.chapter[data-framing="reel"] .stage {
+  background: #231c1c;
+  box-shadow: 0 2px 6px #180c0c40;
+  overflow: hidden;
+  padding: 2.5% 0;
+}
+.chapter[data-framing="reel"] .stage::before,
+.chapter[data-framing="reel"] .stage::after {
+  content: "";
+  position: absolute;
+  inset: 0.85% 0 auto;
+  height: 2.8%;
+  background: repeating-linear-gradient(90deg, transparent 0 1.25%, #f8deb0 1.25% 2.85%);
+}
+.chapter[data-framing="reel"] .stage::after {
+  inset: auto 0 0.85%;
+}
+.chapter[data-framing="reel"] .mount {
+  width: 54%;
+  aspect-ratio: 1.36;
+}
+.chapter[data-framing="reel"] .print {
+  transform: translateX(103%);
+  border-radius: 4px;
+}
+.chapter[data-framing="reel"] .print[data-slot="next"],
+.chapter[data-framing="reel"] .print[data-slot="previous"] {
+  opacity: 0.82;
+}
+.chapter[data-framing="reel"] .print[data-slot="previous"] {
+  transform: translateX(-103%);
+}
+.chapter[data-framing="reel"] .print[data-slot="front"] {
+  transform: none;
+}
+.chapter[data-framing="reel"] [data-single="true"] .mount {
+  width: 79%;
+  aspect-ratio: 1.8;
+}
+
+/* The editorial spread reads from a tall portrait into a second, flatter crop. */
+.chapter[data-framing="diptych"] .mount {
+  width: 95%;
+  aspect-ratio: 1.44;
+}
+.chapter[data-framing="diptych"] .print {
+  width: 57%;
+  height: 100%;
+  transform-origin: 0 0;
+  transform: translate(103%, 15%) scale(0.73);
+}
+.chapter[data-framing="diptych"] .print[data-slot="front"] {
+  transform: none;
+}
+.chapter[data-framing="diptych"] .print[data-slot="next"] {
+  opacity: 1;
+}
+.chapter[data-framing="diptych"] [data-single="true"] .print {
+  width: 100%;
+}
+[data-theme="noor"] .chapter .print img {
+  filter: grayscale(1) contrast(1.06);
+}
+[data-theme="mandap"] .chapter .print {
+  border-radius: 999px 999px 0 0;
+}
+
+.chapter[data-framing="horizon"] .mount {
+  aspect-ratio: 1.87;
+  overflow: hidden;
+}
+.chapter[data-framing="horizon"] .exposure {
+  mask: linear-gradient(transparent, #000 8%, #000 86%, transparent);
+}
+.chapter[data-framing="horizon"] .album {
+  padding-bottom: min(9cqw, 86px);
+}
+.ripples {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  bottom: -16%;
+  overflow: visible;
+  z-index: 3;
+}
+.chapter:is([data-framing="reel"], [data-framing="horizon"], [data-framing="diptych"]) .controls {
+  margin-inline: 3%;
+}
+.chapter:is([data-framing="reel"], [data-framing="horizon"], [data-framing="diptych"])
+  .controls
+  svg {
+  background: #2315145e;
+  color: white;
+  border: 1px solid #fff8;
+}
+.chapter[data-framing="horizon"] .controls {
+  bottom: 12%;
+}
+
+.engraving {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: min(46%, 200px);
+  aspect-ratio: 1;
+  margin: 0 auto clamp(24px, 5cqw, 40px);
+}
+.engraving span {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font: 400 clamp(30px, 9.7cqw, 56px)/1.2 var(--names-font);
+}
+.engraving span::before {
+  content: "";
+  order: 1;
+  height: 1.15em;
+  width: 1px;
+  background: currentColor;
+  rotate: 22deg;
+  opacity: 0.68;
+}
+.engraving bdi:last-child {
+  order: 2;
+}
+.chapter:is([data-framing="reel"], [data-framing="diptych"]) .engraving {
+  aspect-ratio: 1.8;
+  border-block: 1px solid;
+}
+.chapter[data-framing="reel"] .engraving {
+  border-block: 5px dashed;
+  rotate: -4deg;
+}
+.chapter:is(
+    [data-framing="prints"],
+    [data-framing="post"],
+    [data-framing="pressed"],
+    [data-framing="horizon"]
+  )
+  .engraving {
+  width: min(70%, 308px);
+  aspect-ratio: 1.62;
+}
+.engraving .sprig {
+  width: 31%;
+  inset: auto auto 3% 0;
+}
+.engraving .sprig:nth-child(2) {
+  scale: -1 1;
+  inset: auto 0 3% auto;
+}
+.engraving .ripples {
+  bottom: 0;
+}
+.engraving .pen {
+  bottom: -10%;
+}
+.engraving .postmark {
+  right: -9%;
+  top: -4%;
+}
+.chapter[data-framing="post"] .engraving {
+  width: min(56%, 230px);
+  border: 1px solid;
+  rotate: -3deg;
+}
+.chapter[data-framing="post"] .engraving::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border: 1px solid;
+  opacity: 0.4;
+}
+
+@container (min-width:900px) {
+  [data-theme] section[data-part="story"]:has(.chapter) {
+    display: block;
+    text-align: center;
+  }
+  [data-theme] section[data-part="story"]:has(.chapter) > h2 {
+    margin: 0 auto 36px;
+  }
+  .chapter:has(.album):not([data-framing="horizon"], [data-framing="reel"]) {
+    margin-inline: auto;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 6%;
+  }
+  .chapter:has(.album):not([data-framing="horizon"], [data-framing="reel"]) .album {
+    margin-block: 0;
+  }
+  [data-theme="himalayan"] .chapter [data-layer="storyText"] {
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-live="true"] .chapter .print {
+    transition:
+      transform 0.68s var(--glide),
+      opacity 0.55s ease;
+  }
+  [data-live="true"] .chapter:not([data-framing="reel"]) .print img {
+    transition: scale 0.9s var(--glide);
+  }
+  /* A frame leaving one end of the reel feeds in from the opposite edge. */
+  [data-live="true"] .chapter[data-framing="reel"] [data-direction="1"] [data-slot="next"],
+  [data-live="true"] .chapter[data-framing="reel"] [data-direction="-1"] [data-slot="previous"] {
+    animation: feed 0.68s var(--glide);
+    transition: none;
+  }
+  [data-live="true"] .chapter[data-framing="reel"] [data-direction="-1"] {
+    --feed: -206%;
+  }
+  [data-live="true"]
+    .chapter:is([data-framing="arch"], [data-framing="garland"], [data-framing="bloom"])
+    .album:not([data-direction="0"])
+    .print {
+    transition: opacity 0.25s ease 0.35s;
+  }
+  [data-live="true"]
+    .chapter:is([data-framing="arch"], [data-framing="garland"], [data-framing="bloom"])
+    .album:not([data-direction="0"])
+    .print[data-slot="front"] {
+    transition: none;
+    animation: iris 0.72s var(--glide);
+  }
+  .chapter[data-framing="bloom"] {
+    --end: circle(75%);
+  }
+  .chapter[data-framing="arch"] {
+    --iris: inset(0 50% 0 50%);
+  }
+  .chapter[data-framing="garland"] {
+    --iris: inset(100% 0 0 0);
+  }
+  [data-live="true"]
+    .chapter:is(
+      [data-framing="arch"],
+      [data-framing="bloom"],
+      [data-framing="garland"],
+      [data-framing="horizon"]
+    )
+    .print:not([data-slot="front"])
+    img {
+    scale: 1.12;
+  }
+  [data-live="true"]
+    [data-seen="true"]
+    .chapter:is([data-framing="arch"], [data-framing="garland"])
+    .exposure {
+    animation: open 1.25s var(--glide) both;
+  }
+  [data-live="true"] [data-seen="true"] .chain {
+    animation: pendulum 2.4s ease-out;
+  }
+  [data-live="true"]
+    [data-seen="true"]
+    .chapter:is([data-framing="prints"], [data-framing="post"], [data-framing="pressed"])
+    .print {
+    animation: deal 0.9s var(--glide) backwards;
+  }
+  [data-live="true"] [data-seen="true"] .chapter[data-framing="reel"] .mount {
+    animation: roll 0.95s var(--glide) backwards;
+  }
+  [data-live="true"] [data-seen="true"] .pen path {
+    stroke-dasharray: 320;
+    animation: draw 1.25s ease-out 0.35s backwards;
+  }
+  [data-live="true"] [data-seen="true"] .postmark {
+    animation: stamp 0.42s ease-out 0.55s backwards;
+  }
+  [data-live="true"] .controls svg {
+    transition:
+      translate 0.45s var(--glide),
+      scale 0.35s var(--glide);
+  }
+  [data-live="true"] .controls button:active svg {
+    transform: scale(0.83);
+  }
+  @media (hover: hover) {
+    [data-live="true"] .controls button:first-child:hover svg {
+      translate: -4px;
+    }
+    [data-live="true"] .controls button:last-child:hover svg {
+      translate: 4px;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    [data-live="true"] .chapter[data-framing="horizon"] .print img {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+    [data-live="true"] .petals {
+      animation: revolve linear both;
+      animation-timeline: view();
+    }
+    [data-live="true"] .sprig {
+      transform-origin: bottom right;
+      animation: unfurl linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+}
+@keyframes open {
+  from {
+    mask: linear-gradient(black 0 0) center/0% 100% no-repeat;
+    transform: scaleX(0.96);
+    opacity: 0.1;
+  }
+  to {
+    mask: linear-gradient(black 0 0) center/100% 100% no-repeat;
+  }
+}
+@keyframes pendulum {
+  0% {
+    rotate: 15deg;
+  }
+  25% {
+    rotate: -8deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+  75% {
+    rotate: -2deg;
+  }
+}
+@keyframes deal {
+  from {
+    transform: translate(29%, 8%) rotate(0deg);
+    opacity: 0.1;
+  }
+}
+@keyframes roll {
+  from {
+    transform: translateX(103%);
+  }
+}
+@keyframes feed {
+  from {
+    transform: translateX(var(--feed, 206%));
+  }
+}
+@keyframes iris {
+  from {
+    clip-path: var(--iris, circle(0%));
+  }
+  to {
+    clip-path: var(--end, inset(0));
+  }
+}
+@keyframes stamp {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+@keyframes parallax {
+  from {
+    transform: scale(1.18) translateY(-7%);
+  }
+  to {
+    transform: scale(1.18) translateY(7%);
+  }
+}
+@keyframes revolve {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 18deg;
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: rotate(9deg);
+  }
+  to {
+    transform: rotate(-9deg);
+  }
+}

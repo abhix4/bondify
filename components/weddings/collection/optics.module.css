@@ -1,0 +1,109 @@
+.lens,
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  border: none;
+  touch-action: pan-y pinch-zoom;
+}
+.lens {
+  color: white;
+  isolation: isolate;
+}
+.lens:focus-visible,
+.orbit:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+.lens.lens.lens img {
+  position: absolute;
+  inset: 0;
+  object-position: 58% 34%;
+  filter: none;
+  clip-path: circle(0% at var(--spot, 50% 50%));
+}
+.lens svg {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: clamp(34px, 7.5cqw, 52px);
+  border-radius: 50%;
+  background: #231b1680;
+}
+.lens.lens[aria-pressed="true"] img {
+  clip-path: circle(150% at var(--spot, 50% 50%));
+}
+.lens[aria-pressed="true"] svg {
+  rotate: 180deg;
+}
+.orbit {
+  border-radius: 50%;
+  color: #ffda9d;
+}
+.orbit svg {
+  position: absolute;
+  left: 82.5%;
+  top: 82.5%;
+  translate: -50% -50%;
+  width: 14%;
+  min-width: 42px;
+  filter: drop-shadow(0 3px 7px #0003);
+}
+.orbit[aria-pressed="true"] {
+  rotate: -90deg;
+}
+.orbit[aria-pressed="true"] svg {
+  rotate: 90deg;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+[data-theme="saanjh"]:has(.orbit[aria-pressed="true"]) .stars {
+  opacity: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lens.lens[aria-pressed="false"]:hover img {
+    clip-path: circle(24% at var(--spot, 50% 50%));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lens img {
+    transition: clip-path 0.72s cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+  .lens svg {
+    transition: rotate 0.7s ease;
+  }
+  .orbit,
+  .orbit svg {
+    transition:
+      rotate 1s cubic-bezier(0.22, 0.8, 0.25, 1),
+      scale 0.24s;
+  }
+  .orbit:hover svg {
+    scale: 1.08;
+  }
+  .stars {
+    transition: opacity 1.2s ease;
+  }
+  .stars path:not(:first-child) {
+    animation: sparkle 3s ease-in-out infinite alternate;
+  }
+  @keyframes sparkle {
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

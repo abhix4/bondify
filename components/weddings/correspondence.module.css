@@ -1,0 +1,517 @@
+/* The small printer's mark, repeated at the foot of the sheet. */
+.small,
+.monogram {
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  font:
+    400 25px/1.2 "Wedding Scripts",
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+.small {
+  display: none;
+}
+.monogram {
+  display: flex;
+  position: relative;
+  margin: 0 auto 25px;
+  width: 4.2em;
+  height: 2.8em;
+  font-size: clamp(27px, 7.2cqw, 39px);
+}
+.monogram > bdi,
+.small > bdi {
+  max-width: 1.2em;
+  overflow: hidden;
+}
+.page footer .monogram svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.small i,
+.monogram i {
+  font:
+    italic 0.7em/1.4 "Instrument Serif",
+    Georgia,
+    serif;
+}
+.page[data-print="sketch"] .monogram,
+.page[data-print="sketch"] .small {
+  font-family: "Wedding Scripts", Caveat, cursive;
+}
+.page[data-print="type"] .monogram,
+.page[data-print="ticket"] .monogram {
+  font-family: var(--heading-font);
+}
+.page[data-print="type"] .monogram svg,
+.page[data-print="ticket"] .monogram svg {
+  display: none;
+}
+.page:is([data-print="type"], [data-print="ticket"]) .monogram {
+  height: 1.6em;
+  border-block: 1px solid;
+}
+.page nav button[data-jump] {
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+}
+.page nav button[data-jump]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  transform-origin: center;
+  background: currentColor;
+  transform: scaleX(0);
+}
+.page nav button[data-jump]:is(:hover, [aria-current="true"])::after {
+  transform: scaleX(1);
+}
+@container (min-width:880px) {
+  .page .small {
+    display: flex;
+    position: absolute;
+    inset-inline-start: 4%;
+  }
+  .page nav {
+    padding-inline: 12%;
+  }
+}
+@container (max-width:480px) {
+  .page nav:has(button:nth-of-type(4)) {
+    gap: 0 clamp(7px, 2.6cqw, 14px);
+  }
+  .page nav:has(button:nth-of-type(4)) button[data-jump] {
+    letter-spacing: 0.025em;
+  }
+}
+.page section[data-part] > .border {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.24;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+}
+.page .border svg {
+  width: 21%;
+  height: 100%;
+}
+.page .border svg:first-child {
+  scale: -1 1;
+}
+.page section[data-part="family"] > .border {
+  opacity: 0.23;
+}
+@container (max-width:740px) {
+  .page .border svg {
+    width: 31%;
+  }
+}
+.page[data-print="sketch"] [data-part="rsvp"] .reply h2::before {
+  display: none;
+}
+.page section[data-part="family"] [data-edit="family"] {
+  font:
+    400 clamp(21px, 5.4cqw, 34px)/1.6 "Wedding Scripts",
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  max-width: 28em;
+  text-wrap: balance;
+}
+.page:is([data-print="type"], [data-print="moon"], [data-theme="himalayan"], [data-theme="haldi"])
+  section[data-part]
+  > .border {
+  display: none;
+}
+.page[data-print="sketch"] section[data-part="family"] [data-edit="family"] {
+  font-family: "Wedding Scripts", Caveat, cursive;
+}
+.page[data-print="ticket"] section[data-part="family"] [data-edit="family"] {
+  font-family: var(--heading-font);
+}
+.page section[data-part="countdown"] .save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(26px, 6cqw, 46px);
+  min-height: 44px;
+  padding: 0 18px;
+  font:
+    500 13px/1.4 "Wedding Scripts",
+    "DM Sans",
+    sans-serif;
+  border: 1px solid color-mix(in srgb, currentColor 54%, transparent);
+  border-radius: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.page:is([data-print="post"], [data-print="type"], [data-print="court"]) section[data-part] .save {
+  border-radius: 0;
+}
+.page[data-print="ticket"] section[data-part] .save {
+  border-radius: 2px;
+  border-style: dashed;
+}
+.page section[data-part] .save:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+}
+.page section[data-part] [data-clock] span {
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.page[data-print="ticket"] section[data-part] [data-clock] {
+  padding-block: 8px;
+  border-block: 2px dotted;
+}
+.page[data-print="ticket"] section[data-part] [data-clock] span + span {
+  border-inline-start-style: dashed;
+}
+.page[data-print="type"] section[data-part] [data-clock] {
+  align-items: baseline;
+  max-width: 830px;
+}
+.page[data-print="type"] section[data-part] [data-clock] strong {
+  font-size: clamp(32px, 8.8cqw, 92px);
+  letter-spacing: -0.05em;
+}
+.page[data-print="sketch"] section[data-part] [data-clock] strong {
+  font-family: Caveat, cursive;
+}
+.page[data-print="moon"] section[data-part] [data-clock] span {
+  position: relative;
+  border: none;
+}
+.page[data-print="moon"] section[data-part] [data-clock] span + span::before {
+  content: "✦";
+  position: absolute;
+  top: 29%;
+  inset-inline-start: -0.4em;
+}
+@container (max-width:990px) {
+  .page section[data-part] > .border {
+    opacity: 0.14;
+  }
+  .page section[data-part="family"] > .border {
+    opacity: 0.08;
+  }
+}
+@container (max-width:440px) {
+  .page section[data-part] [data-clock] span {
+    letter-spacing: 0.045em;
+    font-size: clamp(9px, 2.5cqw, 11px);
+  }
+}
+.page section[data-part="rsvp"] .reply {
+  text-align: center;
+  margin: 0 auto 30px;
+  max-width: 100%;
+  min-width: 0;
+}
+.page .reply h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.reply .mark {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+.reply .mark > bdi {
+  font: 400 clamp(26px, 6.3cqw, 40px)/1.25 var(--names-font);
+  text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.reply .mark > bdi i {
+  font:
+    italic 0.78em "Instrument Serif",
+    Georgia,
+    serif;
+}
+.reply .mark time {
+  font:
+    500 clamp(11px, 2.8cqw, 13px)/1.55 "Wedding Scripts",
+    "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.page .reply .jewel {
+  width: clamp(96px, 22cqw, 152px);
+  margin: 0 auto 5px;
+  height: auto;
+}
+.page[data-theme="haldi"] .reply .jewel {
+  display: none;
+}
+.page .reply .post {
+  position: relative;
+  width: 145px;
+  aspect-ratio: 1.64;
+  isolation: isolate;
+}
+.page .post i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44%;
+  aspect-ratio: 4/5;
+  rotate: 10deg;
+  padding: 8px;
+  background:
+    var(--art) center/cover content-box no-repeat,
+    #fff7db;
+  mask:
+    radial-gradient(circle at 4px 4px, transparent 2px, black 2.5px) -4px -4px/8px 8px,
+    linear-gradient(#000 0 0) center/calc(100% - 9px) calc(100% - 9px) no-repeat;
+  mask-composite: add;
+}
+.page .post svg {
+  margin: 0;
+  position: absolute;
+  top: 12%;
+  left: -7%;
+  width: 100%;
+  height: auto;
+  rotate: -10deg;
+  mix-blend-mode: difference;
+  color: #b1a290;
+}
+.page section[data-part="rsvp"] form {
+  padding: clamp(18px, 4.8cqw, 42px);
+  position: relative;
+  gap: 21px;
+  max-width: 534px;
+  border: 1px solid color-mix(in srgb, currentColor 42%, transparent);
+  background-image: linear-gradient(
+    color-mix(in srgb, currentColor 5%, transparent),
+    color-mix(in srgb, currentColor 2%, transparent)
+  );
+}
+.page:is([data-print="post"], [data-print="sketch"], [data-print="bloom"], [data-print="ticket"])
+  section[data-part="rsvp"]
+  form {
+  border-color: transparent;
+  color: var(--wine);
+  background: var(--paper) url(/weddings/fibre.svg);
+  background-blend-mode: multiply;
+  box-shadow:
+    0 2px 3px #1e0e0a27,
+    3px 11px 27px -11px #1e0e0a75;
+}
+.page:is([data-print="post"], [data-print="sketch"], [data-print="bloom"], [data-print="ticket"])
+  section[data-part="rsvp"]
+  form
+  > button[type="submit"] {
+  background: var(--wine);
+  color: var(--paper);
+}
+.page[data-print="type"] section[data-part="rsvp"] form {
+  background: none;
+  padding-inline: 0;
+  border-inline: none;
+  border-block: 1px solid;
+}
+.page[data-print="ticket"] section[data-part="rsvp"] form::before,
+.page[data-print="ticket"] section[data-part="rsvp"] form::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: radial-gradient(circle at 0% 50%, var(--wine) 4px, transparent 4.5px) center/100% 18px
+    repeat-y;
+}
+.page[data-print="ticket"] section[data-part="rsvp"] form::after {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+.page[data-print="sketch"] section[data-part="rsvp"] form {
+  border-radius: 2% 4% 1% 4%/1% 1.5% 3% 1%;
+}
+.page[data-print="post"] section[data-part="rsvp"] form {
+  outline: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  outline-offset: -8px;
+}
+.page[data-print="moon"] section[data-part="rsvp"] form {
+  border-radius: clamp(30px, 6cqw, 52px) clamp(30px, 6cqw, 52px) 0 0;
+}
+.page[data-print="court"] section[data-part="rsvp"] form {
+  border: 3px double color-mix(in srgb, currentColor 52%, transparent);
+}
+.page section[data-part="rsvp"] form :is(label, legend, small) {
+  line-height: 1.5;
+}
+.page section[data-part="rsvp"] form :is(input, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.page section[data-part="rsvp"] form fieldset label:has(input[type="radio"]) {
+  padding: 9px 8px;
+  min-width: min(116px, 100%);
+  cursor: pointer;
+}
+.page section[data-part="rsvp"] form fieldset label:has(input[type="radio"]:checked) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.party {
+  display: flex;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.party label {
+  flex: 1 1 105px;
+}
+.party > div {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.page section[data-part="rsvp"] form .party button {
+  width: 40px;
+  min-height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  outline: none;
+  background: none;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.page section[data-part="rsvp"] form .party button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.page section[data-part="rsvp"] form .party button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.page section[data-part="rsvp"] form .party button:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.page section[data-part="rsvp"] form .party svg {
+  margin: 0;
+}
+.page section[data-part="rsvp"] form .party input[type="number"] {
+  width: 42px;
+  min-height: 44px;
+  padding: 0;
+  text-align: center;
+  border: none;
+  appearance: textfield;
+  font:
+    500 19px/1 "DM Sans",
+    sans-serif;
+}
+.party input::-webkit-outer-spin-button,
+.party input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.page section[data-part="rsvp"] form :is(button[type="submit"], input[type="radio"]) {
+  cursor: pointer;
+}
+.page section[data-part="rsvp"] form button[type="submit"]:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+.page section[data-part="rsvp"] [role="status"] {
+  text-align: center;
+  text-wrap: balance;
+  padding-block: 45px;
+  border-block: 1px solid;
+  font: 400 25px/1.55 var(--heading-font);
+}
+@container (max-width:385px) {
+  .page section[data-part="rsvp"] form {
+    padding: 20px 15px;
+    font-size: 13px;
+  }
+  .page section[data-part="rsvp"] form fieldset label:has(input[type="radio"]) {
+    min-width: min(102px, 100%);
+  }
+}
+@container (min-width:900px) {
+  .page section[data-part="rsvp"] .reply {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    margin-bottom: 0;
+    width: 100%;
+  }
+  .page section[data-part="rsvp"] .reply h2 {
+    font-size: clamp(50px, 6.5cqw, 100px);
+  }
+  .reply .mark {
+    margin-top: 26px;
+    gap: 18px;
+  }
+  .page .reply .post {
+    width: 184px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] nav button[data-jump]:after {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .page[data-live="true"] [data-seen] .mark,
+  .page[data-live="true"] [data-seen] .monogram {
+    animation: stamp 0.76s cubic-bezier(0.17, 0.75, 0.36, 1.25) both;
+  }
+  .page[data-live="true"] [data-seen] .border {
+    animation: ink 1.8s ease-out both;
+  }
+  .page[data-live="true"] [role="status"] {
+    animation: stamp 0.55s ease-out both;
+  }
+  .page[data-live="true"] .party {
+    animation: enter 0.32s ease-out both;
+  }
+  .page[data-live="true"] label:has(input[type="radio"]) {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    scale: 1.07;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 1.15;
+    rotate: -4deg;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}

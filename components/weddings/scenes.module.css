@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "Shrikhand";
+  font-display: swap;
+  src: url(/fonts/shrikhand.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-display: swap;
+  src: url(/fonts/fraunces.woff2) format("woff2");
+}
+
+.scene[data-locked="true"] {
+  position: relative;
+  height: calc(100svh - var(--preview-bar, 0px));
+  min-height: 0;
+  overflow: hidden;
+}
+.scene[data-locked="true"] nav:not([inert]) {
+  top: 0;
+}
+.scene > div {
+  scroll-margin-top: var(--preview-bar, 0px);
+}
+.scene[data-live="true"] nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(var(--read, 0));
+}
+.scene footer {
+  overflow: clip;
+}
+.scene footer p {
+  font: 400 clamp(28px, 7cqw, 43px)/1.2 var(--heading-font);
+}
+.scene [data-part="countdown"] strong {
+  font: 400 clamp(29px, 7.7cqw, 48px)/1.25 var(--heading-font);
+  margin-bottom: 6px;
+}
+.scene [data-part="story"] [data-layer="storyText"] {
+  font:
+    400 clamp(23px, 5.8cqw, 34px)/1.42 "Cormorant Garamond",
+    Georgia,
+    serif;
+  max-width: 660px;
+  text-wrap: balance;
+}
+.scene [data-part="rsvp"] button {
+  border-radius: 99px;
+}
+.scene:is([data-theme="gulab"], [data-theme="mayil"])
+  :is([data-part="countdown"], [data-part="rsvp"]) {
+  outline: 4px double color-mix(in srgb, var(--paper) 52%, transparent);
+  outline-offset: -13px;
+  padding-inline: max(8%, 30px);
+}
+.scene:is([data-theme="gulab"], [data-theme="mayil"]) [data-part="family"]::after {
+  content: "";
+  display: block;
+  margin: 32px auto 0;
+  background: var(--art) bottom center/100% auto no-repeat;
+  width: min(82cqw, 480px);
+  aspect-ratio: 2.4;
+  mask-image: linear-gradient(transparent, #000 25%);
+  border-radius: 0 0 50% 50%;
+}
+.scene[data-theme="shikara"] [data-part="story"] {
+  background: linear-gradient(#e9daf3aa, transparent);
+}
+.scene[data-theme="filmy"] [data-part="story"] {
+  border-block: 8px dashed var(--wine);
+}
+.scene[data-theme="filmy"] [data-layer="storyText"],
+.scene[data-theme="goa"] [data-layer="storyText"] {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(19px, 5cqw, 26px);
+}
+.scene[data-theme="noor"] [data-part="story"] p {
+  font-size: clamp(30px, 7cqw, 46px);
+}
+.scene[data-theme="noor"] h2 {
+  text-transform: uppercase;
+  font:
+    600 clamp(13px, 3.5cqw, 17px)/1.52 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.2em;
+}
+.scene[data-theme="goa"] [data-part="family"]::after {
+  content: "";
+  display: block;
+  width: min(58cqw, 360px);
+  aspect-ratio: 1.8;
+  margin: 36px auto 0;
+  background: var(--art) center/cover;
+  border: 8px solid white;
+  rotate: -4deg;
+  box-shadow: 0 10px 20px #72351125;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-live="true"] [data-part="countdown"] strong {
+    animation: tick 0.45s ease-out;
+  }
+  .scene[data-live="true"] [data-part="rsvp"] button {
+    transition: scale 0.24s;
+  }
+  .scene[data-live="true"] [data-part="rsvp"] button:active {
+    scale: 0.96;
+  }
+}
+@keyframes tick {
+  from {
+    opacity: 0.3;
+    transform: translateY(-0.14em) rotateX(40deg);
+  }
+}

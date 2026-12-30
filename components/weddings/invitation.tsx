@@ -1,55 +1,162 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowUpRight, Check, Heart, MapPin } from "lucide-react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { ChevronDown, Check } from "lucide-react";
+import { MotionConfig } from "motion/react";
 import {
-  envelopeTitle,
   formatTime,
   instant,
-  sortedEvents,
+  isInteractive,
+  isArrival,
   themes,
   type Invitation,
   type Section,
 } from "@/lib/weddings/model";
+import { collection, isEdition } from "@/lib/weddings/collection";
+import { attendanceNote } from "@/lib/weddings/details";
+import { copy as labels } from "@/lib/weddings/translations";
+import {
+  Welcome,
+  Guide,
+  Grandparents,
+  Hashtag,
+  Attendance,
+  Milestones,
+  rsvpNoteLimit,
+} from "./details";
+import { EditionCover, scriptOf } from "./collection/cover";
+import { book } from "./collection/registry";
+import { Soundtrack } from "./collection/music";
+import fonts from "./scripts.module.css";
+import base from "./collection/base.module.css";
+import { families } from "@/lib/weddings/layout";
+import { layer, Extras, Heading } from "./artwork";
+import { Monogram, Border, PartySize, ReplyMark, printFor } from "./correspondence";
+import paper from "./correspondence.module.css";
+import { Canopy } from "./engraving";
+import { Arrival } from "./arrival";
+import entrance from "./arrival.module.css";
+import { ClassicCover } from "./classic";
+import stationery from "./classic.module.css";
+import suite from "./suite.module.css";
+import { Opening } from "./opening";
+import { Reveal } from "./reveal";
+import { Album, Celebrate, Itinerary } from "./guest";
+import { Flight, Fireflowers } from "./collection/skies";
+import { DateActions } from "./keepsake";
+import { Story } from "./story";
 import styles from "./invitation.module.css";
+import scenes from "./scenes.module.css";
 
 function colour(data: Invitation) {
-  return { "--wine": data.ink, "--paper": themes[data.theme].paper } as CSSProperties;
+  const theme = themes[data.theme];
+  return {
+    "--wine": data.ink,
+    "--paper": data.paper || theme.paper,
+    "--names-font": '"Wedding Scripts", ' + families[data.font],
+    "--heading-font": '"Wedding Scripts", ' + families[theme.heading],
+    "--art": 'url("' + theme.art + '")',
+  } as CSSProperties;
 }
 
-function Ornament() {
-  return (
-    <span className={styles.ornament} aria-hidden="true">
-      ✦
-    </span>
-  );
-}
-
-export function Cover({ data, mini = false }: { data: Invitation; mini?: boolean }) {
+function Cover({
+  data,
+  editing = false,
+  onAdvance,
+}: {
+  data: Invitation;
+  onAdvance?: () => void;
+  editing?: boolean;
+}) {
   const { first, second, cover, theme, font, ceremony, city, greeting } = data;
-  const Name = mini ? "span" : "h1";
+  if (isEdition(theme) || isInteractive(theme))
+    return (
+      <EditionCover data={data} theme={theme} editing={editing} mini={false} style={colour(data)} />
+    );
+  const { art, opening } = themes[theme];
+  if (theme !== "muhurtham" && theme !== "jaipur")
+    return <ClassicCover data={data} editing={editing} style={colour(data)} />;
   return (
-    <div className={styles.frame} style={colour(data)}>
-      <div className={styles.cover} data-theme={theme} data-mini={mini}>
-        <div className={styles.coverCopy}>
-          {theme === "udaipur" && <Ornament />}
-          {greeting && <p className={styles.letter}>{greeting}</p>}
-          <Name className={styles.names} data-font={font}>
-            {first || "Your name"} <i>&amp;</i> {second || "Partner’s name"}
-          </Name>
-          {ceremony.time && <p className={styles.date}>{formatTime(ceremony.time)}</p>}
-          {city && <p className={styles.city}>{city}</p>}
+    <div className={styles.frame + " " + fonts.scripts} style={colour(data)}>
+      <div
+        {...layer(data, "cover")}
+        className={styles.cover + " " + entrance.interior}
+        data-theme={theme}
+        data-mini="false"
+        data-design={opening}
+      >
+        <Canopy night={theme === "jaipur"} />
+        <div className={styles.coverCopy + " " + entrance.inscription}>
+          {(greeting || editing) && (
+            <p {...layer(data, "greeting")} className={styles.letter}>
+              <span data-edit="greeting">{greeting || "Invitation wording"}</span>
+            </p>
+          )}
+          <h1
+            {...layer(data, "names")}
+            className={styles.names}
+            data-font={font}
+            data-script={scriptOf(first + second)}
+            data-long={[first, second].some((name) => name.length > 11)}
+          >
+            <span dir="auto" data-edit="first">
+              {first || (editing ? "Ananya" : "Your name")}
+            </span>{" "}
+            <i>&amp;</i>{" "}
+            <span dir="auto" data-edit="second">
+              {second || (editing ? "Aarav" : "Partner’s name")}
+            </span>
+          </h1>
+          {(ceremony.time || editing) && (
+            <p {...layer(data, "date")} className={styles.date}>
+              {formatTime(ceremony.time, false, data.language) || "Wedding date"}
+            </p>
+          )}
+          {(city || editing) && (
+            <p {...layer(data, "city")} data-edit="city" className={styles.city}>
+              {city || "City"}
+            </p>
+          )}
         </div>
-        {cover && <img className={styles.portrait} src={cover} alt={[first, second].join(" & ")} />}
-        {theme === "udaipur" && (
-          <img className={styles.palace} src="/weddings/udaipur.webp" alt="" />
+
+        {cover && (
+          <img
+            {...layer(data, "portrait")}
+            className={styles.portrait}
+            src={cover}
+            alt={[first, second].join(" & ")}
+          />
         )}
+        <Extras data={data} parent="cover" />
+
+        <div className={entrance.venue}>
+          <img data-arrival-view="" src={art} alt="" fetchPriority="high" />
+          {theme === "muhurtham" ? (
+            <>
+              <Flight garden />
+              <div className={entrance.fronds} />
+            </>
+          ) : (
+            <Fireflowers />
+          )}
+          {onAdvance && (
+            <button
+              type="button"
+              className={entrance.cue}
+              aria-label={labels(data.language).advance}
+              onClick={onAdvance}
+            >
+              <ChevronDown size={22} aria-hidden />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
-function Countdown({ time }: { time: string }) {
+function Countdown({ data, editing }: { data: Invitation; editing: boolean }) {
+  const time = data.ceremony.time;
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
     setNow(Date.now());
@@ -65,21 +172,25 @@ function Countdown({ time }: { time: string }) {
     left % 60,
   ];
   return (
-    <section className={styles.countdown} data-part="countdown">
-      <h2>The countdown</h2>
-      <div>
-        {["Days", "Hours", "Minutes", "Seconds"].map((label, i) => (
+    <section {...layer(data, "countdown")} className={styles.countdown} data-part="countdown">
+      <Border data={data} />
+      <Heading data={data} id="countdown" />
+      <Extras data={data} parent="countdown" />
+      <div data-clock="">
+        {labels(data.language).units.map((label, i) => (
           <span key={label}>
-            <strong>{now ? String(units[i]).padStart(2, "0") : "–"}</strong>
+            <strong key={units[i]}>{now ? String(units[i]).padStart(2, "0") : "–"}</strong>
             {label}
           </span>
         ))}
       </div>
+      <DateActions data={data} editing={editing} />
     </section>
   );
 }
 
-function RSVP({ slug }: { slug?: string }) {
+function RSVP({ slug, data }: { slug?: string; data: Invitation }) {
+  const t = labels(data.language);
   const [yes, setYes] = useState(true);
   const [state, setState] = useState<"ready" | "sending" | "sent">("ready");
   const [error, setError] = useState("");
@@ -101,7 +212,7 @@ function RSVP({ slug }: { slug?: string }) {
           name: fields.get("name"),
           attending: yes,
           guests: yes ? Number(fields.get("guests")) : 0,
-          message: fields.get("message"),
+          message: attendanceNote(fields),
           website: fields.get("website"),
         }),
       });
@@ -117,49 +228,49 @@ function RSVP({ slug }: { slug?: string }) {
     }
   }
   return (
-    <section className={styles.rsvp} data-part="rsvp">
-      <h2>RSVP</h2>
+    <section {...layer(data, "rsvp")} className={styles.rsvp} data-part="rsvp">
+      <div className={paper.reply}>
+        <Heading data={data} id="rsvp" />
+        <ReplyMark data={data} />
+      </div>
+      <Extras data={data} parent="rsvp" />
       {state === "sent" ? (
         <p role="status">
           <Check aria-hidden />
-          Thank you, we received your reply.
+          {t.sent}
         </p>
       ) : (
         <form onSubmit={submit}>
           <label>
-            Your name
-            <input required name="name" maxLength={100} autoComplete="name" />
+            {t.name}
+            <input dir="auto" required name="name" maxLength={100} autoComplete="name" />
           </label>
           <label hidden>
             Website
             <input name="website" tabIndex={-1} autoComplete="off" />
           </label>
           <fieldset>
-            <legend>Will you be joining us?</legend>
+            <legend>{t.attending}</legend>
             <label>
               <input type="radio" name="attendance" checked={yes} onChange={() => setYes(true)} />{" "}
-              Yes, gladly
+              {t.yes}
             </label>
             <label>
               <input type="radio" name="attendance" checked={!yes} onChange={() => setYes(false)} />{" "}
-              Can’t make it
+              {t.no}
             </label>
           </fieldset>
-          {yes && (
-            <label>
-              Guests, including you
-              <input type="number" name="guests" min="1" max="20" defaultValue="1" required />
-            </label>
-          )}
+          {yes && <PartySize data={data} />}
+          {yes && <Attendance data={data} />}
           <label>
-            A note for the couple (optional)
-            <textarea rows={3} name="message" maxLength={500} />
+            {data.rsvpQuestion?.trim() || t.note}
+            <textarea rows={3} dir="auto" name="message" maxLength={rsvpNoteLimit(data)} />
           </label>
           {error && <p role="alert">{error}</p>}
-          <button disabled={!slug || state === "sending"}>
-            {state === "sending" ? "Sending…" : "Send RSVP"}
+          <button type="submit" disabled={!slug || state === "sending"}>
+            {state === "sending" ? t.sending : t.send}
           </button>
-          {!slug && <small>Replies are disabled in preview.</small>}
+          {!slug && <small>{t.preview}</small>}
         </form>
       )}
     </section>
@@ -170,125 +281,291 @@ export default function InvitationPage({
   data,
   slug,
   open = true,
+  editing = false,
+  proof,
 }: {
   data: Invitation;
+  proof?: "play" | "still";
   slug?: string;
   open?: boolean;
+  editing?: boolean;
 }) {
-  const [closed, setClosed] = useState(!open);
-  const [opening, setOpening] = useState(false);
-  useEffect(() => {
-    if (!opening) return;
-    const timer = window.setTimeout(
-      () => {
-        setClosed(false);
-        requestAnimationFrame(() => target.current?.focus({ preventScroll: true }));
-      },
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380,
-    );
-    return () => window.clearTimeout(timer);
-  }, [opening]);
+  const edition = isEdition(data.theme) ? data.theme : null;
+  const hasOpening = !edition || collection[edition].gesture !== "scroll";
+  const t = labels(data.language);
+  const [closed, setClosed] = useState(!open && hasOpening && data.envelope !== false);
+  const kind = themes[data.theme].opening;
+  const arrival = isArrival(data.theme);
+  const classic = !edition && !arrival && !isInteractive(data.theme);
+  const RevealOpening = arrival ? Arrival : classic ? Opening : Reveal;
+  const locked = closed;
+  const live = !closed && !editing && proof !== "still";
   const target = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (proof !== "play" || !closed) return;
+    const timer = window.setTimeout(
+      () =>
+        target.current?.parentElement
+          ?.querySelector<HTMLButtonElement>("[data-kind] button")
+          ?.click(),
+      900,
+    );
+    return () => clearTimeout(timer);
+  }, [proof, closed]);
+  useEffect(() => {
+    const page = target.current;
+    if (proof || !page || !live) return;
+    // Use the sticky nav as the viewport origin in both the preview dialog and the published page.
+    const nav = page.querySelector("nav");
+    const cover = page.querySelector<HTMLElement>('[data-layer="cover"]');
+    const readers = Array.from(
+      page.querySelectorAll<HTMLElement>(
+        data.theme === "saanjh"
+          ? 'nav, [data-part="story"], [data-part="rsvp"], footer'
+          : data.theme === "haldi"
+            ? "nav, footer"
+            : "nav",
+      ),
+    );
+    const parts = Array.from(page.querySelectorAll<HTMLElement>("section[data-part]"));
+    const buttons = Array.from(nav?.querySelectorAll<HTMLButtonElement>("[data-jump]") ?? []);
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      if (!page || !cover) return;
+      const top = nav?.getBoundingClientRect().bottom || 0;
+      const bounds = cover.getBoundingClientRect();
+      const travelled = Math.max(0, top - bounds.top);
+      const distance = page.getBoundingClientRect().bottom - bounds.top - window.innerHeight + top;
+      const active = parts.filter((item) => item.getBoundingClientRect().top <= top + 94).pop()
+        ?.dataset.part;
+      // Finish all layout reads before invalidating styles. Keep changing properties
+      // local to the cover and progress indicators, away from the entire page tree.
+      const travel = String(Math.min(1, travelled / Math.max(1, bounds.height)));
+      if (cover.style.getPropertyValue("--travel") !== travel)
+        cover.style.setProperty("--travel", travel);
+      const progress = String(Math.min(1, travelled / Math.max(1, distance)));
+      for (const reader of readers) reader.style.setProperty("--read", progress);
+      for (const button of buttons) {
+        const current = String(button.dataset.jump === active);
+        if (button.getAttribute("aria-current") !== current)
+          button.setAttribute("aria-current", current);
+      }
+    }
+    function update() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener("scroll", update, true);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update, true);
+      window.removeEventListener("resize", update);
+      cancelAnimationFrame(frame);
+      cover?.style.removeProperty("--travel");
+      for (const reader of readers) reader.style.removeProperty("--read");
+    };
+  }, [proof, live, data.theme, data.order]);
+  useEffect(() => {
+    const page = target.current;
+    if (proof || !live || !page || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target: element, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        element.setAttribute("data-seen", "true");
+        observer.unobserve(element);
+      }
+    });
+    page
+      .querySelectorAll("section, footer, [data-milestones] li, [data-intro], [data-event]")
+      .forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      page.querySelectorAll("[data-seen]").forEach((item) => item.removeAttribute("data-seen"));
+    };
+  }, [proof, live, data.theme, data.order]);
+
+  function jump(id?: Section | "guide") {
+    const section = target.current?.querySelector<HTMLElement>(
+      id ? '[data-part="' + id + '"]' : "section[data-part],footer",
+    );
+    if (!section) return;
+    const bar = target.current?.querySelector("nav")?.getBoundingClientRect().bottom;
+    if (bar) section.style.scrollMarginTop = bar + "px";
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  const links: (Section | "guide")[] = data.order.filter(
+    (id) =>
+      id === "events" ||
+      id === "rsvp" ||
+      (id === "gallery" && data.photos.length) ||
+      (id === "story" &&
+        (data.story.trim() || data.milestones?.some((m) => m.text.trim()) || editing)),
+  );
+  const guide = data.stay?.trim() || data.travel?.trim() || data.contact?.trim();
+  if (guide)
+    links.splice(links.includes("rsvp") ? links.indexOf("rsvp") : links.length, 0, "guide");
   function section(id: Section) {
     switch (id) {
       case "countdown":
-        return data.ceremony.time && <Countdown key={id} time={data.ceremony.time} />;
+        return data.ceremony.time && <Countdown key={id} data={data} editing={editing} />;
       case "events":
         return (
-          <section key={id} data-part={id}>
-            <Ornament />
-            <h2>The celebrations</h2>
-            {sortedEvents(data).map(({ name, venue, time, note }, index) => (
-              <article key={index}>
-                <h3>{name}</h3>
-                {time && <strong>{formatTime(time, true)}</strong>}
-                {venue && (
-                  <>
-                    <p>{venue}</p>
-                    <a
-                      href={
-                        "https://www.google.com/maps/search/?api=1&query=" +
-                        encodeURIComponent(venue)
-                      }
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <MapPin size={15} aria-hidden /> Directions{" "}
-                      <ArrowUpRight size={14} aria-hidden />
-                    </a>
-                  </>
-                )}
-                {note && (
-                  <p>
-                    <em>{note}</em>
-                  </p>
-                )}
-              </article>
-            ))}
+          <section key={id} {...layer(data, id)} data-part={id}>
+            <Extras data={data} parent={id} />
+            <Heading data={data} id={id} />
+            <Itinerary data={data} editing={editing} />
           </section>
         );
       case "story":
-      case "family":
+      case "family": {
+        const copy = (
+          <p
+            {...layer(data, id === "story" ? "storyText" : "familyText")}
+            data-edit={id}
+            dir="auto"
+          >
+            {data[id] ||
+              (editing ? (id === "story" ? "Tell your story…" : "Introduce your families…") : "")}
+          </p>
+        );
         return (
-          data[id].trim() && (
-            <section key={id} data-part={id}>
-              <Ornament />
-              <h2>{id === "story" ? "Our story" : "Our families"}</h2>
-              <p>{data[id]}</p>
+          (data[id].trim() ||
+            (id === "story"
+              ? data.milestones?.some((m) => m.text.trim())
+              : data.grandparents?.trim()) ||
+            editing ||
+            data.extras?.some((item) => item.parent === id && !item.look.hidden)) && (
+            <section key={id} {...layer(data, id)} data-part={id}>
+              <Extras data={data} parent={id} />
+              {id === "family" && <Border data={data} />}
+              <Heading data={data} id={id} />
+              {id === "story" ? (
+                <Story data={data} editing={editing}>
+                  {copy}
+                </Story>
+              ) : (
+                (data[id].trim() || editing) && copy
+              )}
+              {id === "story" ? <Milestones data={data} /> : <Grandparents data={data} />}
             </section>
           )
         );
+      }
       case "gallery":
         return (
           data.photos.length > 0 && (
-            <section key={id} data-part={id}>
-              <Ornament />
-              <h2>Our moments</h2>
-              <div className={styles.photos}>
-                {data.photos.map((src, i) => (
-                  <img
-                    src={src}
-                    alt={"Wedding gallery photograph " + (i + 1)}
-                    key={i}
-                    loading="lazy"
-                  />
-                ))}
-              </div>
+            <section key={id} {...layer(data, id)} data-part={id}>
+              <Extras data={data} parent={id} />
+              <Heading data={data} id={id} />
+              <Album data={data} editing={editing} />
             </section>
           )
         );
       case "rsvp":
-        return <RSVP key={id} slug={slug} />;
+        return <RSVP key={id} data={data} slug={slug} />;
     }
   }
   return (
-    <div className={styles.invitation} style={colour(data)} data-theme={data.theme}>
-      {closed && (
-        <div className={styles.opening}>
-          <button
-            aria-label="Open invitation"
-            data-opening={opening}
-            onClick={() => setOpening(true)}
-          >
-            <span className={styles.envelope}>
-              <span>{envelopeTitle(data)}</span>
-              <img src="/invitation/envelope.svg" alt="" />
-              <img src="/invitation/lotus-seal.svg" alt="" />
-            </span>
-            Open invitation
-          </button>
+    <MotionConfig reducedMotion="user">
+      <div
+        className={[
+          styles.invitation,
+          fonts.scripts,
+          scenes.scene,
+          suite.suite,
+          paper.page,
+          classic ? stationery.page : "",
+          arrival ? entrance.journey : "",
+          edition ? base.edition + " " + book[edition].page : "",
+        ].join(" ")}
+        lang={data.language || "en"}
+        dir={data.language === "ur" ? "rtl" : "ltr"}
+        data-print={printFor[data.theme]}
+        data-locked={locked}
+        data-live={live}
+        style={colour(data)}
+        data-theme={data.theme}
+        data-design={kind}
+      >
+        {locked && (
+          <RevealOpening
+            data={data}
+            onFinish={() => {
+              setClosed(false);
+              if (!proof)
+                requestAnimationFrame(() => target.current?.focus({ preventScroll: true }));
+            }}
+          />
+        )}
+        <div ref={target} tabIndex={-1} inert={locked} aria-hidden={locked}>
+          {!proof && (links.length > 0 || data.music) && (
+            <nav
+              aria-label="Wedding details"
+              className={styles.navigation + " " + suite.nav}
+              inert={editing}
+            >
+              <Monogram small data={data} />
+              {links.map((id) => (
+                <button key={id} data-jump={id} onClick={() => jump(id)}>
+                  {t.nav[id]}
+                </button>
+              ))}
+              {data.music && <Soundtrack language={data.language} />}
+            </nav>
+          )}
+          <Cover
+            data={data}
+            editing={editing}
+            onAdvance={!proof && arrival && !editing ? () => jump() : undefined}
+          />
+          {!proof && (
+            <>
+              <Welcome data={data} />
+              {data.order.map((id) =>
+                id === "rsvp" ? (
+                  <Fragment key={id}>
+                    <Guide data={data} />
+                    {section(id)}
+                  </Fragment>
+                ) : (
+                  section(id)
+                ),
+              )}
+              {!data.order.includes("rsvp") && <Guide data={data} />}
+              <footer {...layer(data, "footer")}>
+                <Extras data={data} parent="footer" />
+                <Monogram data={data} />
+                {(data.closing || editing) && (
+                  <p {...layer(data, "closing")} data-edit="closing" dir="auto">
+                    {data.closing || "Closing message"}
+                  </p>
+                )}
+                <Hashtag data={data} />
+                {!editing && (
+                  <Celebrate
+                    language={data.language}
+                    replay={
+                      !hasOpening || data.envelope === false
+                        ? undefined
+                        : () => {
+                            target.current?.scrollIntoView({ block: "start", behavior: "instant" });
+                            setClosed(true);
+                          }
+                    }
+                  />
+                )}
+              </footer>
+            </>
+          )}
         </div>
-      )}
-      {!closed && (
-        <div className={!open ? styles.reveal : ""} ref={target} tabIndex={-1}>
-          <Cover data={data} />
-          {data.order.map(section)}
-          <footer>
-            <Heart size={22} strokeWidth={1.4} aria-hidden />
-            {data.closing && <p>{data.closing}</p>}
-          </footer>
-        </div>
-      )}
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

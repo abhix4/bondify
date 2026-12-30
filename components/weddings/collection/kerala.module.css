@@ -1,0 +1,451 @@
+.page {
+  --kasavu: #ac8138;
+  --thread: repeating-linear-gradient(90deg, #875916 0 1px, #caa656 1px 2px, #e2c88b 2px 3px);
+  --hem: linear-gradient(
+    transparent 18%,
+    var(--kasavu) 18% 23%,
+    transparent 23% 34%,
+    var(--kasavu) 34% 40%,
+    transparent 40% 50%,
+    var(--kasavu) 50%
+  );
+}
+
+.page [data-layer="cover"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+  min-height: min(169cqw, 985px);
+  align-content: space-between;
+  padding: 0;
+  border: clamp(3px, 1.3cqw, 10px) solid var(--paper);
+}
+.page [data-layer="cover"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--kasavu);
+  outline: 1px solid #b28c4599;
+  outline-offset: -5px;
+  z-index: 3;
+}
+.palms {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.palms i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(38cqw, 295px);
+  aspect-ratio: 218/232;
+  transform-origin: 0 0;
+  background: url("/weddings/print/frond.svg") top left/contain no-repeat;
+}
+.palms i + i {
+  left: auto;
+  right: 0;
+  width: min(29cqw, 210px);
+  scale: -1 1;
+  transform-origin: center top;
+}
+.salutation {
+  position: relative;
+  margin: auto;
+  width: 100%;
+  padding: min(13cqw, 89px) 8% 0;
+  z-index: 1;
+}
+.sun {
+  width: min(18cqw, 117px);
+  color: var(--kasavu);
+  margin: 0 auto min(5cqw, 33px);
+}
+.salutation [data-layer="greeting"] {
+  font: italic 400 min(4.78cqw, 29px)/1.28 var(--heading-font);
+  margin-inline: auto;
+  letter-spacing: 0;
+  max-width: 68%;
+  text-wrap: balance;
+}
+.salutation [data-layer="names"] {
+  margin: min(5cqw, 34px) auto 0;
+  font-size: min(17cqw, 105px);
+  letter-spacing: -0.035em;
+}
+.salutation [data-layer="names"] i {
+  display: block;
+  font: 400 0.65em/0.9 var(--font-script);
+  color: #86591e;
+}
+.water {
+  margin-top: max(-4cqw, -35px);
+  height: min(67cqw, 458px);
+  position: relative;
+  overflow: hidden;
+}
+.water img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 66%;
+  mask-image: linear-gradient(transparent, black 24%);
+}
+.egrets {
+  position: absolute;
+  width: min(24cqw, 155px);
+  color: #4c6247;
+  top: 14%;
+  left: 12%;
+  z-index: 1;
+  pointer-events: none;
+}
+.jetty {
+  position: relative;
+  padding: 0 7%;
+}
+.jetty:not(:empty) {
+  padding-block: min(6cqw, 31px) min(9cqw, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(4.3cqw, 24px);
+  flex-wrap: wrap;
+}
+.jetty::before,
+.page [data-part="rsvp"]::before,
+.page [data-part="countdown"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(8px, 4cqw, 24px);
+  background: var(--thread);
+  mask-image: var(--hem);
+  pointer-events: none;
+}
+.jetty [data-layer="date"] {
+  font: 400 min(5.1cqw, 28px)/1.33 var(--heading-font);
+}
+.jetty [data-layer="city"] {
+  font:
+    600 min(2.8cqw, 15px)/1.58 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.jetty [data-layer="date"] + [data-layer="city"] {
+  padding-inline-start: min(4.3cqw, 24px);
+  border-inline-start: 1px solid var(--kasavu);
+}
+.jetty [data-layer="portrait"] {
+  outline: 1px solid var(--kasavu);
+  outline-offset: 5px;
+  border-radius: 50% 50% 0 0;
+  width: min(60%, 315px);
+  margin-inline: 20%;
+}
+.page [data-mini="true"][data-layer="cover"] {
+  min-height: 0;
+}
+.page [data-mini="true"] .salutation {
+  padding-top: 11cqw;
+}
+.page [data-mini="true"] .salutation [data-layer="names"] {
+  font-size: 14.5cqw;
+  margin-top: 3cqw;
+}
+.page [data-mini="true"] .water {
+  height: 61cqw;
+}
+.page [data-part="rsvp"],
+.page [data-part="countdown"] {
+  position: relative;
+}
+.page [data-part] h2 {
+  font-family: var(--scripts), "Italiana", serif;
+  letter-spacing: -0.02em;
+}
+.page [data-part] > :is(span, svg)[aria-hidden="true"] {
+  display: none;
+}
+.page [data-part="family"] [data-layer="familyText"],
+.page [data-part="story"] [data-layer="storyText"] {
+  font: 400 clamp(22px, 5.8cqw, 34px)/1.46 var(--heading-font);
+  text-wrap: balance;
+}
+.page [data-part="family"] h2,
+.page [data-part="countdown"] h2 {
+  font:
+    600 clamp(12px, 3.2cqw, 16px)/1.65 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.page [data-part="events"] article button {
+  padding: 21px 0;
+}
+.page [data-part="events"] article button span:first-child {
+  color: #866125;
+  font: 400 clamp(19px, 4.9cqw, 29px)/1 var(--heading-font);
+}
+.page [data-part="events"] article time {
+  margin-top: 10px;
+  padding-bottom: 8px;
+}
+.page [data-part="events"] article time::after,
+.page [data-part="family"] h2::after,
+.page [data-part="story"] h2::after {
+  content: "";
+  width: min(30cqw, 157px);
+  height: 9px;
+  display: block;
+  background:
+    linear-gradient(var(--kasavu) 0 0) center top / 100% 1px no-repeat,
+    linear-gradient(var(--kasavu) 0 0) center / 75% 1px no-repeat,
+    linear-gradient(var(--kasavu) 0 0) center bottom / 30% 1px no-repeat;
+  margin: 19px auto 0;
+}
+.page [data-part="events"] article time::after {
+  margin: 16px 0 0;
+  background-position:
+    left top,
+    left center,
+    left bottom;
+}
+.page [data-guide="travel"] p {
+  font: 400 clamp(22px, 5.6cqw, 30px)/1.42 var(--heading-font);
+  text-wrap: balance;
+}
+.page [data-part="rsvp"] form button {
+  border-radius: 0;
+}
+.page [data-part="rsvp"] :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.page footer {
+  border-bottom: 6px double var(--kasavu);
+}
+
+.page [data-part="family"]::before,
+.page [data-part="story"]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(23cqw, 190px);
+  aspect-ratio: 1;
+  opacity: 0.22;
+  background: url("/weddings/print/frond.svg") center/contain no-repeat;
+}
+.page [data-part="story"]::after {
+  inset: 0 0 auto auto;
+  scale: -1 1;
+}
+.page [data-part="story"] {
+  background: color-mix(in srgb, var(--paper), #b1bc78 14%);
+}
+.page footer::before {
+  content: "";
+  display: block;
+  margin: 0 auto 26px;
+  width: min(50cqw, 267px);
+  aspect-ratio: 1.88;
+  background: var(--art) center 70% / cover no-repeat;
+  border-radius: 100% 100% 0 0 / 95% 95% 0 0;
+  outline: 1px solid var(--kasavu);
+  outline-offset: 5px;
+}
+@keyframes fly {
+  from {
+    transform: translate(-140%, 50%);
+    opacity: 0;
+  }
+}
+@keyframes ferry {
+  from {
+    opacity: 0.2;
+    scale: 1.06;
+  }
+}
+@keyframes sway {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes sunrise {
+  from {
+    transform: translateY(15px);
+    opacity: 0.06;
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scaleX(0.24);
+  }
+}
+@container (min-width:735px) {
+  .page [data-layer="cover"] {
+    min-height: 0;
+  }
+  .salutation {
+    padding: clamp(54px, 6cqw, 90px) 12% 0;
+  }
+  .salutation [data-layer="greeting"] {
+    font-size: min(2.2cqw, 32px);
+    max-width: 69%;
+  }
+  .salutation [data-layer="names"] {
+    font-size: min(9.5cqw, 146px);
+    margin-top: min(2.4cqw, 35px);
+  }
+  .salutation [data-layer="names"] i {
+    display: inline-block;
+    font-size: 0.52em;
+    margin-inline: 0.11em;
+  }
+  .salutation [data-layer="names"]:is([data-long="true"], [data-script]) {
+    font-size: min(5.56cqw, 84px);
+  }
+  .sun {
+    margin-bottom: 14px;
+    width: min(8cqw, 138px);
+  }
+  .palms i {
+    width: min(28cqw, 511px);
+  }
+  .palms i + i {
+    width: min(20cqw, 350px);
+  }
+  .water {
+    height: min(31cqw, 450px);
+    margin-top: -14px;
+  }
+  .water img {
+    object-position: center 71%;
+  }
+  .egrets {
+    top: 19%;
+    width: min(16cqw, 191px);
+  }
+  .jetty:not(:empty) {
+    padding-block: 24px 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .egrets {
+    animation: fly 3.4s cubic-bezier(0.14, 0.53, 0.46, 1) backwards;
+    translate: calc(30% * var(--travel, 0)) calc(-15% * var(--travel, 0));
+  }
+  .page[data-live="true"] .sun g {
+    animation: sunrise 1.5s ease-out both;
+  }
+  .page[data-live="true"] .palms i:first-child {
+    animation: sway 5s ease-in-out 2 alternate;
+  }
+  .page[data-live="true"] .palms i + i {
+    animation: sway 4.3s ease-in-out 2 alternate-reverse;
+  }
+  .page[data-live="true"] .water img {
+    transform: scale(calc(1 + var(--travel, 0) * 0.09));
+    transform-origin: 60% 61%;
+    animation: ferry 2s ease-out backwards;
+  }
+  .page[data-live="true"] [data-seen="true"] h2::after {
+    animation: ripple 0.9s ease-out both;
+  }
+}
+.lamps {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.lamps i {
+  position: absolute;
+  top: 0;
+  left: 13%;
+  width: min(12.5cqw, 77px);
+  aspect-ratio: 68/225;
+  background: url(/weddings/folklore/lamp.svg) center/contain no-repeat;
+  transform-origin: 50% 0;
+}
+.lamps i:last-child {
+  right: 12%;
+  left: auto;
+  top: -2%;
+}
+.wake {
+  position: absolute;
+  pointer-events: none;
+  height: 17%;
+  width: 110%;
+  left: -5%;
+  bottom: 0;
+  opacity: 0.68;
+  mix-blend-mode: screen;
+}
+@container (min-width:735px) {
+  .page .water img {
+    object-position: 50% 81%;
+  }
+  .page .water {
+    height: min(32.6cqw, 472px);
+    margin-top: 0;
+  }
+  .lamps i {
+    left: 16%;
+    width: min(5.45cqw, 85px);
+  }
+  .lamps i:last-child {
+    right: 14%;
+  }
+  .page .palms i:first-child {
+    width: 24cqw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .wake path {
+    animation: glint 4s alternate ease-in-out 5;
+  }
+  .page[data-live="true"] .wake path + path {
+    animation-duration: 3.2s;
+    animation-direction: alternate-reverse;
+  }
+  .page[data-live="true"] .lamps i {
+    animation: sway 4.7s cubic-bezier(0.33, 0, 0.65, 1) alternate 3;
+    translate: 0 calc(32% * var(--travel, 0));
+  }
+  .page[data-live="true"] .lamps i + i {
+    animation-direction: alternate-reverse;
+  }
+  .page[data-live="true"] .water img {
+    transform: scale(calc(1 + var(--travel, 0) * 0.09));
+    transform-origin: 47% 95%;
+  }
+  .page[data-live="true"] .salutation {
+    translate: 0 calc(-8% * var(--travel, 0));
+  }
+  .page[data-live="true"] .egrets {
+    translate: calc(105% * var(--travel, 0)) calc(-48% * var(--travel, 0));
+  }
+}
+@keyframes glint {
+  from {
+    opacity: 0.22;
+    transform: translateX(-1.8%);
+  }
+  to {
+    opacity: 0.93;
+    transform: translateX(2.4%);
+  }
+}

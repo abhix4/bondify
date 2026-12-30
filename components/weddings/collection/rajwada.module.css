@@ -1,0 +1,291 @@
+.page {
+  --stone: color-mix(in srgb, var(--wine) 87%, #ca754f);
+  --bead: #e1af70;
+  --inlay: #a46533;
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 46'%3E%3Cpath d='M1 45H16Q16 29 28 30Q28 19 45 21Q47 11 65 12Q69 4 90 2Q111 4 115 12Q133 11 135 21Q152 19 152 30Q164 29 164 45H179M9 45Q9 26 22 25Q22 16 40 16Q44 7 62 7M118 7Q136 7 140 16Q158 16 158 25Q171 26 171 45' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+.page [data-layer="cover"] {
+  --shaft: min(5.7cqw, 60px);
+  --cornice: min(33.34cqw, 208px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: min(151cqw, 835px);
+  padding-top: calc(var(--cornice) * 0.65);
+  overflow: hidden;
+  background: var(--paper);
+  border-bottom: min(1cqw, 6px) double var(--bead);
+}
+.page [data-layer="cover"][data-mini="true"] {
+  height: 148cqw;
+  min-height: 0;
+}
+.page [data-mini="true"] .inscription [data-layer="names"] {
+  font-size: 14cqw;
+  margin-block: 2.8cqw;
+}
+.lintel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.lintel svg {
+  width: 100%;
+  height: var(--cornice);
+  position: relative;
+}
+.lintel i {
+  position: absolute;
+  inset: calc(var(--cornice) * 0.978) auto -8% 0;
+  width: var(--shaft);
+  background: var(--stone);
+  border-right: min(0.7cqw, 4px) double var(--bead);
+}
+.lintel i:last-child {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+.lintel i::before {
+  content: "";
+  position: absolute;
+  inset: 0 21% 0 30%;
+  border-inline: min(0.32cqw, 2px) solid var(--bead);
+  background: radial-gradient(ellipse at center, var(--bead) 13%, transparent 16%) center top/100%
+    min(3cqw, 22px);
+}
+.lintel i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: min(6cqw, 40px);
+  width: 142%;
+  clip-path: polygon(0 0, 100% 0, 100% 12%, 88% 12%, 72% 70%, 80% 70%, 80% 100%, 0 100%);
+  background: repeating-linear-gradient(var(--bead) 0 10%, var(--stone) 10% 33%);
+}
+.inscription {
+  position: relative;
+  width: 79%;
+  margin-block: auto;
+  padding-block: min(3.3cqw, 21px) min(2cqw, 14px);
+  z-index: 2;
+  text-wrap: balance;
+}
+.inscription [data-layer="greeting"] {
+  max-width: 22em;
+  font-size: min(2.95cqw, 15px);
+  letter-spacing: 0.13em;
+  margin-inline: auto;
+  line-height: 1.48;
+  text-transform: uppercase;
+}
+.page .inscription [data-layer="names"] {
+  display: block;
+  margin: min(4cqw, 25px) auto min(4.5cqw, 28px);
+  font-family: var(--names-font);
+  font-size: min(15.25cqw, 95px);
+  line-height: 0.93;
+  letter-spacing: -0.047em;
+  font-weight: 400;
+}
+.page .inscription [data-layer="names"][data-long="true"] {
+  font-size: min(9.4cqw, 64px);
+  line-height: 1.1;
+}
+.page .inscription [data-layer="names"]:is([data-script="indic"], [data-script="arabic"]) {
+  line-height: 1.55;
+  letter-spacing: normal;
+  font-size: min(9.3cqw, 64px);
+}
+.inscription [data-layer="names"] i {
+  display: block;
+  color: var(--inlay);
+  font:
+    italic 0.42em/1.2 "Bodoni Moda",
+    serif;
+  margin: 0.08em auto;
+}
+.inscription [data-layer="names"] i::before,
+.inscription [data-layer="names"] i::after {
+  display: inline-block;
+  content: "";
+  width: 1.6em;
+  border-top: 1px solid;
+  margin-inline: 0.55em;
+  vertical-align: middle;
+}
+.inscription [data-layer="date"] {
+  font:
+    400 min(5.9cqw, 34px)/1.32 "Bodoni Moda",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.inscription [data-layer="city"] {
+  font-size: min(3.3cqw, 17px);
+  margin-inline: auto;
+  margin-top: min(1cqw, 6px);
+  letter-spacing: 0.08em;
+}
+.page [data-layer="cover"] [data-layer="portrait"] {
+  position: relative;
+  width: min(46cqw, 302px);
+  outline: 3px double var(--inlay);
+  outline-offset: 5px;
+  object-fit: cover;
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 2px 2px / 35% 35% 2px 2px;
+  margin: min(6cqw, 32px) 0;
+}
+.court {
+  position: relative;
+  width: 100%;
+  height: min(68cqw, 432px);
+  margin-top: max(-7.5cqw, -54px);
+  flex-shrink: 0;
+  mask-image: linear-gradient(transparent, black 25%);
+}
+.page [data-mini="false"] .court {
+  height: min(43svh, 78cqw);
+  mask-image: none;
+}
+.page [data-mini="false"] .court img {
+  mask-image: linear-gradient(transparent, black 18%);
+}
+.court img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+.page nav {
+  border-top: 3px double var(--inlay);
+}
+.page [data-part] h2 {
+  font-family: var(--heading-font);
+  letter-spacing: -0.015em;
+}
+.page [data-part="countdown"] {
+  border-bottom: 5px double var(--bead);
+  padding-block: clamp(38px, 9cqw, 68px);
+}
+.page [data-part="countdown"] strong {
+  font-family: "Bodoni Moda", serif;
+  margin-bottom: 0.32em;
+}
+.page [data-part="countdown"] strong::before,
+.page [data-part="events"] h2::before {
+  display: block;
+  content: "";
+  width: 91%;
+  aspect-ratio: 180/46;
+  mask: var(--arch) center/contain no-repeat;
+  margin: 0 auto;
+  background: var(--bead);
+}
+.page [data-part="events"] h2::before {
+  width: min(42cqw, 174px);
+  margin: 0 auto 0.22em;
+  background: var(--inlay);
+}
+.page [data-part="events"] > :is(span, svg)[aria-hidden="true"] {
+  display: none;
+}
+.page [data-part="events"] article > button > span:first-child {
+  font:
+    400 clamp(18px, 5cqw, 28px)/1 "Bodoni Moda",
+    serif;
+}
+.page [data-part="events"] article b {
+  font-family: "Wedding Scripts", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(29px, 8.5cqw, 44px);
+}
+.page [data-part="family"],
+.page [data-part="rsvp"] {
+  outline: 3px double var(--bead);
+  outline-offset: -12px;
+}
+.page [data-part="family"] [data-layer="familyText"],
+.page [data-part="story"] [data-layer="storyText"],
+.page footer [data-layer="closing"] {
+  font:
+    400 clamp(23px, 5.65cqw, 32px)/1.48 "Wedding Scripts",
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-wrap: balance;
+}
+.page [data-part="rsvp"] form button {
+  border-radius: 0;
+  outline: 1px solid var(--paper);
+  outline-offset: 3px;
+}
+@container (min-width:760px) {
+  .page [data-layer="cover"] {
+    --cornice: min(16cqw, 230px);
+    --shaft: 5.7cqw;
+    min-height: min(78cqw, 960px);
+    padding-top: calc(var(--cornice) * 0.54);
+  }
+  .page .inscription [data-layer="names"] {
+    font-size: min(8.8cqw, 145px);
+    margin-block: 0.2em;
+  }
+  .page .inscription [data-layer="names"] i {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline: 0.08em;
+    font-size: 0.5em;
+  }
+  .page .inscription [data-layer="names"] i::before,
+  .page .inscription [data-layer="names"] i::after {
+    content: none;
+  }
+  .page .inscription [data-layer="greeting"] {
+    max-width: 39em;
+  }
+  .court {
+    height: min(55cqw, 820px);
+    margin-top: -0.75cqw;
+    mask-image: linear-gradient(transparent, black 15%);
+  }
+  .page [data-mini="false"] .court {
+    height: min(52svh, 55cqw);
+  }
+  .court img {
+    object-position: center 31%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .lintel {
+    transform: translateY(calc(-6% * var(--travel, 0))) scaleX(calc(1 + var(--travel, 0) * 0.14));
+  }
+  .page[data-live="true"] .court {
+    transform: translateY(calc(13% * var(--travel, 0)));
+  }
+  .page[data-live="true"] .court img {
+    transform: scale(calc(1 + var(--travel, 0) * 0.07));
+  }
+}
+.palmette {
+  display: block;
+  width: min(16cqw, 83px);
+  margin: 0 auto min(3cqw, 19px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .palmette {
+    animation: uncurl 1.2s ease-out;
+  }
+}
+@keyframes uncurl {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
