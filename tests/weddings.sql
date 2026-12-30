@@ -25,6 +25,9 @@ begin
     raise exception 'duplicate slug accepted';
   exception when unique_violation then null;
   end;
+  update public.weddings set invitation='{"order":["rsvp"],"rsvpLimit":2}' where id=wedding;
+  if public.wedding_reply(address,gen_random_uuid(),'Guest',true,3,'') <> 'limit'
+     then raise exception 'party limit ignored'; end if;
   update public.weddings set published=false where id=wedding;
   if public.wedding_reply(address,gen_random_uuid(),'Guest',false,0,'') <> 'closed'
      then raise exception 'offline invitation accepted a reply'; end if;

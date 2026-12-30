@@ -16,6 +16,7 @@ export async function POST(request: Request) {
     });
     if (error) throw error;
     if (data === "closed") throw new Problem("This invitation is no longer taking replies.", 404);
+    if (data === "limit") throw new Problem("Your party exceeds the limit for this invitation.");
     if (data !== "ok") throw new Problem("Please wait a minute before trying again.", 429);
     return { ok: true };
   });
