@@ -15,7 +15,7 @@ import {
 import styles from "./editor-workspace.module.css";
 import { fieldKey } from "@/lib/biodata-import";
 
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { PopoverClose, Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 const suggestions: Record<keyof BiodataForm, Record<string, string[]>> = {
   personalDetails: {
@@ -60,6 +60,7 @@ export default function Section({
   const [removed, setRemoved] = useState<{ row: BiodataField; index: number } | null>(null);
   const [editing, setEditing] = useState(false);
   const [custom, setCustom] = useState<number | null>(null);
+  const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
   const nextFocus = useRef<string | null>(null);
@@ -72,7 +73,10 @@ export default function Section({
   const options = Object.entries({ ...groups, "Other fields": extra }).map(
     ([group, labelsInGroup]) => ({
       group,
-      items: labelsInGroup.filter((label) => !labels.has(fieldKey(label))),
+      items: labelsInGroup.filter(
+        (label) =>
+          !labels.has(fieldKey(label)) && label.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
     }),
   );
 
@@ -259,7 +263,13 @@ export default function Section({
       })}
       {removed?.index === fields.length && undoRow}
       <div className={styles.formTools}>
-        <Popover open={open} onOpenChange={setOpen}>
+        <Popover
+          open={open}
+          onOpenChange={(value) => {
+            setOpen(value);
+            setQuery("");
+          }}
+        >
           <PopoverTrigger ref={addButton} className="app-button is-small is-secondary">
             <Plus size={16} /> Add field <ChevronDown size={14} />
           </PopoverTrigger>
@@ -268,6 +278,12 @@ export default function Section({
             aria-label="Add a field"
             collisionPadding={12}
             className={styles.picker}
+            onOpenAutoFocus={(event) => {
+              if (window.matchMedia("(pointer: coarse)").matches) {
+                event.preventDefault();
+                (event.currentTarget as HTMLElement).focus();
+              }
+            }}
             onCloseAutoFocus={(event) => {
               if (chosen.current) {
                 event.preventDefault();
@@ -276,6 +292,21 @@ export default function Section({
               }
             }}
           >
+            <div className={styles.fieldSearch}>
+              <input
+                type="search"
+                placeholder="Search fields"
+                aria-label="Search fields"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <PopoverClose />
+            </div>
+            {query && !options.some((group) => group.items.length > 0) && (
+              <p className="mb-3 text-sm" role="status">
+                No matching fields. Add a custom field instead.
+              </p>
+            )}
             <button
               type="button"
               className="app-button is-secondary is-small w-full"

@@ -73,7 +73,7 @@
   .ui-grid > * {
     animation: ui-rise 420ms var(--ui-ease) backwards;
   }
-  .ui-dialog[data-state="open"]:not(.preview-sheet, [data-slot="sheet-content"]),
+  .ui-dialog[data-state="open"]:not(.preview-sheet),
   dialog.ui-dialog[open] {
     animation: ui-sheet 300ms var(--ui-ease);
   }
@@ -102,8 +102,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ui-dialog[data-slot="sheet-content"],
-  [data-slot="sheet-overlay"] {
+  [data-slot="popover-content"] {
     animation: none;
     transition: none;
   }

@@ -1164,38 +1164,46 @@
     grid-column: 1/-1;
   }
 }
-.downloadShade {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: #34170066;
-  backdrop-filter: blur(3px);
-}
-.downloadDialog {
-  z-index: 61;
-  background: white;
-  box-shadow: 0 12px 56px #38180524;
-}
-.downloadDialog h2 {
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  padding-right: 36px;
-}
-.downloadDialog p {
-  margin-block: 8px 20px;
-  font-size: var(--ui-body);
-  color: var(--muted-foreground);
-}
-.downloadDialog .iconButton {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-}
-.downloadDialog .downloadOption {
+.downloadOption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
   width: 100%;
+  text-align: left;
+  padding: 16px 14px;
+  background: var(--vanilla);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
 }
-.downloadDialog .downloadOption + .downloadOption {
-  margin-top: 10px;
+.downloadOption + .downloadOption {
+  margin-top: 12px;
+}
+.downloadOption:hover,
+.downloadOption:focus-visible {
+  border-color: var(--rust);
+  background: #fff1d0;
+}
+.downloadOption > svg:first-child {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--honey);
+}
+.downloadOption + .downloadOption > svg:first-child {
+  background: #ffd9c2;
+}
+.downloadOption small {
+  display: block;
+  color: var(--caramel);
+  line-height: 1.4;
+  margin-top: 3px;
+  font-size: var(--ui-caption);
 }
 .mobileSave {
   display: flex;
@@ -1262,8 +1270,7 @@
   height: 20px;
   flex: none;
 }
-.workspace .panelHeading h2::after,
-.downloadDialog h2::after {
+.workspace .panelHeading h2::after {
   content: "";
   display: inline-block;
   width: 0.72em;
@@ -1295,4 +1302,27 @@
     scale: 1.045;
     rotate: -1.5deg;
   }
+}
+.fieldSearch {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--vanilla);
+  padding: 10px 0;
+  margin-top: -10px;
+}
+.fieldSearch input {
+  min-width: 0;
+  flex: 1;
+  background: var(--cream);
+  border: 1px solid var(--honey);
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 16px;
+}
+.fieldSearch input:focus-visible {
+  outline: 2px solid var(--rust);
 }

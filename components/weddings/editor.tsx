@@ -4,7 +4,8 @@ import { readDetails, withDetails } from "@/lib/weddings/try-on";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowLeft, X } from "lucide-react";
+import { DialogPanel } from "@/components/ui/dialog-panel";
+import { ArrowLeft } from "lucide-react";
 import {
   emptyInvitation,
   guestView,
@@ -56,72 +57,62 @@ function Publish({
         if (!open && !busy) close();
       }}
     >
-      <Dialog.Portal>
-        <Dialog.Overlay className={`ui-backdrop ${css.overlay}`} />
-        <Dialog.Content className={`ui-dialog ${css.dialog}`}>
-          <Dialog.Close
-            className={`app-button is-icon is-quiet ${css.cross}`}
-            aria-label="Close"
-            disabled={busy}
-          >
-            <X />
-          </Dialog.Close>
-          <Dialog.Title>Publish your invitation</Dialog.Title>
-          <Dialog.Description>
-            Anyone with the link can see your invitation and photos. We’ll ask search engines to
-            leave it out of results.
-          </Dialog.Description>
-          <label>
-            Your link
-            <span className={css.address}>
-              <span>bondify.art/w/</span>
-              <input
-                required
-                maxLength={60}
-                placeholder="your-names"
-                value={address}
-                readOnly={!!draft.revision || busy}
-                onChange={(e) => {
-                  const slug = e.target.value.toLowerCase();
-                  setAddress(slug);
-                  update({ ...draft, slug });
-                }}
-              />
-            </span>
-          </label>
-          {!valid && (
-            <p role="alert">
-              Use at least three lowercase letters or numbers, separated with single hyphens if
-              needed.
-            </p>
-          )}
-          {session === undefined ? (
-            <p>Checking account…</p>
-          ) : session ? (
-            <>
-              <p>
-                Signed in as {session.user.email} ·{" "}
-                <button className={css.link} disabled={busy} onClick={() => void signOut()}>
-                  Sign out
-                </button>
-              </p>
-              {error && <p role="alert">{error}</p>}
-              <button
-                className={`app-button ${css.action}`}
-                disabled={busy || !valid}
-                onClick={publish}
-              >
-                {busy ? "Publishing…" : draft.revision ? "Publish changes" : "Publish website"}
+      <DialogPanel
+        className={css.dialog}
+        busy={busy}
+        title="Publish your invitation"
+        description="Anyone with the link can see your invitation and photos. We’ll ask search engines to leave it out of results."
+      >
+        <label>
+          Your link
+          <span className={css.address}>
+            <span>bondify.art/w/</span>
+            <input
+              required
+              maxLength={60}
+              placeholder="your-names"
+              value={address}
+              readOnly={!!draft.revision || busy}
+              onChange={(e) => {
+                const slug = e.target.value.toLowerCase();
+                setAddress(slug);
+                update({ ...draft, slug });
+              }}
+            />
+          </span>
+        </label>
+        {!valid && (
+          <p role="alert">
+            Use at least three lowercase letters or numbers, separated with single hyphens if
+            needed.
+          </p>
+        )}
+        {session === undefined ? (
+          <p>Checking account…</p>
+        ) : session ? (
+          <>
+            <p>
+              Signed in as {session.user.email} ·{" "}
+              <button className={css.link} disabled={busy} onClick={() => void signOut()}>
+                Sign out
               </button>
-            </>
-          ) : (
-            <>
-              <p>Verify your email to manage your invitation and see replies.</p>
-              <Login />
-            </>
-          )}
-        </Dialog.Content>
-      </Dialog.Portal>
+            </p>
+            {error && <p role="alert">{error}</p>}
+            <button
+              className={`app-button ${css.action}`}
+              disabled={busy || !valid}
+              onClick={publish}
+            >
+              {busy ? "Publishing…" : draft.revision ? "Publish changes" : "Publish website"}
+            </button>
+          </>
+        ) : (
+          <>
+            <p>Verify your email to manage your invitation and see replies.</p>
+            <Login />
+          </>
+        )}
+      </DialogPanel>
     </Dialog.Root>
   );
 }

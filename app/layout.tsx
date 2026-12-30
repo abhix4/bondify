@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./sunshine.css";
 import "./buttons.css";
+import "./dialogs.css";
 import "./interactions.css";
 import "./print-fonts.css";
 import { Toaster } from "@/components/ui/sonner";
