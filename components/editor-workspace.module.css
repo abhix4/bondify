@@ -407,38 +407,26 @@
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 300 / 350;
-}
-.designFrame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: #ffebdb;
-  stroke: #f7bc9f;
-  stroke-width: 3;
-}
-.templateGrid > div:nth-child(even) .designFrame {
-  fill: #ffefc7;
-  stroke: #f8ce81;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--design-ink) 16%, var(--vanilla));
+  box-shadow: inset 0 0 0 1px #492a1210;
 }
 .templateCard > span:first-of-type {
   position: relative;
-  width: 67%;
-  box-shadow: 0 2px 6px #752f0524;
+  width: 82%;
+  box-shadow: 0 3px 9px #492a1226;
 }
 .templateTitle {
   font: 700 var(--ui-section)/1.2 var(--brush);
   color: var(--cocoa);
   overflow-wrap: anywhere;
 }
-.templateGrid > div:has(button:hover) .designFrame {
-  stroke: var(--sun);
+.templateGrid > div:has(button:hover) .templateCard {
+  box-shadow: inset 0 0 0 2px var(--sun);
 }
-.templateGrid > div:has(button[aria-pressed="true"]) .designFrame {
-  fill: var(--honey);
-  stroke: var(--rust);
-  stroke-width: 5;
+.templateGrid > div:has(button[aria-pressed="true"]) .templateCard {
+  box-shadow: inset 0 0 0 2px var(--rust);
 }
 .templateGrid > div:has(button[aria-pressed="true"]) .templateTitle {
   color: var(--rust);
@@ -1286,21 +1274,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .toolNav button span,
-  .designFrame {
+  .templateCard {
     transition:
       background-color 180ms,
       border-color 180ms,
-      fill 220ms,
-      stroke 220ms;
+      box-shadow 180ms;
   }
   .templateCard > span:first-of-type {
-    transition:
-      scale 300ms var(--ui-spring),
-      rotate 300ms var(--ui-spring);
+    transition: scale 300ms var(--ui-spring);
   }
   .templateGrid > div:has(button:is(:hover, :focus-visible)) .templateCard > span:first-of-type {
     scale: 1.045;
-    rotate: -1.5deg;
   }
 }
 .fieldSearch {

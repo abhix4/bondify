@@ -10,11 +10,11 @@ import {
 } from "@/atoms/user";
 import { useSavedDesigns } from "@/hooks/use-saved-designs";
 import { Check, Heart } from "lucide-react";
-import DesignFrame from "./design-frame";
+import type { CSSProperties } from "react";
 import TemplatePreview from "./template-preview";
 import { buildScene } from "@/lib/editor-scene";
 import { exampleFor } from "@/lib/example-biodata";
-import { templates, templateNames } from "@/lib/templates";
+import { templates, templateNames, headingInk } from "@/lib/templates";
 import styles from "./editor-workspace.module.css";
 
 export default function Templates({
@@ -40,8 +40,12 @@ export default function Templates({
         const sample = exampleFor(temp.name, withSamplePhoto);
         return (
           <div key={temp.name} className="relative min-w-0 text-left">
-            <div className={styles.templateCard}>
-              <DesignFrame className={styles.designFrame} />
+            <div
+              className={styles.templateCard}
+              style={
+                { "--design-ink": headingInk(temp.name, settings.headerColor) } as CSSProperties
+              }
+            >
               <TemplatePreview
                 page={
                   buildScene(

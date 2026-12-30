@@ -8,12 +8,13 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
-import type { Template } from "@/lib/templates";
+import { headingInk, type Template } from "@/lib/templates";
 import { exampleScene } from "@/lib/example-biodata";
-import DesignFrame from "../design-frame";
+
 import TemplatePreview from "../template-preview";
 import css from "./showcase.module.css";
 
@@ -77,7 +78,11 @@ type CardProps = {
 export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue }: CardProps) {
   const { name, title } = design;
   return (
-    <div className={css.card} data-design={name}>
+    <div
+      className={css.card}
+      data-design={name}
+      style={catalogue ? ({ "--design-ink": headingInk(name) } as CSSProperties) : undefined}
+    >
       <button
         className={css.preview}
         type="button"
@@ -85,7 +90,6 @@ export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue
         aria-haspopup="dialog"
         onClick={(event) => onPreview(name, event.currentTarget.getBoundingClientRect())}
       >
-        {catalogue && <DesignFrame className={css.frame} />}
         <span className={css.paper}>
           <Sample name={name} withPhoto={withPhoto} />
         </span>

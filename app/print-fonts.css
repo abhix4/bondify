@@ -23,3 +23,28 @@
   font-display: swap;
   src: url("/fonts/dm-sans/DMSans-700.woff2") format("woff2");
 }
+/* Keep a stable family name for the canvas and PDF renderer. */
+@font-face {
+  font-family: "Alex Brush";
+  font-display: swap;
+  src: url("/fonts/alex-brush.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/collection/bodoni-moda.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/collection/instrument-serif-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Italiana";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/collection/italiana.woff2") format("woff2");
+}
