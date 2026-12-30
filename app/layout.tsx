@@ -12,6 +12,15 @@ const outfit = localFont({
   variable: "--font-outfit",
 });
 
+const caveatBrush = localFont({
+  src: "../public/fonts/caveat-brush.woff2",
+  weight: "700",
+  variable: "--font-caveat-brush",
+  preload: true,
+  display: "fallback",
+  adjustFontFallback: false,
+});
+
 export const metadata = {
   title: "Marriage Biodata & Wedding Websites | Bondify.art",
   description:
@@ -20,7 +29,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={outfit.variable}>
+    <html lang="en" className={`${outfit.variable} ${caveatBrush.variable}`}>
       <body className="antialiased">
         {children}
         <Toaster mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom))" }} />
