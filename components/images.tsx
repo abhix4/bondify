@@ -6,8 +6,10 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { readDraftImage } from "@/lib/draft-image";
 import styles from "./editor-workspace.module.css";
+import { useLocale } from "./locale-provider";
 
 export function PortraitButton({ onManage }: { onManage: () => void }) {
+  const { t } = useLocale();
   const [photos, setPhotos] = useAtom(UserImagesAtom);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -20,7 +22,7 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
         type="file"
         ref={input}
         accept="image/*"
-        aria-label="Upload portrait"
+        aria-label={t("images.uploadPortrait")}
         onChange={async (event) => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = "";
@@ -30,7 +32,7 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
             const src = await readDraftImage(file);
             setPhotos(({ url }) => ({ url: url.length < 4 ? [src, ...url] : url }));
           } catch {
-            toast.error("Could not read the photo. Please try another image.");
+            toast.error(t("editor.couldNotReadPhoto"));
           } finally {
             setBusy(false);
           }
@@ -40,7 +42,7 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
         type="button"
         disabled={busy}
         className={styles.frame}
-        aria-label={first ? "Edit photos" : "Add photo"}
+        aria-label={first ? t("images.editPhotos") : t("images.addPhoto")}
         onClick={first ? onManage : () => input.current?.click()}
       >
         {first ? (
@@ -55,7 +57,7 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
         ) : (
           <>
             <Camera size={22} strokeWidth={1.5} />
-            Add photo
+            {t("images.addPhoto")}
           </>
         )}
       </button>
@@ -64,12 +66,13 @@ export function PortraitButton({ onManage }: { onManage: () => void }) {
 }
 
 export default function ImageLayout() {
+  const { t } = useLocale();
   const [custom, setCustom] = useAtom(CustomAtom);
   const [userImage, setUserImage] = useAtom(UserImagesAtom);
   const profile = custom.photoPlacement === "profile";
   return (
     <div className={`ui-enter ${styles.photoPanel}`}>
-      <p>Add up to four photos. Choose which one appears first.</p>
+      <p>{t("images.addUpToFour")}</p>
       <ImageSection
         images={userImage.url}
         position={profile ? custom.photoPosition : undefined}
@@ -82,12 +85,12 @@ export default function ImageLayout() {
       />
       {profile && userImage.url[0] && (
         <div className={styles.crop}>
-          <label htmlFor="portrait-position">Portrait position</label>
+          <label htmlFor="portrait-position">{t("images.portraitPosition")}</label>
           <button
             type="button"
             onClick={() => setCustom((prev) => ({ ...prev, photoPosition: "50" }))}
           >
-            Centre
+            {t("images.centre")}
           </button>
           <input
             type="range"
@@ -111,11 +114,11 @@ export default function ImageLayout() {
           }}
         />
         <span>
-          Show first photo on page one
+          {t("images.showFirstPhoto")}
           <small>
             {custom.photoPlacement === "profile"
-              ? "Additional photos appear on a separate page."
-              : "All photos appear on a separate page."}
+              ? t("images.separateProfile")
+              : t("images.separateAll")}
           </small>
         </span>
       </label>

@@ -16,6 +16,7 @@ import { buildScene } from "@/lib/editor-scene";
 import { exampleFor } from "@/lib/example-biodata";
 import { templates, templateNames, headingInk } from "@/lib/templates";
 import styles from "./editor-workspace.module.css";
+import { useLocale } from "./locale-provider";
 
 export default function Templates({
   showSample,
@@ -24,6 +25,7 @@ export default function Templates({
   showSample: boolean;
   withSamplePhoto: boolean;
 }) {
+  const { t } = useLocale();
   const [template, setTemplate] = useAtom(TemplateAtom);
   const selectLayer = useSetAtom(SelectedLayerAtom);
   const data = useAtomValue(UserAtom);
@@ -73,9 +75,11 @@ export default function Templates({
             </div>
             <button
               type="button"
-              aria-label={`Use ${templateNames[temp.name]} template`}
+              aria-label={t("template.use", { name: templateNames[temp.name] })}
               aria-pressed={temp.name === template.name}
-              aria-description={saved.includes(temp.name) ? "Saved design" : undefined}
+              aria-description={
+                saved.includes(temp.name) ? t("template.savedDesign") : undefined
+              }
               onClick={() => {
                 if (temp.name === template.name) return;
                 setTemplate({ name: temp.name });

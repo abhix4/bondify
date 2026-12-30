@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { readDraftImage } from "@/lib/draft-image";
+import { useLocale } from "./locale-provider";
 
 type ImageSelectorProps = {
   images: string[];
@@ -18,6 +19,7 @@ export default function ImageSection({
   maxImages = 4,
   position = "50",
 }: ImageSelectorProps) {
+  const { t } = useLocale();
   const [dragging, setDragging] = useState(false);
   const [loading, setLoading] = useState(false);
   const selectRef = useRef<HTMLButtonElement>(null);
@@ -34,7 +36,7 @@ export default function ImageSection({
       const uploaded = await Promise.all(selectedFiles.map(readDraftImage));
       onChange((current) => [...current, ...uploaded].slice(0, maxImages));
     } catch {
-      toast.error("Unable to upload photos. Please try again.");
+      toast.error(t("images.uploadError"));
     } finally {
       setLoading(false);
     }
@@ -67,10 +69,12 @@ export default function ImageSection({
       >
         <ImagePlus size={24} className="text-primary mx-auto mb-2" strokeWidth={1.5} />
         <span className="font-medium">
-          {loading ? "Adding photos…" : `Select Photos (${images.length}/${maxImages})`}
+          {loading
+            ? t("images.addingPhotos")
+            : t("images.selectPhotos", { current: images.length, max: maxImages })}
         </span>
         <span className="text-muted-foreground pointer-events-none mt-1 hidden text-xs md:block">
-          or drop images here
+          {t("images.orDrop")}
         </span>
       </button>
 
@@ -97,20 +101,20 @@ export default function ImageSection({
               <img
                 style={{ objectPosition: index === 0 ? `${position}% ${position}%` : undefined }}
                 src={src}
-                alt={`Selected ${index + 1}`}
+                alt={t("images.selected", { number: index + 1 })}
                 className="h-full w-full object-cover"
               />
 
               {images.length > 1 &&
                 (index === 0 ? (
                   <span className="text-primary absolute bottom-2 left-2 rounded-md bg-white px-2.5 py-1.5 text-xs font-medium">
-                    First photo
+                    {t("images.firstPhoto")}
                   </span>
                 ) : (
                   <button
                     type="button"
                     disabled={loading}
-                    aria-label={`Make photo ${index + 1} first`}
+                    aria-label={t("images.makePhotoFirst", { number: index + 1 })}
                     onClick={() => {
                       onChange((current) => [
                         current[index],
@@ -119,13 +123,13 @@ export default function ImageSection({
                     }}
                     className="text-foreground hover:bg-secondary absolute bottom-2 left-2 bg-white px-2.5 py-1.5 text-xs font-medium"
                   >
-                    Make first
+                    {t("images.makeFirst")}
                   </button>
                 ))}
               <button
                 type="button"
                 disabled={loading}
-                aria-label={`Remove photo ${index + 1}`}
+                aria-label={t("images.removePhoto", { number: index + 1 })}
                 onClick={() => removeImage(index)}
                 className="absolute top-2 right-2 grid size-8 place-items-center bg-black/70 text-white"
               >

@@ -9,6 +9,7 @@ import { styles, templateNames, templates, type Template, type DesignStyle } fro
 import { useSavedDesigns } from "@/hooks/use-saved-designs";
 import SampleDownload from "./sample-download";
 import Showcase, { DesignCard, Sample, WeddingCard, type Design } from "./showcase";
+import { useLocale } from "../locale-provider";
 
 type SampleProps = { name: string; withPhoto: boolean };
 
@@ -123,6 +124,7 @@ export default function Collection({
   catalogue?: boolean;
   weddingDesigns?: Design[];
 }) {
+  const { t } = useLocale();
   const [weddings, setWeddings] = useState(weddingDesigns.length > 0);
   const strip = useRef<HTMLDivElement>(null);
   const previewOrigin = useRef<DOMRect | null>(null);
@@ -135,7 +137,7 @@ export default function Collection({
       <input
         type="checkbox"
         role="switch"
-        aria-label="Show example photos"
+        aria-label={t("home.showExamplePhotos")}
         checked={withPhoto}
         onChange={(e) => setWithPhoto(e.currentTarget.checked)}
       />
@@ -190,8 +192,8 @@ export default function Collection({
         className="save-design ui-heart"
         type="button"
         aria-pressed={selected}
-        aria-label={`Save ${templateNames[name]}`}
-        title={selected ? "Remove from favourites" : "Save to favourites"}
+        aria-label={`${t("home.saveFavourite")} ${templateNames[name]}`}
+        title={selected ? t("home.removeFavourite") : t("home.saveFavourite")}
         onClick={() => {
           if (filter === "Saved" && selected && !previewOpen)
             savedFilter.current?.focus({ preventScroll: true });
@@ -222,18 +224,18 @@ export default function Collection({
       id="templates"
       tabIndex={-1}
       className={catalogue ? "catalogue ui-gallery" : "collection"}
-      aria-label={weddings ? "Wedding website designs" : "Biodata templates"}
+      aria-label={weddings ? t("home.weddingWebsites") : t("home.marriageBiodata")}
       aria-roledescription={catalogue ? undefined : "carousel"}
     >
       {!catalogue && (
         <>
-          <h2 className="sun-title">Find your design</h2>
-          <ChoiceRow className="product-switch" aria-label="Choose a collection">
+          <h2 className="sun-title">{t("home.findDesign")}</h2>
+          <ChoiceRow className="product-switch" aria-label={t("home.chooseCollection")}>
             <button aria-pressed={weddings} onClick={() => setWeddings(true)}>
-              Wedding websites
+              {t("home.weddingWebsites")}
             </button>
             <button aria-pressed={!weddings} onClick={() => setWeddings(false)}>
-              Marriage biodata
+              {t("home.marriageBiodata")}
             </button>
           </ChoiceRow>
         </>
@@ -241,7 +243,7 @@ export default function Collection({
       {catalogue ? (
         <>
           <div className="gallery-tools ui-filters">
-            <ChoiceRow className="design-filters" aria-label="Filter templates">
+            <ChoiceRow className="design-filters" aria-label={t("home.chooseCollection")}>
               {(["All", ...styles, "Saved"] as const).map((style) => (
                 <button
                   key={style}
@@ -256,20 +258,22 @@ export default function Collection({
                   {style === "Saved" && (
                     <Heart size={15} fill={saved.length ? "currentColor" : "none"} />
                   )}
-                  <span>{style}</span>
+                  <span>
+                    {style === "All" ? t("home.all") : style === "Saved" ? t("home.saved") : style}
+                  </span>
                 </button>
               ))}
             </ChoiceRow>
             <span className="design-count" role="status">
-              {designs.length} {designs.length === 1 ? "design" : "designs"}
+              {designs.length} {t("home.designs")}
             </span>
-            {photoToggle("Show photos")}
+            {photoToggle(t("home.showPhotos"))}
           </div>
           {designs.length === 0 && (
             <div className="empty-saved ui-enter">
               <Heart size={28} strokeWidth={1.4} />
-              <h2>Save a design for later</h2>
-              <p>Tap the heart beside a template to keep it in this browser.</p>
+              <h2>{t("home.saveForLater")}</h2>
+              <p>{t("home.saveForLaterText")}</p>
               <button
                 type="button"
                 className="text-action"
@@ -278,7 +282,7 @@ export default function Collection({
                   allFilter.current?.focus();
                 }}
               >
-                Browse all designs <ArrowRight size={16} />
+                {t("home.browseAllDesigns")} <ArrowRight size={16} />
               </button>
             </div>
           )}
@@ -332,7 +336,7 @@ export default function Collection({
                   {heart(active)}
                   <Dialog.Close
                     className="app-button is-icon dialog-close"
-                    aria-label="Close preview"
+                    aria-label={t("home.closePreview")}
                   >
                     <X size={18} />
                   </Dialog.Close>
@@ -346,30 +350,31 @@ export default function Collection({
                       {previewList.current.length > 1 && (
                         <button
                           className="app-button is-icon is-secondary"
-                          aria-label="Previous design"
+                          aria-label={t("home.previousDesign")}
                           onClick={() => stepPreview(-1)}
                         >
                           <ArrowLeft size={18} />
                         </button>
                       )}
                       <span>
-                        {previewList.current.indexOf(active) + 1} of {previewList.current.length}
+                        {previewList.current.indexOf(active) + 1} {t("home.showingOf")}{" "}
+                        {previewList.current.length}
                       </span>
                       {previewList.current.length > 1 && (
                         <button
                           className="app-button is-icon is-secondary"
-                          aria-label="Next design"
+                          aria-label={t("home.nextDesign")}
                           onClick={() => stepPreview(1)}
                         >
                           <ArrowRight size={18} />
                         </button>
                       )}
                     </div>
-                    {photoToggle("Photo")}
+                    {photoToggle(t("home.photo"))}
                   </div>
                   <div className="preview-download">
                     <Link className="app-button" href={designLink(active)}>
-                      Use this design <ArrowRight size={17} />
+                      {t("home.useDesign")} <ArrowRight size={17} />
                     </Link>
                     <SampleDownload template={active} withPhoto={withPhoto} />
                   </div>

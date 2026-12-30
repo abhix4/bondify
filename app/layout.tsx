@@ -6,6 +6,7 @@ import "./dialogs.css";
 import "./interactions.css";
 import "./print-fonts.css";
 import { Toaster } from "@/components/ui/sonner";
+import { LocaleProvider } from "@/components/locale-provider";
 
 const outfit = localFont({
   src: "../public/fonts/outfit.woff2",
@@ -32,8 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${outfit.variable} ${caveatBrush.variable}`}>
       <body className="antialiased">
-        {children}
-        <Toaster mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom))" }} />
+        <LocaleProvider>
+          {children}
+          <Toaster mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom))" }} />
+        </LocaleProvider>
       </body>
     </html>
   );

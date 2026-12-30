@@ -10,17 +10,22 @@ import {
   TemplateAtom,
 } from "@/atoms/user";
 import type { SceneNode } from "@/lib/editor-scene";
+import type { MessageKey } from "@/lib/i18n";
+import { useLocale } from "./locale-provider";
 
-export function layerName(node: SceneNode) {
-  if (node.id.endsWith(":background")) return "Page background";
-  if (node.id.endsWith(":border")) return "Page border";
-  if (node.id === "top-image") return "Top image";
-  if (node.kind === "image") return "Photo";
-  if (node.kind === "rect") return "Rectangle";
-  return node.text?.trim() || "Text value";
+type Translator = (key: MessageKey) => string;
+
+export function layerName(node: SceneNode, t?: Translator) {
+  if (node.id.endsWith(":background")) return t?.("layers.pageBackground") ?? "Page background";
+  if (node.id.endsWith(":border")) return t?.("layers.pageBorder") ?? "Page border";
+  if (node.id === "top-image") return t?.("layers.topImage") ?? "Top image";
+  if (node.kind === "image") return t?.("layers.photo") ?? "Photo";
+  if (node.kind === "rect") return t?.("layers.rectangle") ?? "Rectangle";
+  return node.text?.trim() || (t?.("layers.textValue") ?? "Text value");
 }
 
 export default function EditorLayers() {
+  const { t } = useLocale();
   const scene = useAtomValue(EditorSceneAtom);
   const { name } = useAtomValue(TemplateAtom);
   const edits = useAtomValue(EditorLayoutsAtom)[name]?.present;
@@ -28,14 +33,14 @@ export default function EditorLayers() {
   const [selected, select] = useAtom(SelectedLayerAtom);
 
   return (
-    <nav aria-label="Document layers" className="space-y-3 p-2">
+    <nav aria-label={t("layers.documentLayers")} className="space-y-3 p-2">
       {scene.pages.map((page, index) => {
         const labels = new Map(page.nodes.map((node) => [node.id, node.text]));
         return (
           <details key={page.id} open>
             <summary className="text-foreground hover:bg-secondary cursor-pointer rounded-none px-2 py-2 text-[0.8125rem] font-semibold">
-              <File size={13} className="mx-1 inline" /> Page {index + 1}
-              {page.id === "photographs" ? " · Photos" : ""}
+              <File size={13} className="mx-1 inline" /> {t("layers.page", { number: index + 1 })}
+              {page.id === "photographs" ? t("layers.photosSuffix") : ""}
             </summary>
             <ul className="ml-3 border-l border-neutral-200 pl-1">
               {[...page.nodes].reverse().map((node) => {
@@ -44,8 +49,8 @@ export default function EditorLayers() {
                 const field = node.id.replace(/:(value|separator)$/, ":label");
                 const label =
                   field === node.id
-                    ? layerName(node)
-                    : `${labels.get(field) || "Field"} · ${node.id.endsWith(":value") ? "value" : "separator"}`;
+                    ? layerName(node, t)
+                    : `${labels.get(field) || t("layers.field")} · ${node.id.endsWith(":value") ? t("layers.value") : t("layers.separator")}`;
                 return (
                   <li
                     key={node.id}
@@ -66,8 +71,8 @@ export default function EditorLayers() {
                     ) : (
                       <button
                         type="button"
-                        title={node.hidden ? "Show layer" : "Hide layer"}
-                        aria-label={`${node.hidden ? "Show" : "Hide"} ${label}`}
+                        title={node.hidden ? t("layers.showLayer") : t("layers.hideLayer")}
+                        aria-label={`${node.hidden ? t("layers.show") : t("layers.hide")} ${label}`}
                         className="hover:bg-secondary grid size-[44px] shrink-0 place-items-center"
                         onClick={() =>
                           change({

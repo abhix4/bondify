@@ -1,8 +1,5 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHero } from "@/components/landing/sunshine";
-import Collection from "@/components/landing/collection";
 import Site from "@/components/landing/site";
+import TemplatesContent from "@/components/landing/templates-content";
 
 export const metadata = {
   title: "Free Marriage Biodata Templates | Bondify.art",
@@ -14,13 +11,7 @@ export const metadata = {
 export default function TemplatesPage() {
   return (
     <Site>
-      <PageHero lead="Biodata" title="templates">
-        <p>Preview any design for free. Save your favourites with the heart.</p>
-        <Link href="/create" className="app-button">
-          Open editor <ArrowRight size={16} />
-        </Link>
-      </PageHero>
-      <Collection catalogue />
+      <TemplatesContent />
     </Site>
   );
 }

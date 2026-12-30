@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useLocale } from "../locale-provider";
 
 export function HeroTitle({ lead, title }: { lead?: string; title: string }) {
   return (
@@ -37,6 +40,7 @@ export function PageHero({
 }
 
 export function Ribbon() {
+  const { t } = useLocale();
   return (
     <div className="sun-ribbon" aria-hidden="true">
       <svg viewBox="0 0 1440 156" fill="none">
@@ -48,7 +52,7 @@ export function Ribbon() {
         />
         <text fill="white" dy="7">
           <textPath href="#ribbon-curve" startOffset="50%" textAnchor="middle">
-            {"Your story   ✳   Your family   ✳   Your wedding   ✳   ".repeat(4)}
+            {t("home.ribbon").repeat(4)}
           </textPath>
         </text>
       </svg>

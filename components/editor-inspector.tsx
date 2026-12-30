@@ -27,6 +27,7 @@ import {
 import { PAGE_HEIGHT, PAGE_WIDTH, type NodeEdit, type SceneNode } from "@/lib/editor-scene";
 import { alignNodeToPage, type PageAlignment } from "@/lib/editor-selection";
 import { layerName } from "./editor-layers";
+import { useLocale } from "./locale-provider";
 import styles from "./editor-inspector.module.css";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -145,15 +146,6 @@ function ColorField({
   );
 }
 
-const alignments: { value: PageAlignment; label: string; icon: typeof AlignLeft }[] = [
-  { value: "left", label: "Align left on page", icon: AlignHorizontalJustifyStart },
-  { value: "center", label: "Align center on page", icon: AlignHorizontalJustifyCenter },
-  { value: "right", label: "Align right on page", icon: AlignHorizontalJustifyEnd },
-  { value: "top", label: "Align top on page", icon: AlignVerticalJustifyStart },
-  { value: "middle", label: "Align middle on page", icon: AlignVerticalJustifyCenter },
-  { value: "bottom", label: "Align bottom on page", icon: AlignVerticalJustifyEnd },
-];
-
 export default function EditorInspector({
   node,
   onEdit,
@@ -169,14 +161,28 @@ export default function EditorInspector({
   onDuplicate?: () => void;
   onStack: (front: boolean) => void;
 }) {
+  const { t } = useLocale();
+  const alignments: { value: PageAlignment; label: string; icon: typeof AlignLeft }[] = [
+    { value: "left", label: t("inspector.alignLeft"), icon: AlignHorizontalJustifyStart },
+    { value: "center", label: t("inspector.alignCenter"), icon: AlignHorizontalJustifyCenter },
+    { value: "right", label: t("inspector.alignRight"), icon: AlignHorizontalJustifyEnd },
+    { value: "top", label: t("inspector.alignTop"), icon: AlignVerticalJustifyStart },
+    { value: "middle", label: t("inspector.alignMiddle"), icon: AlignVerticalJustifyCenter },
+    { value: "bottom", label: t("inspector.alignBottom"), icon: AlignVerticalJustifyEnd },
+  ];
   const Icon = node?.kind === "text" ? Type : node?.kind === "image" ? ImageIcon : Square;
   return (
-    <aside aria-label="Layer inspector" className={styles.inspector}>
+    <aside aria-label={t("inspector.layerInspector")} className={styles.inspector}>
       <header className={styles.header}>
-        <h2>Properties</h2>
-        <span className={styles.designTab}>Design</span>
+        <h2>{t("inspector.title")}</h2>
+        <span className={styles.designTab}>{t("inspector.designTab")}</span>
         {node && (
-          <button type="button" aria-label="Deselect" title="Deselect" onClick={onClear}>
+          <button
+            type="button"
+            aria-label={t("inspector.deselect")}
+            title={t("inspector.deselect")}
+            onClick={onClear}
+          >
             <X size={14} />
           </button>
         )}
@@ -187,17 +193,15 @@ export default function EditorInspector({
             <span className={styles.emptyIcon}>
               <MousePointer2 size={24} strokeWidth={1.4} />
             </span>
-            <h3>Select an element</h3>
-            <p>
-              Click anything on the page to customize it. Double-click text to edit it in place.
-            </p>
+            <h3>{t("inspector.selectElement")}</h3>
+            <p>{t("inspector.clickAnything")}</p>
             <div className={styles.shortcut}>
               <kbd>↑ ↓ ← →</kbd>
-              <span>Move 1 pt</span>
+              <span>{t("inspector.move1")}</span>
             </div>
             <div className={styles.shortcut}>
               <kbd>Shift + arrow</kbd>
-              <span>Move 10 pt</span>
+              <span>{t("inspector.move10")}</span>
             </div>
           </div>
         ) : (
@@ -208,28 +212,32 @@ export default function EditorInspector({
               </span>
               <div>
                 <span>
-                  {node.kind === "text" ? "Text" : node.kind === "image" ? "Image" : "Rectangle"}
-                  {node.locked ? " · Locked" : ""}
+                  {node.kind === "text"
+                    ? t("inspector.text")
+                    : node.kind === "image"
+                      ? t("inspector.image")
+                      : t("inspector.rectangle")}
+                  {node.locked ? ` · ${t("inspector.locked")}` : ""}
                 </span>
-                <h3 title={layerName(node)}>{layerName(node)}</h3>
+                <h3 title={layerName(node, t)}>{layerName(node, t)}</h3>
               </div>
             </div>
             {node.locked ? (
               <p className={styles.locked}>
                 <Lock size={14} />
-                Change this layer in the document settings.
+                {t("inspector.changeInSettings")}
               </p>
             ) : (
               <>
                 <section className={styles.section}>
                   <div className={styles.sectionHeading}>
-                    <h3>Layout</h3>
+                    <h3>{t("inspector.layout")}</h3>
                     <span>pt</span>
                   </div>
                   <div
                     className={styles.alignmentRow}
                     role="group"
-                    aria-label="Align element to page"
+                    aria-label={t("inspector.alignToPage")}
                   >
                     {alignments.map(({ value, label, icon: AlignIcon }) => (
                       <button
@@ -259,7 +267,7 @@ export default function EditorInspector({
                       onChange={(y) => onEdit({ y })}
                     />
                     <NumberField
-                      label="Width"
+                      label={t("inspector.width")}
                       prefix="W"
                       value={node.width}
                       min={8}
@@ -267,7 +275,7 @@ export default function EditorInspector({
                       onChange={(width) => onEdit({ width })}
                     />
                     <NumberField
-                      label="Height"
+                      label={t("inspector.height")}
                       prefix="H"
                       value={node.height}
                       min={8}
@@ -278,10 +286,10 @@ export default function EditorInspector({
                 </section>
                 {node.kind === "text" && (
                   <section className={styles.section}>
-                    <h3>Typography</h3>
-                    <Field label="Typeface">
+                    <h3>{t("inspector.typography")}</h3>
+                    <Field label={t("inspector.typeface")}>
                       <select
-                        aria-label="Typeface"
+                        aria-label={t("inspector.typeface")}
                         value={node.fontFamily}
                         onChange={(event) => onEdit({ fontFamily: event.target.value })}
                       >
@@ -303,22 +311,22 @@ export default function EditorInspector({
                       </select>
                     </Field>
                     <div className={styles.propertyGrid}>
-                      <Field label="Style">
+                      <Field label={t("inspector.style")}>
                         <select
-                          aria-label="Font style"
+                          aria-label={t("inspector.fontStyle")}
                           value={node.fontStyle ?? "normal"}
                           onChange={(event) => onEdit({ fontStyle: event.target.value })}
                         >
-                          <option value="normal">Regular</option>
-                          <option value="bold">Bold</option>
-                          <option value="italic">Italic</option>
-                          <option value="italic bold">Bold italic</option>
+                          <option value="normal">{t("inspector.regular")}</option>
+                          <option value="bold">{t("inspector.bold")}</option>
+                          <option value="italic">{t("inspector.italic")}</option>
+                          <option value="italic bold">{t("inspector.boldItalic")}</option>
                         </select>
                       </Field>
                       <div className={styles.fontSize}>
-                        <span>Size</span>
+                        <span>{t("inspector.size")}</span>
                         <NumberField
-                          label="Font size"
+                          label={t("inspector.fontSize")}
                           prefix="T"
                           value={node.fontSize ?? 12}
                           min={6}
@@ -329,12 +337,28 @@ export default function EditorInspector({
                         />
                       </div>
                     </div>
-                    <div className={styles.segmented} role="group" aria-label="Text alignment">
+                    <div
+                      className={styles.segmented}
+                      role="group"
+                      aria-label={t("inspector.textAlign")}
+                    >
                       {(
                         [
-                          { value: "left", label: "Align text left", icon: AlignLeft },
-                          { value: "center", label: "Align text center", icon: AlignCenter },
-                          { value: "right", label: "Align text right", icon: AlignRight },
+                          {
+                            value: "left",
+                            label: t("inspector.alignTextLeft"),
+                            icon: AlignLeft,
+                          },
+                          {
+                            value: "center",
+                            label: t("inspector.alignTextCenter"),
+                            icon: AlignCenter,
+                          },
+                          {
+                            value: "right",
+                            label: t("inspector.alignTextRight"),
+                            icon: AlignRight,
+                          },
                         ] as const
                       ).map(({ value, label, icon: AlignIcon }) => (
                         <button
@@ -349,10 +373,10 @@ export default function EditorInspector({
                         </button>
                       ))}
                     </div>
-                    <Field label="Text content">
+                    <Field label={t("inspector.textContent")}>
                       <textarea
                         key={node.text}
-                        aria-label="Text content"
+                        aria-label={t("inspector.textContent")}
                         rows={3}
                         defaultValue={node.text ?? ""}
                         onBlur={(event) => {
@@ -361,22 +385,24 @@ export default function EditorInspector({
                         }}
                       />
                     </Field>
-                    <span className={styles.hint}>
-                      You can also double-click text on the canvas.
-                    </span>
+                    <span className={styles.hint}>{t("inspector.doubleClickHint")}</span>
                   </section>
                 )}
                 <section className={styles.section}>
-                  <h3>Appearance</h3>
+                  <h3>{t("inspector.appearance")}</h3>
                   {node.kind !== "image" && (
                     <ColorField
-                      label={node.kind === "text" ? "Text color" : "Fill color"}
+                      label={
+                        node.kind === "text"
+                          ? t("inspector.textColor")
+                          : t("inspector.fillColor")
+                      }
                       value={node.fill ?? "#000000"}
                       onChange={(fill) => onEdit({ fill })}
                     />
                   )}
                   <NumberField
-                    label="Opacity (%)"
+                    label={t("inspector.opacity")}
                     prefix="%"
                     value={(node.opacity ?? 1) * 100}
                     min={0}
@@ -385,20 +411,20 @@ export default function EditorInspector({
                   />
                   {node.kind === "image" && (
                     <>
-                      <Field label="Image fit">
+                      <Field label={t("inspector.imageFit")}>
                         <select
-                          aria-label="Image fit"
+                          aria-label={t("inspector.imageFit")}
                           value={node.fit ?? "contain"}
                           onChange={(event) =>
                             onEdit({ fit: event.target.value as SceneNode["fit"] })
                           }
                         >
-                          <option value="contain">Fit</option>
-                          <option value="cover">Fill</option>
-                          <option value="stretch">Stretch</option>
+                          <option value="contain">{t("inspector.fit")}</option>
+                          <option value="cover">{t("inspector.fill")}</option>
+                          <option value="stretch">{t("inspector.stretch")}</option>
                         </select>
                       </Field>
-                      <Field label="Replace image">
+                      <Field label={t("inspector.replaceImage")}>
                         <input
                           type="file"
                           accept="image/*"
@@ -409,7 +435,7 @@ export default function EditorInspector({
                             try {
                               onEdit({ src: await readDraftImage(file) });
                             } catch {
-                              toast.error("Could not read the image.");
+                              toast.error(t("editor.couldNotReadImage"));
                             }
                           }}
                         />
@@ -419,14 +445,14 @@ export default function EditorInspector({
                 </section>
                 {node.kind === "rect" && (
                   <section className={styles.section}>
-                    <h3>Stroke</h3>
+                    <h3>{t("inspector.stroke")}</h3>
                     <ColorField
-                      label="Border color"
+                      label={t("inspector.borderColor")}
                       value={node.stroke ?? "#000000"}
                       onChange={(stroke) => onEdit({ stroke })}
                     />
                     <NumberField
-                      label="Border width"
+                      label={t("inspector.borderWidth")}
                       prefix="W"
                       value={node.strokeWidth ?? 0}
                       min={0}
@@ -438,27 +464,28 @@ export default function EditorInspector({
                   </section>
                 )}
                 <section className={styles.section}>
-                  <h3>Arrange</h3>
+                  <h3>{t("inspector.arrange")}</h3>
                   <div className={styles.arrangeRow}>
                     <button type="button" onClick={() => onStack(true)}>
                       <ArrowUpToLine size={14} />
-                      To front
+                      {t("inspector.toFront")}
                     </button>
                     <button type="button" onClick={() => onStack(false)}>
                       <ArrowDownToLine size={14} />
-                      To back
+                      {t("inspector.toBack")}
                     </button>
                   </div>
                   {onDuplicate && (
                     <button type="button" className={styles.actionButton} onClick={onDuplicate}>
                       <Copy size={14} />
-                      Duplicate<span>Ctrl/⌘ D</span>
+                      {t("inspector.duplicate")}
+                      <span>Ctrl/⌘ D</span>
                     </button>
                   )}
                   {onRemove && (
                     <button type="button" className={styles.deleteButton} onClick={onRemove}>
                       <Trash2 size={14} />
-                      Delete layer
+                      {t("inspector.deleteLayer")}
                     </button>
                   )}
                 </section>

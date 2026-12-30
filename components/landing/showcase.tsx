@@ -16,11 +16,13 @@ import { headingInk, type Template } from "@/lib/templates";
 import { exampleScene } from "@/lib/example-biodata";
 
 import TemplatePreview from "../template-preview";
+import { useLocale } from "../locale-provider";
 import css from "./showcase.module.css";
 
 export type Design = Pick<Template, "name" | "title">;
 
 export function WeddingCard({ design }: { design: Design }) {
+  const { t } = useLocale();
   const { name, title } = design;
   return (
     <div className={css.card}>
@@ -28,7 +30,7 @@ export function WeddingCard({ design }: { design: Design }) {
         className={css.preview}
         href={"/weddings/preview/" + name}
         draggable={false}
-        aria-label={"Preview " + title}
+        aria-label={`${t("template.preview")} ${title}`}
       >
         <img
           className={css.paper}
@@ -46,7 +48,7 @@ export function WeddingCard({ design }: { design: Design }) {
       <div className={css.caption}>
         <Link
           draggable={false}
-          aria-label={"Create website with " + title}
+          aria-label={`${t("template.createWebsite")} ${title}`}
           href={"/weddings/create?theme=" + name}
         >
           {title} <ArrowUpRight size={18} />
@@ -76,6 +78,7 @@ type CardProps = {
 };
 
 export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue }: CardProps) {
+  const { t } = useLocale();
   const { name, title } = design;
   return (
     <div
@@ -86,7 +89,7 @@ export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue
       <button
         className={css.preview}
         type="button"
-        aria-label={`Preview ${title}`}
+        aria-label={`${t("template.preview")} ${title}`}
         aria-haspopup="dialog"
         onClick={(event) => onPreview(name, event.currentTarget.getBoundingClientRect())}
       >
@@ -101,7 +104,7 @@ export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue
         <Link
           draggable={false}
           href={href}
-          aria-label={catalogue ? undefined : "Create biodata with " + title}
+          aria-label={catalogue ? undefined : `${t("template.createBiodata")} ${title}`}
         >
           {title} <ArrowUpRight size={18} />
         </Link>
