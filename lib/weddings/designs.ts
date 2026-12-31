@@ -1,5 +1,8 @@
 import { themeList, type Theme } from "./model";
 const priority: Theme[] = [
+  "himalayan",
+  "goa",
+  "mandap",
   "phulkari",
   "chandni",
   "palmgrove",
@@ -8,13 +11,11 @@ const priority: Theme[] = [
   "haldi",
   "sangeet",
   "mehfil",
-  "goa",
   "muhurtham",
   "gulmohar",
   "letter",
   "mayil",
   "saanjh",
-  "mandap",
   "kolkata",
   "filmy",
   "shikara",

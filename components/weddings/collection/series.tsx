@@ -1,9 +1,9 @@
 import { useId } from "react";
 import type { Composition } from "./types";
 import css from "./series.module.css";
-import { Lake, Brass, Bloom, TicketStars, Caparison } from "./living";
+import { Lake, Brass, TicketStars, Caparison } from "./living";
 import { Darkroom, Evening, Constellation } from "./optics";
-import { Collect } from "../keepsake";
+import Goa from "./goa";
 
 // The same copperplate repeat is printed upright and inverted around the text.
 function RosePrint() {
@@ -135,39 +135,8 @@ function Plumes() {
   );
 }
 
-function PostalSun() {
-  return (
-    <svg
-      className={css.sun}
-      viewBox="-50 -50 100 100"
-      fill="none"
-      stroke="currentColor"
-      aria-hidden
-    >
-      <circle r="46" />
-      <circle r="43" strokeDasharray="1 3" strokeWidth="2" />
-      <circle r="15" fill="currentColor" />
-      {Array.from({ length: 20 }, (_, i) => (
-        <path
-          d="M0-36Q3-31 0-26T0-17"
-          strokeWidth="2"
-          key={i}
-          transform={"rotate(" + i * 18 + ")"}
-        />
-      ))}
-    </svg>
-  );
-}
-export function Series({
-  data,
-  names,
-  greeting,
-  city,
-  date,
-  art,
-  portrait,
-  onAdvance,
-}: Composition) {
+export function Series(props: Composition) {
+  const { data, names, greeting, city, date, art, portrait, onAdvance } = props;
   const theme = data.theme;
   const fit = Math.max(...[data.first, data.second].map((t) => Array.from(t).length));
   const info = (
@@ -212,19 +181,7 @@ export function Series({
         </div>
       );
     case "goa":
-      return (
-        <div className={css.goa} data-size={size}>
-          <span className={css.frond} aria-hidden />
-          {caption}
-          <div className={css.postcard}>
-            {portrait || <img src="/weddings/photographs/konkan.webp" alt="" />}
-            <PostalSun />
-            {onAdvance && <Collect data={data} className={css.sunStamp} />}
-            <Bloom />
-          </div>
-          {info}
-        </div>
-      );
+      return <Goa {...props} />;
     case "noor":
       return (
         <div className={css.noor} data-size={size}>

@@ -154,7 +154,7 @@ async function sample(key, result) {
   await event.locator("button").click();
   assert.equal(await event.locator("button").getAttribute("aria-expanded"), "true");
   if (!collection.isEdition(key)) {
-    const print = at('[data-part=events] header time');
+    const print = at("[data-part=events] header time");
     assert.equal(await print.getAttribute("datetime"), sample.ceremony.time + ":00+05:30");
     result.programme = true;
   }
@@ -184,7 +184,7 @@ async function sample(key, result) {
   );
   assert((await events.first().textContent()).includes(sample.events[0].name));
   if (!collection.isEdition(key)) {
-    const print = at('[data-part=events] header time');
+    const print = at("[data-part=events] header time");
     assert.equal(await print.getAttribute("datetime"), sample.events[0].time + ":00+05:30");
   }
   result.events = true;
@@ -199,8 +199,11 @@ async function sample(key, result) {
   await page.keyboard.press("ArrowRight");
   await modal.locator("img").evaluate((image) => image.decode());
   assert.equal(await modal.locator("img").getAttribute("src"), sample.photos[2]);
+  await modal.locator("button[data-photo-action=previous]").click();
+  assert.equal(await modal.locator("img").getAttribute("src"), sample.photos[1]);
   await page.keyboard.press("Escape");
   await modal.waitFor({ state: "detached" });
+  assert(await photo.evaluate((el) => el === document.activeElement), "Restore album focus");
   result.album = true;
   await jump("rsvp");
   const form = at("form");

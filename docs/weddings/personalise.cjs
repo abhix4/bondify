@@ -47,6 +47,8 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
     }))
       await dialog.locator("[name=" + name + "]").fill(value);
     await button("Preview with your names").click();
+    // An offscreen card mounts its live proof only when it approaches the viewport.
+    await button("Play Rajwada preview").scrollIntoViewIfNeeded();
     await page.locator("[data-proof=rajwada] [data-edit=first]").waitFor();
     await button("Play Rajwada preview").click();
     await page.locator("[data-proof=rajwada] [data-kind]").waitFor();

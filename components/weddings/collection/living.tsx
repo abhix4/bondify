@@ -341,42 +341,6 @@ export function Brass() {
     </svg>
   );
 }
-export function Bloom() {
-  const id = useId();
-  return (
-    <svg className={css.bloom} viewBox="-114 -144 226 260" aria-hidden>
-      <defs>
-        <g id={id + "leaf"}>
-          <path fill="#2b7152" d="M0 0Q-50-49 0-111Q41-45 0 0Z" />
-          <path
-            stroke="#b5b563"
-            fill="none"
-            d="M0 2V-105M0-19L-17-44M0-36L-18-58M0-53L-15-74M0-26L15-44M0-44L15-57M0-56L12-68"
-          />
-        </g>
-        <g id={id + "petal"}>
-          <path
-            fill="#e75933"
-            stroke="#f6884e"
-            d="M0 0Q-4-15-29-27Q-43-33-28-48Q-34-56-25-57Q-22-74-10-64Q8-79 10-65Q28-74 30-56Q42-57 33-49Q41-43 19-27Z"
-          />
-          <path stroke="#f59548" strokeWidth="2" fill="none" d="M0 0L-16-56M0 0L14-54M0-8L1-65" />
-          <path fill="#b7292d" d="M0 0L-15-31 -6-25 -3-38 1-23 14-38 9-24 20-29Z" />
-        </g>
-      </defs>
-      {[-84, -42, -14, 19, 92, 115, 156].map((a) => (
-        <use key={a} href={"#" + id + "leaf"} transform={"rotate(" + a + ")"} />
-      ))}
-      {[0, 72, 144, 216, 288].map((a) => (
-        <use key={a} href={"#" + id + "petal"} transform={"rotate(" + a + ")"} />
-      ))}
-      <path d="M0 0Q37-12 52-75" stroke="#ffe3ad" strokeWidth="4" fill="none" />
-      <path d="M37-44L48-64M48-40L57-63" stroke="#fcac14" strokeWidth="7" strokeDasharray="2 4" />
-      <circle fill="#e4513b" r="5" cx="54" cy="-78" />
-    </svg>
-  );
-}
-
 export function TicketStars() {
   return (
     <svg viewBox="0 0 250 34" className={css.stars} fill="currentColor" aria-hidden>

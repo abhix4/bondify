@@ -23,6 +23,23 @@ function invitation() {
   return { ...model.example("udaipur"), photos: [] };
 }
 
+test("wedding artwork fits the wide, phone and framed portrait layouts", async () => {
+  const sharp = require("sharp");
+  const artwork = (src) => sharp("public" + src).metadata();
+  // Goa's boarding pass has its own artwork, independent of the poster it opens.
+  for (const [theme, path] of [
+    ["goa", "/weddings/collection/goa.webp"],
+    ["himalayan", model.themes.himalayan.art],
+  ]) {
+    const wide = await artwork(path);
+    const phone = await artwork("/weddings/collection/" + theme + "-mobile.webp");
+    assert.ok(wide.width > wide.height, theme + " panorama");
+    assert.ok(phone.height > phone.width, theme + " portrait");
+  }
+  const plate = await artwork(model.themes.mandap.art);
+  assert.equal(plate.width * 4, plate.height * 3);
+});
+
 test("every theme has a working sample and starts a separate empty draft", () => {
   for (const theme of model.themeList) {
     assert.ok(existsSync("public" + model.themes[theme].art), theme);
