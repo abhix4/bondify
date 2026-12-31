@@ -2,7 +2,7 @@
 
 import { DialogPanel } from "@/components/ui/dialog-panel";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Download, Globe, FileText } from "lucide-react";
+import { Clapperboard, Download, Globe, FileText } from "lucide-react";
 import { HeroTitle } from "./sunshine";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -126,6 +126,9 @@ export default function Start() {
         </Link>
         <Link className="app-button is-large is-secondary" href="/weddings/create">
           <Globe size={18} /> {t("home.createWebsite")}
+        </Link>
+        <Link className="app-button is-large is-secondary" href="/videos">
+          <Clapperboard size={18} /> {t("home.createVideo")}
         </Link>
       </div>
       {resume && (
