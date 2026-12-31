@@ -355,7 +355,8 @@ function vase(p: Pen, age: number) {
 // cut its origin is exactly zero, irrespective of chapter length or order.
 function textile(s: Stage) {
   const { p, local, index, exit } = s;
-  const shift = exit ? 1 - exit : index ? -progress(local / 0.82) : 1;
+  // Hold the venue above the leading edge until the last half-second.
+  const shift = exit ? 1 - exit * exit : index ? -progress(local / 0.82) : 1;
   if (Math.abs(shift) >= 1) return;
   p.save();
   p.translate(0, 1240 * shift);
@@ -471,7 +472,12 @@ export const indigoPress: Film = (s) => {
       });
     }
   }
-  s.text(360, y, 1, { layout: "press", ink: night ? paper : blue, gold: night ? saffron : red });
+  s.text(360, y, 1, {
+    layout: "press",
+    largeTime: true,
+    ink: night ? paper : blue,
+    gold: night ? saffron : red,
+  });
   textile(s);
   p.restore();
   border(p);
