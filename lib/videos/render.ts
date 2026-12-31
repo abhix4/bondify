@@ -338,10 +338,12 @@ export function drawFrame(p: Pen, scene: Scene, t: number) {
       drawPage(p, scene, t, timing, index, options);
       p.restore();
     });
-    if (template.tradition && shot.kind === "event") {
+    if (shot.kind === "event") {
       const event = scene.details.events[index - timing.eventsStart];
       shot.eventName = event.event;
-      shot.manualArtwork = event.setting === "original" || event.setting === "destination";
+      shot.manualArtwork = template.tradition
+        ? event.setting === "original" || event.setting === "destination"
+        : !!event.setting && event.setting !== "auto";
     }
     film(shot);
   } else if (isStreet(template)) {
