@@ -1,3 +1,4 @@
+import { paperPalace } from "./paper-palace";
 import type { Film, Stage } from "./stage";
 import { bead, daisy, foil, jewel, oval, thread } from "../stationery";
 
@@ -659,6 +660,7 @@ const dance: Film = (s) => {
 };
 
 export const illustratedFilms: Record<string, Film> = {
+  "paper-palace": paperPalace,
   "pinky-promise": promise,
   vrindavan,
   "mor-mahal": peacock,

@@ -207,6 +207,21 @@ type Edition = Direction & {
 
 const illustrations: Edition[] = [
   {
+    id: "paper-palace",
+    name: "Paper Palace",
+    concept: "Jaipur paper theatre",
+    tags: "paper cut papercut theatre Jaipur Rajasthan arches layers",
+    location: "amber",
+    palette: "ivory",
+    script: "classic",
+    motion: "fold",
+    signOff: "crest",
+    stops: ["Marigold Courtyard", "Sheesh Mahal"],
+    pace: [7, 7, 7],
+    sample: ["Mira", "Kabir", "Sundar Mahal, Jaipur", "2028-11-24"],
+    start: "Haldi",
+  },
+  {
     id: "pinky-promise",
     inserts: {
       haldi: "promise-day",
