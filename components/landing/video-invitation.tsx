@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { editorPath } from "@/lib/videos/invitation";
@@ -54,9 +54,6 @@ export default function VideoInvitation() {
           </div>
         )}
       />
-      <Link href="/videos" className="app-button is-secondary">
-        {t("home.browseAllDesigns")} <ArrowRight size={18} />
-      </Link>
     </div>
   );
 }
