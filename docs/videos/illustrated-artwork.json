@@ -1,0 +1,181 @@
+{
+  "source": "OpenAI imagegen (built-in)",
+  "templates": [
+    {
+      "id": "pinky-promise",
+      "name": "Pinky Promise",
+      "reference": "https://in.pinterest.com/pin/673569688069269406/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/pinky-promise.webp"],
+          "prompt": "Use case: illustration-story. Vertical 9:16 full bleed Indian fine art wedding invitation illustration, no lettering anywhere. A rich romantic traditional digital gouache painting with extraordinary miniature textile details. In the LOWER HALF ONLY, two graceful adult arms come up diagonally from the bottom left and bottom right corners; a bride with deep brown detailed floral mehndi on the back of her hand, red bridal chooda bangles and gold kaleere, and a groom in a gold-embroidered ivory cuff. Their little fingers link in a tender pinky promise exactly centered 61% down from the top, anatomically precise and natural. A luxurious wide scarlet embroidered dupatta with glistening gold zari edge cascades from each wrist and fills both bottom corners. No faces or bodies. Beyond, below the hands, a carved ivory balustrade, turquoise lotus pool with pink lotus blossoms and cypress trees. Ethereal luminous blush pink, warm creamy apricot and lilac sky. Tiny rose vines drape over only the very top corners. CRITICAL: leave the whole top 54 percent as luminous empty pastel sky, a space for the app to later overlay typography. The picture extends to edges. No text, words, glyphs, logos, watermarks, monograms or borders."
+        },
+        {
+          "files": ["public/videos/stories/promise-day.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A romantic fine art gouache painting with Indian miniature textile detail. ONLY IN THE BOTTOM 42%, a young adult Indian couple seen from the back, her radiant yellow lehenga and pink veil beside his white embroidered kurta, walking hand in hand through a sunny field of sunflowers and marigolds towards a flower-decked Haldi swing at sunset. Saffron drapes, green trees. The entire top 58% is luminous creamy yellow sky with pink clouds, a few strings of marigolds hanging at the extreme sides. No faces, full bodies. Rich, vibrant and elegant."
+        },
+        {
+          "files": ["public/videos/stories/promise-dance.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A romantic Indian fine art gouache illustration of a joyful sangeet dance outdoors at blue hour. Rich details and delicate brushwork. In the bottom 45%, a beautiful young adult Indian bride in a spinning jewel raspberry lehenga, full skirt billowing, and her groom in tailored ivory sherwani dance together among many glowing candlelit lanterns and pink bougainvillea. Figures seen full length. Behind them a distant softly illuminated domed garden pavilion. Uninterrupted deep indigo dusk sky with twinkling stars fills top 55%, purple and peach clouds only near the horizon. Elegant opulence, romantic and tender. No text."
+        },
+        {
+          "files": ["public/videos/stories/promise-night.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A romantic Indian fine art gouache painting with extraordinary textile detail. ONLY IN THE BOTTOM 44%, in Udaipur a young adult Indian wedding couple seen from behind sitting together on the back of an open top vintage emerald green car driving away down an avenue glowing with warm golden lights towards a beautifully illuminated Indian palace. She wears a red bridal dupatta with a long sweeping embroidered gold train billowing over the side of the car and he wears an ivory sherwani with a turban. Deep blue starry night sky occupies entire top 56 percent leaving it entirely clear, slim crescent moon upper left. No license plate numbers. Luxurious, magical."
+        }
+      ]
+    },
+    {
+      "id": "vrindavan",
+      "name": "Vrindavan",
+      "reference": "https://in.pinterest.com/pin/904027325222424305/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/vrindavan.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A delicate 18th-century Kishangarh Pichwai miniature on handmade warm ivory paper. Thin continuous gilded border on all four edges filled with alternating red and celadon tiny flowers. A faint blockprint of Mughal floral butas along edges, very pale ghost flowers decorating paper, ornate but restrained. A small blue lotus scallop pattern along inside top edge. Keep the upper 55% center clear and very pale. Main subject: in the lower half, from the left edge a delicate Indian woman's forearm adorned with pearls, red alta fingertips, palm facing up. From the right edge a divine periwinkle blue hand extends a pink lotus bloom towards the open hand. Slender graceful fingers, gold and emerald bracelets, floating petals, a single small peacock feather. Traditional Radha Krishna imagery, NO figures or faces, only hands. Under these hands, bottom fifth of picture, a richly intricate tiny Vrindavan landscape with patterned overlapping scalloped rust hills, fine cypress trees and lotus ponds. Hand-painted fine outlines, gold leaf highlights, flat perspective, soft saffron and dusky rose."
+        },
+        {
+          "files": ["public/videos/stories/lotus-kunj.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Pichwai Kishangarh miniature wedding card painted on very pale warm ivory paper. Thin continuous border on four edges of tiny red alternating celadon flowers and gold. Upper 54% clear warm ivory paper with only very faint pale pink blockprinted buta flowers on the sides. In the lower 45% intricate pastoral Vrindavan garden with tall thin cypress trees, highly stylized flowering pink and red fan-shaped trees on tiny scalloped clay colored hills. A small pale golden pavilion with a pair of peacocks and pink lotuses, two small decorated white cows beside a jade river at bottom, tiny birds flying, gold outlines. Restrained elegant miniature details. No people, no hands. No text."
+        }
+      ]
+    },
+    {
+      "id": "mor-mahal",
+      "name": "Mor Mahal",
+      "reference": "https://in.pinterest.com/pin/738308932709324390/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/mor-mahal.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Front elevation of a honey-gold sandstone Rajasthani jharokha balcony in delicate flat vector illustration, beautifully precise architectural linework, symmetrical miniature geometry, decorative inlays and rows of tiny carved details, pale almond and pink. One huge central scalloped cusped arch, topped by scalloped awning with onion domes in the upper eighth. The central arch opening spans 80% of the image width and reveals a large empty pale blush-peach luminous sky for lettering, from 22% to 65% down. Inside the opening at lower right and left slender tall pink lotus flowers. On the center of the ornate lattice balcony railing at 72% down, a magnificent full length cobalt peacock, side view, its beautiful cascading dark green and turquoise tail with gold eye spots spilling over the lattice down to the bottom left corner. A few large tropical palm leaves at bottom corners. No human figures. Elegant warm pastel digital Indian flat animation art with crisp clean contours. No embossed words."
+        },
+        {
+          "files": ["public/videos/stories/mor-vows.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Romantic traditional flat vector animation art. Huge scalloped ornamental arch on extreme edges, fine outlines, warm ivory paper with pale blush tint and gold line details, negative space entirely clear from 8% down to 55%. In the lower 45%: an Indian bride and groom standing together beneath a domed marble chhatri covered with white watercolor flowers. She in a deep ruby lehenga and sweeping crimson veil and he in pale cream traditional wedding outfit with blush turban, romantically touching foreheads. Full figures, lush blooming white roses in lower corners and big tropical leaves, turquoise pool and soft distant palms. Crisp romantic minimal digital illustration. No text."
+        },
+        {
+          "files": ["public/videos/stories/jharokha-lake.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A romantic graphic digital wedding illustration with a delicate honey gold scalloped jharokha arch framing the very edges of the canvas, thin inked outlines and crisp flat shapes. Dreamy pale powder blue and apricot sky occupies top 58%, airy and empty. Below that an ornate domed sandstone chhatri pavilion on the far shore of a turquoise lotus pool, palm trees and tropical leaves on either side. Two graceful white swans face each other touching beaks, their necks forming a heart at the center of the pool, pink lotuses and dark teals of peacock feathers in the foreground corners. Delicate romantic pastel modern vector art. No humans."
+        }
+      ]
+    },
+    {
+      "id": "sandstone",
+      "name": "Sunlit Haveli",
+      "reference": "https://in.pinterest.com/pin/1116611302525503941/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/sandstone.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Indian palace aesthetic, delicate hand drawn ink line and marker illustration on cold press paper, subtle textured sky, elegant almost monochrome sepia sandstone architecture, restrained graphic cel shaded shadows. A richly ornate sprawling golden cream castle of Rajasthan in three-quarter perspective seen diagonally from a terrace with stone balustrades, detailed towers and carved arched windows, a stairway, a flowering green tree on each side. Very crisp perspective drawing, refined dark fine pen work, detailed but with flat washes. The building and gardens live only in the bottom 46%, with the highest cupola just below middle of frame. Top 54% an enormous clear pale powder blue sky with warm white wisps, empty. No people or birds. No additional frame or border, no arch over sky."
+        },
+        {
+          "files": ["public/videos/stories/haveli-day.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Indian fashion invitation illustration, intricate crisp fine pen and ink drawing with precise cel-shaded washes and vibrant colours. In the bottom 44%, a beautiful young adult Indian couple posing together at their mehndi ceremony outdoors. She wears an elegant lime green full skirt lehenga with pink sleeveless embroidered blouse, he in ivory with a yellow waistcoat. Portraits shown head to toe, standing in front of an orange and fuchsia draped paisley backdrop, traditional brass vases, marigolds and embroidered cushions on a green lawn. A bit of red drapery high in the top left. Upper 55% is an entirely open pale blue sky with ample blank central negative space."
+        },
+        {
+          "files": ["public/videos/stories/haveli-night.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Sharp fine line drawing of a grand Indian evening Sangeet ballroom in architectural perspective, elegant Indian fashion illustration, well defined cel-shaded shadows. Deep marine navy walls, touches of oxblood velvet, antique gold. In the bottom third a glamorous young adult Indian couple in evening dress, full-length, he wears a black tuxedo, she an opulent champagne lehenga, standing on a black and ivory checkered dance floor, exquisite gold gramophone and plumes beside them. An ornate crystal chandelier and silver mirrored disco balls hanging at very top corners. THE CENTRAL WALL FROM 12% THROUGH 59% VERTICALLY SHOULD BE SOLID DARK NAVY BLUE, plain spacious and dark so later white text will be legible."
+        },
+        {
+          "files": ["public/videos/stories/haveli-wedding.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A lavish Indian wedding at night. Clean, precise pen and ink architectural illustration with flat graphic shapes, sharply drawn elegant Indian fashion illustration couple. A dramatic midnight blue sky occupies entire upper 55%, almost solid dark navy blank negative space, with a gold crystal chandelier in each far top corner and strings of flowers just at the very top. On the bottom: symmetrical sandstone haveli wings glowing with golden lights at night framing an elaborate crimson red velvet and gold wedding pavilion. A gorgeous full-length adult wedding couple stands together holding hands under the pavilion, she in rich red lehenga and he in white sherwani with a red safa, ornate gold jewelry. They are completely in the bottom 40%. Intricate and luxurious hand drawn illustration."
+        }
+      ]
+    },
+    {
+      "id": "pushpanjali",
+      "name": "Pushpanjali",
+      "reference": "https://in.pinterest.com/pin/1120903794782635637/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/pushpanjali.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Luscious Indian luxury floral watercolour collage with gemstone-bright tropical cut-paper botanical illustrations, sunrise coral pink sky fading to pale yellow. A small sculptural idol of seated Ganesha composed entirely of tiny pink rose blossoms on a gilded pedestal in the bottom third at center. Surrounded by dense tropical emerald banana leaves, pink lotuses in golden urns, lush jasmine, pink bougainvillea, marigolds, two tall polished brass oil lamps. Abundant flowers fill the entire bottom edge. A few hanging golden bells on pink strings and clusters of hot pink bougainvillea festoon just the two upper corners. The vast middle and top center from 10% to 55% of image must be a completely clear luminous peach-pink sky. Richly painted fine details and gold highlights, romantic and joyful. No humans. No frame."
+        },
+        {
+          "files": ["public/videos/stories/pushpanjali-day.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Romantic luxurious Indian wedding floral watercolor collage. A beautiful cushioned ivory and pale pink carved settee, in a gorgeous blooming garden mehndi venue. Bright tropical foliage, round potted topiary trees, peach flowers, orange marigold garlands, brass urli bowls overflowing with roses, decorative yellow and green striped parasols and floral cushions. Everything below the center. Center of upper 56% is luminous empty pale ivory sky with a tint of lemon. Only top corners have delicate floating tiny paper parasols on flower strings. Rich, elegant detailed watercolor. No people."
+        },
+        {
+          "files": ["public/videos/stories/pushpanjali-dance.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. An opulent sophisticated silver and ivory evening reception set, rich fine botanical collage and watercolor with lush arrangements of white hydrangeas and roses, dramatic swags of pearl-white gauze, fairy lights and polished black and white checkered dancefloor. Accompanied by a few crystal chandeliers hanging from the upper corners with mirrored silver disco balls. THE VENUE AND DANCEFLOOR occupy just the bottom 40%. Top 60% of the image is an expanse of velvety black with subtle champagne sparkles only in corners: leave center completely clear for typography. No people. No extra borders."
+        },
+        {
+          "files": ["public/videos/stories/pushpanjali-night.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. Romantic luxury floral watercolor collage, night wedding. A spectacular red rose wedding mandap in a garden, front view, entirely in the bottom 45%. An exquisite ceremonial aisle lined with glowing candles, hundreds of ruby red roses, lush greenery and little white jasmine blossoms, white throne chairs. A few hanging strings of brass temple bells on the extreme sides and swags of jasmine at very top edge. The entire center above the mandap is a deep, almost black midnight blue sky with faint gold flecks, large dark negative space from 7% down to 54%. No people. Intense red, gold and dark sapphire."
+        }
+      ]
+    },
+    {
+      "id": "rose-post",
+      "name": "Rose Post",
+      "reference": "https://in.pinterest.com/pin/1127659194226286287/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/rose-post.webp"],
+          "prompt": "A dreamy romantic handmade stationery garden. Layered, tactile cut paper and old botanical lithograph collage with visible deckle edges and soft shadows. A full soft blush pink and apricot paper sky with a few small cotton candy pink clouds scattered near the edges and a pale round luminous peach sun in the top right. Very lush oversized realistic vintage botanical engravings of chartreuse fern leaves, eucalyptus, palm fronds and soft pink camellia flowers peep up into the sky from just the bottom corners, with layered dark emerald leaves and flowers creating a very dense jungle across the bottom 22%. The center of the sky is completely open, hand-pressed paper texture. No envelopes, no objects, no people or animals. No frame."
+        },
+        {
+          "files": ["public/videos/layers/jadeCard.webp"],
+          "prompt": "Use case: illustration-story. Create a single original 9:16 portrait full-bleed Indian wedding invitation illustration. Output is the actual flat image for a vertical video. NO text or lettering anywhere, no logos, numerals, watermarks or mockups. Leave clear negative space for typography that will be added separately. A beautiful flat scan of a luxurious traditional Indian wedding invitation LETTERPRESS CARD on handmade white ivory cotton rag paper. Very fine texture, straight on. A fine border on all four edges of tiny emerald green delicate block-printed leaves and flowers. Leave the top THREE QUARTERS empty ivory paper. At the bottom of the page only, a single small, charming pair of tiny deep emerald Mughal arched windows in the bottom center. A very small stylized Indian groom wearing white sherwani with red turban peeks out of the left window, a bride in red sari and jewelry peeks out of the right, each window has a thin gold railing. Restrained and minimalist. Ample plain warm white paper. No mockup, no envelope, no shadow, no lettering, no symbols."
+        },
+        {
+          "files": ["public/videos/layers/camellias.webp"],
+          "prompt": "Use case: illustration-story. One continuous lush and exquisitely detailed vintage botanical cut-paper foreground for the lower edge of a romantic vertical invitation, isolated on a real transparent background. Horizontal arrangement, much taller at both the left and right ends, arcing DOWN deeply to very low center. Beautifully layered forest green, chartreuse and sage fern fronds, glossy tropical banana leaves and a few large pink camellia flowers and buds, with the stems emerging from below the bottom edge. Elegant vintage colored botanical lithography on cut textured paper with fine veining and rich yellow light along the cut edges. A fresh pretty garden foreground. The middle must dip down as low as possible, to leave room for main subject to be composited behind it, ideally transparent down to 88% of the height in the middle. Should fit along the base of the screen. No sky, no backdrop of any kind, no white background, no type, no letters, no frames, no paper rectangle, no envelopes.",
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "hill-road",
+      "name": "Honeymoon Highway",
+      "reference": "https://in.pinterest.com/pin/1131036893957975692/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/hill-road.webp"],
+          "prompt": "A bright modern flat vector travel poster illustration in the style of a cheerful Indian honeymoon scrapbook. In the lower half, a lighthearted alpine mountain landscape: layered jagged snow-tipped blue mountains with varied silhouettes, successive layers of distant dusty blue and cool green pine-covered ridges, and sunlit luminous lime yellow-green rolling meadows sweeping diagonally across the frame, a few beautifully detailed deciduous trees, light tiny daisies. At the very bottom a flat horizontal strip of charcoal asphalt road runs completely level straight from left edge to right edge, occupies bottom 10% only. Clear crisp cut silhouettes, bright lime and leaf greens, graphic shadows. The upper 48 percent is solid white warm sky, entirely empty, no clouds. No cars, NO people, NO signs, no balloons or words."
+        },
+        {
+          "files": ["public/videos/layers/honeymoon.webp"],
+          "prompt": "Use case: stylized-concept. An isolated photographic scrapbook cutout for an Indian invitation. Wide horizontal composition. A cherry red vintage little 1960s round beetle-shaped car in STRICT SIDE PROFILE pointing to the RIGHT, two visible fully round black tires with silver hubcaps level. Open window has a handsome smiling adult Indian couple with dark wavy hair sitting close inside and glancing at each other, groom in salmon shirt, bride leans slightly out towards camera wearing ivory dress and jasmine in hair. A big solid cream heart decal on the side door, no lettering. Gorgeous nostalgic sunlit photograph look, clean edges. Entire car including both bumpers visible with small margin. No logo, no letters, no shadows, no text, no road, no scenery, no other people, no background. Transparent alpha.",
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Wedding Express",
+      "reference": "https://in.pinterest.com/pin/848858229810907382/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/platform.webp"],
+          "prompt": "A beautiful tranquil pastel blue sky with loose puffs of white clouds, freshly painted in airy light cyan and cornflower blue transparent washes on paper. A narrow peachy horizon just above the lower third of the image where tiers of teal-blue hills, a distant Indian skyline with small domes and a row of graphic silhouetted blue-green trees emerge from the haze. Soft, modern Indian digital illustration, atmospheric and light, clean romantic Bollywood travel poster look. Top 62% is luminous clear baby blue sky with fluffy clouds along edges, center nearly white. Full bleed sky landscape. No foreground objects, no rails or trains, no people, no birds. No frames or borders."
+        },
+        {
+          "files": ["public/videos/layers/stationCouple.webp"],
+          "prompt": "Use case: illustration-story. A single intricate full-body cutout of an original young adult Indian bride and groom walking together hand in hand at a railway station, carrying a small tan vintage suitcase with travel stickers. Bride on left in sweeping butter yellow gold embroidered lehenga, her light golden dupatta flowing behind her to the left. Groom on right in deep midnight navy bandhgala and cream trousers, neat dark hair. They smile at each other as they walk towards the right. Modern minimal Indian fashion illustration, clean angular simplified faces with no likeness to any famous person, elegant adult proportions, slender tapered lines, flat blocks of luminous warm colour, fine gold highlights, very clear silhouette. Full body including feet and luggage. No text, no background, no platform, no scenery, no trains, no cast shadow, just the couple with suitcase isolated on real transparent background.",
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "id": "rangoli-dance",
+      "name": "Lagna Cha Thaat",
+      "reference": "https://in.pinterest.com/pin/283797214021992707/",
+      "artwork": [
+        {
+          "files": ["public/videos/stories/rangoli-dance.webp"],
+          "prompt": "A joyful original cartoon animation BACKGROUND plate for a Maharashtrian courtyard wedding, sunny storybook style, subtle depth of field. No characters whatsoever. A warm peach stone dance floor with a huge intricate flat circular pink and orange marigold rangoli seen in perspective in bottom quarter, leading to distant garden wall, strings of bright marigolds, and a single green and saffron flower mandap out of focus towards RIGHT edge only. Top 50 percent sky blue with puffy warm cream cartoon clouds at the edges, lovely clear azure center. Keep the ceremonial stage garden low in the frame and unobtrusive pastel, the space where a cartoon dancing couple will be placed later needs to be clear. Rounded shapes and cheerful lively colors. No people, no animals, no floating objects or text."
+        },
+        {
+          "files": [
+            "public/videos/layers/lavani0.webp",
+            "public/videos/layers/lavani1.webp",
+            "public/videos/layers/lavani2.webp",
+            "public/videos/layers/lavani3.webp"
+          ],
+          "prompt": "Use case: illustration-story. A production-ready 2x2 SPRITE SHEET for hand drawn cartoon animation. Wide square canvas transparent background. Four different full-body dance poses of THE SAME Maharashtrian Indian wedding COUPLE, one complete pair in each quadrant. Four equal square cells, invisible boundaries, leave clear transparent gutters between cells, do not cross the center horizontal or vertical lines. Exactly eight figures total. In every quadrant bride always on left and groom always right, head to toe, same scale, shoes on same baseline. Bride has long flowing dark wavy hair with jasmine, bindi, rich emerald green nauvari sari with orange gold border over red blouse, gold jewelry. Handsome groom with short black beard and mustache, bright red and saffron Maharashtrian pheta, cream kurta and dhoti, red and gold stole, brown shoes. Big joyful expressive eyes, adult proportions with slightly big heads, clear crisp inked outlines and cel shadows, polished vibrant animation drawings. Top left: both dancing with one hand each raised high, one bent knee, smiling at us. Top right: both in folk dance pose with one hand by head, other on hip, leaning the other way. Bottom left: they turn towards each other, holding each other's hands, smiling. Bottom right: both dancing arms out to sides and one leg lifted. Each couple stays fully within its own square with a little space on all four sides, no cropping. No text, lines, scenery, shadows, ground, frames or accessories in the background. Real alpha.",
+          "transparent": true
+        }
+      ]
+    }
+  ]
+}

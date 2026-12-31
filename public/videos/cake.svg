@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+  <defs>
+    <linearGradient id="ceramic">
+      <stop stop-color="#1b726f"/><stop offset=".18" stop-color="#82c8b7"/>
+      <stop offset=".32" stop-color="#d3f0d4"/><stop offset=".54" stop-color="#70bdb0"/>
+      <stop offset=".93" stop-color="#1c6a6d"/><stop offset="1" stop-color="#509691"/>
+    </linearGradient>
+    <linearGradient id="cream">
+      <stop stop-color="#d78e5c"/><stop offset=".18" stop-color="#ffe4ae"/>
+      <stop offset=".4" stop-color="#fffae3"/><stop offset=".7" stop-color="#ffedc6"/>
+      <stop offset="1" stop-color="#cf764a"/>
+    </linearGradient>
+    <linearGradient id="rose">
+      <stop stop-color="#ca425b"/><stop offset=".14" stop-color="#f4808c"/>
+      <stop offset=".4" stop-color="#ffb9b5"/><stop offset=".75" stop-color="#fc8588"/>
+      <stop offset="1" stop-color="#ca3f57"/>
+    </linearGradient>
+    <radialGradient id="berry" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#fc5d5f"/><stop offset=".45" stop-color="#e61f48"/>
+      <stop offset="1" stop-color="#900c35"/>
+    </radialGradient>
+    <g id="cherry">
+      <path d="M0 0Q-5-16 11-29" stroke="#703c2a" stroke-width="2" fill="none"/>
+      <circle cy="3" r="12.5" fill="url(#berry)"/>
+      <ellipse cx="-5" cy="-2" rx="2" ry="4" transform="rotate(25)" fill="#fff2c5"/>
+    </g>
+    <g id="piping">
+      <path d="M0 0 C-26 0-14-21-9-22Q-2-26 0-34Q5-27 11-23C20-15 20 0 0 0" fill="url(#cream)"/>
+      <path d="M-6-3Q-15-11 0-25M5-3Q11-9 3-19" stroke="#fffdf1" stroke-width="2" fill="none"/>
+    </g>
+    <g id="swag" fill="none">
+      <path d="M0 0 C0 42 76 42 76 0M2 11Q36 67 74 12" stroke="#c15c59" stroke-width="9"/>
+      <path d="M0-2 C0 40 76 40 76-2M2 9Q36 65 74 10" stroke="#fff6db" stroke-width="8" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <path d="M0-2 C0 40 76 40 76-2" stroke="#fffdf4" stroke-width="2"/>
+      <path d="M0 12Q-15 6-12-2Q-4-3 0 12Q3-4 13-1Q15 7 0 12L7 31M0 12L-8 33" stroke="#bd1647" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="pearls" fill="url(#cream)">
+      <circle cx="0" r="7"/><circle cx="12" r="7"/><circle cx="24" r="7"/><circle cx="36" r="7"/><circle cx="48" r="7"/><circle cx="60" r="7"/>
+    </g>
+  </defs>
+  <ellipse cx="250" cy="368" rx="177" ry="20" fill="#a543391f"/>
+  <ellipse cx="250" cy="364" rx="112" ry="12" fill="#a5433955"/>
+  <path d="M128 275Q238 304 203 331T160 359Q247 376 340 359Q334 351 297 331T372 275Z" fill="url(#ceramic)"/>
+  <ellipse cx="250" cy="320" rx="52" ry="9" fill="url(#ceramic)" stroke="#be803f" stroke-width="2"/>
+  <ellipse cx="250" cy="359" rx="92" ry="10" fill="url(#ceramic)"/>
+  <ellipse cx="250" cy="282" rx="217" ry="24" fill="url(#ceramic)" stroke="#ae6639" stroke-width="3"/>
+  <ellipse cx="250" cy="270" rx="222" ry="24" fill="#a7d9bc" stroke="#c28b54" stroke-width="4"/>
+  <path d="M72 180V265C72 294 428 294 428 265V180" fill="url(#rose)"/>
+  <ellipse cx="250" cy="180" rx="178" ry="22" fill="#ffcfbf"/>
+  <path d="M72 180C72 215 428 215 428 180" fill="none" stroke="url(#cream)" stroke-width="16"/>
+  <use href="#swag" transform="translate(95,195) rotate(7) scale(.8,1)"/>
+  <use href="#swag" transform="translate(156,203) rotate(2) scale(1.24,1.08)"/>
+  <use href="#swag" transform="translate(250,206) rotate(-2) scale(1.24,1.08)"/>
+  <use href="#swag" transform="translate(344,203) rotate(-7) scale(.8,1)"/>
+  <use href="#swag" transform="translate(405,195) scale(.21,.8)"/>
+  <use href="#pearls" x="76" y="265"/><use href="#pearls" x="148" y="272"/><use href="#pearls" x="220" y="275"/><use href="#pearls" x="292" y="272"/><use href="#pearls" x="364" y="265"/>
+  <path d="M137 97V175C137 198 363 198 363 175V97" fill="url(#cream)"/>
+  <ellipse cx="250" cy="97" rx="113" ry="15" fill="#fff3d7"/>
+  <path d="M137 98C137 130 363 130 363 98" fill="none" stroke="url(#rose)" stroke-width="14"/>
+  <path d="M141 106Q161 161 179 116Q212 175 250 122Q283 175 322 116Q343 161 358 106" fill="none" stroke="url(#rose)" stroke-width="7"/>
+  <g fill="url(#berry)"><circle cx="179" cy="119" r="6"/><circle cx="250" cy="123" r="7"/><circle cx="322" cy="119" r="6"/></g>
+  <use href="#piping" x="98" y="190"/><use href="#piping" x="127" y="194"/><use href="#piping" x="157" y="197"/><use href="#piping" x="187" y="200"/><use href="#piping" x="218" y="202"/><use href="#piping" x="250" y="203"/><use href="#piping" x="282" y="202"/><use href="#piping" x="313" y="200"/><use href="#piping" x="343" y="197"/><use href="#piping" x="373" y="194"/><use href="#piping" x="402" y="190"/>
+  <use href="#cherry" x="98" y="158"/><use href="#cherry" x="402" y="158"/>
+  <use href="#piping" x="153" y="104"/><use href="#piping" x="185" y="110"/><use href="#piping" x="217" y="113"/><use href="#piping" x="250" y="114"/><use href="#piping" x="283" y="113"/><use href="#piping" x="315" y="110"/><use href="#piping" x="347" y="104"/>
+  <use href="#cherry" x="159" y="71"/><use href="#cherry" x="341" y="71"/><use href="#cherry" x="202" y="79"/><use href="#cherry" x="298" y="79"/>
+  <path d="M250 27V43" stroke="#58281b" stroke-width="2"/>
+  <rect x="242" y="37" width="16" height="55" rx="3" fill="url(#ceramic)"/>
+  <path d="M242 52l16-10m-16 23 16-10m-16 23 16-10m-16 23 16-10" stroke="#fff7c7" stroke-width="5"/>
+</svg>
