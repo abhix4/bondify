@@ -313,12 +313,15 @@
 
 @container (min-width:820px) {
   .page [data-layer="cover"] {
-    padding: 5cqw 4cqw;
+    padding: clamp(32px, 4svh, 65px) 4cqw;
+    display: grid;
+    align-items: center;
+    min-height: clamp(510px, 100svh - var(--preview-bar, 0px) - 61px, 880px);
   }
   .poster {
-    --unit: min(1cqw, 13.2px);
+    --unit: min(1cqw, max(8px, (100svh - var(--preview-bar, 0px) - 132px) / 48), 13.2px);
     --type: 9.7;
-    max-width: 1370px;
+    max-width: min(1370px, calc(93 * var(--unit)));
     width: 100%;
     grid-template-columns: minmax(0, 1fr) 19%;
     padding: calc(1 * var(--unit));
@@ -549,5 +552,163 @@
   }
   .ticket:has(.admit:is(:hover, :focus-visible)) svg {
     transform: translateY(-8%) scale(1.16);
+  }
+}
+
+/* A cinema entrance, a clapboard and a ticket roll. */
+.page[data-theme="bollywood"] nav:not([inert]),
+.page[data-theme="bollywood"] nav[inert] {
+  background: var(--cinema);
+  color: var(--stock);
+  border-bottom: 1px solid #fff2ce55;
+  padding-block: 8px;
+}
+.page[data-theme="bollywood"] nav button {
+  font:
+    600 clamp(10px, 1.2cqw, 14px)/1.4 var(--scripts),
+    "DM Sans",
+    sans-serif;
+}
+.page[data-theme="bollywood"] nav [data-jump="rsvp"] {
+  padding-inline: clamp(14px, 1.85cqw, 26px);
+  background: var(--paper);
+  color: var(--wine);
+  outline-color: var(--stock);
+  box-shadow: 3px 3px var(--wine);
+}
+.page[data-theme="bollywood"] nav > bdi {
+  font: 400 22px/1.4 var(--heading-font);
+  color: var(--paper);
+}
+.page[data-theme="bollywood"] section[data-part="events"] {
+  display: block;
+  background: var(--grain), radial-gradient(ellipse at 50% 10%, var(--stock), var(--saffron));
+  padding-block: clamp(45px, 6cqw, 84px);
+}
+.page[data-theme="bollywood"] section[data-part="events"] h2 {
+  margin: 0 auto 0.48em;
+  font-size: clamp(35px, 6cqw, 85px);
+  letter-spacing: -0.035em;
+  color: var(--wine);
+  text-shadow:
+    2px 2px var(--stock),
+    4px 4px 0 var(--cinema);
+  rotate: -2deg;
+}
+.director {
+  pointer-events: none;
+  margin: 0 auto 18px;
+  width: clamp(86px, 11cqw, 150px);
+}
+.clapper {
+  transform-origin: 20px 46px;
+  rotate: -12deg;
+}
+.page[data-theme="bollywood"] [data-programme] {
+  max-width: 875px;
+  --stub: clamp(44px, 12cqw, 80px);
+}
+.page[data-theme="bollywood"] [data-programme] [role="group"] {
+  margin-bottom: 1.6em;
+}
+.page[data-theme="bollywood"] [data-programme] [aria-pressed] {
+  text-transform: uppercase;
+  letter-spacing: 0.085em;
+  font-weight: 700;
+}
+.page[data-theme="bollywood"] [data-programme] article {
+  background: var(--stock);
+  border: 0;
+}
+.page[data-theme="bollywood"] [data-programme] article[data-open="true"] {
+  background: var(--cinema);
+  color: var(--stock);
+}
+.page[data-theme="bollywood"] [data-programme] article[data-open="true"] b {
+  color: var(--paper);
+}
+.page[data-theme="bollywood"] [data-programme] article::before {
+  background: var(--wine);
+  border-inline-end: 2px dashed var(--stock);
+}
+.page[data-theme="bollywood"] [data-programme] article [data-chapter] {
+  position: relative;
+  color: var(--stock);
+  padding: 0;
+}
+.page[data-theme="bollywood"] [data-programme] article [data-chapter]::before {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.page[data-theme="bollywood"] section[data-part] > .lights,
+.page[data-theme="bollywood"] footer > .lights {
+  max-width: none;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff6b6 0 3px, #efad5255 4px, transparent 9px) 0 2px/26px 24px repeat-x,
+    radial-gradient(circle, #ffdf8c 0 3px, #fff6b622 4px, transparent 9px) 0 calc(100% - 2px) / 26px
+      24px repeat-x;
+}
+.page[data-theme="bollywood"] section[data-part="countdown"] {
+  background: var(--wine);
+}
+.page[data-theme="bollywood"] section[data-part="rsvp"] {
+  background: var(--grain), var(--cinema);
+  color: var(--stock);
+}
+.page[data-theme="bollywood"] section[data-part="rsvp"] h2 {
+  color: var(--paper);
+  text-shadow: 4px 4px var(--wine);
+  font-size: clamp(42px, 7cqw, 102px);
+  rotate: -5deg;
+}
+.page[data-theme="bollywood"] section[data-part="rsvp"] form {
+  background-color: var(--stock);
+  box-shadow: 7px 7px var(--wine);
+}
+.page[data-theme="bollywood"] footer {
+  background: var(--cinema);
+  color: var(--paper);
+}
+.page[data-theme="bollywood"] [data-album] button[data-enlarge] img {
+  filter: saturate(0.7) sepia(0.5);
+}
+.page[data-theme="bollywood"] [data-album] button[data-enlarge]:is(:hover, :focus-visible) img {
+  filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .clapper {
+    animation: takeOne 1.05s ease-in-out;
+  }
+  .page[data-live="true"] [data-seen="true"] .lights {
+    animation: chaser 1.3s alternate ease-in-out infinite;
+  }
+  .page[data-theme="bollywood"] [data-album] button[data-enlarge] img {
+    transition:
+      filter 0.44s ease,
+      scale 0.65s;
+  }
+  .page[data-theme="bollywood"] [data-programme] article {
+    transition:
+      color 0.3s,
+      background 0.35s;
+  }
+}
+@keyframes takeOne {
+  0%,
+  30% {
+    rotate: -24deg;
+  }
+  48%,
+  63% {
+    rotate: 0deg;
+  }
+}
+@keyframes chaser {
+  to {
+    opacity: 0.48;
   }
 }

@@ -9,6 +9,9 @@ import css from "./story.module.css";
 type StoryProps = { data: Invitation; editing: boolean; children: ReactNode };
 
 const formats = {
+  phulkari: "arch",
+  chandni: "diptych",
+  palmgrove: "post",
   rajwada: "arch",
   jaipur: "arch",
   mehfil: "arch",

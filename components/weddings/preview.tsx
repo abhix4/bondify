@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { type Invitation, themes } from "@/lib/weddings/model";
 import { designs } from "@/lib/weddings/designs";
+import { isWatercolour } from "@/lib/weddings/collection";
 import { createLink, withDetails } from "@/lib/weddings/try-on";
 import { usePersonal, Personalise } from "./personalise";
 import InvitationPage from "./invitation";
@@ -80,7 +81,7 @@ export default function PreviewFrame({
   }
   return (
     <main>
-      <header className={css.previewBar + " " + fit.bar}>
+      <header className={css.previewBar + " " + fit.bar} data-watercolour={isWatercolour(key)}>
         <Link href="/weddings" aria-label="Designs">
           <ArrowLeft size={17} /> <span>Designs</span>
         </Link>

@@ -63,6 +63,24 @@
   gap: clamp(5px, 1.2vw, 20px);
   z-index: 100;
 }
+.bar[data-watercolour="true"],
+.bar[data-watercolour="true"] + div {
+  --toolbar-inset: 0px;
+}
+.bar[data-watercolour="true"] {
+  --cream: #fffdf8;
+  --sun: var(--cream);
+  --honey: #f5ede2;
+  --vanilla: #fffaf4;
+  --cocoa: #39282a;
+  --rust: #792442;
+  --brush: "DM Sans", sans-serif;
+  --ui-dialog: 16px;
+  box-shadow: 0 1px 9px #25112b17;
+}
+.bar[data-watercolour="true"] button[aria-pressed="true"] {
+  background: var(--honey);
+}
 .bar a {
   text-decoration: none;
 }

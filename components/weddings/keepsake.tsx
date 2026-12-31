@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Download, FlipHorizontal2, LoaderCircle, MapPin, X } from "lucide-react";
 import { formatTime, type Invitation } from "@/lib/weddings/model";
+import { isWatercolour } from "@/lib/weddings/collection";
 import { copy } from "@/lib/weddings/translations";
 import { SaveDate } from "./correspondence";
 import css from "./keepsake.module.css";
@@ -252,13 +253,20 @@ export function DateActions({ data, editing }: { data: Invitation; editing: bool
     <aside data-date-actions="" className={css.actions}>
       <SaveDate data={data} />
       <Collect data={data} disabled={editing} className={css.trigger}>
-        <svg viewBox="0 0 29 25" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden>
-          <g className={css.note}>
-            <path d="M5 12V2H24V12" />
-            <path d="M11 7q-1-4 3.5-2q4.5-2 3.5 2l-3.5 3Z" fill="currentColor" />
-          </g>
-          <path d="M5 8L1 11V23H28V11L24 8M1 11L14.5 18L28 11M1 23L11 16M28 23L18 16" />
-        </svg>
+        {isWatercolour(data.theme) ? (
+          <span data-envelope="" aria-hidden>
+            <i />
+            <b>✦</b>
+          </span>
+        ) : (
+          <svg viewBox="0 0 29 25" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden>
+            <g className={css.note}>
+              <path d="M5 12V2H24V12" />
+              <path d="M11 7q-1-4 3.5-2q4.5-2 3.5 2l-3.5 3Z" fill="currentColor" />
+            </g>
+            <path d="M5 8L1 11V23H28V11L24 8M1 11L14.5 18L28 11M1 23L11 16M28 23L18 16" />
+          </svg>
+        )}
         {labels[data.language || "en"][0]}
       </Collect>
     </aside>

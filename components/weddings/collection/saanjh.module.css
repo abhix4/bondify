@@ -289,21 +289,6 @@
   position: relative;
   border-top: 1px solid #d48351;
 }
-.page [data-part="events"] article:first-of-type::before {
-  content: "";
-  display: block;
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  width: 30px;
-  aspect-ratio: 2;
-  margin-left: -15px;
-  border-radius: 16px 16px 0 0;
-  background: #d48351;
-}
-.page [data-part="countdown"] strong {
-  font-family: var(--names-font);
-}
 .page [data-part="rsvp"] {
   background-color: #3a1724;
 }
@@ -360,5 +345,215 @@
   }
   .lake .rim {
     transition: rotate 0.8s cubic-bezier(0.16, 0.88, 0.18, 1);
+  }
+}
+
+/* Turning the sun on the invitation also changes the light in every room. */
+.page[data-theme="saanjh"] {
+  --horizon: #b9562e;
+  --deep: #321822;
+  --mist: #ffa66936;
+}
+.page[data-theme="saanjh"]:has([data-optics][aria-pressed="true"]) {
+  --horizon: #ffe0a2;
+  --brass: #fbd594;
+  --deep: #0a1425;
+  --mist: #5b96ff40;
+}
+.page[data-theme="saanjh"]:has([data-optics][aria-pressed="true"]) :is(nav, section, footer) {
+  --paper: #1c3049;
+  --wine: #ffe7c1;
+  --ink: var(--wine);
+  color: var(--wine);
+  background-color: var(--paper);
+}
+.page[data-theme="saanjh"] nav {
+  color: var(--paper);
+  background: var(--dusk);
+  border: none;
+}
+.page[data-theme] nav [data-jump] {
+  font-size: clamp(11px, 2.45cqw, 13px);
+  letter-spacing: 0.13em;
+}
+.page[data-theme] nav button[aria-current="true"] {
+  color: var(--brass);
+}
+.page[data-theme] nav::after {
+  background: var(--brass);
+  height: 2px;
+}
+.page[data-theme] .almanac {
+  background: radial-gradient(ellipse at 25% 48%, var(--mist), transparent 59%);
+}
+.page[data-theme] [data-part="story"] {
+  border: none;
+}
+.page[data-theme] [data-part="story"] [data-layer="storyText"] {
+  font-size: clamp(26px, 3.5cqw, 48px);
+  max-width: 31ch;
+  margin-inline: auto;
+}
+.page[data-theme] section[data-part="countdown"] {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, #8f3c20a1, transparent 65%),
+    linear-gradient(#361629a8, #280f1aea), var(--art);
+  background-position: center;
+  background-size: cover;
+  color: #fff0de;
+}
+.page[data-theme]:has([data-optics][aria-pressed="true"]) section[data-part="countdown"] {
+  background-image: linear-gradient(#0a1c3da8, #041028f2), var(--art);
+  background-blend-mode: normal, luminosity;
+}
+.page [data-part="countdown"] h2,
+.page[data-theme] [data-part="gallery"] h2,
+.page[data-theme] [data-part="guide"] h2 {
+  font:
+    500 clamp(12px, 2.45cqw, 15px)/1.5 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+}
+.page[data-theme] [data-part="countdown"] [data-clock] strong {
+  font: italic 400 clamp(39px, 9cqw, 87px)/1.2 var(--names-font);
+}
+.page[data-theme] section[data-part="events"] {
+  background-image: linear-gradient(180deg, var(--mist), transparent);
+  padding-top: clamp(72px, 8cqw, 132px);
+}
+.page .sunset {
+  display: block;
+  margin: 0 auto 24px;
+  width: clamp(150px, 43cqw, 270px);
+  color: var(--horizon);
+}
+.page section[data-part="events"] h2 {
+  font: italic 400 clamp(44px, 6.4cqw, 86px)/1.12 var(--names-font);
+}
+.page [data-programme] article > button > i:first-child {
+  font-size: 0;
+  width: clamp(34px, 9cqw, 56px);
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50%;
+  border: 1px solid var(--horizon);
+  overflow: hidden;
+}
+.page [data-programme] article > button > i:first-child::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--horizon);
+  scale: 1;
+  translate: 0 50%;
+}
+.page [data-programme] article[data-open="true"] > button > i:first-child::after {
+  translate: 0;
+}
+.page[data-theme] [data-programme] article b {
+  font-size: clamp(31px, 4cqw, 53px);
+}
+.page[data-theme] [data-programme] article time {
+  font-weight: 500;
+}
+@container (min-width:900px) {
+  .page[data-theme] [data-part="events"] {
+    grid-template-rows: 1fr 1fr;
+    row-gap: 24px;
+  }
+  .page[data-theme] [data-part="events"] > .sunset {
+    grid-area: 1/1;
+    align-self: end;
+    margin: 0 auto;
+    width: min(22cqw, 310px);
+  }
+  .page[data-theme] [data-part="events"] > h2 {
+    grid-area: 2/1;
+    align-self: start;
+  }
+  .page[data-theme] section[data-part="events"] > [data-programme] {
+    grid-area: 1/2/3/3;
+  }
+}
+.page [data-part="gallery"] {
+  color: var(--paper);
+  background: var(--deep);
+}
+.page [data-part="gallery"] [data-custom="false"] [data-enlarge] {
+  outline: 1px solid var(--brass);
+  outline-offset: 7px;
+}
+.page [data-part="gallery"] h2 {
+  margin-bottom: 42px;
+}
+.page[data-theme] section[data-part="family"] p[data-edit="family"] {
+  font: italic 400 clamp(28px, 4.7cqw, 65px)/1.14 var(--names-font);
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.page[data-theme] section[data-part="rsvp"] {
+  background-image: radial-gradient(ellipse at 20% 43%, var(--mist), transparent 65%);
+}
+.page[data-theme] [data-part="rsvp"] > .dusk {
+  display: block;
+  width: min(33cqw, 200px);
+  margin: 0 auto 40px;
+}
+.page[data-theme] section[data-part="rsvp"] h2 {
+  font: 400 clamp(56px, 8cqw, 115px)/1 var(--names-font);
+  letter-spacing: -0.035em;
+}
+.page[data-theme] section[data-part="rsvp"] form {
+  color: var(--wine);
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--wine) 40%, transparent);
+  border-radius: 6px;
+}
+.page[data-theme] section[data-part="rsvp"] form input:is([type="radio"], [type="checkbox"]) {
+  accent-color: var(--wine);
+}
+.page[data-theme] section[data-part="rsvp"] form > button[type="submit"] {
+  background: var(--wine);
+  color: var(--paper);
+  border-radius: 99px;
+}
+.page[data-theme] footer::before {
+  background: var(--brass);
+}
+@container (min-width:900px) {
+  .page[data-theme] [data-part="rsvp"] > .dusk {
+    position: absolute;
+    inset: auto auto 13% 22%;
+    translate: -50% 0;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-theme] :is(nav, section, footer) {
+    transition:
+      background-color 0.85s ease,
+      color 0.65s ease;
+  }
+  .page [data-programme] article > button > i:first-child::after {
+    transition: translate 0.5s cubic-bezier(0.15, 0.78, 0.14, 1);
+  }
+  .page[data-live="true"] [data-seen="true"] > .sunset path:first-child {
+    animation: sink 1.9s cubic-bezier(0.19, 0.77, 0.33, 1) both;
+  }
+}
+@keyframes sink {
+  from {
+    clip-path: inset(0 0 100%);
+    translate: 0 50px;
+  }
+  to {
+    clip-path: inset(0);
+    translate: 0;
   }
 }

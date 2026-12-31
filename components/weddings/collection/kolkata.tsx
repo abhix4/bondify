@@ -174,3 +174,54 @@ export default function Kolkata({ names, greeting, date, city, portrait }: Compo
     </>
   );
 }
+
+// An old two-car tram, drawn in the same two inks as the bookplate.
+function Tram() {
+  return (
+    <svg
+      className={css.tram}
+      aria-hidden
+      viewBox="0 0 478 108"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      fill="none"
+    >
+      <path d="M1 101h476M26 106h415M1 4h476" />
+      <g className={css.cars}>
+        <path d="M282 32L210 4h-13m13 0 45 28m-33 46h36" strokeWidth="3" />
+        {[45, 246].map((x, i) => (
+          <g key={i} transform={`translate(${x} 0)`}>
+            {[35, 52, 135, 152].map((cx) => (
+              <circle key={cx} cx={cx} cy="92" r="8" strokeWidth="4" />
+            ))}
+            <path
+              fill="var(--paper)"
+              d="M2 44q0-13 17-13h147q17 0 17 13v41q0 7-8 7H12Q2 92 2 85Z"
+            />
+            <path fill="#efb143" d="M2 67h181v18H2Z" />
+            <path d="M3 41h179M4 81h177M11 27h153M32 24h108" />
+            {[11, 30, 49, 68, 87, 106, 125, 144, 163].map((x) => (
+              <rect key={x} x={x} y="47" width="12" height="15" rx="2" fill="currentColor" />
+            ))}
+            <path d="M46 44v48M26 44v48M141 44v48M160 44v48M30 52v34h12V52m104 0v34h10V52" />
+            <circle fill="currentColor" cx="92" cy="74" r="4" />
+            <path d="M17 74h42m67 0h42" strokeDasharray="1 3" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+export function SectionArt({ part }: { part: string }) {
+  if (part === "countdown") return <Tram />;
+  if (part === "family") return <Pair />;
+  if (part === "gallery" || part === "rsvp")
+    return (
+      <div className={css.corners} aria-hidden>
+        <Conch />
+        <Conch />
+      </div>
+    );
+  if (part === "footer") return <Rosette />;
+  return null;
+}

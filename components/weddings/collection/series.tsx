@@ -2,6 +2,8 @@ import { useId } from "react";
 import type { Composition } from "./types";
 import css from "./series.module.css";
 import { Lake, Brass, Bloom, TicketStars, Caparison } from "./living";
+import { Darkroom, Evening, Constellation } from "./optics";
+import { Collect } from "../keepsake";
 
 // The same copperplate repeat is printed upright and inverted around the text.
 function RosePrint() {
@@ -156,7 +158,16 @@ function PostalSun() {
     </svg>
   );
 }
-export function Series({ data, names, greeting, city, date, art, portrait }: Composition) {
+export function Series({
+  data,
+  names,
+  greeting,
+  city,
+  date,
+  art,
+  portrait,
+  onAdvance,
+}: Composition) {
   const theme = data.theme;
   const fit = Math.max(...[data.first, data.second].map((t) => Array.from(t).length));
   const info = (
@@ -208,6 +219,7 @@ export function Series({ data, names, greeting, city, date, art, portrait }: Com
           <div className={css.postcard}>
             {portrait || <img src="/weddings/photographs/konkan.webp" alt="" />}
             <PostalSun />
+            {onAdvance && <Collect data={data} className={css.sunStamp} />}
             <Bloom />
           </div>
           {info}
@@ -218,6 +230,12 @@ export function Series({ data, names, greeting, city, date, art, portrait }: Com
         <div className={css.noor} data-size={size}>
           {portrait || (
             <img className={css.fallback} src="/weddings/photographs/sunlight.webp" alt="" />
+          )}
+          {onAdvance && (
+            <Darkroom
+              src={portrait ? data.cover : "/weddings/photographs/sunlight.webp"}
+              language={data.language}
+            />
           )}
           <svg
             className={css.starfall}
@@ -240,6 +258,12 @@ export function Series({ data, names, greeting, city, date, art, portrait }: Com
       return (
         <div className={css.shikara} data-size={size}>
           <Lake />
+          {onAdvance && (
+            <>
+              <Constellation />
+              <Evening language={data.language} />
+            </>
+          )}
           <div>
             {caption}
             {info}

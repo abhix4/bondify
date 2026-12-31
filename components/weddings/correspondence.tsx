@@ -6,6 +6,9 @@ import css from "./correspondence.module.css";
 
 type Props = { data: Invitation };
 export const printFor = {
+  phulkari: "ritual",
+  chandni: "moon",
+  palmgrove: "bloom",
   rajwada: "court",
   udaipur: "court",
   jaipur: "court",

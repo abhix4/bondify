@@ -189,38 +189,8 @@
   mask-image: linear-gradient(90deg, black, transparent 20% 80%, black);
   pointer-events: none;
 }
-.page [data-part="events"] {
-  position: relative;
-  background-color: color-mix(in srgb, var(--paper) 86%, #0b8163);
-}
-.page [data-part="events"] article > button {
-  text-align: start;
-}
 .page [data-part="events"] article b {
   font: 400 clamp(30px, 7.7cqw, 45px)/1.34 var(--names-font);
-}
-.page [data-part="events"] article > button span:first-child {
-  position: relative;
-  width: min(9.6cqw, 55px);
-  margin-inline-start: 0.2em;
-  font-size: clamp(12px, 3cqw, 14px);
-  letter-spacing: 0;
-  text-align: center;
-}
-.page [data-part="events"] article > button span:first-child::before {
-  position: absolute;
-  content: "";
-  inset: 0;
-  margin: auto;
-  aspect-ratio: 1;
-  opacity: 0.74;
-  border: 1px solid;
-  transform: rotate(45deg);
-}
-.page [data-part="events"] article > button[aria-expanded="true"] span:first-child::before {
-  box-shadow:
-    0 0 19px #ffbc4a85,
-    inset 0 0 12px #ffbc4a6e;
 }
 .page [data-part="events"] article time {
   letter-spacing: 0.028em;
@@ -248,9 +218,6 @@
 }
 .page [data-part="rsvp"] form button {
   border-radius: 0;
-}
-.page [data-part="countdown"] strong {
-  font-family: var(--names-font);
 }
 @keyframes rise {
   from {
@@ -299,24 +266,12 @@
   color: #f2c480;
 }
 .page [data-part="countdown"] {
-  background: var(--jali) center / 66px var(--inknight);
   color: var(--wine);
   border-block: 3px double #b0814b;
 }
 .page [data-part="countdown"] > :is(h2, div:not([data-layer])) {
-  background: var(--inknight);
-  padding-block: 0.45em;
   max-width: 580px;
   margin-inline: auto;
-}
-.page [data-part="events"] h2::before {
-  content: "";
-  display: block;
-  width: min(34cqw, 190px);
-  height: 31px;
-  background: var(--jali) center/32px;
-  margin: 0 auto 18px;
-  mask-image: linear-gradient(90deg, transparent, black 28% 72%, transparent);
 }
 @container (min-width:740px) {
   .page [data-layer="cover"] {
@@ -367,14 +322,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .page[data-live="true"] [data-event] > button span:first-child::before {
-    transition:
-      box-shadow 0.65s ease,
-      transform 0.65s cubic-bezier(0.3, 0.58, 0.31, 1);
-  }
-  .page[data-live="true"] [data-event] > button[aria-expanded="true"] span:first-child::before {
-    transform: rotate(135deg);
-  }
   .page[data-live="true"] .cityscape {
     animation: rise 1.6s cubic-bezier(0.21, 0.76, 0.29, 1) backwards;
     translate: 0 calc(15% * var(--travel, 0));
@@ -394,9 +341,6 @@
   }
   .page[data-live="true"] .inscription [data-layer="names"] {
     animation: firelight 1.65s 0.25s backwards;
-  }
-  .page[data-live="true"] [data-part="events"] article > button span:first-child::before {
-    transition: box-shadow 0.45s ease;
   }
 }
 .starMap {
@@ -486,5 +430,141 @@
   to {
     opacity: 0.9;
     scale: 1.12;
+  }
+}
+
+/* A continuous candlelit performance, with the lattice at its edges. */
+.page[data-theme] nav {
+  background: var(--inknight);
+  border-bottom: 3px double #b0814b;
+}
+.page[data-theme] nav button[data-jump] {
+  font: 400 clamp(17px, 4.15cqw, 22px)/1.2 var(--names-font);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  padding-block: 8px;
+}
+.page[data-theme] nav button[data-jump="rsvp"] {
+  color: #ffd084;
+}
+.page[data-theme] section[data-part="events"] {
+  background: radial-gradient(ellipse at 42% 10%, #27556975, transparent 75%), var(--paper);
+  display: block;
+}
+.page[data-theme] section[data-part="events"] > h2 {
+  margin-bottom: 0.5em;
+  font-size: clamp(44px, 7cqw, 89px);
+}
+.page[data-theme] [data-part="events"] .crescent {
+  display: block;
+  width: clamp(96px, 19cqw, 150px);
+  margin: 0 auto 17px;
+}
+.page[data-theme] [data-programme] {
+  max-width: 810px;
+  --indent: clamp(76px, 23cqw, 144px);
+}
+.page [data-programme] article > button {
+  padding-block: clamp(19px, 3.2cqw, 36px);
+}
+.page [data-programme] article > button > i:first-child {
+  background: #ffefca;
+  border-radius: 100% 100% 3px 3px / 90% 90% 3px 3px;
+  outline-offset: 5px;
+  margin-inline-start: 6px;
+}
+.page [data-programme] article[data-open="true"] > button > i:first-child {
+  outline-color: #ffcf82;
+  box-shadow: 0 0 45px #ffc35f55;
+}
+.page [data-programme] article b {
+  font-size: clamp(32px, 4.5cqw, 64px);
+}
+.page [data-programme] article time {
+  color: #fbc589;
+}
+.page [data-programme] article > div p:first-child {
+  font-weight: 600;
+}
+.page [data-programme] article::after {
+  content: none;
+}
+.page[data-theme] .lamps {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page .lamps .lantern {
+  inset: -34px auto auto 6%;
+  width: clamp(22px, 4cqw, 56px);
+}
+.page .lamps .lantern + .lantern {
+  inset: -34px 6% auto auto;
+}
+.page[data-theme] [data-part="family"] {
+  background: radial-gradient(ellipse at bottom, #31576866, transparent), var(--inknight);
+  padding-inline: 15%;
+}
+.page[data-theme] [data-part="family"] [data-edit="family"] {
+  font: 400 clamp(27px, 3.3cqw, 45px)/1.34 var(--names-font);
+  max-width: 27ch;
+  text-wrap: balance;
+}
+.page[data-theme] [data-part="gallery"] .starMap {
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: min(100%, 40cqw);
+  z-index: 0;
+}
+.page[data-theme] [data-part="countdown"] {
+  background:
+    linear-gradient(90deg, transparent, var(--inknight) 19% 81%, transparent),
+    var(--jali) center / 64px var(--inknight);
+}
+.page[data-theme] [data-part="countdown"] > h2 {
+  font: italic 400 clamp(37px, 5cqw, 62px)/1.3 var(--names-font);
+}
+.page[data-theme] [data-part="countdown"] [data-clock] strong {
+  font-family: var(--names-font);
+}
+.page[data-theme] section[data-part="rsvp"] {
+  background: var(--paper);
+  color: var(--wine);
+  outline-color: #bc844e;
+}
+.page[data-theme] section[data-part="rsvp"] h2 {
+  font: italic 400 clamp(46px, 8cqw, 96px)/1.2 var(--names-font);
+}
+.page[data-theme] section[data-part="rsvp"] form {
+  border: none;
+  background: var(--wine) url(/weddings/fibre.svg);
+  color: var(--paper);
+  border-radius: clamp(30px, 6cqw, 74px) clamp(30px, 6cqw, 74px) 0 0;
+  outline: 1px solid var(--wine);
+  outline-offset: 5px;
+}
+.page[data-theme] footer {
+  background:
+    url(/weddings/print/charminar.svg) center bottom / max(720px, 100%) auto no-repeat,
+    var(--inknight);
+  padding-bottom: clamp(280px, 36cqw, 660px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-programme] article > button > i:first-child {
+    transition:
+      box-shadow 0.5s,
+      transform 0.5s;
+  }
+  .page [data-programme] article > button:hover > i:first-child {
+    transform: translateY(-4px);
+  }
+  .page[data-live="true"] [data-seen="true"] .lamps .lantern {
+    animation: swing 3.5s ease-in-out infinite alternate;
+  }
+  .page[data-live="true"] [data-seen="true"] .lamps .lantern + .lantern {
+    animation-delay: -2.1s;
   }
 }

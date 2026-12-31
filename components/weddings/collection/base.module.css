@@ -72,10 +72,6 @@
   min-height: 44px;
   letter-spacing: 0.04em;
 }
-.edition nav button[aria-current="true"] {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 .edition footer {
   padding-bottom: max(60px, calc(env(safe-area-inset-bottom) + 26px));
 }

@@ -260,11 +260,12 @@
 }
 @container (min-width:815px) {
   .page [data-layer="cover"] {
-    padding: 76px 7%;
+    padding: clamp(42px, 6svh, 76px) 7%;
+    min-height: max(510px, calc(100svh - 64px - var(--preview-bar, 0px)));
   }
   .bundle {
-    --unit: min(0.53cqw, 6.3px);
-    width: min(100%, 1100px);
+    --unit: clamp(4.2px, min(0.53cqw, (100svh - 70px - var(--preview-bar, 0px)) / 132), 6.3px);
+    width: min(100%, calc(174 * var(--unit)));
   }
   .paper {
     min-height: calc(107 * var(--unit));
@@ -390,5 +391,175 @@
   }
   .postage:has(.lift:is(:hover, :focus-visible)) .stamp {
     transform: perspective(240px) rotateY(-16deg) rotateX(19deg) rotateZ(-8deg);
+  }
+}
+
+/* A correspondence desk. The same bottle-green lining, postmarks and laid paper
+   appear on the envelope, calendar and reply card. */
+.page[data-theme="letter"] nav {
+  background: var(--velvet);
+  color: var(--paper);
+  padding-block: 6px;
+  border-bottom: 1px dashed #fff9ef55;
+}
+.page[data-theme="letter"] nav button {
+  text-transform: none;
+  font: italic 400 clamp(17px, 1.8cqw, 23px)/1.15 var(--heading-font);
+  letter-spacing: 0.01em;
+}
+.page[data-theme="letter"] nav > bdi {
+  font:
+    400 28px/1 var(--scripts),
+    var(--font-script);
+}
+.page[data-theme="letter"] nav [data-jump="rsvp"] {
+  padding-inline: clamp(10px, 2cqw, 25px);
+  border: 1px solid #fff9efaa;
+  border-radius: 45%;
+  rotate: -4deg;
+}
+.page[data-theme="letter"] section[data-part="story"] [data-layer="storyText"] {
+  font:
+    400 clamp(23px, 4.8cqw, 34px)/1.48 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="letter"] section[data-part="gallery"] > h2 {
+  font: italic 400 clamp(41px, 6cqw, 75px)/1.08 var(--heading-font);
+  color: var(--rose);
+}
+.page[data-theme="letter"] section[data-part="events"] {
+  display: block;
+  background: var(--paper) url(/weddings/fibre.svg);
+  background-blend-mode: multiply;
+}
+.page[data-theme="letter"] section[data-part="events"] h2 {
+  font:
+    400 clamp(47px, 7cqw, 102px)/1.16 var(--scripts),
+    var(--font-script);
+  color: var(--rose);
+  margin: 0 auto 26px;
+  text-align: center;
+}
+.postscript {
+  --unit: clamp(3px, 0.4cqw, 5px);
+  display: grid;
+  place-content: center;
+  width: fit-content;
+  margin: 0 auto 24px;
+  pointer-events: none;
+}
+.page[data-theme="letter"] [data-programme] {
+  --indent: clamp(68px, 17cqw, 106px);
+  max-width: 780px;
+}
+.page[data-theme="letter"] [data-programme] [aria-pressed] {
+  color: var(--velvet);
+  font:
+    400 clamp(19px, 4cqw, 28px)/1.25 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="letter"] [data-programme] [aria-pressed="true"] {
+  color: var(--rose);
+}
+.page[data-theme="letter"] [data-programme] article b {
+  font: italic 400 clamp(32px, 4.4cqw, 57px)/1.16 var(--heading-font);
+}
+.page[data-theme="letter"] [data-programme] article > button {
+  padding-block: clamp(17px, 3cqw, 26px);
+}
+.page[data-theme="letter"] [data-programme] article time {
+  letter-spacing: 0.06em;
+}
+.page[data-theme="letter"] [data-programme] article p {
+  font:
+    400 clamp(20px, 3.5cqw, 25px)/1.32 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="letter"] [data-programme] article:first-child {
+  border-top: 1px dashed var(--ledger);
+}
+.page[data-theme="letter"] [data-programme] article:last-child {
+  border-bottom: 1px dashed var(--ledger);
+}
+.page[data-theme="letter"] [data-programme] article[data-open="true"] b {
+  color: var(--rose);
+}
+.page[data-theme="letter"] [data-part]:is([data-part="countdown"], [data-part="rsvp"]) {
+  background: var(--velvet);
+  color: var(--paper);
+}
+.page[data-theme="letter"] section[data-part] > .pressed {
+  max-width: none;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.pressed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+}
+.page[data-theme="letter"] [data-part="countdown"] .pressed {
+  background: var(--rose);
+}
+.page[data-theme="letter"]
+  section[data-part="countdown"]
+  > :is(span, div)[aria-hidden]:not(.pressed) {
+  display: none;
+}
+.page[data-theme="letter"] section[data-part="countdown"] h2,
+.page[data-theme="letter"] section[data-part="rsvp"] h2 {
+  font:
+    400 clamp(48px, 7.6cqw, 96px)/1.15 var(--scripts),
+    var(--font-script);
+}
+.page[data-theme="letter"] section[data-part="countdown"] [data-clock] strong {
+  font-style: italic;
+}
+.page[data-theme="letter"] section[data-part="rsvp"] form {
+  rotate: 1.3deg;
+  box-shadow:
+    0 6px 0 -3px var(--paper),
+    0 12px 0 -6px var(--blotter),
+    0 25px 42px #061f1870;
+}
+.page[data-theme="letter"] section[data-part="rsvp"] form :is(input[name="name"], textarea) {
+  color: var(--rose);
+  font:
+    400 24px/1.35 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="letter"] section[data-part="rsvp"] form button[type="submit"] {
+  background: var(--rose);
+  border-radius: 0;
+  font-weight: 400;
+  font-size: 17px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-theme="letter"] section[data-part="rsvp"] form {
+    transition: rotate 0.6s cubic-bezier(0.21, 0.85, 0.28, 1);
+  }
+  .page[data-theme="letter"] section[data-part="rsvp"] form:focus-within {
+    rotate: 0deg;
+  }
+  .page[data-theme="letter"][data-live="true"] [data-seen] .postscript {
+    animation: press 0.52s ease-out;
+  }
+}
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.6);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(2deg) scale(0.92);
   }
 }

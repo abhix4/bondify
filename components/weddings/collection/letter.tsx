@@ -117,3 +117,19 @@ export default function Letter({
     </div>
   );
 }
+
+export function SectionArt({ part, data }: { part: string; data: Composition["data"] }) {
+  if (part === "events")
+    return (
+      <div className={css.postscript} aria-hidden>
+        <Stamp year={data.looks?.date?.hidden ? "" : data.ceremony.time.slice(0, 4)} />
+      </div>
+    );
+  if (part === "countdown" || part === "rsvp")
+    return (
+      <div className={css.pressed} aria-hidden>
+        <img loading="lazy" src="/weddings/collection/detail-letter.webp" alt="" />
+      </div>
+    );
+  return null;
+}

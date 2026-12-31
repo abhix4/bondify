@@ -71,3 +71,21 @@ export default function Haldi({ names, greeting, date, city, portrait }: Composi
     </>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "countdown")
+    return (
+      <div className={css.canopy} aria-hidden>
+        <Toran />
+      </div>
+    );
+  if (part === "family" || part === "rsvp")
+    return (
+      <div className={css.marigolds} aria-hidden>
+        {Array.from({ length: 8 }, (_, i) => (
+          <i key={i} />
+        ))}
+      </div>
+    );
+  return null;
+}

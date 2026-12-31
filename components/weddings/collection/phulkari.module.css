@@ -1,0 +1,524 @@
+/* Phulkari. A hem of embroidered flowers ties the painted cover to the woven panels. */
+.page[data-theme="phulkari"] {
+  --hem: url("/weddings/collection/phulkari-hem.svg");
+  --hem-size: clamp(17px, 2.1cqw, 32px);
+  --saffron: #f7b957;
+  --thread: #be6a32;
+  --cloth: url("/weddings/fibre.svg");
+  --light: #fffae9;
+  --shadow: #390519;
+  --accent: var(--thread);
+  --gleam: #ffd481;
+  --radius: 48% 48% 2px 2px / 41% 41% 2px 2px;
+  --space: clamp(76px, 8.3cqw, 134px);
+}
+.page[data-theme] .hem {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--hem-size);
+  background: var(--hem) center / auto 100% repeat-x;
+  pointer-events: none;
+}
+.page[data-theme] nav {
+  border: 1px solid var(--saffron);
+  background: color-mix(in srgb, var(--paper) 98%, transparent);
+  border-radius: 4px;
+  box-shadow:
+    0 5px 21px #30020a25,
+    0 0 0 3px var(--paper);
+}
+.page[data-theme] nav [data-jump="rsvp"] {
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+.page[data-theme] nav button[data-jump]:not([data-jump="rsvp"])::after {
+  height: 2px;
+  background: repeating-linear-gradient(to right, var(--thread) 0 4px, transparent 4px 6px);
+}
+.page[data-theme] nav > bdi {
+  font: 500 24px/1 var(--heading-font);
+  gap: 0.06em;
+}
+.page[data-theme] nav > bdi i {
+  color: var(--thread);
+}
+.page[data-theme] nav > [data-open="true"] {
+  border-radius: 4px;
+}
+.page .lettering {
+  padding-bottom: calc(var(--hem-size) + clamp(29px, 3.75svh, 59px));
+}
+.lettering [data-layer="greeting"]::before,
+.lettering [data-layer="greeting"]::after {
+  background: repeating-linear-gradient(to right, var(--gleam) 0 5px, transparent 5px 8px);
+}
+.page .lettering [data-layer="names"] i {
+  font-family: var(--font-script);
+  font-size: 0.76em;
+  line-height: 0.85;
+  vertical-align: 0.04em;
+  margin-inline: -0.07em 0.05em;
+}
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  max-width: 76%;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.details svg {
+  width: clamp(19px, 2cqw, 27px);
+  flex-shrink: 0;
+}
+.page[data-theme] .advance {
+  bottom: calc(var(--hem-size) + clamp(18px, 2.7cqw, 48px));
+  outline: 1px dashed var(--gleam);
+  outline-offset: 4px;
+  color: var(--light);
+  background: #570d2e55;
+}
+@container (max-width: 760px) {
+  .page .lettering:has(~ .advance) {
+    padding-bottom: max(104px, calc(env(safe-area-inset-bottom) + 94px));
+  }
+  .page .details {
+    max-width: 100%;
+    gap: 9px;
+  }
+  .page .lettering [data-layer="names"] i {
+    margin-inline: 0;
+  }
+  .page[data-theme] .advance {
+    bottom: max(37px, calc(env(safe-area-inset-bottom) + 27px));
+  }
+}
+@media (max-height: 680px) {
+  .page[data-theme] .lettering:has(~ .advance) {
+    padding-bottom: 39px;
+  }
+  .page[data-theme] .lettering:has(~ .advance) .details {
+    max-width: min(74%, 100% - 114px);
+  }
+  .page[data-theme] .advance {
+    bottom: 31px;
+    inset-inline-end: 14px;
+    width: 44px;
+    height: 44px;
+  }
+  @container (max-width: 439px) {
+    .page .lettering:has(~ .advance) .details {
+      flex-direction: column;
+      gap: 0;
+    }
+    .page .lettering:has(~ .advance) .details svg {
+      display: none;
+    }
+  }
+}
+
+/* The facing parakeets, the flower and the calendar each use the same thread colours. */
+.page .pair,
+.page .ribbon {
+  width: min(68%, 272px);
+  height: auto;
+  display: block;
+  margin: 0 auto 19px;
+  pointer-events: none;
+}
+.page .ribbon {
+  width: min(44%, 165px);
+  color: var(--thread);
+}
+.page[data-theme] section[data-part] > h2::before {
+  content: none;
+}
+.page[data-theme] section[data-part] > aside:has(> svg + svg) {
+  display: none;
+}
+.page[data-theme] section[data-part] > h2 {
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-size: clamp(40px, 6cqw, 80px);
+}
+.page[data-theme] section[data-part="family"] {
+  background: var(--paper) var(--cloth);
+  background-blend-mode: multiply;
+}
+.page[data-theme] section[data-part="family"] > h2 {
+  font: 600 clamp(12px, 1.18cqw, 16px)/1.5 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 15px auto clamp(23px, 3.5cqw, 42px);
+}
+.page[data-theme] [data-part="family"] [data-edit="family"] {
+  max-width: 24ch;
+  font: 400 clamp(26px, 4.2cqw, 55px)/1.02 var(--heading-font);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page[data-theme] [data-part="family"] [data-grandparents] {
+  max-width: 43ch;
+  margin-top: 28px;
+}
+.page [data-grandparents]::before {
+  width: 84px;
+  background: var(--thread);
+}
+.page[data-theme] :is([data-part="countdown"], [data-part="rsvp"]) {
+  background:
+    radial-gradient(ellipse at 50% 0%, #c9284f31, transparent 75%), var(--cloth), var(--wine);
+  background-blend-mode: normal, multiply;
+}
+.page[data-theme] [data-part="countdown"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: clamp(24px, 4.6cqw, 38px);
+}
+.page[data-theme] section[data-part="countdown"] > h2 {
+  margin: 0;
+  font-size: clamp(39px, 5cqw, 69px);
+}
+.page[data-theme] [data-part="countdown"] > [data-clock] {
+  width: 100%;
+  margin: 0;
+}
+.page[data-theme] [data-clock] strong {
+  color: var(--gleam);
+}
+.page[data-theme] [data-part="countdown"] [data-date-actions] {
+  flex-direction: row;
+  padding: 0;
+  margin: 0;
+  gap: 15px clamp(16px, 3cqw, 48px);
+}
+.page[data-theme] [data-date-actions] [data-collect] {
+  margin: 0;
+  padding: 21px 3px 2px;
+  gap: 11px;
+  font-size: 11px;
+}
+.page[data-theme] [data-date-actions] [data-envelope] {
+  width: clamp(115px, 16cqw, 170px);
+}
+.page[data-theme] [data-envelope] b {
+  width: 33px;
+  height: 33px;
+  font-size: 15px;
+}
+.page[data-theme] [data-envelope] i {
+  border-width: 3px;
+}
+.page[data-theme] [data-date-actions] a[download] {
+  border-color: var(--saffron);
+  border-radius: 2px;
+}
+.page .calendar {
+  grid-row: 3;
+  width: min(100%, 380px);
+  padding: clamp(24px, 4cqw, 38px) clamp(19px, 3cqw, 32px);
+  color: var(--wine);
+  outline: 1px dashed var(--thread);
+  outline-offset: -10px;
+  background: var(--paper) var(--cloth);
+  background-blend-mode: multiply;
+  box-shadow: 0 18px 34px #36062450;
+}
+.calendar .ribbon {
+  margin-bottom: 12px;
+  width: 122px;
+}
+.calendar > time {
+  display: block;
+  font: 500 clamp(28px, 3.3cqw, 40px)/1.1 var(--heading-font);
+  margin-bottom: 18px;
+  letter-spacing: -0.04em;
+  text-transform: capitalize;
+}
+.calendar > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px 2px;
+  font: 400 clamp(13px, 1.6cqw, 16px)/1.1 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.calendar b {
+  font-size: 0.8em;
+  margin-bottom: 0.6em;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.calendar i {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-style: normal;
+}
+.calendar i[data-wedding="true"] {
+  color: var(--paper);
+  font-weight: 700;
+}
+.calendar i[data-wedding="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -9%;
+  z-index: -1;
+  background: var(--wine);
+  clip-path: polygon(
+    50% 0,
+    65% 14%,
+    85% 14%,
+    85% 35%,
+    100% 50%,
+    85% 65%,
+    85% 85%,
+    65% 85%,
+    50% 100%,
+    35% 85%,
+    15% 85%,
+    15% 65%,
+    0 50%,
+    15% 35%,
+    15% 15%,
+    35% 15%
+  );
+}
+@container (min-width: 836px) {
+  .page[data-theme] [data-part="countdown"]:has(.calendar) {
+    grid-template-columns: minmax(0, 380px) minmax(0, 540px);
+    grid-template-rows: 1fr auto 1fr;
+    justify-content: center;
+    column-gap: clamp(32px, 7cqw, 118px);
+  }
+  .page .calendar {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: center;
+    rotate: -3deg;
+  }
+  .page[data-theme] [data-part="countdown"] > h2 {
+    align-self: end;
+  }
+  .page[data-theme] [data-date-actions] {
+    align-self: start;
+  }
+  .page [data-part="countdown"] [data-clock] strong {
+    font-size: clamp(40px, 5.2cqw, 72px);
+  }
+}
+
+/* A running stitch connects each painted ceremony to the next. */
+.page[data-theme] section[data-part="events"] {
+  background: var(--paper) var(--cloth);
+  background-blend-mode: multiply;
+}
+.page[data-theme] section[data-part="events"] > h2 {
+  margin-bottom: 0.5em;
+}
+.page[data-theme] [data-programme] [role="group"] {
+  gap: 8px;
+}
+.page[data-theme] [data-programme] button[aria-pressed] {
+  isolation: isolate;
+  font-weight: 500;
+  padding: 8px clamp(10px, 2.1cqw, 23px);
+}
+.page[data-theme] [data-programme] button[aria-pressed="true"] {
+  color: var(--paper);
+  outline-color: var(--wine);
+}
+.page[data-theme] [data-programme] button[aria-pressed] span {
+  inset: 0;
+  height: auto;
+  border-radius: 2px;
+  background: var(--wine);
+  z-index: -1;
+}
+.page[data-theme] [data-programme] button[aria-pressed] span::after {
+  content: none;
+}
+.page [data-programme] article::before {
+  background: repeating-linear-gradient(var(--thread) 0 6px, transparent 6px 11px);
+}
+.page [data-programme] article::after {
+  background: var(--wine);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.page[data-theme] article [data-scene] {
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 5px var(--thread),
+    0 0 0 9px var(--paper);
+  outline-style: dashed;
+  outline-offset: 10px;
+}
+.page[data-theme] [data-programme] article b {
+  font-size: clamp(37px, 4.2cqw, 63px);
+  letter-spacing: -0.04em;
+}
+.page[data-theme] [data-programme] article > button time {
+  font-size: clamp(13px, 1.24cqw, 16px);
+  letter-spacing: 0.025em;
+}
+.page[data-theme] [data-programme] article > button > i:last-child {
+  border: 1px solid var(--thread);
+  border-radius: 50%;
+  color: var(--wine);
+}
+.page[data-theme] [data-programme] article > button > i:last-child::before,
+.page[data-theme] [data-programme] article > button > i:last-child::after {
+  width: 11px;
+}
+@container (max-width: 740px) {
+  .page[data-theme] [data-programme] article:nth-child(n) {
+    padding-block-start: calc(var(--picture) + 25px);
+    text-align: center;
+  }
+  .page [data-programme] article > button {
+    grid-template-columns: minmax(0, 1fr) 26px;
+    padding-inline-start: 26px;
+    text-align: center;
+  }
+  .page [data-programme] article > div > div {
+    justify-content: center;
+  }
+  .page[data-theme] section [data-programme] article + article {
+    margin-block-start: 56px;
+  }
+}
+.page[data-theme] [data-part="story"] {
+  --frame: var(--thread);
+  background: color-mix(in srgb, #ef7858 13%, var(--paper));
+}
+.page[data-theme] [data-part="story"] [data-layer="storyText"] {
+  font: 400 clamp(27px, 3.3cqw, 43px)/1.25 var(--heading-font);
+  letter-spacing: -0.025em;
+}
+.page[data-theme] [data-part="gallery"] {
+  background: var(--paper) var(--cloth);
+  background-blend-mode: multiply;
+}
+.page[data-theme] [data-finish="arches"] [data-enlarge]:has(> span) {
+  outline: 1px dashed var(--thread);
+  border-color: var(--thread);
+}
+.page[data-theme] [data-part="guide"] {
+  background: color-mix(in srgb, #e8a72e 20%, var(--paper));
+}
+.page [data-guide] h2::before {
+  content: "";
+  display: block;
+  height: 14px;
+  width: 92px;
+  margin: 0 auto 17px;
+  background: var(--hem) center/auto 100%;
+}
+
+/* The reply card and the final garden share the bottom embroidered edge. */
+.page [data-part="rsvp"] .hem {
+  inset: 0 0 auto;
+}
+.page[data-theme] [data-part="rsvp"] h2 {
+  letter-spacing: -0.05em;
+}
+.page[data-theme] [data-part="rsvp"] h2 + [aria-hidden] svg {
+  color: var(--gleam);
+}
+.page[data-theme] section[data-part="rsvp"] form {
+  background: var(--paper) var(--cloth);
+  background-blend-mode: multiply;
+  color: var(--wine);
+  border: 0;
+  outline: 1px dashed var(--thread);
+  outline-offset: -10px;
+  box-shadow: 0 14px 30px #36062440;
+  padding: clamp(27px, 5.4cqw, 44px);
+}
+.page[data-theme] [data-part="rsvp"] form input[type="checkbox"] {
+  accent-color: var(--wine);
+}
+.page[data-theme] [data-part="rsvp"] form label:has(input[type="radio"]) {
+  border-radius: 3px;
+}
+.page[data-theme] [data-part="rsvp"] form button[type="submit"] {
+  background: var(--wine);
+  color: var(--paper);
+  border-radius: 3px;
+}
+.page[data-theme] footer {
+  background:
+    linear-gradient(#37001b9e, #3b001cd9),
+    var(--illustration, var(--art)) center 54% / cover;
+  color: var(--light);
+  padding-bottom: calc(var(--space) + var(--hem-size));
+}
+.page[data-theme] footer > bdi {
+  color: var(--gleam);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .bird {
+    transform-box: fill-box;
+    transform-origin: 25% bottom;
+    animation: greet 1.25s var(--ease) 0.55s;
+  }
+  .page[data-live="true"] [data-seen="true"] .calendar {
+    animation: place 0.9s var(--ease);
+  }
+  .page[data-live="true"] [data-seen="true"] .ribbon {
+    animation: weave 0.85s var(--ease);
+  }
+  .page[data-live="true"] [data-event][data-seen="true"]::before {
+    transform-origin: top;
+    animation: stitch 1s var(--ease);
+  }
+  .page[data-theme] .advance {
+    transition:
+      outline-offset 420ms var(--ease),
+      background 420ms var(--ease);
+  }
+  .page[data-theme] .advance:is(:hover, :focus-visible) {
+    background: var(--wine);
+    outline-offset: 9px;
+  }
+  .page[data-live] [data-date-actions] a[download],
+  .page [data-part="rsvp"] form button[type="submit"] {
+    transition:
+      background 0.3s var(--ease),
+      scale 0.3s var(--ease);
+  }
+  .page [data-part="rsvp"] form button[type="submit"]:enabled:hover {
+    scale: 1.02;
+  }
+}
+@keyframes greet {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30%,
+  65% {
+    rotate: -11deg;
+  }
+}
+@keyframes place {
+  from {
+    opacity: 0;
+    transform: translateY(38px) rotate(5deg);
+  }
+}
+@keyframes weave {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+@keyframes stitch {
+  from {
+    scale: 1 0;
+  }
+}

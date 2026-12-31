@@ -85,3 +85,42 @@ export default function Kerala({ greeting, names, date, city, portrait, art, min
     </>
   );
 }
+
+// A houseboat crosses the backwater between the travel notes and the reply.
+function Houseboat() {
+  return (
+    <svg viewBox="0 0 302 104" className={css.boat} aria-hidden>
+      <g stroke="currentColor" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 90h201m20 0h66M10 94h89m17 0h62m8 0h83M53 99h86m14 0h77M99 103h79" />
+        <g className={css.hull}>
+          <path fill="var(--paper)" d="M52 70V42h173v28Z" />
+          <path fill="var(--kasavu)" d="M37 48q10-26 35-26h137q20 0 29 26Z" />
+          <path d="M68 24q-13 9-16 24M216 24q9 7 14 23M112 24v23m64-23v23M47 43h187M58 36h166M61 31h157" />
+          <path
+            fill="currentColor"
+            d="M58 52h14v15H58zm21 0h14v15H79zm21 0h14v15h-14zm21 0h10v15h-10zm58 0h15v15h-15zm22 0h14v15h-14Z"
+          />
+          <path d="M51 50h174M157 50l-5 18M141 50v18m24 0V50M41 55v12M26 55h24m181 0h27m-10 0v12M112 22V5l14 6-14 3" />
+          <path
+            fill="currentColor"
+            d="M5 51Q22 68 61 68h182q38 0 51-26-4 32-48 43H51Q22 79 5 51Z"
+          />
+          <path d="M25 67q16 10 36 10h178q24 0 40-12" stroke="var(--paper)" strokeDasharray="3 3" />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "guide") return <Houseboat />;
+  if (part === "family" || part === "footer") return <Sunrise />;
+  if (part === "rsvp")
+    return (
+      <div className={css.fronds} aria-hidden>
+        <i />
+        <i />
+      </div>
+    );
+  return null;
+}

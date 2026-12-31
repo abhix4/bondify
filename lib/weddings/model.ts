@@ -1,4 +1,4 @@
-import { collection, defaultOrder, isEdition, sampleDetails } from "./collection";
+import { collection, defaultOrder, isEdition, sampleDetails, type Edition } from "./collection";
 import { details, visibleDetails } from "./details";
 import { z } from "zod";
 import {
@@ -270,6 +270,26 @@ export function inverseSection(theme: Theme, id: string) {
   return themes[theme].opening !== "letter" && (id === "countdown" || id === "rsvp");
 }
 
+// Start new sites with the story, itinerary or family welcome their cover leads into.
+// A saved draft always keeps the couple's chosen order.
+const layouts: Record<Exclude<Theme, Edition>, Section[]> = {
+  gulab: ["family", "story", "countdown", "gallery", "events", "rsvp"],
+  shikara: ["story", "gallery", "events", "countdown", "family", "rsvp"],
+  filmy: ["story", "events", "countdown", "family", "gallery", "rsvp"],
+  noor: ["gallery", "story", "family", "events", "countdown", "rsvp"],
+  mayil: ["family", "countdown", "events", "gallery", "story", "rsvp"],
+  goa: ["events", "story", "gallery", "countdown", "family", "rsvp"],
+  sangeet: ["story", "events", "gallery", "countdown", "family", "rsvp"],
+  muhurtham: ["family", "events", "countdown", "gallery", "story", "rsvp"],
+  jaipur: ["countdown", "story", "events", "family", "gallery", "rsvp"],
+  baraat: ["events", "countdown", "gallery", "story", "family", "rsvp"],
+  pichwai: ["family", "gallery", "story", "events", "countdown", "rsvp"],
+  pheras: ["family", "story", "events", "gallery", "countdown", "rsvp"],
+  udaipur: ["countdown", "events", "family", "story", "gallery", "rsvp"],
+  genda: ["events", "family", "countdown", "gallery", "story", "rsvp"],
+  romance: ["story", "countdown", "gallery", "family", "events", "rsvp"],
+};
+
 export function emptyInvitation(theme: Theme): Invitation {
   return {
     ...design(theme),
@@ -299,11 +319,14 @@ export function emptyInvitation(theme: Theme): Invitation {
     closing: "We can’t wait to celebrate with you.",
     ceremony: { name: "Wedding", time: "", venue: "", note: "" },
     events: [],
-    order: (isEdition(theme) && defaultOrder(theme)) || [...sections],
+    order: isEdition(theme) ? defaultOrder(theme) ?? [...sections] : [...layouts[theme]],
   };
 }
 // Example weekends only. None of these defaults enter a draft or a published invitation.
 const weekends: Record<Theme, string> = {
+  phulkari: "02-19",
+  chandni: "11-11",
+  palmgrove: "12-02",
   rajwada: "02-12",
   gulmohar: "04-16",
   editorial: "11-04",
@@ -344,6 +367,9 @@ export function example(theme: Theme): Invitation {
   const weekend = { eve: day(-1), wedding: day(0), tomorrow: day(1) };
   const photo = (name: string) => "/weddings/photographs/" + name + ".webp";
   const albums = {
+    phulkari: "marigolds flowers pearls",
+    chandni: "arches lake dusk",
+    palmgrove: "coast sunlight golden",
     rajwada: "portal pearls canopy",
     gulmohar: "marigolds sunlight pearls",
     editorial: "sunlight pearls canopy",
@@ -557,7 +583,9 @@ export function example(theme: Theme): Invitation {
   const courtyard = venue + ", " + town;
   const garden = gardenName + ", " + town;
   const morning = ["muhurtham", "mayil"].includes(theme);
-  const stories: Partial<Record<Theme, string>> = {
+  const stories: Record<Exclude<Theme, Edition>, string> = {
+    udaipur:
+      "A sudden shower stopped the last ferry. By the time the rain passed, we had shared a pot of chai and planned a second trip across the lake.",
     sangeet:
       "We were the last ones on the dance floor at a friend’s wedding. At two in the morning, the DJ finally gave us the aux cable.",
     romance:
@@ -585,11 +613,30 @@ export function example(theme: Theme): Invitation {
     gulab:
       "Zain saved the last seat on the terrace for me. We talked until the lanterns went out, and now we’d love you to join us under those same lights.",
   };
+  const [closing, rsvpQuestion] = {
+    gulab: ["We’ll save you a seat on the terrace.", "Will you join us for the walima?"],
+    shikara: ["Until we meet by the water.", "Which day shall we send a boat to the jetty?"],
+    filmy: ["See you at the premiere!", "What song should play over the end credits?"],
+    noor: ["With love, always.", "Is there anything we can arrange for you?"],
+    mayil: ["Join us for coffee after the concert.", "Any requests for the musicians?"],
+    goa: ["See you at sunset.", "Do you need a ride from the station?"],
+    sangeet: ["Save us the last dance.", "What song will get you on the dance floor?"],
+    muhurtham: ["We look forward to your blessings.", "Will you be here in time for breakfast?"],
+    jaipur: ["Meet us beneath the lanterns.", "Which evening will you arrive?"],
+    baraat: ["See you at the first stop!", "Where should the wedding bus pick you up?"],
+    pichwai: ["With love from both our families.", "Will you stay for the garba?"],
+    pheras: ["Join us by the river.", "Would you like to share a boat to the ghat?"],
+    udaipur: ["See you across the lake.", "Can we reserve a place for you on the ferry?"],
+    genda: ["There’ll be jalebis for everyone.", "Any food allergies we should know about?"],
+    romance: ["Meet us in the rose garden.", "Is there a favourite flower we can put at your table?"],
+  }[theme];
   return {
     ...emptyInvitation(theme),
     first,
     second,
     city,
+    closing,
+    rsvpQuestion,
     ...(
       {
         mayil: { greeting: "With the blessings of our families" },
@@ -617,9 +664,7 @@ export function example(theme: Theme): Invitation {
         "I keep a little notebook of places to take Meera. The first entry was the flower market at dawn.",
     }),
     photos,
-    story:
-      stories[theme] ??
-      "We met on a train to Jaipur. Two cups of chai and a missed stop later, we knew we’d found our favourite travel companion.",
+    story: stories[theme],
     family: hosts + "\n&\n" + cohosts,
     ceremony: {
       name: ceremonyName,

@@ -3,6 +3,9 @@
 import { formatTime, themes, type Invitation, type Theme } from "./model";
 
 const treatments = {
+  phulkari: "palace",
+  chandni: "night",
+  palmgrove: "postcard",
   rajwada: "palace",
   gulmohar: "botanical",
   editorial: "editorial",

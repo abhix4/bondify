@@ -176,11 +176,11 @@
 }
 @container (min-width:760px) {
   .spread {
-    --display: min(13.85cqw, 209px);
+    --display: min(13.85cqw, max(116px, (100svh - var(--preview-bar, 0px)) * 0.216), 209px);
     grid-template-columns: minmax(0, 1fr) 12% 40%;
     grid-template-areas: "head head head" "title main main" "side main main";
     grid-template-rows: auto 1fr auto;
-    padding: 1.5cqw 5cqw 5cqw;
+    padding: 1.5cqw 5cqw 3.5cqw;
     gap: 2.4cqw 0;
   }
   .spread[data-fit="short"] {
@@ -196,7 +196,7 @@
     padding: 1.15cqw 0;
   }
   .plate {
-    height: min(51cqw, 780px);
+    height: clamp(460px, min(51cqw, 100svh - 110px - 10cqw - var(--preview-bar, 0px)), 780px);
   }
   .page .masthead [data-layer="names"] {
     margin: 0 5.4cqw 0 0;
@@ -214,8 +214,8 @@
   .proof {
     grid-row: 2/4;
     grid-column: 1/-1;
-    width: 19%;
-    margin: 0 0 -2% 36%;
+    width: 16%;
+    margin: 0 0 -1% 43%;
     border-width: min(0.82cqw, 14px);
   }
   .fleur {
@@ -388,5 +388,162 @@
 @media (prefers-reduced-motion: no-preference) {
   .proof img {
     transition: filter 0.75s ease;
+  }
+}
+
+/* The running head, folio and red registration ink continue the fashion spread. */
+.page[data-theme="editorial"] nav {
+  justify-content: flex-end;
+  padding: 8px 5%;
+  gap: 0 clamp(12px, 2.4cqw, 38px);
+  border: 0;
+}
+.page[data-theme="editorial"] nav button {
+  font-size: clamp(10px, 1cqw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+.page[data-theme="editorial"] nav button[data-jump="rsvp"] {
+  background: var(--rubric);
+  color: var(--paper);
+  padding-inline: clamp(11px, 2cqw, 28px);
+  outline-color: var(--wine);
+}
+.page[data-theme="editorial"] nav > bdi {
+  font: 400 29px/1 var(--names-font);
+  inset-inline-start: 5%;
+}
+.page[data-theme="editorial"] nav > bdi i {
+  color: var(--rubric);
+}
+@container (max-width:880px) {
+  .page[data-theme="editorial"] nav {
+    justify-content: space-evenly;
+    padding-inline: 2%;
+  }
+  .page[data-theme="editorial"] nav button {
+    letter-spacing: 0.03em;
+  }
+}
+.page[data-theme="editorial"] > div {
+  counter-reset: folio;
+}
+.page[data-theme="editorial"] section[data-part] {
+  padding-block-start: clamp(82px, 8cqw, 145px);
+  border: 0;
+}
+.page[data-theme="editorial"] section[data-part] > .index[aria-hidden] {
+  max-width: none;
+  margin: 0;
+  position: absolute;
+  inset: 20px 7% auto;
+  display: flex;
+  align-items: center;
+  width: auto;
+  gap: 14px;
+  pointer-events: none;
+  font:
+    500 11px/1.5 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.13em;
+  counter-increment: folio;
+}
+.index::before {
+  content: "Nº " counter(folio, decimal-leading-zero);
+}
+.index::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+.index span {
+  flex: none;
+  font: inherit;
+  letter-spacing: inherit;
+  order: 1;
+}
+.index span:empty {
+  display: none;
+}
+.index svg {
+  width: 20px;
+  height: 20px;
+  order: 2;
+  color: var(--rubric);
+}
+.page[data-theme="editorial"] [data-part="story"] > h2,
+.page[data-theme="editorial"] [data-part="countdown"] > h2 {
+  border: 0;
+  padding: 0;
+}
+.page[data-theme="editorial"] section:is([data-part="events"], [data-part="rsvp"]) .index svg {
+  color: #ff967e;
+}
+.page[data-theme="editorial"] section[data-part="events"] {
+  background: var(--wine);
+  color: var(--paper);
+}
+.page[data-theme="editorial"] section[data-part="events"] > h2 {
+  font: italic 400 clamp(52px, 7.4cqw, 120px)/1 var(--heading-font);
+  align-self: start;
+  text-align: start;
+}
+.page[data-theme="editorial"] [data-programme] article b {
+  font: 400 clamp(29px, 3.1cqw, 49px)/1.13 var(--heading-font);
+  letter-spacing: -0.02em;
+}
+.page[data-theme="editorial"] [data-programme] [aria-expanded] {
+  padding-block: clamp(18px, 2cqw, 30px);
+}
+.page[data-theme="editorial"] [data-programme] [aria-expanded] > i:first-child {
+  color: #ff967e;
+}
+.page[data-theme="editorial"] [data-programme] article[data-open="true"] b {
+  font-style: italic;
+}
+.page[data-theme="editorial"] [data-part="countdown"] {
+  background: var(--paper);
+  color: var(--wine);
+}
+.page[data-theme="editorial"] [data-clock] {
+  max-width: min(90cqw, 1020px);
+}
+.page[data-theme="editorial"] [data-clock] strong {
+  font: 400 clamp(38px, 9.5cqw, 138px)/1 var(--heading-font);
+}
+.page[data-theme="editorial"] [data-clock] span:last-child strong {
+  font-style: italic;
+  color: var(--rubric);
+}
+.page[data-theme="editorial"] [data-part="rsvp"] h2 {
+  font: italic 400 clamp(70px, 11cqw, 168px)/1 var(--heading-font);
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+.page[data-theme="editorial"] [data-part="rsvp"] form [type="submit"] {
+  background: var(--rubric);
+  color: var(--paper);
+}
+.page[data-theme="editorial"] [data-album] [data-enlarge]:is(:hover, :focus-visible) img {
+  filter: none;
+}
+.page[data-theme="editorial"] [data-part="gallery"] h2 {
+  text-align: start;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-theme="editorial"] [data-album] [data-enlarge] img {
+    transition:
+      filter 0.6s ease,
+      scale 0.6s ease;
+  }
+  .page[data-live="true"] [data-seen="true"] .index::after {
+    animation: drawRule 0.8s ease-out both;
+    transform-origin: left;
+  }
+}
+@keyframes drawRule {
+  from {
+    transform: scaleX(0);
   }
 }

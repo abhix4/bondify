@@ -134,3 +134,16 @@ export default function Mehfil({ names, greeting, date, city, portrait, mini }: 
     </div>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "family" || part === "rsvp")
+    return (
+      <div className={css.lamps} aria-hidden>
+        <Lantern />
+        <Lantern />
+      </div>
+    );
+  if (part === "events") return <Crescent />;
+  if (part === "gallery") return <Constellation />;
+  return null;
+}

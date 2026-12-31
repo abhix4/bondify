@@ -127,3 +127,19 @@ export default function Gulmohar({
     </>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "gallery" || part === "rsvp" || part === "footer")
+    return (
+      <div className={css.fronds} aria-hidden>
+        <Butterfly />
+      </div>
+    );
+  if (part === "events")
+    return (
+      <div className={css.garland} aria-hidden>
+        <FallenPetals />
+      </div>
+    );
+  return null;
+}

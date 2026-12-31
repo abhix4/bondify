@@ -380,3 +380,222 @@
     }
   }
 }
+
+/* A stitched crimson book opens to a photograph and a story along the centre fold. */
+.page[data-theme] nav {
+  background-image: var(--weft);
+  border-bottom: 1px solid var(--wine);
+  gap: 0 clamp(7px, 2.7cqw, 42px);
+}
+.page[data-theme] nav button[data-jump] {
+  font:
+    500 clamp(13px, 3.45cqw, 18px)/1.55 var(--scripts),
+    "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.page[data-theme] nav button[data-jump="rsvp"] {
+  background: var(--wine);
+  color: var(--paper);
+  padding-inline: clamp(12px, 2.8cqw, 32px);
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+}
+.page[data-theme] nav button[data-jump="rsvp"]::after {
+  content: none;
+}
+.page[data-theme] section[data-part="family"] > aside[aria-hidden],
+.page[data-theme] [data-part="countdown"] > aside[aria-hidden] {
+  display: none;
+}
+.page[data-theme] [data-part="family"] .pair {
+  width: min(38cqw, 190px);
+  color: var(--wine);
+  background: var(--paper);
+  border-radius: 48%;
+  padding: 12px 24px;
+  outline: 1px solid #efbd72;
+  outline-offset: 5px;
+  margin-bottom: 35px;
+}
+.page[data-theme] [data-part="family"] h2::after {
+  content: none;
+}
+.page[data-theme] [data-part="family"] [data-edit="family"] {
+  font-size: clamp(23px, 3cqw, 38px);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.page[data-theme] [data-part="story"] {
+  background-color: color-mix(in srgb, var(--paper) 85%, #af5424);
+}
+.page[data-theme] [data-framing="bloom"] {
+  background: var(--paper) url("/weddings/fibre.svg");
+  background-blend-mode: multiply;
+  padding: clamp(22px, 3.6cqw, 48px) 3%;
+  border: 1px solid #bd7448;
+  box-shadow:
+    0 4px #fff3d8,
+    0 5px #bd7448,
+    0 9px #fff3d8,
+    0 10px #bd7448,
+    0 22px 35px -10px #52150c3d;
+}
+.page[data-theme] [data-framing="bloom"] [data-layer="storyText"] {
+  max-width: 26ch;
+  font-size: clamp(21px, 2.4cqw, 33px);
+  line-height: 1.56;
+  letter-spacing: 0;
+}
+@container (min-width:800px) {
+  .page[data-theme] [data-framing="bloom"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      transparent 45%,
+      #8c471218 49.8%,
+      #6d361123 50%,
+      #fef1d9 50.2%,
+      transparent 55%
+    );
+  }
+}
+.page[data-theme] [data-part="events"] h2 {
+  line-height: 1.4;
+  font-size: clamp(34px, 4.7cqw, 62px);
+  letter-spacing: 0;
+}
+.page[data-theme] [data-programme] article > button > i:first-child {
+  border-radius: 50%;
+  color: var(--wine);
+}
+.page[data-theme] [data-programme] article[data-open="true"] > button > i:first-child {
+  color: #99351b;
+  background: #efb1434a;
+}
+.page[data-theme] [data-programme] article > button b {
+  letter-spacing: 0;
+  line-height: 1.52;
+}
+.page[data-theme] [data-programme] article > button time {
+  font-size: clamp(13px, 1.26cqw, 16px);
+}
+.page[data-theme] [data-part="countdown"] {
+  background: var(--weft), var(--wine);
+  outline: 1px dashed #e8b95d;
+  outline-offset: -12px;
+}
+.page[data-theme] .tram {
+  display: block;
+  width: min(78cqw, 445px);
+  height: auto;
+  margin: 0 auto clamp(28px, 5cqw, 54px);
+  overflow: visible;
+}
+.page[data-theme] .cars {
+  color: var(--wine);
+}
+.page[data-theme] .cars > path {
+  stroke: var(--paper);
+}
+.page[data-theme] .cars circle {
+  stroke: var(--paper);
+}
+.page[data-theme] [data-part="countdown"] h2 {
+  margin-bottom: 27px;
+}
+.page[data-theme] [data-part="countdown"] [data-clock] strong {
+  font: 400 clamp(34px, 7.2cqw, 85px)/1 var(--heading-font);
+}
+.page[data-theme] [data-part="gallery"] {
+  background: var(--weft), var(--paper);
+}
+.page[data-theme] .corners {
+  position: absolute;
+  pointer-events: none;
+  inset: 21px;
+}
+.corners svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(12cqw, 129px);
+}
+.corners svg + svg {
+  left: auto;
+  right: 0;
+  scale: -1 1;
+}
+.page[data-theme] section[data-part="rsvp"] h2 {
+  font-size: clamp(29px, 4.6cqw, 62px);
+  letter-spacing: normal;
+  line-height: 1.47;
+  text-wrap: balance;
+}
+.page[data-theme] [data-part="rsvp"] form {
+  border: 3px double currentColor;
+}
+.page[data-theme] [data-part="rsvp"] form :is(label, legend) {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.page[data-theme] [data-part="rsvp"] form button[type="submit"] {
+  font-size: 17px;
+}
+.page[data-theme] footer {
+  padding-bottom: calc(38px + min(32cqw, 164px));
+  background: var(--weft), var(--paper);
+}
+.page[data-theme] footer .crown {
+  position: absolute;
+  inset: auto auto 0 50%;
+  width: min(88cqw, 440px);
+  transform: translateX(-50%) rotate(180deg);
+}
+.page[data-theme] footer [data-edit="closing"] {
+  font-size: clamp(26px, 3.55cqw, 48px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .cars {
+    animation: tramway 2.7s cubic-bezier(0.19, 0.68, 0.19, 1) backwards;
+  }
+  .page[data-live="true"] [data-seen="true"] [data-framing="bloom"] {
+    animation: leaf 0.8s ease-out backwards;
+  }
+  .page[data-live="true"] [data-programme] article > button > i:first-child {
+    transition:
+      background 0.35s,
+      scale 0.45s;
+  }
+  .page[data-live="true"] [data-programme] article > button:hover > i:first-child {
+    scale: 1.08;
+  }
+}
+@keyframes tramway {
+  from {
+    translate: -175% 0;
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+}
+@keyframes leaf {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-13deg);
+  }
+}
+.page[data-theme] section[data-part] > .tram,
+.page[data-theme] section[data-part] > .pair {
+  display: block;
+}
+@container (max-width:899px) {
+  .page[data-theme] [data-part="rsvp"] {
+    padding-top: max(79px, 16cqw);
+  }
+}

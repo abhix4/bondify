@@ -123,3 +123,25 @@ export default function Saanjh({
     </div>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "rsvp") return <Dusk />;
+  if (part !== "events" && part !== "family") return null;
+  return (
+    <svg
+      aria-hidden
+      className={css.sunset}
+      viewBox="-160 -62 320 98"
+      fill="none"
+      stroke="currentColor"
+    >
+      <path d="M-52 0A52 52 0 0 1 52 0" fill="currentColor" stroke="none" />
+      <path d="M-58 0A58 58 0 0 1 58 0" />
+      <path d="M-160 0H160M-106 6H32M57 6H92M-56 13H74M-32 20H22M-15 28H37M-9 34H10" />
+      <path
+        d="M-106 -43q9 -3 14 6q4 -9 14 -6q-10 0 -14 10q-4 -9 -14 -10M-85 -29q6 -1 10 4q4 -6 10 -4q-6 0 -10 8q-4 -8 -10 -8"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

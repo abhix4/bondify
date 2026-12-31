@@ -230,3 +230,37 @@ export default function Mandap({ names, greeting, date, city, portrait, data }: 
     </>
   );
 }
+
+// Plan view of the four posts and the central havan kund.
+export function SectionArt({ part }: { part: string }) {
+  if (part === "family") return <Grove />;
+  if (part !== "events" && part !== "rsvp") return null;
+  return (
+    <svg
+      className={css.plan}
+      aria-hidden
+      viewBox="-120 -120 240 240"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth=".8"
+    >
+      <path
+        d="M-117 0H117M0 -117V117M-85 -85L85 85M85 -85L-85 85"
+        strokeDasharray="4 3"
+        opacity=".56"
+      />
+      <circle r="50" />
+      <circle r="46" strokeDasharray="1 3" />
+      <rect x="-23" y="-23" width="46" height="46" />
+      <rect x="-18" y="-18" width="36" height="36" />
+      {[0, 90, 180, 270].map((angle) => (
+        <g key={angle} transform={`rotate(${angle})`}>
+          <path d="M-101 -82H101M-82 -100V-68M-82 -85H82M-72 -76H-30V-80H30V-76H72M-30 -80V-58H30V-80M-24 -73H24M-24 -68H24M-24 -63H24M-88 -100H88M-86 -103L-78 -96M78 -103L86 -96" />
+          <circle cx="-82" cy="-82" r="10" fill="var(--paper)" />
+          <circle cx="-82" cy="-82" r="5" />
+          <path d="M0 0Q-12 -5 0 -15Q12 -5 0 0M-4 -31L0 -38L4 -31Z" fill="var(--ochre)" />
+        </g>
+      ))}
+    </svg>
+  );
+}

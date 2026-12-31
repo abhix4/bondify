@@ -20,12 +20,14 @@ export function EditionCover({
   theme,
   mini,
   editing,
+  onAdvance,
   style,
 }: {
   data: Invitation;
   theme: Edition | InteractiveTheme;
   mini: boolean;
   editing: boolean;
+  onAdvance?: () => void;
   style: CSSProperties;
 }) {
   const { first, second, ceremony, greeting, city, cover } = data;
@@ -57,6 +59,7 @@ export function EditionCover({
       <div {...layer(data, "cover")} data-mini={mini} data-theme={theme} data-editing={editing}>
         <Cover
           data={data}
+          onAdvance={onAdvance}
           mini={mini}
           editing={editing}
           art={themes[theme].art}

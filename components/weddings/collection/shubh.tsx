@@ -110,3 +110,26 @@ export default function ShubhVivah({
     </>
   );
 }
+
+// The cover blocks are reused as a temple border, with a row of oil lamps at dusk.
+export function SectionArt({ part }: { part: string }) {
+  if (part === "family" || part === "rsvp")
+    return (
+      <div className={css.corners} aria-hidden>
+        <Corner />
+        <Corner />
+        <Corner />
+        <Corner />
+      </div>
+    );
+  if (part === "countdown")
+    return (
+      <div className={css.lights} aria-hidden>
+        {Array.from({ length: 5 }, (_, i) => (
+          <Lamp key={i} />
+        ))}
+      </div>
+    );
+  if (part === "footer") return <Lamp />;
+  return null;
+}

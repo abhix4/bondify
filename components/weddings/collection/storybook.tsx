@@ -189,3 +189,32 @@ export default function Storybook({
     </div>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "footer")
+    return (
+      <div className={css.lastPage} aria-hidden>
+        <Chai />
+      </div>
+    );
+  if (part !== "gallery" && part !== "events" && part !== "rsvp" && part !== "story") return null;
+  return (
+    <div aria-hidden className={css.scribble}>
+      <svg
+        viewBox="0 0 142 90"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path
+          pathLength="1"
+          d="M6 42C18 62 52 59 44 32C41 18 20 25 39 42C58 61 83 67 111 58L99 52M111 58L105 69"
+        />
+        <path d="M94 32C66 12 90 4 92 18C101 5 117 16 94 32Z" fill="var(--red-pencil)" />
+        <path d="M125 41L133 35M119 29L121 19M126 56L136 58" />
+      </svg>
+    </div>
+  );
+}

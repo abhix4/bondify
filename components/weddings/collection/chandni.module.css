@@ -1,0 +1,691 @@
+/* Indigo ground and the brass scale of a celestial chart. */
+.page[data-theme="chandni"] {
+  --night: #081837;
+  --brass: #eaca89;
+  --parchment: #fff3d9;
+  --blue: #12294d;
+}
+.page[data-theme="chandni"] nav {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-color: color-mix(in srgb, var(--wine) 28%, transparent);
+  padding-inline: 8px;
+}
+.page[data-theme="chandni"] nav > bdi {
+  font: 400 22px var(--names-font);
+}
+.page[data-theme="chandni"] nav button[data-jump]:not([data-jump="rsvp"])::after {
+  inset: auto 0 0;
+  margin-inline: auto;
+  height: 9px;
+  width: 9px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transform: scale(0);
+}
+.page[data-theme="chandni"] nav button[data-jump]:is(:hover, [aria-current="true"])::after {
+  transform: scale(1);
+}
+
+/* The illustration occupies a round aperture. Keep the moon at the top of the crop. */
+.page[data-theme="chandni"] [data-layer="cover"] {
+  --height: calc(100svh - var(--preview-bar, 0px));
+  --dial: min(51cqw, max(450px, var(--height) - 130px), 860px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 2cqw;
+  padding: 100px max(4.5cqw, (100cqw - 1650px)/2) 28px;
+  background:
+    radial-gradient(ellipse at 75% 50%, #38558688, transparent 55%),
+    radial-gradient(ellipse at 13% 46%, #273f6b77, transparent 56%), url(/weddings/fibre.svg),
+    var(--night);
+  color: var(--parchment);
+}
+.page[data-theme="chandni"] .sky {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 12%, #ffefbc80 0.65px, transparent 1.3px),
+    radial-gradient(circle at 84% 65%, #ffefbcb3 0.65px, transparent 1.4px),
+    radial-gradient(circle at 45% 39%, #ffefbc70 0.55px, transparent 1.25px);
+  background-size:
+    173px 139px,
+    239px 187px,
+    91px 109px;
+}
+.sky i {
+  position: absolute;
+  width: clamp(7px, 1.1cqw, 18px);
+  aspect-ratio: 0.7;
+  background: var(--brass);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+.sky i:nth-child(even) {
+  width: 8px;
+}
+.observatory {
+  position: relative;
+  justify-self: center;
+  isolation: isolate;
+  width: min(100%, var(--dial));
+  aspect-ratio: 1;
+  color: var(--brass);
+}
+.dial,
+.lake,
+.wish,
+.comet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dial {
+  pointer-events: none;
+}
+.orbit {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.lake,
+.page .wish {
+  inset: 8.66%;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+}
+.lake {
+  background: var(--art) 50.7% 0 / cover;
+  box-shadow: 0 0 70px #f2ce802b;
+  overflow: hidden;
+}
+.lake::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -30px 50px #010f3073;
+  pointer-events: none;
+}
+.page .lake [data-layer="portrait"] {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+}
+.page .wish {
+  color: #fff3d5;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 9%;
+  cursor: pointer;
+  overflow: hidden;
+}
+.wish span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 19px;
+  border: 1px solid #ffdf94aa;
+  border-radius: 40px;
+  background: #061633cc;
+  font: 500 clamp(12px, 1.05cqw, 15px)/1.35 var(--body);
+  max-width: 78%;
+}
+.wish span svg {
+  width: 20px;
+  flex: none;
+  color: var(--brass);
+}
+.comet {
+  pointer-events: none;
+  color: #fff6bd;
+  filter: drop-shadow(0 0 3px #ffb444);
+}
+.tail {
+  opacity: 0;
+}
+.burst {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wish[data-odd="false"] .comet {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wish[data-odd="false"] .burst {
+    rotate: 15deg;
+  }
+}
+
+.inscription {
+  position: relative;
+}
+.inscription [data-layer="greeting"],
+.place p {
+  font: 500 clamp(11px, 1.02cqw, 16px)/1.6 var(--body);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.inscription [data-layer="greeting"] {
+  color: var(--brass);
+  letter-spacing: 0.29em;
+}
+.inscription [data-script] {
+  letter-spacing: normal;
+}
+.page .inscription [data-layer="names"] {
+  font-size: min(11cqw, 16svh, max(4.3cqw, 60cqw / var(--longest)), 192px);
+  margin-block: 0.16em 0.23em;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.inscription [data-layer="names"] i {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  font:
+    italic 0.44em/.95 "Instrument Serif",
+    serif;
+  color: var(--brass);
+}
+.inscription [data-layer="names"] i::before,
+.inscription [data-layer="names"] i::after {
+  content: "";
+  width: 2em;
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+.inscription [data-layer="names"] i::after {
+  scale: -1 1;
+}
+.page .inscription [data-layer="names"][data-script] {
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+.place {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 1em;
+}
+.place:not([data-date-hidden="true"]) p + p::before {
+  content: "✦";
+  color: var(--brass);
+  margin-inline-end: 1em;
+}
+.page .descend {
+  display: block;
+  width: 54px;
+  height: 54px;
+  margin: clamp(18px, 3.2cqw, 64px) auto 0;
+  color: var(--brass);
+}
+.descend svg {
+  display: block;
+  width: 100%;
+}
+@container (max-width: 819px) {
+  .page[data-theme="chandni"] [data-layer="cover"] {
+    --dial: min(89cqw, max(222px, var(--height) - 350px), 505px);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: clamp(22px, 5cqw, 34px);
+    padding: 94px 4% max(20px, env(safe-area-inset-bottom));
+    background-position: center;
+  }
+  .observatory {
+    flex: none;
+  }
+  .lake {
+    background-image: var(--portrait-art);
+    background-position: 50% 27%;
+  }
+  .inscription {
+    width: 100%;
+  }
+  .page .wish {
+    padding-bottom: 8%;
+  }
+  .wish span {
+    padding: 6px 12px;
+  }
+  .sky i:nth-child(n + 3):nth-child(-n + 6) {
+    display: none;
+  }
+  .page .inscription [data-layer="names"] {
+    font-size: min(15.5cqw, max(8.3cqw, 140cqw / var(--letters)), 102px);
+    margin-block: 0.2em 0.3em;
+    line-height: 1.14;
+  }
+  .inscription [data-layer="names"] i {
+    display: inline;
+    font-size: 0.64em;
+    vertical-align: 0.08em;
+  }
+  .inscription [data-layer="names"] i::before,
+  .inscription [data-layer="names"] i::after {
+    content: none;
+  }
+  .inscription [data-layer="greeting"],
+  .place p {
+    font-size: clamp(10px, 2.75cqw, 14px);
+    letter-spacing: 0.16em;
+  }
+  .inscription [data-layer="greeting"] {
+    letter-spacing: 0.24em;
+  }
+  .page .descend {
+    width: 46px;
+    height: 46px;
+    margin-top: 22px;
+  }
+  .page[data-theme="chandni"] [data-layer="cover"]:not(:has(.descend)) {
+    --dial: 87cqw;
+    padding: 7cqw 4cqw;
+    gap: 4cqw;
+  }
+  .page[data-theme="chandni"]
+    [data-mini="true"]
+    .inscription
+    :is([data-layer="greeting"], .place p) {
+    font-size: 2.6cqw;
+  }
+}
+@media (max-height: 700px) {
+  .page[data-theme="chandni"] [data-layer="cover"] {
+    padding-block: 87px 14px;
+  }
+  .page .descend {
+    margin-top: 10px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] .orbit {
+    animation: revolve 150s linear infinite;
+  }
+  .page[data-live="true"] .dial {
+    rotate: calc(15deg * var(--travel, 0));
+  }
+  .page[data-live="true"] .sky i {
+    animation: glimmer 4s ease-in-out infinite alternate;
+  }
+  .page[data-live="true"] .inscription {
+    animation: emerge 0.96s var(--ease) both;
+  }
+  .page[data-live="true"] .observatory {
+    animation: emerge 1.38s var(--ease) both;
+  }
+  .page[data-live="true"] .sail {
+    animation: buoy 3.8s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .page .wish span,
+  .descend svg {
+    transition:
+      transform 0.4s var(--ease),
+      background-color 0.4s var(--ease);
+  }
+  .page .wish:is(:hover, :focus-visible) span {
+    transform: translateY(-3px);
+    background: #0d2854;
+  }
+  .page .descend:is(:hover, :focus-visible) svg {
+    transform: translateY(5px);
+  }
+  .tail {
+    animation: shoot 1.24s cubic-bezier(0.15, 0.55, 0.55, 1) both;
+  }
+  .burst {
+    animation: sparkle 1.28s 0.47s ease-out both;
+  }
+}
+@keyframes revolve {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes glimmer {
+  from {
+    opacity: 0.3;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1.12;
+  }
+}
+@keyframes emerge {
+  from {
+    opacity: 0.2;
+    translate: 0 22px;
+    scale: 0.98;
+  }
+}
+@keyframes buoy {
+  from {
+    translate: 0 1px;
+    rotate: -1deg;
+  }
+  to {
+    translate: 0 -2px;
+    rotate: 1deg;
+  }
+}
+@keyframes shoot {
+  0% {
+    transform: translate(175px, -75px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-62px, 19px);
+    opacity: 0;
+  }
+}
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    scale: 0.1;
+  }
+  26% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.65;
+  }
+}
+
+/* Each chapter changes the balance of ink and light. */
+.page[data-theme="chandni"] section[data-part] {
+  position: relative;
+  isolation: isolate;
+  border: none;
+}
+.page[data-theme="chandni"] section[data-part] > h2::before {
+  content: none;
+}
+.page[data-theme="chandni"] section[data-part] > h2 {
+  font-style: normal;
+  letter-spacing: -0.025em;
+  margin: 0 auto clamp(24px, 4cqw, 48px);
+  max-width: 24ch;
+}
+.page[data-theme="chandni"]
+  section:is([data-part="story"], [data-part="events"], [data-part="guide"]) {
+  color: var(--paper);
+  background: color-mix(in srgb, var(--wine) 74%, white) url(/weddings/fibre.svg);
+}
+.page[data-theme="chandni"] section[data-part="story"] [data-layer="storyText"] {
+  font: 400 clamp(24px, 2.55cqw, 39px)/1.33 var(--heading-font);
+  max-width: 29ch;
+}
+.page [data-framing="diptych"] [data-slot] {
+  border-radius: 50% 50% 1px 1px / 42% 42% 1px 1px;
+  outline: 1px solid var(--accent);
+  outline-offset: 5px;
+}
+.page [data-framing="diptych"] [data-single="true"] [data-slot] {
+  border-radius: 50% 50% 1px 1px / 68% 68% 1px 1px;
+}
+.page [data-framing="diptych"] button svg {
+  background: var(--blue);
+  color: var(--parchment);
+}
+.page[data-theme="chandni"] section:is([data-part="countdown"], [data-part="rsvp"]) {
+  color: var(--wine);
+  background:
+    radial-gradient(ellipse at 35% 38%, #4662aa38, transparent 70%),
+    var(--paper) url(/weddings/fibre.svg);
+}
+.page[data-theme="chandni"] section[data-part="countdown"] {
+  background:
+    linear-gradient(var(--night) 0%, #041231c7 48%, #041231b8 100%),
+    var(--art) center 65% / cover;
+  color: var(--parchment);
+}
+.page[data-theme="chandni"] section[data-part="countdown"] h2 {
+  margin-bottom: 0;
+}
+.page .phases {
+  width: min(70cqw, 382px);
+  color: var(--brass);
+  display: block;
+  margin: clamp(22px, 3.5cqw, 40px) auto;
+}
+.page[data-theme="chandni"] [data-clock] strong {
+  font:
+    400 clamp(32px, 7.4cqw, 86px)/1.2 var(--scripts),
+    "Italiana",
+    serif;
+  letter-spacing: -0.05em;
+}
+.page [data-date-actions] a[download] {
+  border-radius: 60px;
+  padding-inline: 1.5em;
+}
+.page [data-envelope] b {
+  border-color: var(--brass);
+  background: #173968;
+}
+.page [data-envelope]::before {
+  background: linear-gradient(35deg, #31517a, #7194c1);
+}
+.page [data-envelope]::after {
+  background: linear-gradient(0deg, #11315a, #315383);
+}
+.page [data-date-actions] [data-envelope] {
+  background: #082145;
+  outline: 1px solid var(--brass);
+  outline-offset: 4px;
+}
+
+/* Illuminated lanterns, one per celebration. */
+.page .crescent {
+  margin: 0 auto 0.8em;
+  color: #a07631;
+  width: clamp(92px, 18cqw, 140px);
+}
+.page[data-theme="chandni"] section[data-part="events"] > h2 {
+  margin-bottom: 0.25em;
+}
+.page[data-theme="chandni"] [data-programme] {
+  --picture: min(60cqw, 250px);
+  max-width: 1120px;
+}
+.page[data-theme="chandni"] [data-programme] [role="group"] {
+  margin-bottom: 24px;
+}
+.page[data-theme="chandni"] [data-programme] > div:last-child {
+  display: grid;
+  justify-content: center;
+  align-items: start;
+  row-gap: clamp(18px, 3.5cqw, 48px);
+  column-gap: 7%;
+  grid-template-columns: minmax(0, 460px);
+}
+.page[data-theme="chandni"] [data-programme] article:nth-child(n) {
+  --wire: clamp(32px, 4cqw, 58px);
+  margin: 0 auto;
+  width: 100%;
+  padding: calc(var(--wire) + var(--picture) + 14px) 0 0;
+  text-align: center;
+  min-height: auto;
+}
+.page[data-theme="chandni"] [data-programme] article:nth-child(n)::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: -4px 0 auto;
+  margin-inline: auto;
+  height: calc(var(--wire) - 2px);
+  width: 1px;
+  background: #af833d;
+  pointer-events: none;
+}
+.page[data-theme="chandni"] [data-programme] article:nth-child(n)::after {
+  display: block;
+  content: "✦";
+  width: 16px;
+  height: 18px;
+  font:
+    400 18px/1 Georgia,
+    serif;
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  background: transparent;
+  outline: none;
+  color: #96641c;
+  rotate: none;
+  translate: none;
+  pointer-events: none;
+}
+.page[data-theme="chandni"] [data-programme] article:nth-child(n) [data-scene] {
+  position: absolute;
+  inset: var(--wire) 0 auto;
+  translate: none;
+  margin-inline: auto;
+  border-radius: 50% 50% 45% 45% / 64% 64% 36% 36%;
+  box-shadow: 0 16px 32px -22px #572f05a8;
+}
+.page[data-theme="chandni"] [data-programme] article > button {
+  grid-template-columns: minmax(0, 1fr) 26px;
+  text-align: center;
+  padding-inline-start: 26px;
+}
+.page[data-theme="chandni"] [data-programme] article b {
+  font-size: clamp(33px, 3.45cqw, 51px);
+  letter-spacing: -0.025em;
+}
+.page[data-theme="chandni"] [data-programme] article > button time {
+  font-size: clamp(12px, 1cqw, 14px);
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  color: color-mix(in srgb, currentColor 86%, var(--accent));
+}
+.page[data-theme="chandni"] [data-programme] article p {
+  max-width: 38ch;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+.page[data-theme="chandni"] [data-programme] article p + p {
+  font-size: clamp(15px, 1.35cqw, 17px);
+  font-style: normal;
+}
+.page [data-programme] article > div > div {
+  justify-content: center;
+}
+@container (min-width:785px) {
+  .page[data-theme="chandni"] [data-programme] {
+    --picture: min(25cqw, 288px);
+  }
+  .page[data-theme="chandni"] [data-programme] > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page[data-theme="chandni"] [data-programme] article:nth-child(odd):last-child {
+    grid-column: 1/-1;
+    max-width: 510px;
+  }
+}
+
+.page[data-theme="chandni"] [data-part="family"] {
+  color: var(--parchment);
+  background:
+    linear-gradient(#041231bd, #041231ba),
+    var(--art) center 63% / cover;
+  padding-block: max(98px, 11cqw);
+}
+.page [data-part="family"] .crescent {
+  color: var(--brass);
+}
+.page[data-theme="chandni"] section[data-part="family"] [data-edit="family"] {
+  font: 400 clamp(26px, 3.45cqw, 51px)/1.35 var(--names-font);
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.page[data-theme="chandni"] section[data-part="family"] > h2 {
+  font-size: clamp(22px, 2.55cqw, 38px);
+  margin-bottom: 0.8em;
+  font-style: italic;
+}
+.page[data-theme="chandni"] [data-part="gallery"] {
+  background: radial-gradient(ellipse at 50% 48%, #4662aa45, transparent 70%), var(--paper);
+}
+.page [data-album][data-custom="false"] [data-enlarge] {
+  outline: 1px solid var(--brass);
+  outline-offset: 6px;
+}
+.page [data-album] button[aria-current="true"] {
+  outline-color: var(--brass);
+}
+.page .boat {
+  display: block;
+  width: min(76cqw, 400px);
+  margin-inline: auto;
+  grid-column: 1/-1;
+}
+.page[data-theme="chandni"] [data-part="guide"] [data-guide] {
+  grid-column: auto;
+  max-width: 40ch;
+}
+.page[data-theme="chandni"] [data-part="guide"] [data-guide]:nth-child(4) {
+  grid-column: 1/-1;
+}
+.page[data-theme="chandni"] section[data-part="rsvp"] form fieldset:has(input[type="checkbox"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.page[data-theme="chandni"] section[data-part="rsvp"] form {
+  background: color-mix(in srgb, var(--wine) 83%, white) url(/weddings/fibre.svg);
+  border-radius: 3px;
+  color: var(--paper);
+  border: 1px solid var(--brass);
+  outline: 1px solid var(--brass);
+  outline-offset: 6px;
+  box-shadow: 0 25px 70px -16px #061433b5;
+}
+.page[data-theme="chandni"] section[data-part="rsvp"] h2 {
+  font-family: var(--names-font);
+}
+.page[data-theme="chandni"] section[data-part="rsvp"] form > button[type="submit"] {
+  letter-spacing: 0.09em;
+  font-size: 14px;
+  text-transform: uppercase;
+  margin-block: 4px;
+}
+.page[data-theme="chandni"] footer {
+  padding-top: clamp(138px, 18cqw, 300px);
+  background:
+    linear-gradient(transparent, #061635c2 63%, #061635 100%),
+    var(--art) center 59% / cover;
+  color: var(--parchment);
+}
+@container (max-width:740px) {
+  .page[data-theme="chandni"] section[data-part="countdown"] {
+    background:
+      linear-gradient(#061432a3, #03132adb),
+      var(--portrait-art) center 50% / cover;
+  }
+  .page[data-theme="chandni"] footer {
+    padding-top: 240px;
+    background:
+      linear-gradient(transparent, #061635a8 54%, #061635 100%),
+      var(--portrait-art) center 24% / cover;
+  }
+}

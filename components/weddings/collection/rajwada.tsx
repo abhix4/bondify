@@ -90,3 +90,41 @@ export default function Rajwada({ greeting, names, date, city, portrait, art, mi
     </>
   );
 }
+
+// The welcome arch returns in miniature over the two families.
+export function SectionArt({ part }: { part: string }) {
+  if (part === "family")
+    return (
+      <svg aria-hidden viewBox="0 0 390 130" className={css.arcade} preserveAspectRatio="none">
+        <Spandrel />
+        <g transform="translate(390) scale(-1 1)">
+          <Spandrel />
+        </g>
+      </svg>
+    );
+  if (part !== "story" && part !== "gallery") return null;
+  return (
+    <svg
+      viewBox="-98 -24 196 48"
+      fill="none"
+      stroke="currentColor"
+      className={css.rose}
+      aria-hidden
+    >
+      {[-1, 1].map((side) => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path d="M19 0H97M35 0Q43 -13 55 -8Q51 0 35 0M49 0Q58 10 70 7Q65 -2 49 0M74 0l4 -4 4 4-4 4Z" />
+        </g>
+      ))}
+      {Array.from({ length: 8 }, (_, i) => (
+        <path
+          key={i}
+          d="M0 4Q-10 14 0 21Q10 14 0 4Z"
+          fill="#e6a88b"
+          transform={`rotate(${45 * i})`}
+        />
+      ))}
+      <circle r="6" fill="var(--bead)" />
+    </svg>
+  );
+}

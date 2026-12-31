@@ -29,7 +29,49 @@ function edition(
   };
 }
 
+const watercolours = {
+  phulkari: edition(
+    "Phulkari",
+    "Regional",
+    "phulkari",
+    "#76203b",
+    "#fff4e2",
+    "cormorant",
+    "cormorant",
+    "An Amritsar haveli in bloom, framed by rose petals and gold embroidery.",
+    "The wedding of",
+  ),
+  chandni: edition(
+    "Chandni",
+    "Royal",
+    "chandni",
+    "#ffedcb",
+    "#102341",
+    "italiana",
+    "instrument",
+    "A moonlit palace, an indigo lake and a trail of gold stars.",
+    "Under the same moon",
+  ),
+  palmgrove: edition(
+    "Palm Grove",
+    "Destination",
+    "palmgrove",
+    "#114c42",
+    "#fff9ea",
+    "bodoni",
+    "bodoni",
+    "Coral flowers and a seaside mandap under the palms of Goa.",
+    "Join us by the sea",
+  ),
+};
+
+export type Watercolour = keyof typeof watercolours;
+export function isWatercolour(key: string): key is Watercolour {
+  return Object.hasOwn(watercolours, key);
+}
+
 export const collection = {
+  ...watercolours,
   rajwada: edition(
     "Rajwada",
     "Royal",
@@ -206,6 +248,9 @@ export function isEdition(key: string): key is Edition {
 }
 export const editions = Object.keys(collection) as Edition[];
 const sequences: Partial<Record<Edition, Section[]>> = {
+  phulkari: ["family", "countdown", "events", "story", "gallery", "rsvp"],
+  chandni: ["story", "countdown", "events", "family", "gallery", "rsvp"],
+  palmgrove: ["events", "gallery", "story", "family", "countdown", "rsvp"],
   editorial: ["story", "gallery", "events", "family", "countdown", "rsvp"],
   shubh: ["family", "events", "countdown", "story", "gallery", "rsvp"],
   kerala: ["family", "countdown", "events", "gallery", "story", "rsvp"],
@@ -225,7 +270,10 @@ export function defaultOrder(key: Edition) {
 }
 
 // Example content is used only by discovery and previews. Personal invitations start empty.
-const samples: Record<Edition, [string, string, string, string, string, string, string]> = {
+const samples: Record<
+  Exclude<Edition, Watercolour>,
+  [string, string, string, string, string, string, string]
+> = {
   rajwada: [
     "Mira",
     "Aditya",
@@ -362,10 +410,142 @@ const samples: Record<Edition, [string, string, string, string, string, string, 
     "The evening light across the lake has a way of making us pause. We want to spend the last light of this day surrounded by you.",
   ],
 };
-export function sampleDetails(
-  theme: Edition,
-  { eve, wedding, tomorrow }: { eve: string; wedding: string; tomorrow: string },
+type Weekend = { eve: string; wedding: string; tomorrow: string };
+
+function watercolourSample(
+  theme: Watercolour,
+  { eve, wedding, tomorrow }: Weekend,
 ): Partial<Invitation> {
+  const shared = { rsvpEvents: true, rsvpQuestion: "Any food allergies or requests for the DJ?" };
+  switch (theme) {
+    case "phulkari":
+      return {
+        ...shared,
+        first: "Simran",
+        second: "Armaan",
+        city: "Amritsar",
+        family: "Jasleen Kaur & Manjit Singh\n\nNavneet Kaur & Harjit Singh",
+        grandparents:
+          "With the blessings of our grandparents, we invite you to the Anand Karaj of our children.",
+        ceremony: {
+          name: "Anand Karaj",
+          time: wedding + "09:30",
+          venue: "Gurdwara Sahib, Amritsar",
+          note: "Please bring a scarf or rumal to cover your head. Join us for langar after the ceremony.",
+        },
+        events: [
+          {
+            name: "Mehndi",
+            time: eve + "14:00",
+            venue: "Rose Courtyard, Amritsar",
+            note: "Find us under the pink canopy for henna, chai and hot jalebis.",
+          },
+          {
+            name: "Jaggo",
+            time: eve + "19:30",
+            venue: "Gulnaar Haveli, Amritsar",
+            note: "Wear your brightest phulkari. The dhol players will meet us at the gate.",
+          },
+          {
+            name: "Reception",
+            time: wedding + "19:00",
+            venue: "Gulnaar Haveli, Amritsar",
+            note: "Dinner in the courtyard, followed by dancing under the lights.",
+          },
+        ],
+        story:
+          "It started with a borrowed camera at a cousin’s wedding. When the roll came back, half the pictures were of the same two people laughing.",
+        travel:
+          "Look for the marigold garland on our shuttle at the railway station. It leaves at noon on the day of the mehndi.",
+        stay: "Rooms at the haveli are reserved for both nights. Tell us in your reply if you’ll need one.",
+        closing: "See you on the dance floor!",
+      };
+    case "chandni":
+      return {
+        ...shared,
+        first: "Tara",
+        second: "Kunal",
+        city: "Udaipur",
+        story:
+          "On our first evening in Udaipur we missed the last boat. We stayed on the steps until the lights came on across the lake. That’s where we’re getting married.",
+        family: "With love from the Mehta and Kapoor families",
+        ceremony: {
+          name: "Pheras",
+          time: wedding + "17:30",
+          venue: "Moonlight Terrace, Udaipur",
+          note: "Please take your seats by sunset. The mandap is beside the fountain.",
+        },
+        events: [
+          {
+            name: "Welcome cruise",
+            time: eve + "16:30",
+            venue: "Lake Pichola, Udaipur",
+            note: "Meet us at the jetty for a sail across the lake. Bring a light wrap.",
+          },
+          {
+            name: "Sangeet",
+            time: eve + "20:00",
+            venue: "Sheesh Mahal, Udaipur",
+            note: "Silver, indigo and a song for the couple.",
+          },
+          {
+            name: "Dinner",
+            time: wedding + "20:00",
+            venue: "Lakeside Lawns, Udaipur",
+            note: "Our favourite family recipes, served under the stars.",
+          },
+        ],
+        travel:
+          "A boat leaves the hotel jetty every twenty minutes from 4 pm. The last one back is at midnight.",
+        stay: "The Lake House is a short walk from the jetty. Ask for the wedding rate when booking.",
+        closing: "Until we meet by the lake.",
+      };
+    case "palmgrove":
+      return {
+        ...shared,
+        first: "Maya",
+        second: "Neil",
+        city: "Goa",
+        story:
+          "One beach, two dogs and a very tangled pair of leads. Our Saturday walks soon turned into Sunday breakfasts.",
+        family: "The D’Souza and Rao families invite you to spend a weekend by the sea.",
+        ceremony: {
+          name: "Beach vows",
+          time: wedding + "16:30",
+          venue: "Palolem Beach, Goa",
+          note: "Follow the trail of hibiscus flowers to the shore. Sandals welcome.",
+        },
+        events: [
+          {
+            name: "Sundowner",
+            time: eve + "17:00",
+            venue: "Palm Grove, Goa",
+            note: "Fresh coconuts, an acoustic set and a front row seat for sunset.",
+          },
+          {
+            name: "Wedding supper",
+            time: wedding + "19:30",
+            venue: "The Palm House, Goa",
+            note: "Dinner on the lawn. Bring a song to add to our playlist.",
+          },
+          {
+            name: "Farewell brunch",
+            time: tomorrow + "10:00",
+            venue: "Palm Grove, Goa",
+            note: "One last swim and a long breakfast before we head home.",
+          },
+        ],
+        travel:
+          "Our shuttle meets the afternoon train at Canacona station. Send us your arrival time in your reply.",
+        stay: "We’ve saved a few cottages behind the beach for the weekend. Let us know if you would like one.",
+        closing: "With love and sandy feet.",
+      };
+  }
+}
+
+export function sampleDetails(theme: Edition, weekend: Weekend): Partial<Invitation> {
+  if (isWatercolour(theme)) return watercolourSample(theme, weekend);
+  const { eve, wedding, tomorrow } = weekend;
   const [first, second, city, venue, ceremony, prelude, story] = samples[theme];
   const garden = venue + ", " + city;
   const late = ["mehfil", "bollywood", "saanjh", "editorial", "rajwada"].includes(theme);

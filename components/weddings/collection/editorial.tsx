@@ -74,3 +74,18 @@ export default function Editorial({
     </div>
   );
 }
+
+// The printed page numbers follow the order of visible chapters.
+export function SectionArt({ data, part }: { data: Composition["data"]; part: string }) {
+  if (!["events", "story", "rsvp", "countdown", "gallery", "family"].includes(part)) return null;
+  const year = data.looks?.date?.hidden ? "" : data.ceremony.time.slice(0, 4);
+  return (
+    <div className={css.index} aria-hidden>
+      <span>{year}</span>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M0 12h24M12 0v24" />
+      </svg>
+    </div>
+  );
+}

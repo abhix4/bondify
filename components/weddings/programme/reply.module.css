@@ -1,0 +1,357 @@
+/* Return stationery follows the invitation print, including the guest's palette. */
+.print section[data-part="rsvp"] {
+  isolation: isolate;
+  position: relative;
+}
+.print [data-part="rsvp"] form button[type="submit"] {
+  min-height: 48px;
+}
+.print section[data-part="rsvp"] form :is(label, legend) {
+  font-size: 15px;
+}
+.print section[data-part="rsvp"] [role="status"] {
+  text-wrap: balance;
+  font-size: clamp(21px, 5cqw, 36px);
+  line-height: 1.4;
+  font-family: var(--heading-font);
+}
+.print [role="status"] svg {
+  margin: 0 auto 16px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid;
+  padding: 10px;
+  border-radius: 50%;
+}
+.print [data-part="rsvp"] :is(form, [data-reply]) {
+  min-width: 0;
+}
+.print [data-reply] {
+  overflow-wrap: anywhere;
+}
+.print [data-reply] h2 {
+  line-height: 1.12;
+}
+.print:is([data-theme="mayil"], [data-theme="gulab"]) section[data-part="rsvp"] [data-reply] {
+  position: relative;
+  display: grid;
+  align-content: center;
+  width: min(100%, 380px);
+  padding: clamp(92px, 14cqw, 132px) 12% clamp(105px, 16cqw, 163px);
+  color: #ffe2ab;
+  background: var(--art) center top/100% 100% no-repeat;
+  aspect-ratio: 2/3;
+  outline: 3px double var(--paper);
+  outline-offset: 6px;
+}
+.print:is([data-theme="mayil"], [data-theme="gulab"]) [data-reply] > div > svg {
+  display: none;
+}
+.print[data-theme="mayil"] section[data-part="rsvp"] [data-reply] h2 {
+  font-family: var(--names-font);
+}
+.print[data-theme="mayil"] [data-part="rsvp"] form[data-response] {
+  border: 0;
+  border-block: 4px double;
+}
+.print[data-theme="gulab"] [data-part="rsvp"] form[data-response] {
+  border-radius: 48% 48% 0 0/ 74px 74px 0 0;
+  padding-top: 66px;
+}
+.print[data-theme="jaipur"] section[data-part="rsvp"] {
+  background-image: linear-gradient(0deg, #0a1839, transparent 19%), var(--art);
+  background-size:
+    100% 100%,
+    cover;
+  background-position: center;
+}
+.print[data-theme="jaipur"] [data-part="rsvp"] form[data-response] {
+  color: var(--paper);
+  background: var(--wine);
+  outline: 1px solid var(--wine);
+  outline-offset: 6px;
+}
+.print[data-theme="jaipur"] [data-part="rsvp"] [data-reply] {
+  padding: max(65px, 8cqw) 8% 50px;
+  color: #ffe1a5;
+  background: #08142fe6;
+  border: 4px double;
+  border-radius: 50% 50% 2px 2px/116px 116px 2px 2px;
+}
+.print[data-theme="muhurtham"] [data-part="rsvp"] form[data-response] {
+  background: var(--paper);
+  color: var(--wine);
+  border-block: 8px double #c19855;
+  border-inline: 0;
+  outline: 1px solid #c19855;
+  outline-offset: -13px;
+}
+.print:is([data-theme="muhurtham"], [data-theme="jaipur"], [data-theme="romance"])
+  [data-part="rsvp"]
+  form
+  button[type="submit"] {
+  color: var(--paper);
+  background: var(--wine);
+}
+.print[data-theme="muhurtham"] [data-part="rsvp"] [data-reply]::before {
+  content: "";
+  display: block;
+  width: min(100%, 332px);
+  aspect-ratio: 1.6;
+  margin: 0 auto 20px;
+  background: url(/weddings/arrival/temple-sketch.webp) center 65% / cover;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  border: 4px double;
+}
+.print[data-theme="muhurtham"] [data-reply] > div > svg {
+  display: none;
+}
+.print[data-theme="udaipur"] section[data-part="rsvp"] {
+  background-image:
+    linear-gradient(
+      var(--wine) 45%,
+      color-mix(in srgb, var(--wine) 84%, transparent) 70%,
+      transparent
+    ),
+    var(--art);
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size:
+    100% 100%,
+    100% auto;
+  padding-bottom: clamp(160px, 27cqw, 420px);
+}
+.print[data-theme="udaipur"] [data-part="rsvp"] form[data-response] {
+  background: var(--wine);
+  border-inline: 0;
+  border-block: 3px double;
+}
+.print[data-theme="pheras"] [data-part="rsvp"] form[data-response] {
+  border: 2px dashed var(--print-rule);
+  outline: 1px solid;
+  outline-offset: 5px;
+}
+.print[data-theme="pheras"] [data-part="rsvp"]::after {
+  display: block;
+  position: absolute;
+  inset: auto 0 12px;
+  height: 27px;
+  content: "";
+  background: url(/weddings/folklore/lamp.svg) center/auto 27px repeat-x;
+}
+.print[data-theme="pheras"] [data-part="rsvp"] form button[type="submit"] {
+  border-radius: 0;
+}
+.print[data-theme="pichwai"] [data-part="rsvp"] form[data-response] {
+  border: 1px solid;
+  outline: 3px double;
+  outline-offset: -9px;
+}
+.print[data-theme="pichwai"] [data-part="rsvp"] [data-reply] h2 {
+  font-family: var(--font-script);
+  font-size: clamp(56px, 9cqw, 114px);
+}
+.print[data-theme="pichwai"] [data-part="rsvp"] [data-reply]::after {
+  content: "";
+  display: block;
+  height: clamp(38px, 9cqw, 84px);
+  margin-top: 25px;
+  background: url(/weddings/heirloom/lotuses.svg) center/contain no-repeat;
+}
+.print[data-theme="genda"] [data-part="rsvp"] form[data-response] {
+  box-shadow:
+    0 0 0 1px,
+    0 0 0 6px var(--paper),
+    0 0 0 8px #e99532;
+}
+.print[data-theme="genda"] [data-part="rsvp"] [data-reply]::after {
+  content: "";
+  display: block;
+  width: 148px;
+  height: 32px;
+  background: url(/weddings/classic/genda.svg) center/30px repeat-x;
+  margin: 23px auto 0;
+}
+.print[data-theme="romance"] [data-part="rsvp"] form[data-response] {
+  background: var(--paper);
+  color: var(--wine);
+  border: 0;
+  padding: clamp(24px, 5cqw, 55px);
+  outline: 1px solid var(--print-rule);
+  outline-offset: -10px;
+}
+.print[data-theme="romance"] [data-part="rsvp"] [data-reply] h2 {
+  font: italic clamp(54px, 10cqw, 128px)/1.2 var(--names-font);
+}
+.print[data-theme="romance"] [data-part="rsvp"] [data-reply] > div > svg {
+  display: none;
+}
+.print[data-theme="noor"] section[data-part="rsvp"] [data-reply] h2 {
+  text-align: start;
+  font: 400 clamp(60px, 11cqw, 158px)/1 var(--names-font);
+  letter-spacing: -0.015em;
+}
+.print[data-theme="noor"] [data-part="rsvp"] [data-reply] > div {
+  justify-items: start;
+  text-align: start;
+  margin-top: 24px;
+  border-top: 1px solid;
+  padding-top: 22px;
+}
+.print[data-theme="noor"] [data-part="rsvp"] [data-reply] > div > svg {
+  display: none;
+}
+.print[data-theme="noor"] [data-part="rsvp"] [data-reply] > div bdi {
+  font-style: italic;
+}
+.print[data-theme="noor"] [data-part="rsvp"] form[data-response] {
+  border: 0;
+  padding-block: 0;
+}
+.print[data-theme="noor"] [data-part="rsvp"] form button {
+  border-radius: 0;
+}
+.print[data-theme="shikara"] [data-part="rsvp"] form[data-response] {
+  border-block: 3px double #925779;
+}
+.print[data-theme="shikara"] [data-part="rsvp"] [data-reply] h2 {
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+.print[data-theme="goa"] [data-part="rsvp"] form[data-response] {
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(
+        133deg,
+        #db552c 0 10px,
+        #fef6de 10px 19px,
+        #186052 19px 28px,
+        #fef6de 28px 37px
+      )
+      border-box;
+  background-color: var(--paper);
+  background-blend-mode: normal;
+  border: 8px solid transparent;
+  outline-offset: -14px;
+}
+.print[data-theme="goa"] [data-part="rsvp"] [data-reply] h2 {
+  rotate: -6deg;
+  color: #ffe4a8;
+}
+.print[data-theme="filmy"] [data-part="rsvp"] [data-reply] h2 {
+  text-shadow:
+    2px 2px #780f11,
+    4px 4px #f58f34;
+}
+.print[data-theme="filmy"] [data-part="rsvp"] form button[type="submit"] {
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #f58f34;
+}
+.print[data-theme="baraat"] [data-part="rsvp"] form[data-response] {
+  border: 2px dashed;
+  border-radius: 0;
+  box-shadow: 8px 9px 0 var(--print-rule);
+}
+.print[data-theme="baraat"] [data-part="rsvp"] [data-reply] h2 {
+  rotate: -5deg;
+}
+.print[data-theme="sangeet"] [data-part="rsvp"] [data-reply] h2 {
+  rotate: -6deg;
+}
+.print[data-theme="sangeet"] [data-part="rsvp"] form[data-response] {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(transparent 0 29px, #005fcc10 29px 30px);
+  outline: 1.5px solid;
+  outline-offset: 5px;
+}
+@container (min-width:900px) {
+  .print:is(
+      [data-theme="shikara"],
+      [data-theme="mayil"],
+      [data-theme="pheras"],
+      [data-theme="baraat"],
+      [data-theme="romance"]
+    )
+    section[data-part="rsvp"] {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .print:is(
+      [data-theme="shikara"],
+      [data-theme="mayil"],
+      [data-theme="pheras"],
+      [data-theme="baraat"],
+      [data-theme="romance"]
+    )
+    section[data-part="rsvp"]
+    [data-reply] {
+    grid-area: 1/2;
+  }
+  .print:is(
+      [data-theme="shikara"],
+      [data-theme="mayil"],
+      [data-theme="pheras"],
+      [data-theme="baraat"],
+      [data-theme="romance"]
+    )
+    section[data-part="rsvp"]
+    > :is(form, [role="status"]) {
+    grid-area: 1/1;
+  }
+  .print:is([data-theme="udaipur"], [data-theme="genda"], [data-theme="sangeet"])
+    section[data-part="rsvp"] {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .print:is([data-theme="udaipur"], [data-theme="genda"], [data-theme="sangeet"])
+    [data-reply]
+    > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .print:is([data-theme="udaipur"], [data-theme="genda"], [data-theme="sangeet"])
+    [data-reply]
+    > div
+    > :is(svg, div) {
+    display: none;
+  }
+  .print[data-theme="shikara"] [data-part="rsvp"] [data-reply] {
+    aspect-ratio: 0.86;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 60px 8%;
+    background:
+      linear-gradient(transparent 5%, #211833a1 62%, #161a3bee),
+      var(--art) center/cover;
+    border-radius: 180px 180px 0 0;
+    outline: 1px solid;
+    outline-offset: 8px;
+    color: #fffbe4;
+  }
+  .print[data-theme="shikara"] [data-part="rsvp"] [data-reply] > div > div {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .print[data-live="true"] [data-part="rsvp"] :is(label, button[type="submit"]) {
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.3s ease;
+  }
+  .print[data-live="true"] [data-part="rsvp"] [role="status"] {
+    animation: reveal 0.55s var(--turn);
+  }
+  .print[data-live="true"] [data-part="rsvp"] form button[type="submit"]:enabled:hover {
+    transform: translateY(-2px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

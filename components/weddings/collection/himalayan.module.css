@@ -333,26 +333,11 @@
     serif;
   margin-bottom: 6px;
 }
-.page [data-part="events"] article button span:first-child {
-  font:
-    italic clamp(22px, 5cqw, 30px)/1 "Instrument Serif",
-    Georgia,
-    serif;
-}
-.page [data-part="events"] article button b {
-  line-height: 1.3;
-}
-.page [data-part="events"] article [aria-expanded="true"] span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 .page [data-part="story"] [data-layer="storyText"] {
   font: italic clamp(27px, 6.4cqw, 40px)/1.24 var(--heading-font);
   text-wrap: balance;
 }
 .page [data-part="guide"] {
-  max-width: 850px;
-  margin-inline: auto;
   text-align: start;
 }
 .page [data-guide] h2 {
@@ -366,15 +351,6 @@
 }
 .page [data-guide] p {
   margin-inline: 0;
-}
-.page footer::before {
-  display: block;
-  content: "";
-  width: min(64cqw, 325px);
-  aspect-ratio: 2;
-  margin: 0 auto 26px;
-  background: var(--art) center 49% / cover;
-  clip-path: ellipse(50% 50% at 50% 50%);
 }
 @media (prefers-reduced-motion: no-preference) {
   .page[data-live="true"] .ridge {
@@ -428,5 +404,205 @@
     from {
       translate: 0 58%;
     }
+  }
+}
+
+/* Trails, pass stubs, and a forest-line edge for the destination guide. */
+.page[data-theme="himalayan"] {
+  --copper: color-mix(in srgb, #ac572b 88%, var(--wine));
+  --linen: color-mix(in srgb, var(--paper) 93%, var(--wine));
+}
+.page[data-theme] nav {
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  border-bottom: 1px solid var(--copper);
+}
+.page[data-theme] nav button[data-jump] {
+  font: 400 clamp(16px, 4cqw, 21px)/1.2 var(--names-font);
+  letter-spacing: 0.015em;
+  text-transform: none;
+  padding-block: 9px;
+}
+.page[data-theme] nav button[data-jump="rsvp"] {
+  font:
+    600 clamp(11px, 2.8cqw, 13px)/1.3 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+  padding-inline: clamp(8px, 1.75cqw, 24px);
+  background: var(--wine);
+  color: var(--paper);
+}
+.page[data-theme] section[data-part="events"] .contours {
+  position: absolute;
+  inset: 50% auto auto -26%;
+  translate: 0 -50%;
+  z-index: 0;
+  opacity: 0.17;
+}
+.page[data-theme] section[data-part="events"] > h2 {
+  font: 400 clamp(46px, 6.6cqw, 88px)/1.09 var(--names-font);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page[data-theme] section[data-part="events"] > h2::before {
+  content: "";
+  display: block;
+  width: clamp(130px, 26cqw, 245px);
+  height: clamp(80px, 16cqw, 155px);
+  background: var(--art) center 51% / cover;
+  margin: 0 auto 24px;
+  clip-path: polygon(
+    0 100%,
+    0 83%,
+    19% 61%,
+    25% 63%,
+    44% 17%,
+    59% 44%,
+    72% 34%,
+    100% 86%,
+    100% 100%
+  );
+}
+.page[data-theme] [data-programme="ticket"] article {
+  background: var(--linen);
+  border-radius: 4px;
+}
+.page[data-theme] [data-programme="ticket"] article::before {
+  background: var(--wine);
+  border-inline-end: 1.5px dashed var(--paper);
+}
+.page [data-programme="ticket"] article[data-open="true"]::before {
+  background: var(--copper);
+}
+.page [data-programme="ticket"] article button > i:first-child {
+  position: relative;
+  color: var(--paper);
+}
+.page [data-programme="ticket"] article button b {
+  font: 400 clamp(29px, 3.9cqw, 46px)/1.16 var(--names-font);
+}
+.page [data-programme="ticket"] article p {
+  font-size: clamp(15px, 1.5cqw, 18px);
+}
+.page [data-part="story"] h2,
+.page[data-theme] [data-part="gallery"] h2,
+.page [data-part="family"] h2 {
+  font: italic 400 clamp(42px, 5.4cqw, 75px)/1.17 var(--names-font);
+}
+.page[data-theme] [data-framing="horizon"] [role="group"] {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+.page [data-framing="horizon"] [role="group"] > div:first-child > svg {
+  color: var(--copper);
+}
+.page [data-part="gallery"] {
+  background: var(--linen) url(/weddings/fibre.svg);
+}
+.page [data-part="gallery"] [data-custom="false"] [data-enlarge] {
+  outline: 6px solid #fffef6;
+  box-shadow: 0 14px 26px -14px #21332880;
+}
+.page [data-part="gallery"] button[aria-current] {
+  border: 3px solid var(--paper);
+  rotate: -4deg;
+}
+.page [data-part="gallery"] button[aria-current]:nth-child(2n) {
+  rotate: 4deg;
+}
+.page [data-part="gallery"] button[aria-current="true"] {
+  border-color: var(--copper);
+  rotate: 0deg;
+}
+.page[data-theme] section[data-part="family"] {
+  padding: clamp(70px, 9cqw, 135px) 13% clamp(98px, 14cqw, 218px);
+}
+.page[data-theme] section[data-part="family"] [data-edit="family"] {
+  font: 400 clamp(25px, 3.25cqw, 41px)/1.32 var(--heading-font);
+  max-width: 31ch;
+  text-wrap: balance;
+}
+.page[data-theme] section:is([data-part="family"], [data-part="rsvp"]) > .deodars {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  z-index: 0;
+  opacity: 0.75;
+}
+.page[data-theme] [data-part="guide"] {
+  margin: 0;
+  max-width: none;
+  padding-inline: 8%;
+  background: var(--wine);
+  color: var(--paper);
+}
+.page .route {
+  grid-column: 1/-1;
+  width: min(78cqw, 455px);
+  margin: auto;
+}
+.page[data-theme] [data-part="guide"] [data-guide] {
+  grid-column: auto;
+}
+.page[data-theme] [data-part="guide"] [data-guide]:nth-child(4) {
+  grid-column: 1/-1;
+}
+.page[data-theme] [data-part="guide"] [data-guide]::before {
+  background: #dfa681;
+}
+.page[data-theme] .route .path {
+  stroke: #dfa681;
+}
+.page[data-theme] section[data-part="rsvp"] {
+  padding-bottom: clamp(124px, 14cqw, 186px);
+  background:
+    linear-gradient(#162d25dc, #13241db5),
+    var(--art) center / cover;
+}
+.page[data-theme] section[data-part="rsvp"] > .deodars {
+  color: #0a1e1a;
+  opacity: 0.88;
+}
+.page [data-part="rsvp"] h2 {
+  font: italic 400 clamp(51px, 6.8cqw, 100px)/1.12 var(--names-font);
+}
+.page[data-theme] footer {
+  background: var(--paper) url(/weddings/fibre.svg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-programme="ticket"] article::before {
+    transition: background-color 0.38s;
+  }
+  .page [data-part="gallery"] button[aria-current] {
+    transition:
+      rotate 0.35s ease,
+      scale 0.35s ease;
+  }
+  .page [data-part="gallery"] button[aria-current]:hover {
+    scale: 1.05;
+    rotate: 0deg;
+  }
+  .page[data-live="true"] [data-seen="true"] .route .path {
+    animation: walk 2.6s ease-in-out both;
+  }
+  .page[data-live="true"] [data-seen="true"] > .deodars {
+    animation: treeline 1.4s cubic-bezier(0.16, 0.76, 0.23, 0.94) both;
+  }
+}
+@keyframes walk {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes treeline {
+  from {
+    translate: 0 24%;
+    opacity: 0.05;
   }
 }

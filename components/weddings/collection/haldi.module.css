@@ -415,3 +415,228 @@
     clip-path: inset(-40% -10% -40% -10%);
   }
 }
+
+/* A marigold party. Scalloped paper keeps the running order and the reply together. */
+.page[data-theme] nav:not([inert]) {
+  background: #ffcf54;
+  color: #751832;
+  gap: 0 clamp(8px, 3.1cqw, 42px);
+}
+.page[data-theme] nav [data-jump] {
+  font:
+    600 clamp(12px, 3cqw, 15px)/1.35 var(--scripts),
+    var(--font-outfit),
+    sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.page[data-theme] nav [data-jump="rsvp"] {
+  border-radius: 50%;
+  padding-inline: clamp(12px, 2.3cqw, 25px);
+  background: var(--wine);
+  color: var(--paper);
+  rotate: -5deg;
+}
+.page[data-theme] nav [data-jump="rsvp"]::after {
+  content: none;
+}
+.page[data-theme] [data-part="events"] {
+  display: block;
+  background: var(--paper) url("/weddings/fibre.svg");
+  background-blend-mode: multiply;
+}
+.page[data-theme] section[data-part="events"] h2,
+.page[data-theme] section[data-part="gallery"] h2 {
+  font:
+    400 clamp(31px, 5.2cqw, 68px)/1.25 var(--scripts),
+    Shrikhand,
+    serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.page [data-programme="garland"] {
+  max-width: 1100px;
+}
+.page [data-programme="garland"] [role="group"] {
+  margin: clamp(18px, 3cqw, 32px) auto clamp(32px, 4cqw, 56px);
+}
+.page[data-theme] [data-programme] article {
+  border: 0;
+  outline: 2px dotted currentColor;
+  outline-offset: -9px;
+  border-radius: 25px;
+}
+.page[data-theme] [data-programme] article b {
+  font:
+    400 clamp(28px, 4cqw, 43px)/1.1 var(--scripts),
+    "Instrument Serif",
+    serif;
+}
+.page [data-programme] article > button i:first-child {
+  border-radius: 24px 0 0 24px;
+}
+@container (min-width:900px) {
+  .page [data-programme] > div:last-child {
+    grid-template-columns: repeat(auto-fit, minmax(239px, 1fr));
+    align-items: start;
+    gap: 22px;
+  }
+  .page[data-theme] [data-programme="garland"] article:nth-child(n) {
+    padding: 20px clamp(18px, 2cqw, 30px) 15px;
+    min-height: 260px;
+    mask:
+      radial-gradient(circle 9px at 0 102px, transparent 8px, black 9px),
+      radial-gradient(circle 9px at 100% 102px, transparent 8px, black 9px);
+    mask-composite: intersect;
+    text-align: center;
+  }
+  .page[data-theme] [data-programme] article:nth-child(odd) {
+    rotate: -1.4deg;
+  }
+  .page[data-theme] [data-programme] article:nth-child(even) {
+    rotate: 1.4deg;
+  }
+  .page[data-theme] [data-programme="garland"] article > button {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 4px 0;
+  }
+  .page[data-theme] [data-programme="garland"] article > button i:first-child {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 79px;
+    background: url("/weddings/print/genda.svg") center 6px/113px auto no-repeat;
+    border-bottom: 1px dashed currentColor;
+    border-radius: 0;
+  }
+  .page[data-theme] [data-programme] article > div {
+    padding: 0 0 8px;
+  }
+  .page [data-programme] article > div > div {
+    justify-content: center;
+    gap: 0 10px;
+  }
+}
+.page[data-theme] .canopy {
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 82px;
+}
+.page .canopy .toran {
+  width: 260px;
+  left: 50%;
+  translate: -50% 0;
+}
+.page .canopy .toran::before,
+.page .canopy .toran::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 100%;
+  width: 400%;
+  background: url("/weddings/print/strings.svg") left center/25% 100% repeat-x;
+}
+.page .canopy .toran::after {
+  left: auto;
+  right: 100%;
+}
+.page[data-theme] [data-part="countdown"] {
+  padding-top: 127px;
+  background: var(--dots), #841036;
+}
+.page[data-theme] [data-part="countdown"] [data-clock] {
+  gap: clamp(5px, 1.4cqw, 22px);
+  max-width: 715px;
+}
+.page[data-theme] [data-part="countdown"] [data-clock] span {
+  border: 0;
+  gap: 12px;
+  font-weight: 600;
+}
+.page[data-theme] [data-clock] span strong {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0;
+  color: #861034;
+  background: #ffcd4a;
+  border-radius: 50%;
+  outline: 2px dotted #bd4636;
+  outline-offset: -6px;
+  font:
+    400 clamp(20px, 6.5cqw, 60px)/1 var(--scripts),
+    "Instrument Serif",
+    serif;
+  letter-spacing: 0;
+}
+.page[data-theme] .marigolds {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.marigolds i {
+  position: absolute;
+  width: clamp(44px, 9cqw, 146px);
+  aspect-ratio: 1;
+  background: url("/weddings/folklore/haldi-block.svg") center/contain no-repeat;
+}
+.marigolds i:nth-child(odd) {
+  left: -3%;
+}
+.marigolds i:nth-child(even) {
+  right: -3%;
+}
+.marigolds i:nth-child(-n + 2) {
+  top: -9%;
+}
+.marigolds i:nth-child(n + 3):nth-child(-n + 4) {
+  top: 28%;
+  scale: 0.5;
+}
+.marigolds i:nth-child(n + 5):nth-child(-n + 6) {
+  bottom: 21%;
+  scale: 0.6;
+}
+.marigolds i:nth-child(n + 7) {
+  bottom: -7%;
+}
+.page[data-theme] [data-part="rsvp"] form {
+  border-radius: 28px;
+  outline: 2px dotted #e78e3e;
+  outline-offset: -10px;
+  padding: clamp(27px, 5cqw, 44px);
+}
+.page[data-theme] [data-part="rsvp"] form button[type="submit"] {
+  border-radius: 26px;
+}
+.page[data-theme] [data-part="rsvp"] form input {
+  accent-color: var(--wine);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .canopy .toran {
+    animation: strung 0.9s ease-out backwards;
+  }
+  .page[data-live="true"] [data-seen="true"] .marigolds i {
+    animation: scatter 1s ease-out both;
+  }
+  .page[data-live="true"] [data-event] {
+    transition:
+      rotate 0.34s ease-out,
+      transform 0.34s ease-out;
+  }
+  .page[data-theme] [data-programme] article:nth-child(n):is(:hover, :focus-within) {
+    rotate: 0deg;
+  }
+}
+@keyframes scatter {
+  from {
+    opacity: 0;
+    transform: rotate(-40deg) scale(0.5);
+  }
+}

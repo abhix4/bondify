@@ -12,7 +12,7 @@ import {
   type Invitation,
   type Section,
 } from "@/lib/weddings/model";
-import { collection, isEdition } from "@/lib/weddings/collection";
+import { collection, isEdition, isWatercolour } from "@/lib/weddings/collection";
 import { attendanceNote } from "@/lib/weddings/details";
 import { copy as labels } from "@/lib/weddings/translations";
 import {
@@ -27,6 +27,7 @@ import {
 import { EditionCover, scriptOf } from "./collection/cover";
 import { book } from "./collection/registry";
 import { Soundtrack } from "./collection/music";
+import { FloatingMenu } from "./collection/watercolour";
 import fonts from "./scripts.module.css";
 import base from "./collection/base.module.css";
 import { families } from "@/lib/weddings/layout";
@@ -47,6 +48,8 @@ import { DateActions } from "./keepsake";
 import { Story } from "./story";
 import styles from "./invitation.module.css";
 import scenes from "./scenes.module.css";
+import programme from "./programme/programme.module.css";
+import replies from "./programme/reply.module.css";
 
 function colour(data: Invitation) {
   const theme = themes[data.theme];
@@ -56,6 +59,9 @@ function colour(data: Invitation) {
     "--names-font": '"Wedding Scripts", ' + families[data.font],
     "--heading-font": '"Wedding Scripts", ' + families[theme.heading],
     "--art": 'url("' + theme.art + '")',
+    ...(isWatercolour(data.theme) && {
+      "--portrait-art": 'url("' + theme.art.replace(".webp", "-mobile.webp") + '")',
+    }),
   } as CSSProperties;
 }
 
@@ -71,7 +77,14 @@ function Cover({
   const { first, second, cover, theme, font, ceremony, city, greeting } = data;
   if (isEdition(theme) || isInteractive(theme))
     return (
-      <EditionCover data={data} theme={theme} editing={editing} mini={false} style={colour(data)} />
+      <EditionCover
+        data={data}
+        theme={theme}
+        editing={editing}
+        mini={false}
+        onAdvance={onAdvance}
+        style={colour(data)}
+      />
     );
   const { art, opening } = themes[theme];
   if (theme !== "muhurtham" && theme !== "jaipur")
@@ -155,6 +168,17 @@ function Cover({
   );
 }
 
+function SectionArt({
+  data,
+  part,
+}: {
+  data: Invitation;
+  part: Section | "footer" | "guide" | "welcome";
+}) {
+  const Art = isEdition(data.theme) && book[data.theme].SectionArt;
+  return Art ? <Art data={data} part={part} /> : null;
+}
+
 function Countdown({ data, editing }: { data: Invitation; editing: boolean }) {
   const time = data.ceremony.time;
   const [now, setNow] = useState<number | null>(null);
@@ -176,6 +200,7 @@ function Countdown({ data, editing }: { data: Invitation; editing: boolean }) {
       <Border data={data} />
       <Heading data={data} id="countdown" />
       <Extras data={data} parent="countdown" />
+      <SectionArt data={data} part="countdown" />
       <div data-clock="">
         {labels(data.language).units.map((label, i) => (
           <span key={label}>
@@ -229,18 +254,19 @@ function RSVP({ slug, data }: { slug?: string; data: Invitation }) {
   }
   return (
     <section {...layer(data, "rsvp")} className={styles.rsvp} data-part="rsvp">
-      <div className={paper.reply}>
+      <div className={paper.reply} data-reply="">
         <Heading data={data} id="rsvp" />
         <ReplyMark data={data} />
       </div>
       <Extras data={data} parent="rsvp" />
+      <SectionArt data={data} part="rsvp" />
       {state === "sent" ? (
         <p role="status">
           <Check aria-hidden />
           {t.sent}
         </p>
       ) : (
-        <form onSubmit={submit}>
+        <form onSubmit={submit} data-response={state}>
           <label>
             {t.name}
             <input dir="auto" required name="name" maxLength={100} autoComplete="name" />
@@ -291,6 +317,7 @@ export default function InvitationPage({
   editing?: boolean;
 }) {
   const edition = isEdition(data.theme) ? data.theme : null;
+  const watercolour = isWatercolour(data.theme);
   const hasOpening = !edition || collection[edition].gesture !== "scroll";
   const t = labels(data.language);
   const [closed, setClosed] = useState(!open && hasOpening && data.envelope !== false);
@@ -335,7 +362,8 @@ export default function InvitationPage({
       if (!page || !cover) return;
       const top = nav?.getBoundingClientRect().bottom || 0;
       const bounds = cover.getBoundingClientRect();
-      const travelled = Math.max(0, top - bounds.top);
+      // The floating menu overlaps these covers. Start parallax only as the art leaves the screen.
+      const travelled = Math.max(0, (watercolour ? 0 : top) - bounds.top);
       const distance = page.getBoundingClientRect().bottom - bounds.top - window.innerHeight + top;
       const active = parts.filter((item) => item.getBoundingClientRect().top <= top + 94).pop()
         ?.dataset.part;
@@ -365,7 +393,7 @@ export default function InvitationPage({
       cover?.style.removeProperty("--travel");
       for (const reader of readers) reader.style.removeProperty("--read");
     };
-  }, [proof, live, data.theme, data.order]);
+  }, [proof, live, data.theme, data.order, watercolour]);
   useEffect(() => {
     const page = target.current;
     if (proof || !live || !page || !window.IntersectionObserver) return;
@@ -391,7 +419,7 @@ export default function InvitationPage({
     );
     if (!section) return;
     const bar = target.current?.querySelector("nav")?.getBoundingClientRect().bottom;
-    if (bar) section.style.scrollMarginTop = bar + "px";
+    if (bar) section.style.scrollMarginTop = watercolour ? "var(--preview-bar, 0px)" : bar + "px";
     section.tabIndex = -1;
     section.focus({ preventScroll: true });
     section.scrollIntoView({
@@ -404,6 +432,9 @@ export default function InvitationPage({
     (id) =>
       id === "events" ||
       id === "rsvp" ||
+      (watercolour &&
+        id === "family" &&
+        (data.family.trim() || data.grandparents?.trim() || editing)) ||
       (id === "gallery" && data.photos.length) ||
       (id === "story" &&
         (data.story.trim() || data.milestones?.some((m) => m.text.trim()) || editing)),
@@ -411,6 +442,11 @@ export default function InvitationPage({
   const guide = data.stay?.trim() || data.travel?.trim() || data.contact?.trim();
   if (guide)
     links.splice(links.includes("rsvp") ? links.indexOf("rsvp") : links.length, 0, "guide");
+  const guestGuide = (
+    <Guide data={data}>
+      <SectionArt data={data} part="guide" />
+    </Guide>
+  );
   function section(id: Section) {
     switch (id) {
       case "countdown":
@@ -419,7 +455,7 @@ export default function InvitationPage({
         return (
           <section key={id} {...layer(data, id)} data-part={id}>
             <Extras data={data} parent={id} />
-            <Heading data={data} id={id} />
+            <SectionArt data={data} part={id} />
             <Itinerary data={data} editing={editing} />
           </section>
         );
@@ -444,6 +480,7 @@ export default function InvitationPage({
             data.extras?.some((item) => item.parent === id && !item.look.hidden)) && (
             <section key={id} {...layer(data, id)} data-part={id}>
               <Extras data={data} parent={id} />
+              <SectionArt data={data} part={id} />
               {id === "family" && <Border data={data} />}
               <Heading data={data} id={id} />
               {id === "story" ? (
@@ -463,6 +500,7 @@ export default function InvitationPage({
           data.photos.length > 0 && (
             <section key={id} {...layer(data, id)} data-part={id}>
               <Extras data={data} parent={id} />
+              <SectionArt data={data} part={id} />
               <Heading data={data} id={id} />
               <Album data={data} editing={editing} />
             </section>
@@ -483,7 +521,7 @@ export default function InvitationPage({
           paper.page,
           classic ? stationery.page : "",
           arrival ? entrance.journey : "",
-          edition ? base.edition + " " + book[edition].page : "",
+          edition ? base.edition + " " + book[edition].page : programme.page + " " + replies.print,
         ].join(" ")}
         lang={data.language || "en"}
         dir={data.language === "ur" ? "rtl" : "ltr"}
@@ -505,42 +543,53 @@ export default function InvitationPage({
           />
         )}
         <div ref={target} tabIndex={-1} inert={locked} aria-hidden={locked}>
-          {!proof && (links.length > 0 || data.music) && (
-            <nav
-              aria-label="Wedding details"
-              className={styles.navigation + " " + suite.nav}
-              inert={editing}
-            >
-              <Monogram small data={data} />
-              {links.map((id) => (
-                <button key={id} data-jump={id} onClick={() => jump(id)}>
-                  {t.nav[id]}
-                </button>
-              ))}
-              {data.music && <Soundtrack language={data.language} />}
-            </nav>
-          )}
+          {!proof &&
+            (links.length > 0 || data.music) &&
+            (watercolour ? (
+              <FloatingMenu data={data} editing={editing} links={links} jump={jump} />
+            ) : (
+              <nav
+                aria-label="Wedding details"
+                className={styles.navigation + " " + suite.nav}
+                inert={editing}
+              >
+                <Monogram small data={data} />
+                {links.map((id) => (
+                  <button key={id} data-jump={id} onClick={() => jump(id)}>
+                    {t.nav[id]}
+                  </button>
+                ))}
+                {data.music && <Soundtrack language={data.language} />}
+              </nav>
+            ))}
           <Cover
             data={data}
             editing={editing}
-            onAdvance={!proof && arrival && !editing ? () => jump() : undefined}
+            onAdvance={
+              !proof && (arrival || watercolour || isInteractive(data.theme)) && !editing
+                ? () => jump()
+                : undefined
+            }
           />
           {!proof && (
             <>
-              <Welcome data={data} />
+              <Welcome data={data}>
+                <SectionArt data={data} part="welcome" />
+              </Welcome>
               {data.order.map((id) =>
                 id === "rsvp" ? (
                   <Fragment key={id}>
-                    <Guide data={data} />
+                    {guestGuide}
                     {section(id)}
                   </Fragment>
                 ) : (
                   section(id)
                 ),
               )}
-              {!data.order.includes("rsvp") && <Guide data={data} />}
+              {!data.order.includes("rsvp") && guestGuide}
               <footer {...layer(data, "footer")}>
                 <Extras data={data} parent="footer" />
+                <SectionArt data={data} part="footer" />
                 <Monogram data={data} />
                 {(data.closing || editing) && (
                   <p {...layer(data, "closing")} data-edit="closing" dir="auto">

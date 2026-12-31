@@ -224,3 +224,30 @@ export default function Lotus({ names, greeting, date, city, portrait, art, mini
     </>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "countdown")
+    return (
+      <div className={css.fountain} aria-hidden>
+        <i />
+        <i />
+        <i />
+        <Bloom />
+      </div>
+    );
+  if (part === "family" || part === "gallery")
+    return (
+      <div className={css.shoots} aria-hidden>
+        <Buds />
+        <Buds />
+      </div>
+    );
+  if (part === "footer")
+    return (
+      <div className={css.herons} aria-hidden>
+        <Egret />
+        <Egret />
+      </div>
+    );
+  return null;
+}

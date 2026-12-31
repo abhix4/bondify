@@ -164,3 +164,36 @@ export default function Himalayan({
     </>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "rsvp" || part === "family") return <Deodars />;
+  if (part === "events") return <Contours />;
+  if (part !== "guide") return null;
+  return (
+    <svg
+      className={css.route}
+      viewBox="0 0 420 108"
+      aria-hidden
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+    >
+      <path d="M5 87L61 51L83 69L149 20L184 46L214 32L289 89M190 54L246 10L334 80M268 26L302 19L363 75L386 65L415 79" />
+      <path
+        d="M117 44L144 37L149 20L153 37L173 38L164 43L142 40ZM215 34L246 10L270 29L251 23L264 42L242 27L224 48L232 28Z"
+        fill="currentColor"
+      />
+      <path
+        className={css.path}
+        d="M44 90C74 53 128 90 153 66C183 42 237 112 296 80Q328 63 367 93"
+        stroke="#994516"
+        strokeWidth="2"
+        pathLength="100"
+        strokeDasharray="3 2"
+      />
+      <circle cx="44" cy="90" r="4" fill="var(--paper)" />
+      <circle cx="367" cy="93" r="5" fill="#a35528" />
+      <path d="M367 91V54L389 61L367 68" fill="#a35528" />
+    </svg>
+  );
+}

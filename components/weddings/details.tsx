@@ -1,5 +1,5 @@
 import { attendanceSummary, type Language } from "@/lib/weddings/details";
-import { useId } from "react";
+import { useId, type PropsWithChildren } from "react";
 import { isArrival, formatTime, sortedEvents, type Invitation } from "@/lib/weddings/model";
 import styles from "./details.module.css";
 
@@ -64,7 +64,7 @@ function Rosette() {
   );
 }
 
-export function Welcome({ data }: Props) {
+export function Welcome({ data, children }: PropsWithChildren<Props>) {
   const bios = (["first", "second"] as const)
     .map((key) => {
       const index = data[`${key}IntroPhoto`];
@@ -76,6 +76,7 @@ export function Welcome({ data }: Props) {
   const illustrated = isArrival(data.theme) || bios.some(({ src }) => src);
   return (
     <section className={styles.welcome} data-part="welcome" data-illustrated={illustrated}>
+      {children}
       {data.message?.trim() && <p dir="auto">{data.message}</p>}
       {bios.length > 0 && (
         <>
@@ -154,11 +155,12 @@ function contactLinks(text: string) {
   });
 }
 
-export function Guide({ data }: Props) {
+export function Guide({ data, children }: PropsWithChildren<Props>) {
   const labels = captions[data.language || "en"];
   if (!data.travel?.trim() && !data.stay?.trim() && !data.contact?.trim()) return null;
   return (
     <section className={styles.guide} data-part="guide">
+      {children}
       {(["travel", "stay", "contact"] as const).map((key, i) => {
         const text = data[key]?.trim();
         return (

@@ -832,3 +832,120 @@
     font-size: min(2.7cqw, 34px);
   }
 }
+
+/* The postmark lifts the printed invitation out of the Goa postcard. */
+.postcard .sunStamp {
+  position: absolute;
+  inset: -13% -13% auto auto;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2;
+}
+.sunStamp::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border-radius: inherit;
+  border: 1px dashed #b73d17;
+}
+.postcard .sunStamp:focus-visible {
+  outline: 2px solid #8f3518;
+  outline-offset: 4px;
+}
+/* Reveal the portrait under the silver print. Leave the names above the vignette. */
+.noor button[data-optics="colour"] {
+  z-index: -2;
+}
+.noor:has([data-optics="colour"]) > div {
+  pointer-events: none;
+}
+.noor button[data-optics="colour"] img[alt] {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+/* The sample negative itself is monochrome. Warm its highlights when developed. */
+.noor button[data-optics="colour"] img[src="/weddings/photographs/sunlight.webp"] {
+  filter: sepia(0.92) saturate(2.25) hue-rotate(-17deg);
+}
+.noor button[data-optics="colour"] svg {
+  top: min(9cqw, 80px);
+  inset-inline-end: 8%;
+  bottom: auto;
+  width: clamp(44px, 6cqw, 56px);
+}
+.noor::after {
+  pointer-events: none;
+}
+.noor:has(button:focus-visible) button[data-optics="colour"] svg {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+/* Switch the houseboats and mountains of Dal Lake from sunset to starlight. */
+.shikara button[data-optics="night"] {
+  inset: clamp(20px, 5cqw, 52px) clamp(20px, 5cqw, 54px) auto auto;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+}
+.shikara button[data-optics="night"] svg {
+  width: 100%;
+  top: 50%;
+  left: 50%;
+}
+.shikara > svg:not(.geese) {
+  max-height: 64%;
+  mask-image: radial-gradient(ellipse 34% 30% at 50% 46%, transparent 30%, black 96%);
+  z-index: -1;
+  pointer-events: none;
+}
+.shikara:has([aria-pressed="true"]) > svg:not(.geese) {
+  opacity: 0.7;
+}
+.shikara:has([aria-pressed="true"]) {
+  color: #fff1cc;
+  background: linear-gradient(#0e1839, #353571 60%, #b57da2);
+}
+.shikara:has([aria-pressed="true"]) .dal::before {
+  box-shadow: 0 0 40px #eae9ff;
+  background: #f5f2ff;
+  translate: -50% -80%;
+}
+.shikara:has([aria-pressed="true"]) .range {
+  filter: brightness(0.59) contrast(1.13) hue-rotate(29deg) saturate(1.24);
+}
+.shikara:has([aria-pressed="true"]) .boat {
+  filter: drop-shadow(0 0 10px #f7b863b8);
+}
+.shikara:has([aria-pressed="true"]) .geese {
+  color: #fff6da;
+}
+@container (max-width:650px) {
+  .shikara:has([data-optics="night"]) .title {
+    padding-block-start: 25px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .noor button[data-optics="colour"] img {
+    scale: calc(1 + 0.1 * var(--travel, 0));
+    translate: 0 calc(4% * var(--travel, 0));
+  }
+  .postcard .sun,
+  .sunStamp,
+  .shikara .dal::before,
+  .shikara .range,
+  .shikara .boat,
+  .shikara {
+    transition:
+      filter 0.9s ease,
+      color 0.8s ease,
+      translate 0.8s ease,
+      scale 0.6s ease;
+  }
+  .postcard:has(.sunStamp:is(:hover, :focus-visible)) :is(.sun, .sunStamp) {
+    scale: 1.08;
+  }
+}

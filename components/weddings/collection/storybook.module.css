@@ -318,8 +318,9 @@
 }
 @container (min-width:900px) {
   .page [data-layer="cover"] {
-    min-height: min(68cqw, 775px);
+    min-height: clamp(510px, 100svh - var(--preview-bar, 0px) - 62px, 820px);
     padding-inline: 7% 5%;
+    padding-block: clamp(42px, 6svh, 75px);
   }
   .album {
     display: grid;
@@ -440,5 +441,223 @@
   }
   .next:hover svg {
     translate: 14%;
+  }
+}
+
+/* Tabs and graph paper continue the wire-bound book. */
+.page[data-theme="storybook"] nav {
+  background: #1a5149;
+  color: var(--paper);
+  padding-block: 9px 0;
+  gap: 0 clamp(6px, 2.4cqw, 32px);
+}
+.page[data-theme="storybook"] nav > bdi {
+  font:
+    400 30px/1.2 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] nav button {
+  font:
+    400 clamp(18px, 2cqw, 25px)/1.1 var(--scripts),
+    Caveat,
+    cursive;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.page[data-theme="storybook"] nav button[data-jump] {
+  padding-inline: clamp(4px, 1.4cqw, 20px);
+}
+.page[data-theme="storybook"] nav button[data-jump="rsvp"],
+.page[data-theme="storybook"] nav button[data-jump][aria-current="true"] {
+  background: var(--paper);
+  color: var(--wine);
+  border-radius: 8px 8px 0 0;
+  outline-color: var(--paper);
+}
+.page[data-theme="storybook"] nav button[data-jump="rsvp"] {
+  background: #f5c96d;
+  color: var(--wine);
+}
+.page[data-theme="storybook"] nav button[data-jump]::after {
+  content: none;
+}
+.page[data-theme="storybook"] [data-part] > .scribble {
+  position: absolute;
+  inset: 42px 9% auto auto;
+  rotate: -8deg;
+  width: clamp(54px, 12cqw, 150px);
+  color: var(--red-pencil);
+  pointer-events: none;
+}
+.page[data-theme="storybook"] section[data-part="events"] {
+  display: block;
+  background: #16483f;
+  color: var(--paper);
+}
+.page[data-theme="storybook"] section[data-part="events"] > h2 {
+  margin: 0 auto 0.48em;
+  font:
+    400 clamp(44px, 6.5cqw, 92px)/1.1 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] [data-part="events"] > .scribble {
+  inset-inline: 10% auto;
+  color: #f5c96d;
+}
+.page[data-theme="storybook"] [data-programme] {
+  --indent: clamp(62px, 15cqw, 106px);
+  max-width: 760px;
+}
+.page[data-theme="storybook"] [data-programme] [aria-pressed] {
+  font:
+    400 clamp(19px, 2cqw, 27px)/1.2 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] [data-programme] [aria-pressed="true"] {
+  color: #f5c96d;
+}
+.page[data-theme="storybook"] [data-programme] > div:last-child {
+  background: repeating-linear-gradient(transparent 0 33px, #91b8d54d 33px 34px), var(--paper);
+  color: var(--wine);
+  box-shadow:
+    4px 5px #fff2ce,
+    7px 8px #d1c6ad,
+    4px 12px 30px #0e282788;
+  padding: clamp(16px, 3cqw, 28px);
+  position: relative;
+}
+.page[data-theme="storybook"] [data-programme] > div:last-child::before {
+  content: "";
+  position: absolute;
+  inset: -12px auto auto 39%;
+  width: 23%;
+  height: clamp(23px, 3cqw, 34px);
+  background: var(--tape);
+  rotate: -4deg;
+  clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 64%, 98% 100%, 1% 100%, 3% 72%, 0 52%, 2% 27%);
+  pointer-events: none;
+}
+.page[data-theme="storybook"] [data-programme] article {
+  border-block-end: 1px dashed color-mix(in srgb, var(--red-pencil) 40%, transparent);
+}
+.page[data-theme="storybook"] [data-programme] article:last-child {
+  border-bottom: none;
+}
+.page[data-theme="storybook"] [data-programme] article b {
+  font:
+    400 clamp(32px, 4cqw, 52px)/1.2 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] [data-programme] article[data-open="true"] b {
+  color: var(--red-pencil);
+}
+.page[data-theme="storybook"] [data-programme] article button > i:first-child {
+  rotate: -6deg;
+}
+.page[data-theme="storybook"] [data-programme] article time {
+  font-size: clamp(13px, 1.5cqw, 16px);
+}
+.page[data-theme="storybook"] [data-programme] article p {
+  font:
+    400 clamp(20px, 2.2cqw, 25px)/1.34 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] [data-milestones] li strong {
+  padding-inline: 5px;
+  background: linear-gradient(transparent 55%, #ffdf728c 55% 87%, transparent 87%);
+}
+.page[data-theme="storybook"] [data-part="countdown"] {
+  background: var(--paper);
+  color: var(--wine);
+}
+.page[data-theme="storybook"] [data-clock] {
+  gap: 9px;
+  max-width: 720px;
+}
+.page[data-theme="storybook"] [data-clock] span {
+  color: var(--wine);
+  border: none;
+  background: #f5cc6d;
+  padding-block: clamp(14px, 2.2cqw, 29px);
+  rotate: -4deg;
+  box-shadow: 0 6px 9px #492e241f;
+  min-width: 0;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.page[data-theme="storybook"] [data-clock] span:nth-child(even) {
+  rotate: 4deg;
+  background: #cee0ba;
+}
+.page[data-theme="storybook"] [data-clock] span:nth-child(3) {
+  background: #f3bfa8;
+}
+.page[data-theme="storybook"] [data-clock] strong {
+  font:
+    400 clamp(31px, 8cqw, 74px)/1 var(--scripts),
+    Caveat,
+    cursive;
+}
+.page[data-theme="storybook"] section[data-part="rsvp"] {
+  background: #16483f;
+}
+.page[data-theme="storybook"] section[data-part="rsvp"] h2 {
+  font-size: clamp(53px, 9cqw, 112px);
+  color: #f5c96d;
+}
+.page[data-theme="storybook"] [data-part="rsvp"] .scribble {
+  inset-inline: 5% auto;
+  color: var(--paper);
+}
+.page[data-theme="storybook"] section[data-part="rsvp"] form {
+  background-image: repeating-linear-gradient(transparent 0 33px, #91b8d52e 33px 34px);
+  border-radius: 0;
+}
+.page[data-theme="storybook"] section[data-part="rsvp"] form button[type="submit"] {
+  background: var(--red-pencil);
+  letter-spacing: 0;
+  font:
+    400 26px/1.2 var(--scripts),
+    Caveat,
+    cursive;
+}
+.lastPage {
+  width: min(56cqw, 245px);
+  margin: 0 auto 26px;
+}
+@container (max-width:680px) {
+  .page[data-theme="storybook"] [data-part] > .scribble {
+    inset: 10px 3% auto auto;
+  }
+  .page[data-theme="storybook"] [data-part] > h2 {
+    margin-top: 0.3em;
+  }
+  .page[data-theme="storybook"] nav button {
+    font-size: clamp(16px, 4.7cqw, 21px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .scribble path:first-child {
+    stroke-dasharray: 1;
+    animation: draw 0.83s ease-out;
+  }
+  .page[data-theme="storybook"][data-live="true"] [data-clock] span {
+    transition:
+      translate 0.45s ease,
+      rotate 0.45s ease;
+  }
+  .page[data-theme="storybook"][data-live="true"] [data-clock] span:hover {
+    translate: 0 -6px;
+    rotate: 0deg;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }

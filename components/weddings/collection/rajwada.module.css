@@ -162,9 +162,6 @@
   object-fit: cover;
   object-position: center 62%;
 }
-.page nav {
-  border-top: 3px double var(--inlay);
-}
 .page [data-part] h2 {
   font-family: var(--heading-font);
   letter-spacing: -0.015em;
@@ -191,14 +188,6 @@
   width: min(42cqw, 174px);
   margin: 0 auto 0.22em;
   background: var(--inlay);
-}
-.page [data-part="events"] > :is(span, svg)[aria-hidden="true"] {
-  display: none;
-}
-.page [data-part="events"] article > button > span:first-child {
-  font:
-    400 clamp(18px, 5cqw, 28px)/1 "Bodoni Moda",
-    serif;
 }
 .page [data-part="events"] article b {
   font-family: "Wedding Scripts", "Cormorant Garamond", Georgia, serif;
@@ -282,6 +271,170 @@
   }
 }
 @keyframes uncurl {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Walk through the durbar. One framed miniature per celebration. */
+.page[data-theme] nav {
+  border-block: 3px double var(--inlay);
+  font-family: var(--scripts), "DM Sans", sans-serif;
+}
+.page[data-theme] nav button[data-jump="rsvp"] {
+  color: var(--paper);
+  background: var(--wine);
+  padding: 8px clamp(8px, 1.7cqw, 28px);
+  border: 3px double var(--paper);
+}
+.page[data-theme] section[data-part="events"] {
+  display: block;
+  background: linear-gradient(#be694526, transparent 46%), url(/weddings/fibre.svg), var(--paper);
+  border-block: 1px solid var(--bead);
+}
+.page section[data-part="events"] > h2 {
+  margin: 0 auto 28px;
+  text-align: center;
+}
+.page[data-theme] [data-programme] {
+  --indent: 0px;
+  max-width: 1130px;
+}
+.page[data-theme] [data-programme] > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 34px 4%;
+}
+.page[data-theme] [data-programme] article {
+  flex: 0 1 370px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: none;
+  text-align: center;
+}
+.page[data-theme] [data-programme] article::after {
+  content: none;
+}
+.page [data-programme] article > button {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 8px 0;
+  gap: 12px;
+}
+.page [data-programme] article > button > i:first-child {
+  width: clamp(143px, 33cqw, 192px);
+  outline: 3px double var(--inlay);
+  outline-offset: 6px;
+  margin: 0 auto 20px;
+  box-shadow: 0 14px 21px -8px #722d3138;
+}
+.page [data-programme] article > button > i:last-child {
+  border: 1px solid var(--inlay);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: var(--paper);
+}
+.page [data-programme] [data-open="true"] button > i:last-child {
+  background: var(--wine);
+  color: var(--paper);
+}
+.page [data-programme] article time {
+  font-size: clamp(12px, 1.15cqw, 15px);
+}
+.page [data-programme] article > div > div {
+  justify-content: center;
+}
+.page [data-programme] article p {
+  max-width: 38ch;
+  text-wrap: balance;
+}
+@container (min-width:755px) {
+  .page[data-theme] [data-programme] article {
+    flex-basis: 46%;
+  }
+}
+@container (min-width:1050px) {
+  .page[data-theme] [data-programme] article {
+    flex-basis: 30%;
+  }
+}
+.page[data-theme] .arcade {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(90px, 19cqw, 186px);
+  pointer-events: none;
+}
+.page[data-theme] section[data-part="family"] {
+  background: linear-gradient(transparent 40%, #dda27126), var(--paper);
+  padding-top: clamp(82px, 10cqw, 155px);
+  outline: none;
+}
+.page[data-theme] section[data-part="family"] p {
+  font-size: clamp(25px, 3.4cqw, 46px);
+  max-width: 25ch;
+}
+.page .rose {
+  width: clamp(116px, 17cqw, 184px);
+  color: var(--inlay);
+  margin: 0 auto 20px;
+}
+.page[data-theme] [data-part="gallery"] {
+  background: var(--stone);
+  color: var(--paper);
+}
+.page [data-part="gallery"] .rose {
+  color: var(--bead);
+}
+.page [data-part="gallery"] [data-album] button {
+  color: inherit;
+}
+.page[data-theme] section[data-part="rsvp"] {
+  color: var(--wine);
+  background: var(--paper) url(/weddings/fibre.svg);
+}
+.page[data-theme] section[data-part="rsvp"] form {
+  background: var(--paper);
+  border-color: var(--inlay);
+  box-shadow: 0 16px 42px -20px #5f1e304d;
+}
+.page section[data-part="rsvp"] form > button[type="submit"] {
+  background: var(--wine);
+  color: var(--paper);
+  outline-color: var(--inlay);
+}
+.page section[data-part="rsvp"] form input[type="checkbox"] {
+  accent-color: var(--wine);
+}
+.page[data-theme] footer {
+  padding-bottom: clamp(170px, 30cqw, 380px);
+  background:
+    linear-gradient(
+      var(--paper) 38%,
+      color-mix(in srgb, var(--paper) 80%, transparent) 53%,
+      transparent 79%
+    ),
+    var(--art) center 73% / cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-programme] article > button > i:first-child img {
+    transition: transform 0.56s ease;
+  }
+  .page [data-programme] article > button:is(:focus-visible, :hover) > i:first-child img {
+    transform: scale(1.12);
+  }
+  .page[data-live="true"] [data-seen="true"] .rose {
+    animation: relief 0.9s ease-out both;
+  }
+}
+@keyframes relief {
   from {
     clip-path: inset(0 50%);
   }

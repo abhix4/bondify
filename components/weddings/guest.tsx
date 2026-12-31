@@ -2,6 +2,7 @@
 
 import { EventSketch as Engraving } from "./engraving";
 import { EventSketch as Drawing } from "./motifs";
+import { ProgrammeHeading } from "./programme";
 import { copy, actions } from "@/lib/weddings/translations";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import {
@@ -26,11 +27,14 @@ import css from "./guest.module.css";
 
 const spring = { type: "spring", stiffness: 310, damping: 30 } as const;
 
-type Programme = "court" | "drawing" | "thread" | "garland" | "ticket" | "folio";
+type Programme = "court" | "drawing" | "thread" | "garland" | "ticket" | "folio" | "watercolour";
 type Gallery = "arches" | "prints" | "film" | "landscape" | "studio" | "garden";
 
 // The cover determines the paper and the way photographs are mounted independently.
 const treatments = {
+  phulkari: ["watercolour", "arches"],
+  chandni: ["watercolour", "landscape"],
+  palmgrove: ["watercolour", "garden"],
   rajwada: ["court", "arches"],
   gulmohar: ["garland", "prints"],
   editorial: ["folio", "studio"],
@@ -86,6 +90,25 @@ function Illustration({
 }) {
   const number = String(ordinal).padStart(2, "0");
   switch (treatments[data.theme][0]) {
+    case "watercolour": {
+      const scene =
+        data.theme === "palmgrove" && /sundowner/i.test(event.name)
+          ? "sunset"
+          : data.theme === "palmgrove" && /brunch/i.test(event.name)
+            ? "brunch"
+            : /jaggo/i.test(event.name)
+              ? "dhol"
+              : /boat|cruise|sail/i.test(event.name)
+                ? "lake"
+                : /beach|sundowner/i.test(event.name)
+                  ? "sea"
+                  : miniature(event.name);
+      return (
+        <i aria-hidden data-scene={scene}>
+          <img src="/weddings/collection/moments.webp" loading="lazy" alt="" />
+        </i>
+      );
+    }
     case "drawing":
       return (
         <i aria-hidden className={css.drawing}>
@@ -143,26 +166,40 @@ function Occasion({
   index,
   ordinal,
   editing,
+  current,
+  onOpen,
 }: {
   event: Celebration;
   data: Invitation;
   index: number;
   ordinal: number;
   editing: boolean;
+  current: boolean;
+  onOpen: () => void;
 }) {
-  const [expanded, setExpanded] = useState(index === 0);
+  const [expanded, setExpanded] = useState(
+    index === 0 || treatments[data.theme][0] === "watercolour",
+  );
   const open = editing || expanded;
   const { name, time, venue, note } = event;
   const id = useId();
   const reduced = useReducedMotion();
   return (
-    <article className={css.event} data-event={ordinal} data-open={open}>
+    <article
+      className={css.event}
+      data-event={ordinal}
+      data-open={open}
+      data-current={current && open}
+    >
       <button
         type="button"
         disabled={editing}
         aria-controls={id}
         aria-expanded={open}
-        onClick={() => setExpanded(!open)}
+        onClick={() => {
+          if (!open) onOpen();
+          setExpanded(!open);
+        }}
       >
         <Illustration data={data} event={event} ordinal={ordinal} />
         <span>
@@ -219,54 +256,68 @@ function Occasion({
 
 export function Itinerary({ data, editing }: { data: Invitation; editing: boolean }) {
   const [day, setDay] = useState("");
+  const [focus, setFocus] = useState(0);
   const events = sortedEvents(data);
   const reduced = useReducedMotion();
   const days = [...new Set(events.map((item) => item.time.slice(0, 10)).filter(Boolean))];
   const selected = !editing && days.includes(day) ? day : "";
+  const visible = events.filter((item) => item.time.startsWith(selected));
+  const featured = visible[focus] ?? visible[0];
   const group = useId();
   return (
-    <div className={css.itinerary} data-programme={treatments[data.theme][0]}>
-      {days.length > 1 && (
-        <div className={css.days} role="group" aria-label={copy(data.language).nav.events}>
-          {["", ...days].map((date) => (
-            <button
-              type="button"
-              key={date}
-              disabled={editing}
-              aria-pressed={selected === date}
-              onClick={() => setDay(date)}
-            >
-              {selected === date && (
-                <motion.span layoutId={group} transition={reduced ? { duration: 0 } : spring} />
-              )}
-              {date ? (
-                <bdi suppressHydrationWarning>
-                  {formatTime(date + "T12:00", false, data.language).replace(
-                    /[, ]*\p{Number}{4}.*$/u,
-                    "",
-                  )}
-                </bdi>
-              ) : (
-                copy(data.language).allDays
-              )}
-            </button>
-          ))}
-        </div>
-      )}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={selected}
-          className={css.list}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: reduced ? 0 : 0.16 }}
-        >
-          {events
-            .filter((item) => item.time.startsWith(selected))
-            .map((event, index) => (
+    <>
+      <ProgrammeHeading
+        data={data}
+        event={featured}
+        number={events.indexOf(featured) + 1}
+        total={events.length}
+      />
+      <div className={css.itinerary} data-programme={treatments[data.theme][0]}>
+        {days.length > 1 && (
+          <div className={css.days} role="group" aria-label={copy(data.language).nav.events}>
+            {["", ...days].map((date) => (
+              <button
+                type="button"
+                key={date}
+                disabled={editing}
+                aria-pressed={selected === date}
+                onClick={() => {
+                  if (date === selected) return;
+                  setDay(date);
+                  setFocus(0);
+                }}
+              >
+                {selected === date && (
+                  <motion.span layoutId={group} transition={reduced ? { duration: 0 } : spring} />
+                )}
+                {date ? (
+                  <bdi suppressHydrationWarning>
+                    {formatTime(date + "T12:00", false, data.language).replace(
+                      /[, ]*\p{Number}{4}.*$/u,
+                      "",
+                    )}
+                  </bdi>
+                ) : (
+                  copy(data.language).allDays
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={selected}
+            className={css.list}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: reduced ? 0 : 0.16 }}
+          >
+            {visible.map((event, index) => (
               <Occasion
                 ordinal={events.indexOf(event) + 1}
+                current={event === featured}
+                onOpen={() => setFocus(index)}
                 data={data}
                 key={index}
                 event={event}
@@ -274,9 +325,10 @@ export function Itinerary({ data, editing }: { data: Invitation; editing: boolea
                 editing={editing}
               />
             ))}
-        </motion.div>
-      </AnimatePresence>
-    </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </>
   );
 }
 

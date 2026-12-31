@@ -91,3 +91,46 @@ export default function Premiere({
     </>
   );
 }
+
+export function SectionArt({ part }: { part: string }) {
+  if (part === "events")
+    return (
+      <div aria-hidden className={css.director}>
+        <svg viewBox="0 0 150 127" fill="var(--cinema)" stroke="var(--cinema)" strokeWidth="3">
+          <g transform="rotate(-7 75 65)">
+            <rect x="20" y="46" width="110" height="72" rx="5" />
+            <g className={css.clapper}>
+              <rect x="20" y="30" width="110" height="16" rx="2" />
+              {[0, 1, 2, 3].map((n) => (
+                <path
+                  key={n}
+                  transform={"translate(" + n * 25 + " 0)"}
+                  d="M22 32H34L46 44H34Z"
+                  stroke="none"
+                  fill="var(--stock)"
+                />
+              ))}
+            </g>
+            {[0, 1, 2, 3].map((n) => (
+              <path
+                key={n}
+                transform={"translate(" + n * 25 + " 0)"}
+                d="M22 60H34L46 48H34Z"
+                stroke="none"
+                fill="var(--stock)"
+              />
+            ))}
+            <path d="M32 73H118M32 104H118" strokeWidth="1" stroke="var(--stock)" />
+            <path
+              d="M75 98C45 79 73 72 75 86C78 72 105 79 75 98"
+              fill="var(--saffron)"
+              stroke="none"
+            />
+          </g>
+        </svg>
+      </div>
+    );
+  if (part === "countdown" || part === "rsvp" || part === "footer")
+    return <div className={css.lights} aria-hidden />;
+  return null;
+}

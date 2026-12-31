@@ -51,6 +51,43 @@ test("every theme has a working sample and starts a separate empty draft", () =>
   }
 });
 
+test("new invitations start with their own section order and no sample RSVP wording", () => {
+  for (const key of model.themeList) {
+    const draft = model.emptyInvitation(key);
+    const sample = model.example(key);
+    assert.deepEqual(draft.order, sample.order, key);
+    assert.deepEqual([...draft.order].sort(), [...model.sections].sort(), key);
+    assert.equal(draft.rsvpQuestion, undefined, key);
+    draft.order.reverse();
+    assert.deepEqual(model.emptyInvitation(key).order, sample.order, key);
+  }
+  assert.equal(model.emptyInvitation("phulkari").order[0], "family");
+  assert.equal(model.emptyInvitation("chandni").order[0], "story");
+  assert.equal(model.emptyInvitation("palmgrove").order[0], "events");
+  assert.equal(model.emptyInvitation("noor").order[0], "gallery");
+});
+
+test("watercolours include dedicated phone art and keep example itineraries out of drafts", () => {
+  const keys = model.themeList.filter(collection.isWatercolour);
+  assert.deepEqual(keys, ["phulkari", "chandni", "palmgrove"]);
+  assert.ok(existsSync("public/weddings/collection/moments.webp"));
+  for (const theme of keys) {
+    const sample = model.example(theme);
+    const blank = model.emptyInvitation(theme);
+    assert.ok(existsSync("public/weddings/collection/" + theme + "-mobile.webp"));
+    assert.equal(collection.collection[theme].gesture, "scroll");
+    assert.equal(sample.rsvpEvents, true);
+    assert.equal(model.sortedEvents(sample).length, 4);
+    assert.equal(model.invitationSchema.safeParse({ ...sample, photos: [] }).success, true);
+    assert.equal(blank.travel, undefined);
+    assert.equal(blank.stay, undefined);
+    assert.equal(blank.grandparents, undefined);
+    assert.equal(blank.story, "");
+    assert.equal(blank.family, "");
+    assert.equal(blank.rsvpQuestion, undefined);
+  }
+});
+
 test("illustrated invitations retain each couple's data when switching designs", () => {
   const before = { ...invitation(), envelope: false, order: ["events", "story"] };
   for (const theme of ["sangeet", "baraat", "muhurtham", "jaipur", "pichwai", "pheras"]) {
@@ -104,6 +141,9 @@ test("interactive samples include local artwork and never populate a couple's dr
 
 test("each collection design has a complete preview and preserves a couple's own content", () => {
   const designs = [
+    "phulkari",
+    "chandni",
+    "palmgrove",
     "rajwada",
     "gulmohar",
     "editorial",

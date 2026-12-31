@@ -4,6 +4,7 @@ export type Composition = {
   data: Invitation;
   mini: boolean;
   editing: boolean;
+  onAdvance?: () => void;
   names: ReactNode;
   greeting: ReactNode;
   date: ReactNode;

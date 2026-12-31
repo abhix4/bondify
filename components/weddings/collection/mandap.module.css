@@ -149,12 +149,6 @@
 .page [data-mini="true"] .elevation [data-layer="greeting"] {
   margin-bottom: 3cqw;
 }
-.page [data-part="countdown"] {
-  background: var(--engraving);
-}
-.page nav {
-  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-}
 .page section[data-part] h2 {
   font:
     400 clamp(13px, 3.5cqw, 18px)/1.55 var(--scripts),
@@ -245,6 +239,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
     align-items: baseline;
     gap: 1em;
+    padding-inline-end: 10px;
   }
   .page section[data-part="events"] article time {
     font-size: 15px;
@@ -338,5 +333,172 @@
     89% {
       transform: rotate(1deg);
     }
+  }
+}
+
+/* Alternate the warm drawing board with blue construction plates. */
+.page[data-theme] nav {
+  font-family: var(--scripts), var(--heading-font);
+  background: var(--paper);
+  border-block: 1px solid var(--engraving);
+}
+.page[data-theme] nav button[data-jump] {
+  font-size: clamp(11px, 2.75cqw, 13px);
+  letter-spacing: 0.16em;
+}
+.page[data-theme] nav button[aria-current="true"] {
+  color: var(--ochre);
+}
+.page[data-theme] section[data-part] {
+  border-top: none;
+}
+.page[data-theme] section:is([data-part="events"], [data-part="rsvp"], [data-part="countdown"]) {
+  color: var(--paper);
+  background-color: var(--engraving);
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: clamp(22px, 3.5cqw, 65px) clamp(22px, 3.5cqw, 65px);
+}
+.page .plan {
+  width: clamp(125px, 24cqw, 298px);
+  color: currentColor;
+  margin: 0 auto 20px;
+  --paper: var(--engraving);
+  --ochre: #eeba78;
+}
+.page[data-theme] section[data-part="events"] > h2 {
+  font-size: clamp(14px, 2cqw, 22px);
+  margin-bottom: 28px;
+}
+.page[data-theme] section[data-part="events"] h2::after {
+  content: none;
+}
+.page [data-programme] article time {
+  font-size: clamp(12px, 1.1cqw, 15px);
+}
+.page [data-programme] article > button {
+  padding-block: clamp(22px, 3cqw, 37px);
+}
+.page[data-theme] [data-programme] article > button > i:first-child {
+  color: #edbd7f;
+  font: 400 clamp(13px, 2.55cqw, 18px)/1.5 var(--heading-font);
+  align-self: center;
+  width: 2.5em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+}
+.page [data-programme] article > button > i:first-child::after {
+  content: none;
+}
+.page[data-theme] [data-programme] article[data-open="true"] > button > i:first-child {
+  color: var(--engraving);
+  background: #edbd7f;
+}
+.page[data-theme] [data-programme] article b {
+  font-size: clamp(29px, 3.3cqw, 44px);
+}
+.page[data-theme] section[data-part="events"] article time {
+  font-weight: 400;
+}
+.page[data-theme] section[data-part="countdown"] {
+  outline: 1px solid #f7ebd050;
+  outline-offset: -22px;
+}
+.page[data-theme] section[data-part="rsvp"] form {
+  background: var(--paper);
+  color: var(--engraving);
+  padding: clamp(17px, 4.6cqw, 38px);
+  outline: 1px solid #fbf8ee8f;
+  outline-offset: 5px;
+}
+.page section[data-part="rsvp"] form > button[type="submit"] {
+  background: var(--engraving);
+  color: var(--paper);
+}
+.page section[data-part="rsvp"] form input:is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--engraving);
+}
+.page[data-theme] [data-part="story"] [data-slot] {
+  border-radius: 0;
+  outline: 1px solid var(--ochre);
+  outline-offset: 4px;
+}
+.page [data-part="story"] [data-layer="storyText"] {
+  max-width: 28ch;
+}
+.page[data-theme] [data-part="gallery"] [data-custom="false"] [data-enlarge] {
+  border: 1px solid var(--engraving);
+  padding: 7px;
+  border-radius: 0;
+}
+.page[data-theme] [data-part="family"] {
+  padding-inline: 18%;
+}
+.page[data-theme] [data-part="family"] .grove {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  max-height: 85%;
+  z-index: 0;
+}
+.page[data-theme] footer[data-layer="footer"]::before {
+  color: var(--ochre);
+  width: 145px;
+}
+@container (min-width:900px) {
+  .page[data-theme] section[data-part="events"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: 1fr auto;
+  }
+  .page[data-theme] [data-part="events"] > .plan {
+    grid-area: 1/1;
+    align-self: end;
+  }
+  .page[data-theme] section[data-part="events"] > h2 {
+    grid-area: 2/1;
+    margin-bottom: auto;
+  }
+  .page[data-theme] section[data-part="events"] > [data-programme] {
+    grid-area: 1/2/3/3;
+  }
+  .page[data-theme] section[data-part="rsvp"] > .plan {
+    position: absolute;
+    width: min(45cqw, 606px);
+    inset: 50% auto auto 26%;
+    translate: -50% -50%;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+@container (max-width:899px) {
+  .page section[data-part="rsvp"] > .plan {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-live="true"] [data-seen="true"] .plan path {
+    stroke-dasharray: 710;
+    animation: construct 1.8s cubic-bezier(0.22, 0.81, 0.38, 0.91) both;
+  }
+  .page [data-programme] article > button > i:first-child {
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+  .page [data-programme] article button:hover > i:first-child {
+    outline: 1px solid #edbd7f;
+    outline-offset: 4px;
+  }
+}
+@keyframes construct {
+  from {
+    stroke-dashoffset: 710;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
