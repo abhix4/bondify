@@ -13,14 +13,7 @@ export default function VideoInvitation() {
   const label = [t("common.preview"), t("footer.videos")].join(" · ");
 
   return (
-    <section className={styles.feature} aria-labelledby="video-heading">
-      <div className={styles.copy}>
-        <h2 id="video-heading">{t("footer.videos")}</h2>
-        <p>{t("home.videoPitch")}</p>
-        <Link href="/videos" className="app-button is-large">
-          {t("home.browseAllDesigns")} <ArrowRight size={18} />
-        </Link>
-      </div>
+    <div className={styles.feature}>
       <div className={styles.gallery}>
         <Image src="/landing/bengali.webp" alt="" fill unoptimized />
         <Image src="/landing/tamil.webp" alt="" fill unoptimized />
@@ -42,6 +35,9 @@ export default function VideoInvitation() {
           </button>
         )}
       </div>
-    </section>
+      <Link href="/videos" className="app-button is-secondary">
+        {t("home.browseAllDesigns")} <ArrowRight size={18} />
+      </Link>
+    </div>
   );
 }

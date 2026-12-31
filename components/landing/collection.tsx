@@ -7,6 +7,7 @@ import ChoiceRow, { revealFirstRow } from "../ui/choice-row";
 import { useRef, useState, useEffect } from "react";
 import { styles, templateNames, templates, type Template, type DesignStyle } from "@/lib/templates";
 import { useSavedDesigns } from "@/hooks/use-saved-designs";
+import VideoInvitation from "./video-invitation";
 import SampleDownload from "./sample-download";
 import Showcase, { DesignCard, Sample, WeddingCard, type Design } from "./showcase";
 import { useLocale } from "../locale-provider";
@@ -125,7 +126,14 @@ export default function Collection({
   weddingDesigns?: Design[];
 }) {
   const { t } = useLocale();
-  const [weddings, setWeddings] = useState(weddingDesigns.length > 0);
+  const products = {
+    weddings: t("home.weddingWebsites"),
+    videos: t("footer.videos"),
+    biodata: t("home.marriageBiodata"),
+  };
+  const [product, setProduct] = useState<keyof typeof products>(
+    weddingDesigns.length ? "weddings" : "biodata",
+  );
   const strip = useRef<HTMLDivElement>(null);
   const previewOrigin = useRef<DOMRect | null>(null);
   const [filter, setFilter] = useState<Filter>("All");
@@ -224,19 +232,18 @@ export default function Collection({
       id="templates"
       tabIndex={-1}
       className={catalogue ? "catalogue ui-gallery" : "collection"}
-      aria-label={weddings ? t("home.weddingWebsites") : t("home.marriageBiodata")}
-      aria-roledescription={catalogue ? undefined : "carousel"}
+      aria-label={products[product]}
+      aria-roledescription={catalogue || product === "videos" ? undefined : "carousel"}
     >
       {!catalogue && (
         <>
           <h2 className="sun-title">{t("home.findDesign")}</h2>
           <ChoiceRow className="product-switch" aria-label={t("home.chooseCollection")}>
-            <button aria-pressed={weddings} onClick={() => setWeddings(true)}>
-              {t("home.weddingWebsites")}
-            </button>
-            <button aria-pressed={!weddings} onClick={() => setWeddings(false)}>
-              {t("home.marriageBiodata")}
-            </button>
+            {(["weddings", "videos", "biodata"] as const).map((key) => (
+              <button key={key} aria-pressed={product === key} onClick={() => setProduct(key)}>
+                {products[key]}
+              </button>
+            ))}
           </ChoiceRow>
         </>
       )}
@@ -299,7 +306,9 @@ export default function Collection({
             {designs.map((design) => renderCard(design))}
           </div>
         </>
-      ) : weddings ? (
+      ) : product === "videos" ? (
+        <VideoInvitation />
+      ) : product === "weddings" ? (
         <Showcase
           key="weddings"
           designs={weddingDesigns}

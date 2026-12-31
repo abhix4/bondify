@@ -1,38 +1,17 @@
 .feature {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(32px, 7vw, 112px);
-  padding: clamp(48px, 6vw, 92px) 5%;
-  background: var(--cream);
-  color: var(--cocoa);
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  padding-top: 10px;
 }
 
-.copy {
-  max-width: 25rem;
-}
-
-.copy h2 {
-  font: 700 clamp(2.6rem, 5vw, 4.6rem)/1.05 var(--brush);
-  text-wrap: balance;
-}
-
-.copy p {
-  margin: 20px 0 26px;
-  font-size: var(--ui-input);
-  line-height: 1.6;
-  color: var(--caramel);
-}
-
-.copy:dir(rtl) svg {
+.feature:dir(rtl) a svg {
   transform: rotate(180deg);
 }
 
 .gallery {
   position: relative;
-  width: min(19vw, 260px);
-  margin-inline: min(10vw, 140px);
-  flex: none;
+  width: min(41vw, 220px);
   aspect-ratio: 9 / 16;
 }
 
@@ -69,15 +48,4 @@
 
 .gallery button:is(:hover, :focus-visible) svg {
   background: var(--rust);
-}
-
-@media (max-width: 800px) {
-  .feature {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .gallery {
-    width: min(41vw, 236px);
-  }
 }

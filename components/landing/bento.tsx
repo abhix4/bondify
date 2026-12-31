@@ -91,6 +91,28 @@ export default function Bento() {
           <ArrowUpRight className={css.arrow} />
         </Link>
 
+        <article className={css.video}>
+          <div className={css.copy}>
+            <h3>{t("footer.videos")}</h3>
+            <p>{t("home.videoPitch")}</p>
+            <Link className="app-button is-secondary" href="/videos">
+              {t("home.createVideo")} <ArrowUpRight />
+            </Link>
+          </div>
+          <div className={css.film} aria-hidden="true">
+            {["bengali", "tamil", "sikh"].map((name) => (
+              <Image
+                key={name}
+                src={`/landing/${name}.webp`}
+                alt=""
+                width={153}
+                height={272}
+                unoptimized
+              />
+            ))}
+          </div>
+        </article>
+
         <Link href="/create?import=pdf" className={css.import}>
           <DocumentArt />
           <div>

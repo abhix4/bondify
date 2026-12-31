@@ -1,4 +1,3 @@
-import VideoInvitation from "@/components/landing/video-invitation";
 import { Ribbon } from "@/components/landing/sunshine";
 import Site from "@/components/landing/site";
 import Collection from "@/components/landing/collection";
@@ -21,7 +20,6 @@ export default function Home() {
           title: themes[name].name,
         }))}
       />
-      <VideoInvitation />
       <Ribbon />
       <Bento />
       <Questions />
