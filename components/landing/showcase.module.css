@@ -209,6 +209,7 @@ img.paper {
   object-fit: cover;
 }
 .slide .film {
+  aspect-ratio: 9 / 16;
   cursor: pointer;
 }
 .film [data-film] {

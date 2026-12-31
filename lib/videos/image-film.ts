@@ -1,3 +1,4 @@
+import { portraitAssets, portraitScenes } from "./portrait-scenes";
 import { timeline } from "./invitation";
 import type { Scene } from "./render";
 
@@ -52,6 +53,7 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
   const src = (url: string) => assets.get(url) ?? xml(url);
   const image = (url: string, x: number, y: number, w: number, h: number) =>
     `<image href="${src(url)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+  const directed = portraitScenes(scene, timing, image, ease);
   const base = image(palace, 0, 0, 720, 1280);
   return (t: number) => {
     const page = timing.indexAt(t);
@@ -118,6 +120,10 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
         block(d.message, 466, 42, 0.63);
         block(d.rsvp || main?.date || "", 583, 35, 0.94);
       }
+    }
+    if (directed) {
+      const { background, lettering } = directed(page, local);
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280"><style>${css}</style>${background}<g transform="${lettering}" opacity="${leave}">${letter.join("")}</g></svg>`;
     }
     const actors: string[] = [];
     // Sprite cells retain the native aspect ratio of the supplied artwork.
@@ -193,17 +199,20 @@ export async function embeddedFilm(scene: Scene, signal: AbortSignal) {
     return data;
   }
   const { art, template } = scene;
-  const urls = new Set<string>([palace]);
-  if (template.id === "sikh") urls.add(cast);
-  if (
-    template.id !== "sikh" ||
-    scene.details.events.some(
-      (event) => event.setting === "original" || event.setting === "destination",
-    )
-  ) {
-    urls.add(art.cover.src);
-    if (art.detail) urls.add(art.detail.src);
-    for (const entry of Object.values(art.inserts ?? {})) urls.add(entry.src);
+  const urls = new Set(portraitAssets(template.id));
+  if (!urls.size) {
+    urls.add(palace);
+    if (template.id === "sikh") urls.add(cast);
+    if (
+      template.id !== "sikh" ||
+      scene.details.events.some(
+        (event) => event.setting === "original" || event.setting === "destination",
+      )
+    ) {
+      urls.add(art.cover.src);
+      if (art.detail) urls.add(art.detail.src);
+      for (const entry of Object.values(art.inserts ?? {})) urls.add(entry.src);
+    }
   }
   for (const photo of scene.photos ?? []) urls.add(photo.src);
   const faces = Object.values(fonts);

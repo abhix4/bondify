@@ -1090,9 +1090,13 @@ test("community image scenes keep editable copy and assets when seeking without 
     const timing = timeline(details, 0, template);
     const cover = frameAt(4);
     assert.match(cover, /A &amp; &lt;B&gt;/);
-    assert.match(cover, /pavilion.webp" x="0" y="0" width="720" height="1280"/);
+    const portrait = ["bengali", "tamil", "goan"].includes(template.id);
+    if (portrait) {
+      assert.ok(cover.includes("/portraits/" + template.id + "0.webp"));
+      assert.doesNotMatch(cover, /pavilion|<mask/);
+    } else assert.match(cover, /pavilion.webp" x="0" y="0" width="720" height="1280"/);
     assert.doesNotMatch(cover, /sky.webp/);
-    if (template.id !== "sikh") assert.match(cover, /cover.webp/);
+    if (!portrait && template.id !== "sikh") assert.match(cover, /cover.webp/);
     const withPhoto = imageFilm({ template, details, art, photos: [{ src: "photo.webp" }] });
     const closing = withPhoto(timing.startAt(timing.closing) + 3);
     assert.match(closing, /photo.webp/);
@@ -1100,7 +1104,11 @@ test("community image scenes keep editable copy and assets when seeking without 
     assert.doesNotMatch(cover, /<canvas|NaN|undefined/);
     for (const [i, event] of details.events.entries()) {
       const shot = frameAt(timing.startAt(i + 1) + 3);
-      assert.match(shot, /pavilion.webp/);
+      if (portrait) {
+        const key = template.id === "tamil" && i === 0 ? "swing" : template.id + (i + 1);
+        assert.ok(shot.includes("/portraits/" + key + ".webp"));
+        assert.doesNotMatch(shot, /pavilion|<mask/);
+      } else assert.match(shot, /pavilion.webp/);
       assert.ok(shot.includes(event.date));
       assert.ok(shot.includes(event.time));
     }
@@ -1112,5 +1120,27 @@ test("community image scenes keep editable copy and assets when seeking without 
       details.events[0].setting = "destination";
       assert.match(frameAt(timing.startAt(1) + 3), /detail.webp/);
     }
+  }
+});
+
+test("portrait artwork follows the ceremony after reordering and respects venue overrides", async () => {
+  const { imageFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  const { portraitAssets } = loadTs("lib/videos/portrait-scenes.ts");
+  for (const id of ["goan", "tamil", "bengali"]) {
+    const template = traditions.find(t => t.id === id);
+    const details = gallerySample(template, "Wedding");
+    details.events.reverse();
+    const timing = timeline(details, 0, template);
+    const shot = () => imageFilm({ template, details, art: {} })(timing.startAt(1) + 3);
+    assert.ok(shot().includes(id + "3.webp"));
+    for(const url of portraitAssets(id)) {
+      const metadata = await require("sharp")("public" + url).metadata();
+      assert.equal(metadata.format, "webp");
+      if (url.includes("/" + id)) assert.ok(Math.abs(metadata.width/metadata.height - 9/16)<0.02);
+    }
+    details.events[0].setting = "original";
+    assert.ok(shot().includes(id + "0.webp"));
+    details.events[0].setting = "destination";
+    assert.ok(shot().includes(id + "1.webp"));
   }
 });

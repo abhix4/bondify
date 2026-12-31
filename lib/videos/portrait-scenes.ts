@@ -1,0 +1,124 @@
+import type { Artwork, Scene } from "./render";
+import type { timeline } from "./invitation";
+
+const props = {
+  bengali: ["betel", "petals"],
+  tamil: ["garden", "swing", "jasmine"],
+  goan: ["branch", "petals"],
+};
+const asset = (name: string) => "/videos/portraits/" + name + ".webp";
+
+export function portraitAssets(id: string) {
+  if (!Object.hasOwn(props, id)) return [];
+  return [0, 1, 2, 3].map((i) => asset(id + i)).concat(props[id as keyof typeof props].map(asset));
+}
+
+// Gallery cards need only the opening composition. Decode all ceremony
+// assets before playback so the first frame of a new setting is ready.
+export async function loadPortraitArtwork(id: string, posterOnly: boolean): Promise<Artwork> {
+  const urls = portraitAssets(id);
+  const selected = posterOnly
+    ? urls.filter((url) => [asset(id + "0"), asset("betel"), asset("branch")].includes(url))
+    : urls;
+  const images = await Promise.all(
+    selected.map(async (url) => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return image;
+    }),
+  );
+  return { cover: images[0], lake: images[0], detail: images[1], portraits: images };
+}
+
+type ImageLayer = (url: string, x: number, y: number, w: number, h: number) => string;
+type Timing = ReturnType<typeof timeline>;
+
+export function portraitScenes(
+  scene: Scene,
+  timing: Timing,
+  image: ImageLayer,
+  ease: (n: number) => number,
+) {
+  const { template, details, photos = [] } = scene;
+  const id = template.id;
+  if (!portraitAssets(id).length) return;
+  const programme = template.tradition!.programme;
+  // Follow the named ceremony when users reorder or delete events.
+  function shot(page: number) {
+    const event = details.events[page - timing.eventsStart];
+    if (!event || event.setting === "original") return 0;
+    if (event.setting === "destination") return 1;
+    const index = programme.findIndex(
+      (item) => item.event.toLowerCase() === event.event.trim().toLowerCase(),
+    );
+    return index < 0 ? 0 : index + 1;
+  }
+  const layer = (name: string, x: number, y: number, w: number, h = w) =>
+    image(asset(name), x, y, w, h);
+  function paint(page: number, local: number) {
+    const index = shot(page);
+    const photo = photos[page - timing.photosStart];
+    const duration = timing.secondsAt(page);
+    const progress = ease(local / duration);
+    const cover = index === 0;
+    const swinging =
+      id === "tamil" &&
+      index === 1 &&
+      !photo &&
+      details.events[page - timing.eventsStart]?.setting !== "destination";
+    const scale = cover || swinging ? 1 : 1 + 0.034 * (index === 2 ? progress : 1 - progress);
+    let art = layer(
+      swinging ? "garden" : id + index,
+      360 * (1 - scale),
+      755 * (1 - scale),
+      720 * scale,
+      1280 * scale,
+    );
+    if (photo) {
+      // Use the actual uploaded portrait, with a narrow paper edge.
+      art += `<g transform="rotate(-3 360 888)"><rect x="74" y="546" width="572" height="686" fill="#fffaf1"/>${image(photo.src, 88, 560, 544, 658)}</g>`;
+    } else if (swinging) {
+      // A single damped pendulum. The seat and both occupants travel as one.
+      const angle = 3.1 * Math.cos(local * 1.76) * Math.exp(-0.42 * local);
+      art += `<g transform="rotate(${angle} 360 0)">`;
+      for (const x of [112, 608]) art += layer("jasmine", x - 43, -8, 86, 224);
+      art += layer("swing", -5, 202, 730, 1095) + "</g>";
+    } else if (id === "bengali" && page === 0) {
+      const part = ease((local - 0.32) / 2.15);
+      for (const side of [-1, 1]) {
+        const x = 360 + side * (140 + 515 * part);
+        art += `<g transform="translate(${x} ${1310 + 165 * part}) rotate(${side * (39 * part - 10)})">${layer("betel", -425, -850, 850)}</g>`;
+      }
+    } else if (id === "goan" && (cover || index === 3)) {
+      const move = ease(local / 2.6);
+      art += `<g transform="translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})">${layer("branch", -78, -116, 226)}</g>`;
+    }
+    if (!photo && ((id === "bengali" && index === 2) || (id === "goan" && index === 3))) {
+      for (const [x, delay] of [
+        [83, 0],
+        [596, 1.25],
+        [32, 2.6],
+      ]) {
+        const fall = ease((local - delay) / 4.1);
+        const drift = 42 * Math.sin(fall * 6);
+        art += `<g transform="translate(${x + drift} ${-105 + 1500 * fall}) rotate(${fall * 245})">${layer("petals", -49, -49, 98)}</g>`;
+      }
+    }
+    return art;
+  }
+  return (page: number, local: number) => {
+    const index = shot(page);
+    const short = id === "goan" && index === 0;
+    const offset = short ? -185 : id === "tamil" ? -155 : -170;
+    const x = short ? 398 : id === "bengali" ? 382 : 360;
+    const lettering = `translate(${x} ${offset + 45}) scale(${short ? 0.81 : 0.89}) translate(-360 0)`;
+    const current = paint(page, local);
+    const blend = page ? ease(local / 0.84) : 1;
+    const background =
+      blend === 1
+        ? current
+        : paint(page - 1, timing.secondsAt(page - 1)) + `<g opacity="${blend}">${current}</g>`;
+    return { background, lettering };
+  };
+}

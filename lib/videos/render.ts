@@ -67,6 +67,7 @@ const layersByFilm: Partial<Record<string, Layer[]>> = {
   vows: ["gardenia"],
 };
 export type Artwork = {
+  portraits?: HTMLImageElement[];
   cover: HTMLImageElement;
   lake: HTMLImageElement;
   detail?: HTMLImageElement;

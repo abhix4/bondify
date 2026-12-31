@@ -9,6 +9,7 @@ import {
   type Template,
 } from "@/lib/videos/invitation";
 import { drawFrame, loadArtwork, type Artwork } from "@/lib/videos/render";
+import { loadPortraitArtwork, portraitAssets } from "@/lib/videos/portrait-scenes";
 import "./lettering.css";
 import ImageStage from "./image-stage";
 
@@ -21,7 +22,10 @@ export function useArtwork(template: Template, visible = true, posterOnly = fals
       return;
     }
     let active = true;
-    loadArtwork(template, posterOnly)
+    const artwork = portraitAssets(template.id).length
+      ? loadPortraitArtwork(template.id, posterOnly)
+      : loadArtwork(template, posterOnly);
+    artwork
       .then((art) => {
         if (active) setResult({ id: template.id, art, posterOnly });
       })
