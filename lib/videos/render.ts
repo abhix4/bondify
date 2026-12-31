@@ -251,6 +251,8 @@ export async function loadArtwork(template: Template, posterOnly = false): Promi
   // Day and evening paintings can each accompany more than one ceremony.
   const paintings = new Map([[template.art, cover]]);
   for (const [key, filename] of Object.entries(template.story?.inserts ?? {})) {
+    // ImageStage shares one pavilion across community films.
+    if (template.tradition && key === "sky") continue;
     if (posterOnly && key !== "ganapati" && key !== "sky") continue;
     let image = paintings.get(filename);
     if (!image) {

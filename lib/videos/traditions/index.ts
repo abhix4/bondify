@@ -107,7 +107,10 @@ const all = [...central, ...east, ...hills, ...north, ...south, ...west];
 function makeTemplate(tradition: Tradition, index: number): Template {
   const { id, label, region, name, names, tags, programme } = tradition;
   const { stock, type, motion, pace } = directions[id];
-  const { ink, gold, backdrop } = stock;
+  const { gold, backdrop } = stock;
+  // The shared pavilion has ivory plaster even for evening ceremonies.
+  const ink =
+    id === "sikh" ? "#78233b" : parseInt(stock.ink.slice(1, 3), 16) > 200 ? stock.paper : stock.ink;
   const main = programme.find((item) => item.main)!;
   // Sample days are illustrative. The Mumbai chuppah is set on a Sunday.
   const date =
@@ -145,8 +148,5 @@ function makeTemplate(tradition: Tradition, index: number): Template {
 }
 
 export const traditions = Object.keys(directions).map((id, index) =>
-  makeTemplate(
-    all.find((tradition) => tradition.id === id)!,
-    index,
-  ),
+  makeTemplate(all.find((tradition) => tradition.id === id)!, index),
 );
