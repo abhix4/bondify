@@ -32,6 +32,8 @@ export type Stage = {
   p: CanvasRenderingContext2D;
   t: number;
   local: number;
+  eventName?: string;
+  manualArtwork?: boolean;
   u: number;
   enter: number;
   exit: number;

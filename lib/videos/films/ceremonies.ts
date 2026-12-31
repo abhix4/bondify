@@ -1,3 +1,4 @@
+import { pavilion, pendant, garlands, welcome } from "./pavilion";
 import { accents } from "./accents";
 import type { Film, Stage } from "./stage";
 import type { Emblem } from "../traditions/types";
@@ -119,14 +120,9 @@ function landscape(s: Stage, d: Direction, id: string) {
     // Keep a shared painting on the same camera even when a new title appears.
     let shot = page;
     while (shot > 0 && samePainting(shot, shot - 1)) shot--;
-    const focus =
-      id === "sikh" &&
-      shot >= timing.eventsStart &&
-      shot < timing.eventsStart + 2 &&
-      shot < timing.photosStart;
-    const push = focus ? (detail ? 235 : 315) : detail && shot > 1 ? 64 : 0;
+    const push = detail && shot > 1 ? 64 : 0;
     const side = 800 - inset + push + (detail ? 78 : 42) * (0.5 + 0.5 * sin(t * 0.44 + d.travel));
-    const x = (720 - side) / 2 + d.travel * glide - (focus && detail ? 112 : 0);
+    const x = (720 - side) / 2 + d.travel * glide;
     const y = 496 + inset + 5 * sin(t * 0.51);
     s.venue(x, y, side, side, 0.5, 0.5, page);
     accents(page === index ? s : { ...s, index: page }, id, x, y, side);
@@ -150,13 +146,29 @@ function direct(id: string, d: Direction, emblem: Emblem): Film {
     p.save();
     p.fillStyle = stock.paper;
     p.fillRect(0, 0, 720, 1280);
-    landscape(s, d, id);
-    if (!ornate) {
+    const hall = id === "sikh" && !s.manualArtwork;
+    if (hall) pavilion(s);
+    else {
+      landscape(s, d, id);
+      if (
+        !s.manualArtwork &&
+        (kind === "family" ||
+          (s.index === s.timing.eventsStart &&
+            s.timing.venueAt(s.index) === "destination" &&
+            !s.timing.paintingAt(s.index)))
+      ) {
+        welcome(s);
+      }
+      if (kind === "closing" || kind === "cover") garlands(s, stock.accent);
+    }
+    if (!ornate && !hall) {
       for (const side of [-1, 1]) {
         p.save();
         p.translate(side === 1 ? -24 : 744, -9);
         p.scale(side * (side === 1 ? 1 : 0.78), side === 1 ? 1.23 : 0.88);
         bough(p, t + side, night);
+        p.translate(70, 0);
+        pendant(p, t + side, 346 + 60 * side, 0.56);
         p.restore();
       }
     }
@@ -168,16 +180,16 @@ function direct(id: string, d: Direction, emblem: Emblem): Film {
       p.save();
       p.globalAlpha *=
         smooth((t + 0.12) / 0.64) * (s.index + 1 === s.timing.photosStart ? fade : 1);
-      p.translate(360, 63);
+      p.translate(360, hall ? 156 : 63);
       p.scale(0.58, 0.58);
       emblem(p, t, stock);
       p.restore();
     }
     p.globalAlpha = fade;
     const cover = kind === "cover";
-    s.text(360, end ? 315 : cover ? 324 : 318, end ? 0.96 : 0.94, {
+    s.text(360, hall ? 438 : end ? 315 : cover ? 324 : 318, hall ? 1 : end ? 0.96 : 0.94, {
       layout: cover && d.type.name === "book" ? "script" : layout,
-      ink: stock.ink,
+      ink: hall ? "#78213c" : stock.ink,
       gold: stock.gold,
     });
     p.restore();

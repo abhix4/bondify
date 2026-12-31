@@ -543,8 +543,25 @@ function drawnImages(scene, time) {
   return draws;
 }
 
-test("regional artwork dissolves on a change and holds the camera on a shared painting", () => {
+test("Sikh pavilion uses animated figures by default and respects manual scene choices", () => {
   const template = traditions.find((item) => item.id === "sikh");
+  const details = gallerySample(template, "Wedding");
+  const cover = { naturalWidth: 1080, naturalHeight: 1080 };
+  const detail = { ...cover };
+  const scene = { template, details, art: { cover, detail, lake: cover } };
+  const timing = timeline(details, 0, template);
+  for (let i = 0; i <= timing.closing; i++) {
+    assert.deepEqual(drawnImages(scene, timing.startAt(i) + 3), []);
+  }
+  const time = timing.startAt(1) + 3;
+  for (const [setting, image] of [["original", cover], ["destination", detail]]) {
+    details.events[0].setting = setting;
+    assert.deepEqual(drawnImages(scene, time).map((draw) => draw.image), [image]);
+  }
+});
+
+test("regional artwork dissolves on a change and holds the camera on a shared painting", () => {
+  const template = traditions.find((item) => item.id === "bengali");
   const details = gallerySample(template, "Wedding");
   const cover = { naturalWidth: 1080, naturalHeight: 1080 };
   const detail = { ...cover };

@@ -328,15 +328,19 @@ export function drawFrame(p: Pen, scene: Scene, t: number) {
   p.imageSmoothingQuality = "high";
   if (template.story) {
     const film = films[template.id];
-    film(
-      stage(p, template, art, t, timing, index, (x, y, scale, options = {}) => {
-        p.save();
-        p.translate(x, y);
-        p.scale(scale, scale);
-        drawPage(p, scene, t, timing, index, options);
-        p.restore();
-      }),
-    );
+    const shot = stage(p, template, art, t, timing, index, (x, y, scale, options = {}) => {
+      p.save();
+      p.translate(x, y);
+      p.scale(scale, scale);
+      drawPage(p, scene, t, timing, index, options);
+      p.restore();
+    });
+    if (template.tradition && shot.kind === "event") {
+      const event = scene.details.events[index - timing.eventsStart];
+      shot.eventName = event.event;
+      shot.manualArtwork = event.setting === "original" || event.setting === "destination";
+    }
+    film(shot);
   } else if (isStreet(template)) {
     journey(p, art.cover, template, t, timing, (page) => drawPage(p, scene, t, timing, page));
   } else {
@@ -447,7 +451,7 @@ function drawPage(
   let penTip: { x: number; y: number; opacity: number } | undefined;
   const reveal = (delay = 0) =>
     template.tradition
-      ? ease((local - (index ? 0.18 : 0) - delay * 0.78) / 1.02)
+      ? ease((local - (index ? 0.22 : 0.42) - delay * 1.54) / 1.14)
       : signing
         ? clamp((local - 2.22 - delay * 1.76) / 0.755)
         : words
