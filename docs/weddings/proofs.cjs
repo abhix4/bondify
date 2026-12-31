@@ -37,6 +37,10 @@ const keys = process.argv.length > 2 ? process.argv.slice(2) : require("./design
       await page.locator("[data-live=true]").waitFor();
       const frame = page.locator("[data-layer=cover]");
       await frame.evaluate(async (el) => {
+        if (el.closest("[data-locked]")?.querySelector("nav button[aria-controls]")) {
+          el.closest("[data-locked]").querySelector("nav").remove();
+          el.querySelector("button")?.remove();
+        }
         await Promise.all([
           document.fonts.ready,
           ...[...el.querySelectorAll("img")].map((n) => n.decode()),

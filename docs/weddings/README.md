@@ -1,12 +1,26 @@
 # Indian wedding collection
 
-Start the app with `npm run dev`, then [browse all 30 designs](http://localhost:3000/weddings). Choose **New collection** for the fifteen most recent designs or **Interactive** for the eighteen with a tap or drag opening. Open a name below to try its motion, switch between the phone and desktop views on a larger screen, or choose **Use design**. The preview has sample events and a disabled submit button. Editing starts with an empty draft or the four details you chose to preview.
+The [eleven-page lookbook](lookbook.pdf) pairs each desktop cover with its celebration schedule and phone design. The images work offline. Select a row to open that design in the local app on port 3000.
+
+Start the app with `npm run dev`, then [browse all 33 designs](http://localhost:3000/weddings). Choose **Watercolour** for the three painted invitations, **New collection** for the eighteen newest designs or **Interactive** for the eighteen with a tap or drag opening. Open a name below to try its motion, switch between the phone and desktop views on a larger screen, or choose **Use design**. The preview has sample events and a disabled submit button. Editing starts with an empty draft or the four details you chose to preview.
+
+| Watercolour invitation | Type and palette | Guest experience |
+| --- | --- | --- |
+| [Phulkari](http://localhost:3000/weddings/preview/phulkari?view=invitation) | Cormorant Garamond and DM Sans in burgundy and ivory | A pair of embroidered birds welcomes guests. A stitched star marks the wedding day on a calendar. |
+| [Chandni](http://localhost:3000/weddings/preview/chandni?view=invitation) | Italiana, Instrument Serif and DM Sans in midnight blue and gold | A brass astrolabe frames the palace. Choose **Make a wish** to send a shooting star across the lake. |
+| [Palm Grove](http://localhost:3000/weddings/preview/palmgrove?view=invitation) | Bodoni Moda and Outfit in palm green and coral | Press the illustrated postmark to move from the beach postcard to the itinerary tickets. The reply travels by airmail. |
+
+Use the menu to jump to celebrations or RSVP. Open the envelope under the countdown to turn over or download the invitation card. Each cover has separate desktop and phone artwork. Reduced motion keeps the illustrations still.
+
+In [Mayil](http://localhost:3000/weddings/preview/mayil), expand a celebration to set the hands of the peacock clock to its local time. [Shaadi Express](http://localhost:3000/weddings/preview/baraat) moves the rickshaw to the selected stop. [Blue Sangeet](http://localhost:3000/weddings/preview/sangeet) changes the record label. The [Kashmir Letters](http://localhost:3000/weddings/preview/shikara) moon switches the lake to night, and the sun stamp in [Goa Calling](http://localhost:3000/weddings/preview/goa) opens a keepsake card.
+
+The [watercolour artwork](../../public/weddings/collection) includes six covers and a shared sheet of event illustrations in `moments.webp`. The [original prompts](watercolour-prompts.json) correspond to each WebP filename and were used with the built-in image generator.
 
 Choose **Try your names** on the [gallery](http://localhost:3000/weddings) to fit the collection to two names, an optional city and the wedding date and time in India. The play control runs the actual opening on a card. In a full preview, use the side arrows or the left and right keys to change designs. Replay starts the current invitation again. The pencil edits the preview or restores the samples. [View a personalised example](screens/personalised-1440.jpg).
 
 Names and details in this preview stay in tab session storage. Opening **Use design** transfers only those four fields into a new editor document. A normal editor save will then store the draft on the device. Sample celebrations move with the chosen wedding day and retain their local times. They remain examples, including any venues, accompanying photography and family text.
 
-[Review all 30 designs offline](review.html) with mobile walkthroughs, phone and desktop pages, matching cards and multilingual samples. The [new design review](print-critique.md) records the critique before the final adjustments. See the [photographer credits](photographs.md) for the local photography. Hearts in the gallery save a shortlist on the current device.
+[Review the previous 30 designs offline](review.html) with mobile walkthroughs, phone and desktop pages, matching cards and multilingual samples. The [new design review](print-critique.md) records the critique before the final adjustments. See the [photographer credits](photographs.md) for the local photography. Hearts in the gallery save a shortlist on the current device.
 
 [See six interactions](motion/interactions.mp4) · [Watch all 18 openings in 36 seconds](motion/openings.mp4) · [Watch twelve designs in 24 seconds](motion/collection.mp4) · [Compare the three gateways side by side](motion/gateways.mp4) · [Invitation cards](keepsakes.jpg) · [Phone covers](phones.jpg) · [Desktop covers](desktops.jpg) · [Opening gestures](openings.jpg) · [All screenshots](screens) · [All recordings](motion)
 

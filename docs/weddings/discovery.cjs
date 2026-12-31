@@ -1,7 +1,10 @@
 const assert = require("node:assert/strict");
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 const fs = require("node:fs");
-const { editions } = require("../../tests/load-ts.cjs")("lib/weddings/collection.ts");
+const { editions, isWatercolour } = require("../../tests/load-ts.cjs")(
+  "lib/weddings/collection.ts",
+);
+const designs = require("./designs.cjs");
 const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
 (async () => {
   const browser = await chromium.launch({
@@ -51,7 +54,7 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
     await page.goto(site + "/weddings");
     const cards = page.locator("main article");
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await cards.count(), 30);
+    assert.equal(await cards.count(), designs.length);
     for (const width of [1440, 320, 390, 768, 1024]) {
       await page.setViewportSize({ width, height: width < 700 ? 844 : 990 });
       await page.waitForTimeout(200);
@@ -71,8 +74,11 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
     await page.getByRole("button", { name: "Save Rajwada" }).click();
     assert.equal(await cards.count(), 0);
     await page.getByRole("button", { name: "Browse designs" }).click();
-    await page.getByRole("button", { name: "New collection" }).click();
-    await page.waitForFunction(() => document.querySelectorAll("article").length === 15);
+    const filter = page.getByLabel("Filter wedding designs");
+    await filter.selectOption("Watercolour");
+    assert.equal(await cards.count(), editions.filter(isWatercolour).length);
+    await filter.selectOption("New collection");
+    assert.equal(await cards.count(), editions.length);
     await page.locator("main article img").evaluateAll((imgs) =>
       Promise.all(
         imgs.map((img) => {
@@ -85,8 +91,8 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
       assert.equal(await cards.locator('a[href="/weddings/create?theme=' + key + '"]').count(), 1);
       assert.equal(await cards.locator('a[href="/weddings/preview/' + key + '"]').count(), 1);
     }
-    await page.getByRole("button", { name: "Regional" }).click();
-    assert.equal(await cards.count(), 2);
+    await filter.selectOption("Regional");
+    assert.equal(await cards.count(), 3);
     await page.getByRole("link", { name: "Preview Kerala" }).click();
     await page.locator("[data-layer=cover]").waitFor();
     await page.getByRole("button", { name: "Mobile preview" }).click();

@@ -51,11 +51,12 @@ Run `npm run test:videos` to check the gallery, scene timing and recording optio
 
 ## Wedding websites
 
-Visit [the gallery](http://localhost:3000/weddings) to compare all 30 wedding designs.
-Use the heart to save a shortlist in this browser. The gallery and the editor show
-the same [rendered covers](docs/weddings/phones.jpg). The [collection guide](docs/weddings/README.md)
-links to every interactive preview, desktop and phone capture, full walkthrough,
-creative review, test results and instructions for adding designs.
+Visit [the gallery](http://localhost:3000/weddings) or browse the [illustrated lookbook](docs/weddings/lookbook.pdf) to compare all 33 wedding designs.
+Choose **Watercolour** to try [Phulkari](http://localhost:3000/weddings/preview/phulkari),
+[Chandni](http://localhost:3000/weddings/preview/chandni) and
+[Palm Grove](http://localhost:3000/weddings/preview/palmgrove).
+Use the heart to save a shortlist in this browser. The [collection guide](docs/weddings/README.md)
+links to every interactive preview and describes the gestures and artwork in each invitation.
 
 The [24-second film](docs/weddings/motion/collection.mp4) compares twelve designs.
 

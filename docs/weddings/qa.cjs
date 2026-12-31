@@ -72,7 +72,9 @@ async function openGesture(result) {
   result.opening = "Partial drag, cancel and Enter";
 }
 async function jump(id) {
-  await at('[data-jump="' + id + '"]').click();
+  const link = at('[data-jump="' + id + '"]');
+  if (!(await link.isVisible())) await at("nav button[aria-controls]").click();
+  await link.click();
   assert.equal(await page.evaluate(() => document.activeElement.dataset.part), id, "Section focus");
 }
 async function sample(key, result) {
@@ -112,6 +114,14 @@ async function sample(key, result) {
     "No hero animation found",
   );
   await page.emulateMedia({ reducedMotion: "reduce" });
+  if (key === "shikara" || key === "noor") {
+    const exposure = at("[data-layer=cover] button[data-optics]");
+    await exposure.press("Enter");
+    assert.equal(await exposure.getAttribute("aria-pressed"), "true");
+    await exposure.press("Enter");
+    assert.equal(await exposure.getAttribute("aria-pressed"), "false");
+    result.coverSwitch = true;
+  }
   const calendar = at("[data-part=countdown] a[download]");
   if (await calendar.count()) {
     const [file] = await Promise.all([page.waitForEvent("download"), calendar.click()]);
@@ -136,8 +146,18 @@ async function sample(key, result) {
   const events = at("[data-part=events] article");
   assert.equal(await events.count(), sample.events.length + 1);
   const event = events.filter({ hasText: sample.ceremony.name }).first();
+  if (collection.isWatercolour(key)) {
+    assert.equal(await event.locator("button").getAttribute("aria-expanded"), "true");
+    await event.locator("button").click();
+    assert.equal(await event.locator("button").getAttribute("aria-expanded"), "false");
+  }
   await event.locator("button").click();
   assert.equal(await event.locator("button").getAttribute("aria-expanded"), "true");
+  if (!collection.isEdition(key)) {
+    const print = at('[data-part=events] header time');
+    assert.equal(await print.getAttribute("datetime"), sample.ceremony.time + ":00+05:30");
+    result.programme = true;
+  }
   const maps = new URL(await event.locator("a[target=_blank]").getAttribute("href"));
   assert.equal(maps.searchParams.get("query"), sample.ceremony.venue);
   const [download] = await Promise.all([
@@ -163,6 +183,10 @@ async function sample(key, result) {
     count,
   );
   assert((await events.first().textContent()).includes(sample.events[0].name));
+  if (!collection.isEdition(key)) {
+    const print = at('[data-part=events] header time');
+    assert.equal(await print.getAttribute("datetime"), sample.events[0].time + ":00+05:30");
+  }
   result.events = true;
   await jump("gallery");
   const gallery = at("[data-part=gallery]");

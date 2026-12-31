@@ -4,6 +4,9 @@ const path = require("node:path");
 const fs = require("node:fs");
 const keys = require("./designs.cjs");
 const order = [
+  "phulkari",
+  "chandni",
+  "palmgrove",
   "rajwada",
   "editorial",
   "haldi",
@@ -37,6 +40,9 @@ const order = [
 ];
 const screens = path.join(__dirname, "screens");
 const names = {
+  phulkari: "Phulkari",
+  chandni: "Chandni",
+  palmgrove: "Palm Grove",
   rajwada: "Rajwada",
   editorial: "The Wedding Editorial",
   haldi: "Haldi & Marigold",

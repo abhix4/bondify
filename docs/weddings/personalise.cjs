@@ -1,6 +1,7 @@
 // Exercise real gallery proofs, tab-local previews and the fresh-draft handoff.
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 const assert = require("node:assert/strict");
+const designs = require("./designs.cjs");
 const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
 (async () => {
   const browser = await chromium.launch({
@@ -55,8 +56,8 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
     await page.waitForTimeout(350);
     await page.screenshot({ path: __dirname + "/screens/personalised-1440.jpg", quality: 86 });
     const cards = page.locator("main article");
-    assert.equal(await cards.count(), 30);
-    for (let i = 0; i < 30; i++) {
+    assert.equal(await cards.count(), designs.length);
+    for (let i = 0; i < designs.length; i++) {
       const card = cards.nth(i);
       await card.scrollIntoViewIfNeeded();
       const proof = card.locator("[data-proof]");
@@ -82,7 +83,7 @@ const site = process.env.WEDDING_URL || "http://127.0.0.1:3144";
         "Print size " + i,
       );
     }
-    console.log("30 personalised gallery covers fit");
+    console.log(designs.length, "personalised gallery covers fit");
     await link("Preview Rajwada").click();
     await page.locator("[data-kind] button").click();
     await page.locator("[data-live=true]").waitFor();

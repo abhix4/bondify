@@ -2,6 +2,8 @@
 
 ## Current edition
 
+The wedding design gallery uses [six stationery backdrops](../../public/weddings/showcase.webp) generated with the built-in OpenAI image tool. The [showcase prompt](prompts.json) produced a single sheet, exported as a 1374 × 1145 WebP. Each tile sits behind a separate invitation preview, so names and live opening animations remain editable.
+
 The latest covers use original SVG ornament drawn for the repository. [Living illustrations](../../components/weddings/collection/living.tsx) include the shikara, elephants and peacock, [skies](../../components/weddings/collection/skies.tsx) contains the doves, parakeets and fireworks, and the [Himalayan](../../components/weddings/collection/himalayan.tsx) and [Mandap](../../components/weddings/collection/mandap.tsx) pages contain the tree line and hanging bells. The [heirloom](../../public/weddings/heirloom) and [folklore](../../public/weddings/folklore) folders contain original drawing files for the borders, lamps, flowers and botanical details. [Printed cards](../../lib/weddings/keepsake.ts) reuse the assets documented here.
 
 The [story frames](../../components/weddings/story.tsx), [postmarks](../../components/weddings/correspondence.tsx), [entry illustrations](../../public/weddings/passage) and [celebration illustrations](../../public/weddings/occasions) were drawn in SVG for this project. These additions use no external invitation art. The illustrated backdrops and photographic assets below are still part of the collection.
