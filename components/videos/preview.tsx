@@ -34,6 +34,7 @@ export default function Preview({
 }) {
   return (
     <DialogPanel
+      blurBackdrop={false}
       className={playerCss.preview}
       title={template.name}
       description={

@@ -295,6 +295,7 @@ export default function VideoMaker({
       {preview && scene && (
         <Dialog.Root open onOpenChange={setPreview}>
           <DialogPanel
+            blurBackdrop={false}
             className={css.preview}
             title="Video preview"
             description={template.name + " · " + occasion}

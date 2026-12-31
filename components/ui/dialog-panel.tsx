@@ -11,6 +11,7 @@ type PanelProps = {
   children?: ReactNode;
   footer?: ReactNode;
   className?: string;
+  blurBackdrop?: boolean;
   busy?: boolean;
   closeLabel?: string;
 };
@@ -21,6 +22,7 @@ export function DialogPanel({
   children,
   footer,
   className = "",
+  blurBackdrop = true,
   busy = false,
   closeLabel,
 }: PanelProps) {
@@ -28,7 +30,10 @@ export function DialogPanel({
   const dismissLabel = closeLabel ?? t("common.close");
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className="ui-backdrop dialog-veil" />
+      <Dialog.Overlay
+        className="ui-backdrop dialog-veil"
+        style={blurBackdrop ? undefined : { backdropFilter: "none" }}
+      />
       <Dialog.Content className={`ui-dialog ${className}`} aria-busy={busy}>
         <div className="dialog-heading">
           <Dialog.Title>{title}</Dialog.Title>
