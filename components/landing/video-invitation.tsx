@@ -1,40 +1,59 @@
 "use client";
 
-import { ArrowRight, Play } from "lucide-react";
-import Image from "next/image";
+import * as Dialog from "@radix-ui/react-dialog";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { editorPath } from "@/lib/videos/invitation";
+import { traditions } from "@/lib/videos/traditions";
 import { useLocale } from "../locale-provider";
-import styles from "./video-invitation.module.css";
+import Preview from "../videos/preview";
+import Thumbnail from "../videos/thumbnail";
+import fonts from "../weddings/scripts.module.css";
+import Showcase from "./showcase";
+import css from "./showcase.module.css";
+
+const designs = traditions.map((template) => ({
+  name: template.id,
+  title: template.name,
+  template,
+}));
 
 export default function VideoInvitation() {
   const { t } = useLocale();
-  const [started, setStarted] = useState(false);
-  const label = [t("common.preview"), t("footer.videos")].join(" · ");
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   return (
-    <div className={styles.feature}>
-      <div className={styles.gallery}>
-        <Image src="/landing/bengali.webp" alt="" fill unoptimized />
-        <Image src="/landing/tamil.webp" alt="" fill unoptimized />
-        {started ? (
-          <video
-            aria-label={label}
-            src="/landing/wedding-invitation.mp4"
-            poster="/landing/sikh.webp"
-            autoPlay
-            muted
-            controls
-            playsInline
-            onEnded={() => setStarted(false)}
-          />
-        ) : (
-          <button type="button" aria-label={label} onClick={() => setStarted(true)}>
-            <Image src="/landing/sikh.webp" alt="" fill unoptimized />
-            <Play size={26} fill="currentColor" />
-          </button>
+    <div className={fonts.scripts}>
+      <Showcase
+        designs={designs}
+        previewOpen={previewOpen}
+        renderCard={({ title, template }) => (
+          <div className={css.card}>
+            <Dialog.Root onOpenChange={setPreviewOpen}>
+              <Dialog.Trigger
+                className={`${css.preview} ${css.film}`}
+                aria-label={`${t("template.preview")} ${title}`}
+              >
+                <Thumbnail template={template} occasion="Wedding" />
+                <span className={css.play}>
+                  <Play size={19} fill="currentColor" />
+                </span>
+              </Dialog.Trigger>
+              <Preview template={template} occasion="Wedding" />
+            </Dialog.Root>
+            <div className={css.caption}>
+              <Link
+                draggable={false}
+                href={editorPath(template, "Wedding")}
+                aria-label={`${t("home.createVideo")} ${title}`}
+              >
+                {title} <ArrowUpRight size={18} />
+              </Link>
+            </div>
+          </div>
         )}
-      </div>
+      />
       <Link href="/videos" className="app-button is-secondary">
         {t("home.browseAllDesigns")} <ArrowRight size={18} />
       </Link>

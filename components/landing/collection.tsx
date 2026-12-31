@@ -7,10 +7,12 @@ import ChoiceRow, { revealFirstRow } from "../ui/choice-row";
 import { useRef, useState, useEffect } from "react";
 import { styles, templateNames, templates, type Template, type DesignStyle } from "@/lib/templates";
 import { useSavedDesigns } from "@/hooks/use-saved-designs";
-import VideoInvitation from "./video-invitation";
+import dynamic from "next/dynamic";
 import SampleDownload from "./sample-download";
 import Showcase, { DesignCard, Sample, WeddingCard, type Design } from "./showcase";
 import { useLocale } from "../locale-provider";
+
+const VideoInvitation = dynamic(() => import("./video-invitation"));
 
 type SampleProps = { name: string; withPhoto: boolean };
 
@@ -233,7 +235,7 @@ export default function Collection({
       tabIndex={-1}
       className={catalogue ? "catalogue ui-gallery" : "collection"}
       aria-label={products[product]}
-      aria-roledescription={catalogue || product === "videos" ? undefined : "carousel"}
+      aria-roledescription={catalogue ? undefined : "carousel"}
     >
       {!catalogue && (
         <>
