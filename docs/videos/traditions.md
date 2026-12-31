@@ -1,5 +1,7 @@
 # Indian wedding invitations
 
+See the [community illustration guide](illustration-style.md) for the original style references and review checklist.
+
 [Compare the new artwork](card-redesign/index.html) or [review all 32 illustrated programmes](card-redesign/regional.md#programme-index). The individual invitations below are silent, 720 × 1280 MP4s at 24 frames per second. Each runs for 34–39 seconds and includes the couple’s names, three event cards and a closing monogram.
 
 ## Finding and editing a design

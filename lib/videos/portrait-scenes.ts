@@ -82,8 +82,8 @@ export function portraitScenes(
       // A single damped pendulum. The seat and both occupants travel as one.
       const angle = 3.1 * Math.cos(local * 1.76) * Math.exp(-0.42 * local);
       art += `<g transform="rotate(${angle} 360 0)">`;
-      for (const x of [112, 608]) art += layer("jasmine", x - 43, -8, 86, 224);
-      art += layer("swing", -5, 202, 730, 1095) + "</g>";
+      for (const x of [109, 611]) art += layer("jasmine", x - 52, -8, 104, 269);
+      art += layer("swing", 22, 248, 676, 1014) + "</g>";
     } else if (id === "bengali" && page === 0) {
       const part = ease((local - 0.32) / 2.15);
       for (const side of [-1, 1]) {
@@ -92,7 +92,7 @@ export function portraitScenes(
       }
     } else if (id === "goan" && (cover || index === 3)) {
       const move = ease(local / 2.6);
-      art += `<g transform="translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})">${layer("branch", -78, -116, 226)}</g>`;
+      art += `<g transform="translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})">${layer("branch", -32, -32, 204)}</g>`;
     }
     if (!photo && ((id === "bengali" && index === 2) || (id === "goan" && index === 3))) {
       for (const [x, delay] of [
@@ -109,10 +109,12 @@ export function portraitScenes(
   }
   return (page: number, local: number) => {
     const index = shot(page);
-    const short = id === "goan" && index === 0;
-    const offset = short ? -185 : id === "tamil" ? -155 : -170;
-    const x = short ? 398 : id === "bengali" ? 382 : 360;
-    const lettering = `translate(${x} ${offset + 45}) scale(${short ? 0.81 : 0.89}) translate(-360 0)`;
+    // Clear the topor on the Bengali cover, the chapel cross and the swing canopy.
+    const cover = index === 0;
+    const x = cover && id === "bengali" ? 351 : 360;
+    const y = cover ? (id === "goan" ? -140 : id === "tamil" ? -44 : 6) : -68;
+    const size = cover && id === "bengali" ? 0.72 : cover && id === "goan" ? 0.81 : 0.87;
+    const lettering = `translate(${x} ${y}) scale(${size}) translate(-360 0)`;
     const current = paint(page, local);
     const blend = page ? ease(local / 0.84) : 1;
     const background =
