@@ -13,6 +13,7 @@ export const en = {
 
   "nav.biodata": "Biodata",
   "nav.weddings": "Weddings",
+  "nav.videos": "Videos",
   "nav.howItWorks": "How it works",
   "nav.guides": "Guides",
   "nav.browseDesigns": "Browse designs",
@@ -22,6 +23,7 @@ export const en = {
   "footer.create": "Create with Bondify",
   "footer.biodata": "Marriage biodata",
   "footer.website": "Wedding website",
+  "footer.videos": "Invitation videos",
   "footer.invitations": "My invitations",
   "footer.about": "About Bondify",
   "footer.story": "Our story",

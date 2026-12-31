@@ -15,6 +15,7 @@ export const or: Messages = {
 
   "nav.biodata": "ବାୟୋଡାଟା",
   "nav.weddings": "ବିବାହ",
+  "nav.videos": "ଭିଡିଓ",
   "nav.howItWorks": "ଏହା କିପରି କାମ କରେ",
   "nav.guides": "ମାର୍ଗଦର୍ଶିକା",
   "nav.browseDesigns": "ଡିଜାଇନ୍ ଦେଖନ୍ତୁ",
@@ -24,6 +25,7 @@ export const or: Messages = {
   "footer.create": "Bondify ସହିତ ତିଆରି କରନ୍ତୁ",
   "footer.biodata": "ବିବାହ ବାୟୋଡାଟା",
   "footer.website": "ବିବାହ ୱେବସାଇଟ୍",
+  "footer.videos": "ନିମନ୍ତ୍ରଣ ଭିଡିଓ",
   "footer.invitations": "ମୋ ନିମନ୍ତ୍ରଣ",
   "footer.about": "Bondify ବିଷୟରେ",
   "footer.story": "ଆମ କାହାଣୀ",

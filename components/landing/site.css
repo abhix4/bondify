@@ -1014,6 +1014,12 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+@media (min-width: 801px) and (max-width: 940px) {
+  .invitation .menu,
+  .home-links {
+    gap: 14px;
+  }
+}
 .invitation .menu .home-links a {
   font-weight: 600;
   text-decoration: none;

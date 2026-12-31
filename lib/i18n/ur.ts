@@ -15,6 +15,7 @@ export const ur: Messages = {
 
   "nav.biodata": "بایوڈیٹا",
   "nav.weddings": "شادیاں",
+  "nav.videos": "ویڈیوز",
   "nav.howItWorks": "یہ کیسے کام کرتا ہے",
   "nav.guides": "رہنما",
   "nav.browseDesigns": "ڈیزائن دیکھیں",
@@ -24,6 +25,7 @@ export const ur: Messages = {
   "footer.create": "Bondify کے ساتھ بنائیں",
   "footer.biodata": "شادی کا بایوڈیٹا",
   "footer.website": "شادی کی ویب سائٹ",
+  "footer.videos": "دعوت نامے کی ویڈیوز",
   "footer.invitations": "میرے دعوت نامے",
   "footer.about": "Bondify کے بارے میں",
   "footer.story": "ہماری کہانی",

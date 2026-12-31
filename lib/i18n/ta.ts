@@ -15,6 +15,7 @@ export const ta: Messages = {
 
   "nav.biodata": "பயோடேட்டா",
   "nav.weddings": "திருமணங்கள்",
+  "nav.videos": "காணொளிகள்",
   "nav.howItWorks": "இது எப்படி வேலை செய்கிறது",
   "nav.guides": "வழிகாட்டிகள்",
   "nav.browseDesigns": "வடிவமைப்புகளைப் பார்",
@@ -24,6 +25,7 @@ export const ta: Messages = {
   "footer.create": "Bondify மூலம் உருவாக்கு",
   "footer.biodata": "திருமண பயோடேட்டா",
   "footer.website": "திருமண இணையதளம்",
+  "footer.videos": "அழைப்பிதழ் காணொளிகள்",
   "footer.invitations": "என் அழைப்பிதழ்கள்",
   "footer.about": "Bondify பற்றி",
   "footer.story": "எங்கள் கதை",

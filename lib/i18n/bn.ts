@@ -15,6 +15,7 @@ export const bn: Messages = {
 
   "nav.biodata": "বায়োডাটা",
   "nav.weddings": "বিবাহ",
+  "nav.videos": "ভিডিও",
   "nav.howItWorks": "এটি কীভাবে কাজ করে",
   "nav.guides": "গাইড",
   "nav.browseDesigns": "ডিজাইন দেখুন",
@@ -24,6 +25,7 @@ export const bn: Messages = {
   "footer.create": "Bondify-এর সঙ্গে তৈরি করুন",
   "footer.biodata": "বিবাহের বায়োডাটা",
   "footer.website": "বিবাহের ওয়েবসাইট",
+  "footer.videos": "আমন্ত্রণের ভিডিও",
   "footer.invitations": "আমার নিমন্ত্রণপত্র",
   "footer.about": "Bondify সম্পর্কে",
   "footer.story": "আমাদের গল্প",

@@ -77,6 +77,7 @@ export default function HomeHeader({ home }: { home: boolean }) {
         <div id="home-links" className="home-links">
           <Link href="/templates">{t("nav.biodata")}</Link>
           <Link href="/weddings">{t("nav.weddings")}</Link>
+          <Link href="/videos">{t("nav.videos")}</Link>
           <Link href={home ? "#how-it-works" : "/#how-it-works"}>{t("nav.howItWorks")}</Link>
           <Link href="/blogs">{t("nav.guides")}</Link>
           <LanguageSwitcher />

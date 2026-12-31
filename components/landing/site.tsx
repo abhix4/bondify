@@ -22,6 +22,7 @@ export default function Site({ children, home = false }: { children: ReactNode; 
               <strong>{t("footer.create")}</strong>
               <Link href="/create">{t("footer.biodata")}</Link>
               <Link href="/weddings/create">{t("footer.website")}</Link>
+              <Link href="/videos">{t("footer.videos")}</Link>
               <Link href="/weddings/dashboard">{t("footer.invitations")}</Link>
             </div>
             <div>

@@ -15,6 +15,7 @@ export const gu: Messages = {
 
   "nav.biodata": "બાયોડેટા",
   "nav.weddings": "લગ્ન",
+  "nav.videos": "વિડિયો",
   "nav.howItWorks": "તે કેવી રીતે કામ કરે છે",
   "nav.guides": "માર્ગદર્શિકા",
   "nav.browseDesigns": "ડિઝાઇન જુઓ",
@@ -24,6 +25,7 @@ export const gu: Messages = {
   "footer.create": "Bondify સાથે બનાવો",
   "footer.biodata": "લગ્ન બાયોડેટા",
   "footer.website": "લગ્ન વેબસાઇટ",
+  "footer.videos": "આમંત્રણના વિડિયો",
   "footer.invitations": "મારા આમંત્રણો",
   "footer.about": "Bondify વિશે",
   "footer.story": "અમારી વાર્તા",

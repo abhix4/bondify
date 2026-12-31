@@ -15,6 +15,7 @@ export const kn: Messages = {
 
   "nav.biodata": "ಬಯೋಡಾಟಾ",
   "nav.weddings": "ವಿವಾಹಗಳು",
+  "nav.videos": "ವೀಡಿಯೊಗಳು",
   "nav.howItWorks": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
   "nav.guides": "ಮಾರ್ಗದರ್ಶಿಗಳು",
   "nav.browseDesigns": "ವಿನ್ಯಾಸಗಳನ್ನು ನೋಡಿ",
@@ -24,6 +25,7 @@ export const kn: Messages = {
   "footer.create": "Bondify ಯೊಂದಿಗೆ ರಚಿಸಿ",
   "footer.biodata": "ವಿವಾಹ ಬಯೋಡಾಟಾ",
   "footer.website": "ವಿವಾಹ ಜಾಲತಾಣ",
+  "footer.videos": "ಆಮಂತ್ರಣ ವೀಡಿಯೊಗಳು",
   "footer.invitations": "ನನ್ನ ಆಹ್ವಾನಗಳು",
   "footer.about": "Bondify ಕುರಿತು",
   "footer.story": "ನಮ್ಮ ಕಥೆ",
