@@ -427,6 +427,8 @@ export const paperPalace: Film = (s) => {
   }
   s.text(360, 528, s.kind === "family" ? 0.92 : 1, {
     layout: "press",
+    advance: s.kind === "cover" ? 0.62 : 0,
+    largeTime: true,
     ink: lit ? cream : "#712534",
     gold: lit ? saffron : "#c26726",
   });
