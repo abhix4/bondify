@@ -2,27 +2,45 @@ import { svg, type Layer } from "./image-layers";
 import type { Artwork, Scene } from "./render";
 import { translate, type timeline } from "./invitation";
 import { accentLayer, accents, sequences } from "./portrait-direction";
+import {
+  coverAssets,
+  group,
+  hinge,
+  piece,
+  portrait,
+  stages,
+  theatre,
+  unit,
+  usesDoors,
+  type ImageLayer,
+} from "./community-stage";
 
+const sikhArt = [
+  "/videos/illustrated/videos/traditions/sikh.webp",
+  "/videos/illustrated/videos/traditions/sikh-detail.webp",
+];
 const props: Record<string, string[]> = {
   ...Object.fromEntries(Object.entries(sequences).map(([id, sequence]) => [id, accents(sequence)])),
-  bengali: ["betel", "petals"],
+  bengali: ["petals"],
   tamil: ["garden", "swing", "jasmine"],
   goan: ["branch", "petals"],
+  sikh: [],
 };
-const asset = (name: string) => "/videos/portraits/" + name + ".webp";
 
-export function portraitAssets(id: string) {
-  if (!Object.hasOwn(props, id)) return [];
-  return [0, 1, 2, 3].map((i) => asset(id + i)).concat(props[id].map(asset));
+export function portraitAssets(id: string, posterOnly = false) {
+  if (!Object.hasOwn(stages, id)) return [];
+  const urls = coverAssets(id);
+  if (id === "bengali") urls.push(portrait("betel"));
+  if (posterOnly) return urls;
+  if (usesDoors(stages[id].frame)) urls.push(piece("Doors"));
+  if (id === "sikh") urls.push(...[1, 2, 3].map((n) => piece("milni" + n)), ...sikhArt);
+  else urls.push(...[0, 1, 2, 3].map((n) => portrait(id + n)));
+  return [...new Set([...urls, ...props[id].map(portrait)])];
 }
 
-// Gallery cards need only the opening composition. Decode all ceremony
-// assets before playback so the first frame of a new setting is ready.
+// Only decode the opening layers while a poster is visible in the gallery.
 export async function loadPortraitArtwork(id: string, posterOnly: boolean): Promise<Artwork> {
-  const urls = portraitAssets(id);
-  const selected = posterOnly
-    ? urls.filter((url) => [asset(id + "0"), asset("betel"), asset("branch")].includes(url))
-    : urls;
+  const selected = portraitAssets(id, posterOnly);
   const images = await Promise.all(
     selected.map(async (url) => {
       const image = new Image();
@@ -34,7 +52,6 @@ export async function loadPortraitArtwork(id: string, posterOnly: boolean): Prom
   return { cover: images[0], lake: images[0], detail: images[1], portraits: images };
 }
 
-type ImageLayer = (url: string, x: number, y: number, w: number, h: number) => Layer;
 type Timing = ReturnType<typeof timeline>;
 
 export function portraitScenes(
@@ -45,7 +62,7 @@ export function portraitScenes(
 ) {
   const { template, details, photos = [] } = scene;
   const id = template.id;
-  if (!Object.hasOwn(props, id)) return;
+  const stage = theatre(id, image);
   const sequence = sequences[id];
   const programme = template.tradition!.programme;
   // Follow the named ceremony when users reorder or delete events.
@@ -60,7 +77,6 @@ export function portraitScenes(
     // The blank editor starts with a generic Wedding slot, before the couple
     // adds their community programme or names a specific ceremony.
     if (
-      sequence &&
       event.id === 0 &&
       details.occasion === "Wedding" &&
       event.event.trim().toLowerCase() === translate("Wedding", details.language).toLowerCase()
@@ -70,31 +86,21 @@ export function portraitScenes(
     return 0;
   }
   const layer = (name: string, x: number, y: number, w: number, h = w) =>
-    image(asset(name), x, y, w, h);
-  function paint(page: number, local: number) {
-    const index = shot(page);
-    const photo = photos[page - timing.photosStart];
-    const duration = timing.secondsAt(page);
-    const progress = ease(local / duration);
+    image(portrait(name), x, y, w, h);
+  function paint(page: number, index: number, local: number, progress: number) {
     const cover = index === 0;
     const swinging =
       id === "tamil" &&
       index === 1 &&
-      !photo &&
       details.events[page - timing.eventsStart]?.setting !== "destination";
     const cut = sequence?.[index];
-    if (cut && !photo) {
+    if (cut) {
       const [, travel, cue] = cut;
-      const closing = page === timing.closing;
-      const scale =
-        1 +
-        (closing
-          ? 0.065 * progress
-          : (Math.abs(travel) * (travel > 0 ? progress : 1 - progress)) / 100);
+
+      const scale = 1 + (Math.abs(travel) * (travel > 0 ? progress : 1 - progress)) / 100;
       // Zoom about the subject, with lettering on a separate, steady plane.
       const painting = layer(id + index, 0, 0, 720, 1280);
-      const foreground =
-        cue && !closing && scene.art.portraits?.length !== 1 ? accentLayer(cue, local, layer) : [];
+      const foreground = cue ? accentLayer(cue, local, layer) : [];
       // Keep the painting mounted as petals enter and leave the frame.
       return [
         svg("g", { transform: `translate(360 860) scale(${scale}) translate(-360 -860)` }, [
@@ -113,15 +119,7 @@ export function portraitScenes(
         1280 * scale,
       ),
     ];
-    if (photo) {
-      // Use the actual uploaded portrait, with a narrow paper edge.
-      art.push(
-        svg("g", { transform: "rotate(-3 360 888)" }, [
-          svg("rect", { x: 74, y: 546, width: 572, height: 686, fill: "#fffaf1" }),
-          image(photo.src, 88, 560, 544, 658),
-        ]),
-      );
-    } else if (swinging) {
+    if (swinging) {
       // A single damped pendulum. The seat and both occupants travel as one.
       const angle = 3.1 * Math.cos(local * 1.76) * Math.exp(-0.42 * local);
       art.push(
@@ -130,29 +128,15 @@ export function portraitScenes(
           layer("swing", 22, 248, 676, 1014),
         ]),
       );
-    } else if (id === "bengali" && page === 0) {
-      const part = ease((local - 0.32) / 2.15);
-      for (const side of [-1, 1]) {
-        const x = 360 + side * (140 + 515 * part);
-        art.push(
-          svg(
-            "g",
-            {
-              transform: `translate(${x} ${1310 + 165 * part}) rotate(${side * (39 * part - 10)})`,
-            },
-            [layer("betel", -425, -850, 850)],
-          ),
-        );
-      }
     } else if (id === "goan" && (cover || index === 3)) {
       const move = ease(local / 2.6);
       art.push(
-        svg("g", { transform: `translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})` }, [
+        svg("g", { transform: `translate(720 548) scale(-1 1) rotate(${-6 + 9 * move})` }, [
           layer("branch", -32, -32, 204),
         ]),
       );
     }
-    if (!photo && ((id === "bengali" && index === 2) || (id === "goan" && index === 3))) {
+    if ((id === "bengali" && index === 2) || (id === "goan" && index === 3)) {
       for (const [x, delay] of [
         [83, 0],
         [596, 1.25],
@@ -171,26 +155,84 @@ export function portraitScenes(
     }
     return art;
   }
+
+  function print(url: string, local: number, landscape: boolean, direction: number) {
+    const w = landscape ? 664 : 518;
+    const h = landscape ? 395 : 615;
+    const y = landscape ? 688 : 552;
+    const x = (720 - w) / 2;
+    return group(
+      hinge(local - 0.3, 360, y + h, direction, 2.8 * direction),
+      [
+        svg("rect", {
+          x: x - 14,
+          y: y - 14,
+          width: w + 28,
+          height: h + 43,
+          fill: "#fff6dc",
+          stroke: "#b67c30",
+          "stroke-width": 3,
+        }),
+        image(url, x, y, w, h),
+      ],
+      { filter: "url(#paper)", opacity: unit((local - 0.3) * 9) },
+    );
+  }
+
   return (page: number, local: number) => {
+    const duration = timing.secondsAt(page);
+    const progress = ease(local / duration);
+    const background = stage.backdrop(local, progress);
+    const photo = photos[page - timing.photosStart];
+    const direction = page % 2 ? 1 : -1;
     const index = shot(page);
-    // Clear the topor on the Bengali cover, the chapel cross and the swing canopy.
-    const cover = index === 0;
-    const x = sequence?.[index][3] ?? (cover && id === "bengali" ? 351 : 360);
-    let y = cover ? (id === "goan" ? -140 : id === "tamil" ? -44 : 6) : -68;
-    let size = cover && id === "bengali" ? 0.72 : cover && id === "goan" ? 0.81 : 0.87;
-    if (sequence) {
-      const baseline = photos[page - timing.photosStart] ? 495 : sequence[index][0];
-      // Reserve a little more room for the second line of long venues.
-      size = Math.min(0.94, (baseline - 85) / (page === 0 ? 454 : 397));
-      y = baseline - size * (page === 0 ? 666 : 638);
+    const opening = page < timing.eventsStart;
+    const event = details.events[page - timing.eventsStart];
+    if (photo) {
+      background.push(print(photo.src, local, false, direction));
+    } else if (opening || (id === "sikh" && !event)) {
+      background.push(...stage.pair(local, progress));
+    } else if (id === "sikh") {
+      const manual = event.setting === "original" || event.setting === "destination";
+      if (manual || index === 0) background.push(print(sikhArt[index], local, false, direction));
+      else background.push(print(piece("milni" + index), local, true, direction));
+    } else {
+      // Keep the painting's aspect ratio, and clear the inset edge with the
+      // original safe area recorded for each individual illustration.
+      const safe = sequence?.[index][0] ?? (index === 0 ? 408 : 530);
+      const offset = Math.max(0, 531 - safe);
+      background.push(
+        stage.card(
+          [group("translate(0 " + offset + ")", paint(page, index, local, progress))],
+          local,
+          521,
+          direction,
+        ),
+      );
     }
-    const lettering = `translate(${x} ${y}) scale(${size}) translate(-360 0)`;
-    const current = paint(page, local);
-    const blend = page ? ease(local / 0.84) : 1;
-    const background =
-      blend === 1
-        ? current
-        : [...paint(page - 1, timing.secondsAt(page - 1)), svg("g", { opacity: blend }, current)];
-    return { background, lettering };
+    background.push(...stage.border(local, opening));
+    if (id === "bengali" && page === 0) {
+      const part = ease((local - 0.32) / 2.15);
+      for (const side of [-1, 1]) {
+        const x = 360 + side * (140 + 515 * part);
+        background.push(
+          svg(
+            "g",
+            {
+              transform: `translate(${x} ${1310 + 165 * part}) rotate(${side * (39 * part - 10)})`,
+            },
+            [layer("betel", -425, -850, 850)],
+          ),
+        );
+      }
+    }
+    const out = page !== timing.closing && duration - local < 0.52;
+    const initial = page === 0 && usesDoors(stages[id].frame);
+    const transition = out
+      ? stage.change(page + 1, (local - duration) / 0.52)
+      : page > 0 || initial
+        ? stage.change(page, local / (initial ? 0.79 : 0.52))
+        : [];
+    return { background, transition };
   };
 }

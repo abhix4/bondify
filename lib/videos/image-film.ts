@@ -2,11 +2,12 @@ import { svg, serialize, type Layer } from "./image-layers";
 import { portraitAssets, portraitScenes } from "./portrait-scenes";
 import { timeline } from "./invitation";
 import type { Scene } from "./render";
+import { stages, unit } from "./community-stage";
 
-const root = "/videos/illustrated/videos/layers/";
-const palace = root + "pavilion.webp";
-const cast = root + "pavilion-cast.webp";
 const fonts = {
+  roman: ["Invitation Roman", "collection/instrument-serif"],
+  italic: ["Invitation Roman", "collection/instrument-serif-italic"],
+  fashion: ["Bodoni Moda", "collection/bodoni-moda"],
   script: ["Alex Brush", "alex-brush"],
   serif: ["Cormorant Garamond", "cormorant-garamond"],
   modern: ["DM Sans", "dm-sans/DMSans-400"],
@@ -29,9 +30,11 @@ const scripts = [
 // The SVG is only a layout container for raster images and editable lettering.
 // All positions are a function of the playhead, including reverse seeks.
 export function imageLayers(scene: Scene, assets = new Map<string, string>(), css = "") {
-  const { template, details: d, art, photos = [] } = scene;
+  const { template, details: d, photos = [] } = scene;
   const timing = timeline(d, photos.length, template);
-  const sikh = template.id === "sikh";
+  const design = stages[template.id];
+  const night = design.view === "Night";
+  const gold = night ? "#ffdb99" : "#985016";
   const color = scene.ink;
   const defaultInk = template.ink;
   const light = (hex: string) =>
@@ -43,7 +46,14 @@ export function imageLayers(scene: Scene, assets = new Map<string, string>(), cs
     color && /^#[a-fA-F0-9]{6}$/.test(color) && light(color) === light(defaultInk)
       ? color
       : defaultInk;
-  const font = scene.font === "Modern" ? "modern" : scene.font === "Classic" ? "serif" : "script";
+  const font =
+    scene.font === "Modern"
+      ? "modern"
+      : scene.font === "Classic"
+        ? "serif"
+        : scene.font === "Script"
+          ? "script"
+          : design.type;
   const main = d.events.find((e) => e.id === 0) ?? d.events[0];
   const src = (url: string) => assets.get(url) ?? url;
   const image = (url: string, x: number, y: number, w: number, h: number) =>
@@ -56,33 +66,42 @@ export function imageLayers(scene: Scene, assets = new Map<string, string>(), cs
       preserveAspectRatio: "xMidYMid slice",
     });
   const directed = portraitScenes(scene, timing, image, ease);
-  const style = svg("style", {}, css);
-  const base = directed
-    ? []
-    : [
-        svg("defs", {}, [
-          style,
-          svg("radialGradient", { id: "edge" }, [
-            svg("stop", { offset: 0.55, "stop-color": "white" }),
-            svg("stop", { offset: 0.78, "stop-color": "white", "stop-opacity": 0.65 }),
-            svg("stop", { offset: 1, "stop-color": "white", "stop-opacity": 0 }),
-          ]),
-          svg(
-            "mask",
-            { id: "portrait", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 720, height: 1280 },
-            [svg("ellipse", { cx: 360, cy: 947, rx: 292, ry: 266, fill: "url(#edge)" })],
-          ),
-        ]),
-        image(palace, 0, 0, 720, 1280),
-      ];
+
+  const defs = svg("defs", {}, [
+    svg("style", {}, css),
+    svg(
+      "filter",
+      {
+        id: "paper",
+        x: "-25%",
+        y: "-25%",
+        width: "150%",
+        height: "150%",
+        "color-interpolation-filters": "sRGB",
+      },
+      [
+        svg("feDropShadow", {
+          dx: 5,
+          dy: 10,
+          stdDeviation: 6,
+          "flood-color": "#37120b",
+          "flood-opacity": 0.43,
+        }),
+      ],
+    ),
+    svg("radialGradient", { id: "ground" }, [
+      svg("stop", { offset: 0, "stop-color": "#451108", "stop-opacity": 0.55 }),
+      svg("stop", { offset: 1, "stop-color": "#441206", "stop-opacity": 0 }),
+    ]),
+  ]);
   return (t: number) => {
     const page = timing.indexAt(t);
     const local = t - timing.startAt(page);
     const ending = page === timing.closing;
     const event = d.events[page - timing.eventsStart];
-    const photo = photos[page - timing.photosStart];
+
     const leave = ending ? 1 : ease((timing.secondsAt(page) - local) / 0.75);
-    const arrive = ease((local - 0.22) / 2.24);
+
     const letter: Layer[] = [];
     function line(
       value: string,
@@ -92,10 +111,12 @@ export function imageLayers(scene: Scene, assets = new Map<string, string>(), cs
       face: keyof typeof fonts = "serif",
       width = 490,
       spacing = 0,
+      x = 360,
+      fill = ink,
     ) {
       if (!value?.trim()) return;
       const text = value.trim();
-      const a = ease((local - delay) / 0.73);
+      const a = ease((local - delay) / 0.57);
       const native = /[\u0600-\u0dff]/.test(text);
       const family = native ? "Wedding Scripts" : fonts[face][0];
       const cap = Array.from(text).reduce(
@@ -103,129 +124,107 @@ export function imageLayers(scene: Scene, assets = new Map<string, string>(), cs
           n + (/[il .,']/i.test(c) ? 0.29 : /[MW]/.test(c) ? 0.94 : /[A-Z]/.test(c) ? 0.72 : 0.5),
         0,
       );
-      const fit = Math.min(size, (width - spacing * text.length) / Math.max(1, cap));
+
+      const tracking = native ? 0 : Math.min(spacing, width / (2.6 * text.length));
+      const fit = Math.min(
+        size,
+        (width - tracking * text.length) /
+          (native ? Math.max(1, Array.from(text).length * 0.68) : Math.max(1, cap)),
+      );
 
       letter.push(
         svg(
           "text",
           {
-            x: 360,
-            y: y + 13 * (1 - a),
+            x,
+            y: y + 31 * (1 - a),
             opacity: a,
-            fill: ink,
+            fill,
             "font-family": family + ",serif",
+            "font-style": face === "italic" && !native ? "italic" : "normal",
             "font-size": Math.max(8, fit),
-            "letter-spacing": native ? 0 : spacing,
+            "letter-spacing": tracking,
             "text-anchor": "middle",
           },
           text,
         ),
       );
     }
+
     function block(text: string, y: number, size: number, delay: number) {
       const words = text.trim().split(/\s+/);
-      if (text.length < 27 || words.length < 2) return line(text, y, size, delay);
+      if (text.length < 30 || words.length < 2) return line(text, y, size, delay, "serif", 565);
       let cut = 1;
       while (cut < words.length - 1 && words.slice(0, cut).join(" ").length < text.length / 2 - 3)
         cut++;
-      line(words.slice(0, cut).join(" "), y - size * 0.49, size, delay);
-      line(words.slice(cut).join(" "), y + size * 0.61, size, delay + 0.12);
+      line(words.slice(0, cut).join(" "), y - size * 0.5, size, delay, "serif", 565);
+      line(words.slice(cut).join(" "), y + size * 0.52, size, delay + 0.08, "serif", 565);
     }
+    function rules(y: number, gap: number, width: number, delay: number) {
+      const w = width * ease((local - delay) / 0.48);
+      for (const side of [-1, 1]) {
+        const x = 360 + side * gap;
+        const tip = x + side * w;
+        letter.push(
+          svg("path", {
+            d: "M" + x + " " + y + "H" + tip + " m0 -4 l4 4 -4 4 -4 -4Z",
+            stroke: gold,
+            fill: gold,
+            "stroke-width": 1.5,
+            opacity: unit(w / 6),
+          }),
+        );
+      }
+    }
+    const narrow = design.frame === "Lantern" || design.frame === "Arch";
+    const column = narrow ? 414 : 515;
     if (page === 0) {
-      line(d.greeting.toUpperCase(), 255, 29, 0.33, "serif", 420, 3);
-      line(d.first, 384, 117, 0.55, font, 458);
-      line("&", 461, 57, 0.81);
-      line(d.second, 578, 117, 1.03, font, 476);
-      line(main?.date.toUpperCase(), 666, 33, 1.35, "serif", 462, 2.8);
+      line(d.greeting.toUpperCase(), 187, 23, 0.16, "modern", 388, 3);
+      line(d.first, 314, 148, 0.31, font, narrow ? 401 : 482, 0, narrow ? 351 : 329);
+      line("&", 422, 95, 0.51, "script", 99, 0, d.second.length < 5 ? 180 : 133, gold);
+      line(
+        d.second,
+        452,
+        143,
+        0.65,
+        font === "roman" ? "italic" : font,
+        d.second.length < 5 ? 348 : 437,
+        0,
+        d.second.length < 5 ? 409 : 424,
+      );
+      if (main?.date) {
+        line(main.date.toUpperCase(), 539, 26, 0.92, "modern", 350, 2.5);
+        rules(530, 182, 65, 1.04);
+      }
     } else if (event) {
-      block(event.event, 346, 76, 0.28);
-      line(event.date, 437, 54, 0.56);
-      line(event.time, 507, 36, 0.79, "serif", 438, 2);
-      block(event.venue, 598, 41, 1);
+      line(
+        event.event,
+        268,
+        108,
+        0.22,
+        scene.font === "Original" || !scene.font ? "script" : font,
+        column,
+      );
+      line(event.date, 351, 51, 0.41, "roman", 523);
+      if (event.time) {
+        line(event.time, 408, 29, 0.58, "modern", 190, 1.4);
+        rules(398, 110, 74, 0.76);
+      }
+      block(event.venue, 466, 35, 0.71);
     } else if (page < timing.eventsStart) {
-      line(d.first, 312, 91, 0.24, font);
-      block(d.firstFamily, 391, 36, 0.48);
-      line(d.second, 530, 91, 0.76, font);
-      block(d.secondFamily, 612, 36, 0.98);
+      line(d.first, 247, 88, 0.21, font, column);
+      block(d.firstFamily, 309, 35, 0.38);
+      line(d.second, 435, 88, 0.56, font, 495);
+      block(d.secondFamily, 506, 35, 0.74);
     } else {
-      line([d.first, d.second].filter(Boolean).join(" & "), 355, 82, 0.34, font);
+      line([d.first, d.second].filter(Boolean).join(" & "), 278, 89, 0.22, font, column);
       if (ending) {
-        block(d.message, 466, 42, 0.63);
-        block(d.rsvp || main?.date || "", 583, 35, 0.94);
+        block(d.message, 365, 41, 0.43);
+        block(d.rsvp || main?.date || "", 461, 34, 0.67);
       }
     }
-    if (directed) {
-      const { background, lettering } = directed(page, local);
-      return [style, ...background, svg("g", { transform: lettering, opacity: leave }, letter)];
-    }
-    const actors: Layer[] = [];
-    // Sprite cells retain the native aspect ratio of the supplied artwork.
-    function sprite(col: number, row: number, x: number, y: number, w: number, flip = false) {
-      actors.push(
-        svg("g", { transform: `translate(${x} ${y}) scale(${flip ? -1 : 1} 1)` }, [
-          svg(
-            "svg",
-            {
-              x: -w / 2,
-              y: -w,
-              width: w,
-              height: w,
-              overflow: "hidden",
-              viewBox: `${627 * col} ${627 * row} 627 627`,
-            },
-            [svg("image", { href: src(cast), width: 1254, height: 1254 })],
-          ),
-        ]),
-      );
-    }
-    const manual = event?.setting === "destination" || event?.setting === "original";
-    const scenery: Layer[] = [];
-    if (photo || !sikh || manual) {
-      const painting = (index: number) => {
-        const portrait = photos[index - timing.photosStart];
-        if (portrait) return portrait.src;
-        const key = timing.paintingAt(index);
-        return (
-          (key && art.inserts?.[key]) ||
-          (timing.venueAt(index) === "destination" && art.detail) ||
-          art.cover
-        ).src;
-      };
-      // Keep the artwork inside the columns, clear of the date and carpet.
-      const size = 596 + 12 * Math.sin(t * 0.42);
-      const layer = (url: string) => image(url, 360 - size / 2, 947 - size / 2, size, size);
-      const current = painting(page);
-      const previous = page ? painting(page - 1) : current;
-      const transition = previous !== current && local < 0.75;
-      const reveal = page === 0 ? ease(local / 1.6) : 1;
-      scenery.push(
-        svg("g", { opacity: reveal, mask: "url(#portrait)" }, [
-          ...(transition ? [layer(previous)] : []),
-          svg("g", { opacity: transition ? ease(local / 0.75) : 1 }, [layer(current)]),
-        ]),
-      );
-    }
-    if (sikh && !manual && !photo) {
-      if (event?.event.trim().toLowerCase() === "langar") {
-        sprite(1, 1, 360, 1660 - 446 * arrive, 545);
-      } else if (
-        timing.venueAt(page) === "destination" ||
-        (page > 0 && page < timing.eventsStart)
-      ) {
-        for (const side of [-1, 1])
-          sprite(0, 1, 360 + side * (566 - 398 * arrive), 1190, 332, side === 1);
-      } else {
-        const scale = ending ? 1 + 0.1 * ease((local - 2.2) / 4) : 1;
-        sprite(0, 0, 239 - 390 * (1 - arrive), 1154, 446 * scale);
-        sprite(1, 0, 454 + 466 * (1 - ease((local - 0.51) / 2.23)), 1154, 443 * scale);
-      }
-    }
-    return [
-      ...base,
-      ...scenery,
-      svg("g", { opacity: leave * ease(local / 0.74) }, actors),
-      svg("g", { opacity: leave }, letter),
-    ];
+    const { background, transition } = directed(page, local);
+    return [defs, ...background, svg("g", { opacity: leave }, letter), ...transition];
   };
 }
 
@@ -252,22 +251,7 @@ export async function embeddedFilm(scene: Scene, signal: AbortSignal) {
     cache.set(url, data);
     return data;
   }
-  const { art, template } = scene;
-  const urls = new Set(portraitAssets(template.id));
-  if (!urls.size) {
-    urls.add(palace);
-    if (template.id === "sikh") urls.add(cast);
-    if (
-      template.id !== "sikh" ||
-      scene.details.events.some(
-        (event) => event.setting === "original" || event.setting === "destination",
-      )
-    ) {
-      urls.add(art.cover.src);
-      if (art.detail) urls.add(art.detail.src);
-      for (const entry of Object.values(art.inserts ?? {})) urls.add(entry.src);
-    }
-  }
+  const urls = new Set(portraitAssets(scene.template.id));
   for (const photo of scene.photos ?? []) urls.add(photo.src);
   const faces = Object.values(fonts);
   for (const [range, file] of scripts)
@@ -276,7 +260,7 @@ export async function embeddedFilm(scene: Scene, signal: AbortSignal) {
   const css = await Promise.all(
     faces.map(
       async ([face, file]) =>
-        `@font-face{font-family:"${face}";src:url("${await embed("/fonts/" + file + ".woff2")}")}`,
+        `@font-face{font-family:"${face}";font-style:${file.endsWith("-italic") ? "italic" : "normal"};src:url("${await embed("/fonts/" + file + ".woff2")}")}`,
     ),
   );
   await Promise.all([...urls].map((url) => url && embed(url)));
