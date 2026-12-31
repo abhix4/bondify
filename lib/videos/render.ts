@@ -251,7 +251,7 @@ export async function loadArtwork(template: Template, posterOnly = false): Promi
   // Day and evening paintings can each accompany more than one ceremony.
   const paintings = new Map([[template.art, cover]]);
   for (const [key, filename] of Object.entries(template.story?.inserts ?? {})) {
-    if (posterOnly && key !== "ganapati") continue;
+    if (posterOnly && key !== "ganapati" && key !== "sky") continue;
     let image = paintings.get(filename);
     if (!image) {
       image = loadImage(illustrationRoot + "/videos/stories/" + filename + ".webp");

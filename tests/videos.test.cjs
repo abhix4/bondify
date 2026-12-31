@@ -1004,7 +1004,7 @@ test("regional editor suggestions add only headings and preserve entered wedding
   }
 });
 
-test("regional posters load only the cover, and each full film has a unique pair of paintings", async () => {
+test("regional posters load only the cover and its sky, and each full film has a unique pair of paintings", async () => {
   const assets = new Set();
   const decoded = [];
   mockImages(decoded);
@@ -1012,7 +1012,10 @@ test("regional posters load only the cover, and each full film has a unique pair
     for (const template of traditions) {
       decoded.length = 0;
       await render.loadArtwork(template, true);
-      assert.deepEqual(decoded, [render.artworkPath(template)]);
+      assert.deepEqual(decoded, [
+        render.artworkPath(template),
+        "/videos/illustrated/videos/stories/" + template.story.inserts.sky + ".webp",
+      ]);
       decoded.length = 0;
       const art = await render.loadArtwork(template);
       const pair = [art.cover.src, art.detail.src];
