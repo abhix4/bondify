@@ -1077,3 +1077,35 @@ test("regional posters load only the cover and its sky, and each full film has a
     delete global.Image;
   }
 });
+
+test("community image scenes keep editable copy and assets when seeking without a drawing context", () => {
+  const { imageFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  for (const template of traditions) {
+    const details = gallerySample(template, "Wedding");
+    details.first = "A & <B>";
+    const art = {
+      cover: { src: "cover.webp" },
+      detail: { src: "detail.webp" },
+      inserts: { sky: { src: "sky.webp" } },
+    };
+    const frameAt = imageFilm({ template, details, art });
+    const timing = timeline(details, 0, template);
+    const cover = frameAt(4);
+    assert.match(cover, /A &amp; &lt;B&gt;/);
+    assert.match(cover, /<image /);
+    assert.doesNotMatch(cover, /<canvas|NaN|undefined/);
+    for (const [i, event] of details.events.entries()) {
+      const shot = frameAt(timing.startAt(i + 1) + 3);
+      assert.ok(shot.includes(event.date));
+      assert.ok(shot.includes(event.time));
+    }
+    assert.equal(frameAt(4), cover);
+    if (template.id === "sikh") {
+      assert.ok(cover.includes("pavilion-cast.webp"));
+      assert.ok(!cover.includes("cover.webp"));
+      assert.notEqual(frameAt(1), cover);
+      details.events[0].setting = "destination";
+      assert.match(frameAt(timing.startAt(1) + 3), /detail.webp/);
+    }
+  }
+});

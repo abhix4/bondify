@@ -4,8 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Music2, X } from "lucide-react";
 import { maxPhotos } from "@/lib/videos/invitation";
 import { soundtrack, type Music } from "@/lib/videos/export";
-import { readPhoto } from "@/lib/weddings/local";
+
 import css from "./maker.module.css";
+
+// Keep the original compressed bytes for the image-based invitation player.
+function readPhoto(file: File) {
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 15_000_000)
+    throw new Error("Choose a JPG, PNG or WebP up to 15 MB.");
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(reader.error);
+    reader.onload = () => resolve(String(reader.result));
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function Media({
   photos,

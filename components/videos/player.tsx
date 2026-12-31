@@ -5,6 +5,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { posterTime, timeline, height, width } from "@/lib/videos/invitation";
 import { drawFrame, type Scene } from "@/lib/videos/render";
 import type { Music } from "@/lib/videos/export";
+import ImageStage from "./image-stage";
 import css from "./maker.module.css";
 
 function clock(time: number) {
@@ -45,6 +46,7 @@ export default function Player({
     if (busy) setPlaying(false);
   }, [busy]);
   useEffect(() => {
+    if (scene.template.tradition) return;
     drawFrame(
       canvas.current!.getContext("2d")!,
       scene,
@@ -107,7 +109,16 @@ export default function Player({
         onClick={toggle}
         aria-label={playing ? "Pause preview" : "Play preview"}
       >
-        <canvas width={width} height={height} ref={canvas} />
+        {scene.template.tradition ? (
+          <div data-film="" style={{ aspectRatio: "9/16" }}>
+            <ImageStage
+              scene={scene}
+              time={time === 0 && !playing && !autoPlay ? posterTime(scene.template) : time}
+            />
+          </div>
+        ) : (
+          <canvas width={width} height={height} ref={canvas} />
+        )}
         {demo && <span>Sample</span>}
       </button>
       <div className={css.controls}>

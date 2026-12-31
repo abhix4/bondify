@@ -90,20 +90,20 @@
   font-weight: 550;
   font-size: var(--ui-support);
 }
-.grid canvas {
+.grid :is(canvas, [data-film]) {
   border-radius: 12px;
   margin-bottom: 9px;
   width: 100%;
   box-shadow: 0 2px 6px #4a25141a;
 }
-.grid button[aria-pressed="true"] canvas {
+.grid button[aria-pressed="true"] :is(canvas, [data-film]) {
   outline: 2px solid var(--rust);
   outline-offset: 3px;
 }
 .grid button[aria-pressed="true"] {
   color: var(--rust);
 }
-.grid button:hover canvas {
+.grid button:hover :is(canvas, [data-film]) {
   box-shadow: 0 4px 14px #4a251443;
 }
 .grid i {
@@ -141,7 +141,7 @@
     0 12px 34px -8px #60371148,
     0 1px 4px #633b1f19;
 }
-.screen canvas {
+.screen :is(canvas, [data-film]) {
   height: 100%;
   width: 100%;
   object-fit: contain;
@@ -521,7 +521,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
   }
-  .grid canvas {
+  .grid :is(canvas, [data-film]) {
     border-radius: 8px;
   }
   .grid i {
@@ -583,7 +583,7 @@
 .preview :global(.dialog-description) {
   margin-bottom: 0;
 }
-.preview :global(.dialog-body) > button:has(canvas) {
+.preview :global(.dialog-body) > button:has(:is(canvas, [data-film])) {
   height: clamp(235px, 100dvh - 342px, 570px);
   max-width: 100%;
   width: auto;

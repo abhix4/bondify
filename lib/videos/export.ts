@@ -27,6 +27,10 @@ export async function recordInvitation(
   signal: AbortSignal,
   progress: (percent: number) => void,
 ) {
+  if (scene.template.tradition) {
+    const { exportImages } = await import("./image-export");
+    return exportImages(scene, music, signal, progress);
+  }
   const timing = timeline(scene.details, scene.photos?.length ?? 0, scene.template);
   const { duration } = timing;
   const mimeType = recordingType(!!music);
