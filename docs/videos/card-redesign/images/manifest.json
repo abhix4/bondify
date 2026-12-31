@@ -1,0 +1,464 @@
+{
+  "bengali": [
+    "/videos/illustrated/videos/traditions/bengali.webp",
+    "/videos/illustrated/videos/traditions/bengali-detail.webp"
+  ],
+  "sikh": [
+    "/videos/illustrated/videos/traditions/sikh.webp",
+    "/videos/illustrated/videos/traditions/sikh-detail.webp"
+  ],
+  "tamil": [
+    "/videos/illustrated/videos/traditions/tamil.webp",
+    "/videos/illustrated/videos/traditions/tamil-detail.webp"
+  ],
+  "awadhi": [
+    "/videos/illustrated/videos/traditions/awadhi.webp",
+    "/videos/illustrated/videos/traditions/awadhi-detail.webp"
+  ],
+  "pinky-promise": [
+    "/videos/illustrated/videos/stories/pinky-promise.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/stories/promise-day.webp",
+    "/videos/illustrated/videos/stories/promise-dance.webp",
+    "/videos/illustrated/videos/stories/promise-night.webp"
+  ],
+  "vrindavan": [
+    "/videos/illustrated/videos/stories/vrindavan.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/stories/lotus-kunj.webp"
+  ],
+  "mor-mahal": [
+    "/videos/illustrated/videos/stories/mor-mahal.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/stories/mor-vows.webp",
+    "/videos/illustrated/videos/stories/jharokha-lake.webp"
+  ],
+  "sandstone": [
+    "/videos/illustrated/videos/stories/sandstone.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/stories/haveli-day.webp",
+    "/videos/illustrated/videos/stories/haveli-night.webp",
+    "/videos/illustrated/videos/stories/haveli-wedding.webp"
+  ],
+  "pushpanjali": [
+    "/videos/illustrated/videos/stories/pushpanjali.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/stories/pushpanjali-day.webp",
+    "/videos/illustrated/videos/stories/pushpanjali-dance.webp",
+    "/videos/illustrated/videos/stories/pushpanjali-night.webp"
+  ],
+  "rose-post": [
+    "/videos/illustrated/videos/stories/rose-post.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/jadeCard.webp",
+    "/videos/illustrated/videos/layers/camellias.webp"
+  ],
+  "hill-road": [
+    "/videos/illustrated/videos/stories/hill-road.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/honeymoon.webp"
+  ],
+  "platform": [
+    "/videos/illustrated/videos/stories/platform.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/stationCouple.webp"
+  ],
+  "rangoli-dance": [
+    "/videos/illustrated/videos/stories/rangoli-dance.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/lavani0.webp",
+    "/videos/illustrated/videos/layers/lavani1.webp",
+    "/videos/illustrated/videos/layers/lavani2.webp",
+    "/videos/illustrated/videos/layers/lavani3.webp"
+  ],
+  "post-delivered": [
+    "/videos/illustrated/videos/stories/fontainhas.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/letterbox.webp",
+    "/videos/illustrated/videos/layers/rose.webp"
+  ],
+  "tulsi-aangan": [
+    "/videos/illustrated/videos/stories/tulsi-aangan.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/toran.webp"
+  ],
+  "kankotri": [
+    "/videos/illustrated/videos/stories/raj-bagh.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/rajSwing.webp",
+    "/videos/illustrated/videos/layers/rajDoors.webp",
+    "/videos/illustrated/videos/stories/ganapati.webp",
+    "/videos/illustrated/videos/stories/raj-mehndi.webp",
+    "/videos/illustrated/videos/stories/raj-sangeet.webp",
+    "/videos/illustrated/videos/stories/raj-haldi.webp",
+    "/videos/illustrated/videos/stories/raj-wedding.webp"
+  ],
+  "haldi-noon": [
+    "/videos/illustrated/videos/stories/haldi-noon.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/toran.webp",
+    "/videos/illustrated/videos/layers/dupatta.webp",
+    "/videos/illustrated/videos/stories/haldi-noon-sangeet.webp",
+    "/videos/illustrated/videos/stories/haldi-noon-mehndi.webp",
+    "/videos/illustrated/videos/stories/haldi-noon-wedding.webp"
+  ],
+  "jaipur": [
+    "/videos/illustrated/videos/jaipur.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "jodhpur": [
+    "/videos/illustrated/videos/jodhpur.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "goan": [
+    "/videos/illustrated/videos/traditions/goan.webp",
+    "/videos/illustrated/videos/traditions/goan-detail.webp"
+  ],
+  "telugu": [
+    "/videos/illustrated/videos/traditions/telugu.webp",
+    "/videos/illustrated/videos/traditions/telugu-detail.webp"
+  ],
+  "marathi": [
+    "/videos/illustrated/videos/traditions/marathi.webp",
+    "/videos/illustrated/videos/traditions/marathi-detail.webp"
+  ],
+  "meitei": [
+    "/videos/illustrated/videos/traditions/meitei.webp",
+    "/videos/illustrated/videos/traditions/meitei-detail.webp"
+  ],
+  "gujarati": [
+    "/videos/illustrated/videos/traditions/gujarati.webp",
+    "/videos/illustrated/videos/traditions/gujarati-detail.webp"
+  ],
+  "malayali": [
+    "/videos/illustrated/videos/traditions/malayali.webp",
+    "/videos/illustrated/videos/traditions/malayali-detail.webp"
+  ],
+  "agni-pheras": [
+    "/videos/illustrated/videos/stories/agni-pheras.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/floatingDiya.webp",
+    "/videos/illustrated/videos/layers/palaceNight.webp",
+    "/videos/illustrated/videos/stories/agni-mehndi.webp",
+    "/videos/illustrated/videos/stories/agni-sangeet.webp",
+    "/videos/illustrated/videos/stories/agni-haldi.webp"
+  ],
+  "chitrakatha": [
+    "/videos/illustrated/videos/stories/amber.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/balcony.webp",
+    "/videos/illustrated/videos/layers/toran.webp",
+    "/videos/illustrated/videos/stories/haldi.webp",
+    "/videos/illustrated/videos/stories/mehfil.webp",
+    "/videos/illustrated/videos/stories/chandni.webp",
+    "/videos/illustrated/videos/stories/varmala.webp"
+  ],
+  "ganesh-yatra": [
+    "/videos/illustrated/videos/stories/shekhawati.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/balcony.webp",
+    "/videos/illustrated/videos/stories/ganapati.webp"
+  ],
+  "gulabi-talab": [
+    "/videos/illustrated/videos/stories/pinkbagh.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/gardenia.webp",
+    "/videos/illustrated/videos/stories/lucknow.webp",
+    "/videos/illustrated/videos/stories/pichola.webp",
+    "/videos/illustrated/videos/stories/haldi.webp"
+  ],
+  "varmala": [
+    "/videos/illustrated/videos/stories/pichola.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/varmalaCouple.webp",
+    "/videos/illustrated/videos/layers/rose.webp",
+    "/videos/illustrated/videos/layers/balcony.webp",
+    "/videos/illustrated/videos/stories/varmala.webp",
+    "/videos/illustrated/videos/stories/chandni.webp"
+  ],
+  "pranam": [
+    "/videos/illustrated/videos/stories/lucknow.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/pranamCouple.webp",
+    "/videos/illustrated/videos/layers/gardenia.webp",
+    "/videos/illustrated/videos/layers/balcony.webp",
+    "/videos/illustrated/videos/stories/pranam.webp",
+    "/videos/illustrated/videos/stories/haldi.webp",
+    "/videos/illustrated/videos/stories/mehfil.webp"
+  ],
+  "shubh-vivah": [
+    "/videos/illustrated/videos/stories/mysore.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/rose.webp",
+    "/videos/illustrated/videos/stories/ganapati.webp"
+  ],
+  "mangal-kalash": [
+    "/videos/illustrated/videos/stories/madurai.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/kalashPot.webp",
+    "/videos/illustrated/videos/layers/toran.webp"
+  ],
+  "kashmiri": [
+    "/videos/illustrated/videos/traditions/kashmiri.webp",
+    "/videos/illustrated/videos/traditions/kashmiri-detail.webp"
+  ],
+  "maithil": [
+    "/videos/illustrated/videos/traditions/maithil.webp",
+    "/videos/illustrated/videos/traditions/maithil-detail.webp"
+  ],
+  "khasi": [
+    "/videos/illustrated/videos/traditions/khasi.webp",
+    "/videos/illustrated/videos/traditions/khasi-detail.webp"
+  ],
+  "rajasthani": [
+    "/videos/illustrated/videos/traditions/rajasthani.webp",
+    "/videos/illustrated/videos/traditions/rajasthani-detail.webp",
+    "/videos/illustrated/videos/stories/haldi.webp"
+  ],
+  "assamese": [
+    "/videos/illustrated/videos/traditions/assamese.webp",
+    "/videos/illustrated/videos/traditions/assamese-detail.webp"
+  ],
+  "parsi": [
+    "/videos/illustrated/videos/traditions/parsi.webp",
+    "/videos/illustrated/videos/traditions/parsi-detail.webp"
+  ],
+  "mappila": [
+    "/videos/illustrated/videos/traditions/mappila.webp",
+    "/videos/illustrated/videos/traditions/mappila-detail.webp"
+  ],
+  "delhi": [
+    "/videos/illustrated/videos/traditions/delhi.webp",
+    "/videos/illustrated/videos/traditions/delhi-detail.webp"
+  ],
+  "amber-ghodi": [
+    "/videos/illustrated/videos/stories/amber.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "pichola": [
+    "/videos/illustrated/videos/stories/pichola.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "goa-scooter": [
+    "/videos/illustrated/videos/stories/goa-coast.webp",
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/goaRiders.webp",
+    "/videos/illustrated/videos/layers/goaCanopy.webp",
+    "/videos/illustrated/videos/layers/goaPillar.webp",
+    "/videos/illustrated/videos/stories/goa-garden.webp",
+    "/videos/illustrated/videos/stories/goa-haldi.webp",
+    "/videos/illustrated/videos/stories/goa-harbour.webp",
+    "/videos/illustrated/videos/stories/goa-wedding.webp"
+  ],
+  "mysore": [
+    "/videos/illustrated/videos/stories/mysore.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "vows": [
+    "/videos/illustrated/videos/vows.webp",
+    "/videos/illustrated/videos/layers/gardenia.webp"
+  ],
+  "mirror": [
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "palace": [
+    "/videos/illustrated/weddings/collection/rajwada.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "lotus": [
+    "/videos/illustrated/weddings/collection/lotus.webp"
+  ],
+  "santal": [
+    "/videos/illustrated/videos/traditions/santal.webp",
+    "/videos/illustrated/videos/traditions/santal-detail.webp"
+  ],
+  "kannada": [
+    "/videos/illustrated/videos/traditions/kannada.webp",
+    "/videos/illustrated/videos/traditions/kannada-detail.webp"
+  ],
+  "jain": [
+    "/videos/illustrated/videos/traditions/jain.webp",
+    "/videos/illustrated/videos/traditions/jain-detail.webp"
+  ],
+  "ladakhi": [
+    "/videos/illustrated/videos/traditions/ladakhi.webp",
+    "/videos/illustrated/videos/traditions/ladakhi-detail.webp"
+  ],
+  "syrian": [
+    "/videos/illustrated/videos/traditions/syrian.webp",
+    "/videos/illustrated/videos/traditions/syrian-detail.webp"
+  ],
+  "gond": [
+    "/videos/illustrated/videos/traditions/gond.webp",
+    "/videos/illustrated/videos/traditions/gond-detail.webp"
+  ],
+  "odia": [
+    "/videos/illustrated/videos/traditions/odia.webp",
+    "/videos/illustrated/videos/traditions/odia-detail.webp"
+  ],
+  "bene": [
+    "/videos/illustrated/videos/traditions/bene.webp",
+    "/videos/illustrated/videos/traditions/bene-detail.webp"
+  ],
+  "dal": [
+    "/videos/illustrated/videos/stories/dal.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "mandawa": [
+    "/videos/illustrated/videos/stories/shekhawati.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "thar": [
+    "/videos/illustrated/videos/stories/jaisalmer.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "kumarakom": [
+    "/videos/illustrated/videos/stories/kumarakom.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "awadh": [
+    "/videos/illustrated/videos/stories/lucknow.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "chettinad": [
+    "/videos/illustrated/videos/stories/madurai.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "party": [
+    "/videos/illustrated/videos/cake.webp"
+  ],
+  "home": [
+    "/videos/illustrated/weddings/collection/kerala.webp"
+  ],
+  "moon": [
+    "/videos/illustrated/weddings/collection/mehfil.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "garden": [
+    "/videos/illustrated/weddings/collection/gulmohar.webp"
+  ],
+  "kumaoni": [
+    "/videos/illustrated/videos/traditions/kumaoni.webp",
+    "/videos/illustrated/videos/traditions/kumaoni-detail.webp"
+  ],
+  "kodava": [
+    "/videos/illustrated/videos/traditions/kodava.webp",
+    "/videos/illustrated/videos/traditions/kodava-detail.webp"
+  ],
+  "sindhi": [
+    "/videos/illustrated/videos/traditions/sindhi.webp",
+    "/videos/illustrated/videos/traditions/sindhi-detail.webp"
+  ],
+  "buddhist": [
+    "/videos/illustrated/videos/traditions/buddhist.webp",
+    "/videos/illustrated/videos/traditions/buddhist-detail.webp"
+  ],
+  "pandit": [
+    "/videos/illustrated/videos/traditions/pandit.webp",
+    "/videos/illustrated/videos/traditions/pandit-detail.webp"
+  ],
+  "kangra": [
+    "/videos/illustrated/videos/traditions/kangra.webp",
+    "/videos/illustrated/videos/traditions/kangra-detail.webp"
+  ],
+  "ganga": [
+    "/videos/illustrated/videos/stories/varanasi.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "snowfall": [
+    "/videos/illustrated/videos/stories/shimla.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "kutch": [
+    "/videos/illustrated/videos/stories/kutch.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "chandni-ride": [
+    "/videos/illustrated/videos/stories/chandni.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "island": [
+    "/videos/illustrated/videos/stories/pichola.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "amber-doli": [
+    "/videos/illustrated/videos/stories/amber.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "panjim": [
+    "/videos/illustrated/videos/stories/fontainhas.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "road": [
+    "/videos/illustrated/weddings/collection/bollywood.webp"
+  ],
+  "bloom": [
+    "/videos/illustrated/weddings/collection/haldi.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "sunset": [
+    "/videos/illustrated/weddings/collection/saanjh.webp"
+  ],
+  "letter": [
+    "/videos/illustrated/weddings/collection/letter.webp"
+  ],
+  "mandap": [
+    "/videos/illustrated/weddings/collection/shubh.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "mountain": [
+    "/videos/illustrated/weddings/collection/himalayan.webp"
+  ],
+  "mysore-royale": [
+    "/videos/illustrated/videos/stories/mysore.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "kashmir": [
+    "/videos/illustrated/videos/stories/dal.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "peacock": [
+    "/videos/illustrated/videos/stories/shekhawati.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "sonar": [
+    "/videos/illustrated/videos/stories/jaisalmer.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "alleppey": [
+    "/videos/illustrated/videos/stories/kumarakom.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "lucknow": [
+    "/videos/illustrated/videos/stories/lucknow.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "madurai": [
+    "/videos/illustrated/videos/stories/madurai.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "kashi": [
+    "/videos/illustrated/videos/stories/varanasi.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "cedar": [
+    "/videos/illustrated/videos/stories/shimla.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "bhuj": [
+    "/videos/illustrated/videos/stories/kutch.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "gulab": [
+    "/videos/illustrated/videos/stories/chandni.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "mehfil-record": [
+    "/videos/illustrated/videos/stories/lucknow.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ],
+  "patang": [
+    "/videos/illustrated/videos/stories/jaisalmer.webp",
+    "/videos/illustrated/videos/vows.webp"
+  ]
+}

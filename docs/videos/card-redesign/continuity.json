@@ -1,0 +1,1211 @@
+{
+  "bengali": {
+    "frames": 816,
+    "bytes": 12701032,
+    "maxChange": 7.79,
+    "maxFrame": 519,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/bengali.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "sikh": {
+    "frames": 864,
+    "bytes": 13528382,
+    "maxChange": 6.86,
+    "maxFrame": 687,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/sikh.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "tamil": {
+    "frames": 912,
+    "bytes": 14386343,
+    "maxChange": 13.47,
+    "maxFrame": 568,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/tamil.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "awadhi": {
+    "frames": 936,
+    "bytes": 14602148,
+    "maxChange": 12.75,
+    "maxFrame": 374,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/awadhi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 39,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "pinky-promise": {
+    "frames": 936,
+    "bytes": 13925890,
+    "maxChange": 15.87,
+    "maxFrame": 758,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "vrindavan": {
+    "frames": 888,
+    "bytes": 6386574,
+    "maxChange": 20.38,
+    "maxFrame": 540,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mor-mahal": {
+    "frames": 816,
+    "bytes": 9581308,
+    "maxChange": 11.06,
+    "maxFrame": 319,
+    "flashes": [],
+    "uniformFrames": 56,
+    "uniformAwayFromCuts": []
+  },
+  "sandstone": {
+    "frames": 1008,
+    "bytes": 14919929,
+    "maxChange": 17.46,
+    "maxFrame": 829,
+    "flashes": [],
+    "uniformFrames": 64,
+    "uniformAwayFromCuts": []
+  },
+  "pushpanjali": {
+    "frames": 960,
+    "bytes": 15186047,
+    "maxChange": 18.86,
+    "maxFrame": 377,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "rose-post": {
+    "frames": 888,
+    "bytes": 7467767,
+    "maxChange": 5.14,
+    "maxFrame": 140,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "hill-road": {
+    "frames": 960,
+    "bytes": 14853688,
+    "maxChange": 28.79,
+    "maxFrame": 399,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "platform": {
+    "frames": 984,
+    "bytes": 14878700,
+    "maxChange": 12.05,
+    "maxFrame": 393,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "rangoli-dance": {
+    "frames": 864,
+    "bytes": 13669478,
+    "maxChange": 34.04,
+    "maxFrame": 517,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "post-delivered": {
+    "frames": 912,
+    "bytes": 14416490,
+    "maxChange": 19.14,
+    "maxFrame": 60,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../post-delivered.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 23.8714,
+      "fps": "360000/14599",
+      "audio": false
+    }
+  },
+  "tulsi-aangan": {
+    "frames": 984,
+    "bytes": 15301210,
+    "maxChange": 8.88,
+    "maxFrame": 615,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../tulsi-aangan.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 40.960833,
+      "fps": "6150000/204719",
+      "audio": false
+    }
+  },
+  "kankotri": {
+    "frames": 1080,
+    "bytes": 11490153,
+    "maxChange": 27,
+    "maxFrame": 657,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../raj-kankotri.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 45,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "haldi-noon": {
+    "frames": 864,
+    "bytes": 9542686,
+    "maxChange": 20.06,
+    "maxFrame": 356,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../haldi-noon.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35.957567,
+      "fps": "646800/21583",
+      "audio": false
+    }
+  },
+  "jaipur": {
+    "frames": 1080,
+    "bytes": 17068787,
+    "maxChange": 29.59,
+    "maxFrame": 588,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "jodhpur": {
+    "frames": 1080,
+    "bytes": 16962753,
+    "maxChange": 29.72,
+    "maxFrame": 588,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "goan": {
+    "frames": 816,
+    "bytes": 12911804,
+    "maxChange": 10.83,
+    "maxFrame": 160,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/goan.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "telugu": {
+    "frames": 912,
+    "bytes": 14267247,
+    "maxChange": 11.52,
+    "maxFrame": 737,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/telugu.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "marathi": {
+    "frames": 840,
+    "bytes": 13351999,
+    "maxChange": 11.41,
+    "maxFrame": 185,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/marathi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "meitei": {
+    "frames": 888,
+    "bytes": 13856686,
+    "maxChange": 6.99,
+    "maxFrame": 543,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/meitei.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 37,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "gujarati": {
+    "frames": 840,
+    "bytes": 13291812,
+    "maxChange": 12.18,
+    "maxFrame": 498,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/gujarati.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "malayali": {
+    "frames": 864,
+    "bytes": 13656411,
+    "maxChange": 9.54,
+    "maxFrame": 352,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/malayali.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "agni-pheras": {
+    "frames": 1104,
+    "bytes": 17547914,
+    "maxChange": 5.72,
+    "maxFrame": 224,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../agni-pheras.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 45.961267,
+      "fps": "10215000/344609",
+      "audio": false
+    }
+  },
+  "chitrakatha": {
+    "frames": 1056,
+    "bytes": 16827027,
+    "maxChange": 27.86,
+    "maxFrame": 642,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "ganesh-yatra": {
+    "frames": 1032,
+    "bytes": 16432927,
+    "maxChange": 15.06,
+    "maxFrame": 467,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "gulabi-talab": {
+    "frames": 936,
+    "bytes": 14953118,
+    "maxChange": 21.1,
+    "maxFrame": 760,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "varmala": {
+    "frames": 960,
+    "bytes": 15343841,
+    "maxChange": 30.96,
+    "maxFrame": 801,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "pranam": {
+    "frames": 984,
+    "bytes": 14229004,
+    "maxChange": 19.15,
+    "maxFrame": 400,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "shubh-vivah": {
+    "frames": 1008,
+    "bytes": 16046767,
+    "maxChange": 15.44,
+    "maxFrame": 428,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mangal-kalash": {
+    "frames": 984,
+    "bytes": 15542896,
+    "maxChange": 11.06,
+    "maxFrame": 585,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "kashmiri": {
+    "frames": 888,
+    "bytes": 13977662,
+    "maxChange": 10.82,
+    "maxFrame": 351,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/kashmiri.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 37,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "maithil": {
+    "frames": 816,
+    "bytes": 12726669,
+    "maxChange": 11.21,
+    "maxFrame": 161,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/maithil.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "khasi": {
+    "frames": 864,
+    "bytes": 13824339,
+    "maxChange": 9.12,
+    "maxFrame": 522,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/khasi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "rajasthani": {
+    "frames": 936,
+    "bytes": 14726399,
+    "maxChange": 15.43,
+    "maxFrame": 376,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/rajasthani.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 39,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "assamese": {
+    "frames": 840,
+    "bytes": 13293334,
+    "maxChange": 9.48,
+    "maxFrame": 352,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/assamese.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "parsi": {
+    "frames": 840,
+    "bytes": 13375436,
+    "maxChange": 12.85,
+    "maxFrame": 499,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/parsi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "mappila": {
+    "frames": 912,
+    "bytes": 14230849,
+    "maxChange": 9.47,
+    "maxFrame": 184,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/mappila.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "delhi": {
+    "frames": 864,
+    "bytes": 13745244,
+    "maxChange": 9.41,
+    "maxFrame": 522,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/delhi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "amber-ghodi": {
+    "frames": 1008,
+    "bytes": 16059470,
+    "maxChange": 19.82,
+    "maxFrame": 421,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "pichola": {
+    "frames": 1056,
+    "bytes": 16152294,
+    "maxChange": 7.11,
+    "maxFrame": 640,
+    "flashes": [],
+    "uniformFrames": 32,
+    "uniformAwayFromCuts": []
+  },
+  "goa-scooter": {
+    "frames": 840,
+    "bytes": 13437747,
+    "maxChange": 8.13,
+    "maxFrame": 216,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../goa-getaway.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34.937167,
+      "fps": "314700/10483",
+      "audio": false
+    }
+  },
+  "mysore": {
+    "frames": 1080,
+    "bytes": 17065797,
+    "maxChange": 36.66,
+    "maxFrame": 446,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "vows": {
+    "frames": 360,
+    "bytes": 5637440,
+    "maxChange": 6.45,
+    "maxFrame": 1,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mirror": {
+    "frames": 360,
+    "bytes": 5694513,
+    "maxChange": 12.71,
+    "maxFrame": 118,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "palace": {
+    "frames": 360,
+    "bytes": 5746356,
+    "maxChange": 13.17,
+    "maxFrame": 13,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "lotus": {
+    "frames": 360,
+    "bytes": 5701148,
+    "maxChange": 10.1,
+    "maxFrame": 237,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "santal": {
+    "frames": 816,
+    "bytes": 12667656,
+    "maxChange": 7.9,
+    "maxFrame": 521,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/santal.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "kannada": {
+    "frames": 936,
+    "bytes": 14825907,
+    "maxChange": 12.79,
+    "maxFrame": 186,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/kannada.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 39,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "jain": {
+    "frames": 912,
+    "bytes": 14357325,
+    "maxChange": 8.97,
+    "maxFrame": 545,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/jain.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "ladakhi": {
+    "frames": 912,
+    "bytes": 14356975,
+    "maxChange": 16.27,
+    "maxFrame": 185,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/ladakhi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "syrian": {
+    "frames": 840,
+    "bytes": 13313734,
+    "maxChange": 10.79,
+    "maxFrame": 160,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/syrian.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "gond": {
+    "frames": 816,
+    "bytes": 12683319,
+    "maxChange": 7.28,
+    "maxFrame": 354,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/gond.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "odia": {
+    "frames": 864,
+    "bytes": 13515494,
+    "maxChange": 11.07,
+    "maxFrame": 350,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/odia.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "bene": {
+    "frames": 888,
+    "bytes": 13860304,
+    "maxChange": 7.72,
+    "maxFrame": 765,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/bene.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 37,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "dal": {
+    "frames": 936,
+    "bytes": 14938351,
+    "maxChange": 15.8,
+    "maxFrame": 763,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mandawa": {
+    "frames": 1056,
+    "bytes": 16306967,
+    "maxChange": 9.23,
+    "maxFrame": 227,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "thar": {
+    "frames": 960,
+    "bytes": 14194963,
+    "maxChange": 11.68,
+    "maxFrame": 393,
+    "flashes": [],
+    "uniformFrames": 46,
+    "uniformAwayFromCuts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "kumarakom": {
+    "frames": 984,
+    "bytes": 15656621,
+    "maxChange": 15.83,
+    "maxFrame": 201,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "awadh": {
+    "frames": 816,
+    "bytes": 13073683,
+    "maxChange": 12.43,
+    "maxFrame": 26,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "chettinad": {
+    "frames": 912,
+    "bytes": 13505491,
+    "maxChange": 36.54,
+    "maxFrame": 562,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "party": {
+    "frames": 360,
+    "bytes": 5773928,
+    "maxChange": 6.17,
+    "maxFrame": 19,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "home": {
+    "frames": 360,
+    "bytes": 5752615,
+    "maxChange": 2.27,
+    "maxFrame": 234,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "moon": {
+    "frames": 360,
+    "bytes": 5504885,
+    "maxChange": 8.58,
+    "maxFrame": 117,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "garden": {
+    "frames": 360,
+    "bytes": 5757718,
+    "maxChange": 4.31,
+    "maxFrame": 117,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "kumaoni": {
+    "frames": 840,
+    "bytes": 13260083,
+    "maxChange": 11.58,
+    "maxFrame": 519,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/kumaoni.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "kodava": {
+    "frames": 912,
+    "bytes": 14522367,
+    "maxChange": 9.51,
+    "maxFrame": 568,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/kodava.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 38,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "sindhi": {
+    "frames": 840,
+    "bytes": 13186421,
+    "maxChange": 12.39,
+    "maxFrame": 330,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/sindhi.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "buddhist": {
+    "frames": 816,
+    "bytes": 12825810,
+    "maxChange": 9.08,
+    "maxFrame": 161,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/buddhist.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 34,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "pandit": {
+    "frames": 864,
+    "bytes": 13641984,
+    "maxChange": 13.67,
+    "maxFrame": 353,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/pandit.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 36,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "kangra": {
+    "frames": 840,
+    "bytes": 13159053,
+    "maxChange": 7.23,
+    "maxFrame": 351,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": [],
+    "earlier": {
+      "path": "../traditions/kangra.mp4",
+      "width": 720,
+      "height": 1280,
+      "duration": 35,
+      "fps": "24/1",
+      "audio": false
+    }
+  },
+  "ganga": {
+    "frames": 1104,
+    "bytes": 16781258,
+    "maxChange": 14.56,
+    "maxFrame": 660,
+    "flashes": [],
+    "uniformFrames": 48,
+    "uniformAwayFromCuts": []
+  },
+  "snowfall": {
+    "frames": 984,
+    "bytes": 14490423,
+    "maxChange": 11.53,
+    "maxFrame": 591,
+    "flashes": [],
+    "uniformFrames": 20,
+    "uniformAwayFromCuts": []
+  },
+  "kutch": {
+    "frames": 840,
+    "bytes": 13465572,
+    "maxChange": 17.96,
+    "maxFrame": 156,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "chandni-ride": {
+    "frames": 864,
+    "bytes": 13517177,
+    "maxChange": 42.95,
+    "maxFrame": 543,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "island": {
+    "frames": 1032,
+    "bytes": 16505427,
+    "maxChange": 12.5,
+    "maxFrame": 613,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "amber-doli": {
+    "frames": 984,
+    "bytes": 14906160,
+    "maxChange": 6.08,
+    "maxFrame": 460,
+    "flashes": [],
+    "uniformFrames": 4,
+    "uniformAwayFromCuts": []
+  },
+  "panjim": {
+    "frames": 888,
+    "bytes": 13279601,
+    "maxChange": 15.19,
+    "maxFrame": 383,
+    "flashes": [],
+    "uniformFrames": 24,
+    "uniformAwayFromCuts": []
+  },
+  "road": {
+    "frames": 360,
+    "bytes": 5754433,
+    "maxChange": 3.95,
+    "maxFrame": 112,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "bloom": {
+    "frames": 360,
+    "bytes": 5707032,
+    "maxChange": 11.23,
+    "maxFrame": 237,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "sunset": {
+    "frames": 360,
+    "bytes": 5600812,
+    "maxChange": 4.24,
+    "maxFrame": 128,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "letter": {
+    "frames": 360,
+    "bytes": 5385075,
+    "maxChange": 11.21,
+    "maxFrame": 235,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mandap": {
+    "frames": 360,
+    "bytes": 5573270,
+    "maxChange": 3.68,
+    "maxFrame": 236,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mountain": {
+    "frames": 360,
+    "bytes": 4761459,
+    "maxChange": 7.41,
+    "maxFrame": 128,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mysore-royale": {
+    "frames": 936,
+    "bytes": 14044608,
+    "maxChange": 9.35,
+    "maxFrame": 26,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "kashmir": {
+    "frames": 1056,
+    "bytes": 15891748,
+    "maxChange": 8.23,
+    "maxFrame": 635,
+    "flashes": [],
+    "uniformFrames": 44,
+    "uniformAwayFromCuts": []
+  },
+  "peacock": {
+    "frames": 960,
+    "bytes": 14543300,
+    "maxChange": 23.07,
+    "maxFrame": 779,
+    "flashes": [],
+    "uniformFrames": 12,
+    "uniformAwayFromCuts": []
+  },
+  "sonar": {
+    "frames": 864,
+    "bytes": 12829982,
+    "maxChange": 17.32,
+    "maxFrame": 12,
+    "flashes": [],
+    "uniformFrames": 52,
+    "uniformAwayFromCuts": []
+  },
+  "alleppey": {
+    "frames": 960,
+    "bytes": 15224794,
+    "maxChange": 35.68,
+    "maxFrame": 207,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "lucknow": {
+    "frames": 1080,
+    "bytes": 16937518,
+    "maxChange": 14.25,
+    "maxFrame": 445,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "madurai": {
+    "frames": 1104,
+    "bytes": 16767824,
+    "maxChange": 20.42,
+    "maxFrame": 661,
+    "flashes": [],
+    "uniformFrames": 43,
+    "uniformAwayFromCuts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "kashi": {
+    "frames": 1008,
+    "bytes": 16024215,
+    "maxChange": 21.11,
+    "maxFrame": 402,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "cedar": {
+    "frames": 912,
+    "bytes": 13344540,
+    "maxChange": 15.21,
+    "maxFrame": 372,
+    "flashes": [],
+    "uniformFrames": 48,
+    "uniformAwayFromCuts": []
+  },
+  "bhuj": {
+    "frames": 840,
+    "bytes": 12584754,
+    "maxChange": 11.18,
+    "maxFrame": 683,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "gulab": {
+    "frames": 1008,
+    "bytes": 16121172,
+    "maxChange": 34.72,
+    "maxFrame": 421,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  },
+  "mehfil-record": {
+    "frames": 840,
+    "bytes": 12368626,
+    "maxChange": 13.49,
+    "maxFrame": 653,
+    "flashes": [],
+    "uniformFrames": 52,
+    "uniformAwayFromCuts": []
+  },
+  "patang": {
+    "frames": 840,
+    "bytes": 11859961,
+    "maxChange": 14.55,
+    "maxFrame": 719,
+    "flashes": [],
+    "uniformFrames": 0,
+    "uniformAwayFromCuts": []
+  }
+}

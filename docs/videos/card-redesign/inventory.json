@@ -1,0 +1,6794 @@
+[
+  {
+    "id": "bengali",
+    "name": "Shubho Drishti",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Mitali",
+      "second": "Abir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Gaye Holud",
+          "date": "16 January 2028",
+          "time": "10:00 am",
+          "venue": "Bakul Terrace, Kolkata"
+        },
+        {
+          "id": 0,
+          "event": "Biye",
+          "date": "16 January 2028",
+          "time": "7:30 pm",
+          "venue": "Shiuli Bari, Kolkata"
+        },
+        {
+          "id": 3,
+          "event": "Bou Bhat",
+          "date": "18 January 2028",
+          "time": "1:00 pm",
+          "venue": "Palash House, Kolkata"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "bengali",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Gaye Holud",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Biye",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Bou Bhat",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "sikh",
+    "name": "Phulkari Morning",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Harleen",
+      "second": "Gurpreet",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Milni",
+          "date": "26 January 2028",
+          "time": "9:00 am",
+          "venue": "Gurdwara courtyard, Amritsar"
+        },
+        {
+          "id": 0,
+          "event": "Anand Karaj",
+          "date": "26 January 2028",
+          "time": "10:00 am",
+          "venue": "Sarovar Gurdwara, Amritsar"
+        },
+        {
+          "id": 3,
+          "event": "Langar",
+          "date": "26 January 2028",
+          "time": "12:00 pm",
+          "venue": "Langar Hall, Amritsar"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "sikh",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Milni",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Anand Karaj",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Langar",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "tamil",
+    "name": "Oonjal Songs",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Janani",
+      "second": "Karthik",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Oonjal",
+          "date": "5 February 2028",
+          "time": "7:30 am",
+          "venue": "Malli Courtyard, Chennai"
+        },
+        {
+          "id": 0,
+          "event": "Mangalyadharanam",
+          "date": "5 February 2028",
+          "time": "9:00 am",
+          "venue": "Malli Mandapam, Chennai"
+        },
+        {
+          "id": 3,
+          "event": "Nalangu",
+          "date": "5 February 2028",
+          "time": "3:30 pm",
+          "venue": "Malli Courtyard, Chennai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "tamil",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Oonjal",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Mangalyadharanam",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Nalangu",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "awadhi",
+    "name": "Lucknow by Candlelight",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sana",
+      "second": "Danish",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "14 February 2028",
+          "time": "6:30 pm",
+          "venue": "Motia House, Lucknow"
+        },
+        {
+          "id": 0,
+          "event": "Nikah",
+          "date": "15 February 2028",
+          "time": "4:00 pm",
+          "venue": "Naqsh Courtyard, Lucknow"
+        },
+        {
+          "id": 3,
+          "event": "Walima",
+          "date": "16 February 2028",
+          "time": "7:00 pm",
+          "venue": "Itr Gardens, Lucknow"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "awadhi",
+    "group": "regional",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Nikah",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Walima",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "pinky-promise",
+    "name": "Pinky Promise",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Juhi",
+      "second": "Aman",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "23 November 2028",
+          "time": "11:00 am",
+          "venue": "Mogra Bagh"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "23 November 2028",
+          "time": "7:00 pm",
+          "venue": "The Lantern Lawn"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "24 November 2028",
+          "time": "6:30 pm",
+          "venue": "Padma Vilas, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pinky-promise",
+    "group": "cards",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "vrindavan",
+    "name": "Vrindavan",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Radha",
+      "second": "Madhav",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "10 October 2028",
+          "time": "11:00 am",
+          "venue": "Bansuri Kunj"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "10 October 2028",
+          "time": "7:00 pm",
+          "venue": "Yamuna Terrace"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "11 October 2028",
+          "time": "6:30 pm",
+          "venue": "Kadam Bagh, Vrindavan"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "vrindavan",
+    "group": "cards",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 23,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 30,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "mor-mahal",
+    "name": "Mor Mahal",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Kajal",
+      "second": "Nitin",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "29 November 2028",
+          "time": "11:00 am",
+          "venue": "Kamal Chowk"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "29 November 2028",
+          "time": "7:00 pm",
+          "venue": "The Mirror Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "30 November 2028",
+          "time": "6:30 pm",
+          "venue": "Gulabi Mahal, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mor-mahal",
+    "group": "cards",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Haldi",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "sandstone",
+    "name": "Sunlit Haveli",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anika",
+      "second": "Sagar",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "10 March 2029",
+          "time": "11:00 am",
+          "venue": "Neem Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "10 March 2029",
+          "time": "7:00 pm",
+          "venue": "The Ballroom"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "11 March 2029",
+          "time": "6:30 pm",
+          "venue": "Amar Kothi, Jodhpur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "sandstone",
+    "group": "cards",
+    "duration": 42,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 35,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "pushpanjali",
+    "name": "Pushpanjali",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Gargi",
+      "second": "Akhil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "21 June 2028",
+          "time": "11:00 am",
+          "venue": "The Jasmine Garden"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "21 June 2028",
+          "time": "7:00 pm",
+          "venue": "Crystal Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "22 June 2028",
+          "time": "6:30 pm",
+          "venue": "Rose Mandap, Indore"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pushpanjali",
+    "group": "cards",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "rose-post",
+    "name": "Rose Post",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Mira",
+      "second": "Kabir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "14 February 2028",
+          "time": "11:00 am",
+          "venue": "Champa Lawn"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "14 February 2028",
+          "time": "7:00 pm",
+          "venue": "The Glasshouse"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "15 February 2028",
+          "time": "6:30 pm",
+          "venue": "Lake House, Bhopal"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "rose-post",
+    "group": "cards",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 23,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 30,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "hill-road",
+    "name": "Honeymoon Highway",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ria",
+      "second": "Neil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "19 December 2028",
+          "time": "11:00 am",
+          "venue": "The Orchard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "19 December 2028",
+          "time": "7:00 pm",
+          "venue": "Pine Ridge"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "20 December 2028",
+          "time": "6:30 pm",
+          "venue": "Cedar Lodge, Manali"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "hill-road",
+    "group": "cards",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "platform",
+    "name": "Wedding Express",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Vanshika",
+      "second": "Siddhant",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "3 July 2028",
+          "time": "11:00 am",
+          "venue": "Railway Club"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "3 July 2028",
+          "time": "7:00 pm",
+          "venue": "Blue City Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "4 July 2028",
+          "time": "6:30 pm",
+          "venue": "Rambagh Lawn, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "platform",
+    "group": "cards",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "rangoli-dance",
+    "name": "Lagna Cha Thaat",
+    "style": "Illustrated",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Shivani",
+      "second": "Ritik",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "11 January 2029",
+          "time": "11:00 am",
+          "venue": "Saffron Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "11 January 2029",
+          "time": "7:00 pm",
+          "venue": "Gulmohar Lawn"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "12 January 2029",
+          "time": "6:30 pm",
+          "venue": "Mangal Karyalaya, Nashik"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "rangoli-dance",
+    "group": "cards",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "post-delivered",
+    "name": "Post Delivered",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Uma",
+      "second": "Vihaan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "15 December 2028",
+          "time": "11:00 am",
+          "venue": "Rua das Flores"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "15 December 2028",
+          "time": "7:00 pm",
+          "venue": "The Verandah"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "16 December 2028",
+          "time": "6:30 pm",
+          "venue": "The Old Post House, Panjim"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "fontainhas",
+    "group": "cards",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Mehndi",
+        "start": 10,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "tulsi-aangan",
+    "name": "Tulsi Aangan",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Gauri",
+      "second": "Omkar",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "20 November 2028",
+          "time": "11:00 am",
+          "venue": "Sakhar Lawn"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "20 November 2028",
+          "time": "7:00 pm",
+          "venue": "Diwan Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "21 November 2028",
+          "time": "6:30 pm",
+          "venue": "Tulsi Wada, Pune"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "tulsi-aangan",
+    "group": "cards",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 34,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "kankotri",
+    "name": "Raj Kankotri",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Jinal",
+      "second": "Parth",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "13 December 2028",
+          "time": "11:00 am",
+          "venue": "Kesar Garden"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "13 December 2028",
+          "time": "7:00 pm",
+          "venue": "Raas Chowk"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "14 December 2028",
+          "time": "6:30 pm",
+          "venue": "Raj Bagh, Vadodara"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lotusbagh",
+    "group": "cards",
+    "duration": 45,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Mehndi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "haldi-noon",
+    "name": "Haldi at Noon",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Avni",
+      "second": "Dhruv",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "19 February 2028",
+          "time": "11:00 am",
+          "venue": "Kesar Chowk"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "19 February 2028",
+          "time": "7:00 pm",
+          "venue": "Amar Bagh"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "20 February 2028",
+          "time": "6:30 pm",
+          "venue": "Suraj Terrace, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "haldi-noon",
+    "group": "cards",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "jaipur",
+    "name": "Jaipur Ride",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Tara",
+      "second": "Raghav",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "17 November 2028",
+          "time": "11:00 am",
+          "venue": "The Blue Garden"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "17 November 2028",
+          "time": "7:00 pm",
+          "venue": "Sheesh Mahal"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "18 November 2028",
+          "time": "6:30 pm",
+          "venue": "Sisodia Garden, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jaipur",
+    "group": "originals",
+    "duration": 45,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 36,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "jodhpur",
+    "name": "Jodhpur Baraat",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Rhea",
+      "second": "Ishaan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "8 December 2028",
+          "time": "11:00 am",
+          "venue": "The Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "8 December 2028",
+          "time": "7:00 pm",
+          "venue": "Sheesh Mahal"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "9 December 2028",
+          "time": "6:30 pm",
+          "venue": "Maan Bagh, Jodhpur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jodhpur",
+    "group": "originals",
+    "duration": 45,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 36,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "goan",
+    "name": "Chapel Bells",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Marisa",
+      "second": "Joel",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Ros",
+          "date": "23 February 2028",
+          "time": "5:00 pm",
+          "venue": "Casa Fernandes, Margao"
+        },
+        {
+          "id": 0,
+          "event": "Nuptial Mass",
+          "date": "25 February 2028",
+          "time": "4:00 pm",
+          "venue": "Rose Hill Chapel, Margao"
+        },
+        {
+          "id": 3,
+          "event": "Reception",
+          "date": "25 February 2028",
+          "time": "7:00 pm",
+          "venue": "Orchid Lawns, Margao"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "goan",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Ros",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Nuptial Mass",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Reception",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "telugu",
+    "name": "Golden Talambralu",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Harika",
+      "second": "Naveen",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Pasupu",
+          "date": "28 February 2028",
+          "time": "10:00 am",
+          "venue": "Our home, Hyderabad"
+        },
+        {
+          "id": 0,
+          "event": "Muhurtham",
+          "date": "6 March 2028",
+          "time": "10:15 am",
+          "venue": "Kanaka Gardens, Hyderabad"
+        },
+        {
+          "id": 3,
+          "event": "Talambralu",
+          "date": "6 March 2028",
+          "time": "11:00 am",
+          "venue": "Kanaka Gardens, Hyderabad"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "telugu",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Pasupu",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Muhurtham",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Talambralu",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "marathi",
+    "name": "Pearls of Pune",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anagha",
+      "second": "Soham",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Halad",
+          "date": "16 March 2028",
+          "time": "8:00 am",
+          "venue": "Patil Wada, Pune"
+        },
+        {
+          "id": 0,
+          "event": "Shubh Vivah",
+          "date": "16 March 2028",
+          "time": "11:30 am",
+          "venue": "Mogra Wada, Pune"
+        },
+        {
+          "id": 3,
+          "event": "Wedding lunch",
+          "date": "16 March 2028",
+          "time": "1:00 pm",
+          "venue": "Mogra Wada, Pune"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "marathi",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Halad",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Shubh Vivah",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding lunch",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "meitei",
+    "name": "Potloi Mirrors",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Thoibi",
+      "second": "Rohen",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Waroipot",
+          "date": "5 March 2028",
+          "time": "11:00 am",
+          "venue": "Leichil House, Imphal"
+        },
+        {
+          "id": 2,
+          "event": "Heijingpot",
+          "date": "23 March 2028",
+          "time": "12:00 pm",
+          "venue": "Leichil House, Imphal"
+        },
+        {
+          "id": 0,
+          "event": "Luhongba",
+          "date": "26 March 2028",
+          "time": "2:00 pm",
+          "venue": "Lotus Courtyard, Imphal"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "meitei",
+    "group": "regional",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Waroipot",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Heijingpot",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Luhongba",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "gujarati",
+    "name": "Garba at Dusk",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Janki",
+      "second": "Dhruv",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Garba night",
+          "date": "3 April 2028",
+          "time": "7:30 pm",
+          "venue": "Kesar Chowk, Ahmedabad"
+        },
+        {
+          "id": 2,
+          "event": "Pithi",
+          "date": "4 April 2028",
+          "time": "10:00 am",
+          "venue": "Shah House, Ahmedabad"
+        },
+        {
+          "id": 0,
+          "event": "Mangal Phera",
+          "date": "5 April 2028",
+          "time": "11:15 am",
+          "venue": "Aamba Baug, Ahmedabad"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "gujarati",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Garba night",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Pithi",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Mangal Phera",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "malayali",
+    "name": "Kasavu Light",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Malavika",
+      "second": "Nikhil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Dakshina",
+          "date": "15 April 2028",
+          "time": "8:30 am",
+          "venue": "Our home, Kochi"
+        },
+        {
+          "id": 0,
+          "event": "Thalikettu",
+          "date": "15 April 2028",
+          "time": "10:45 am",
+          "venue": "Mulla Grove, Kochi"
+        },
+        {
+          "id": 3,
+          "event": "Sadya",
+          "date": "15 April 2028",
+          "time": "12:00 pm",
+          "venue": "Mulla Hall, Kochi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "malayali",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Dakshina",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Thalikettu",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Sadya",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "agni-pheras",
+    "name": "Agni Pheras",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Nitya",
+      "second": "Ishaan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "4 December 2028",
+          "time": "11:00 am",
+          "venue": "Padma Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "4 December 2028",
+          "time": "7:00 pm",
+          "venue": "Chandra Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "5 December 2028",
+          "time": "6:30 pm",
+          "venue": "Deep Mahal, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "agni-pheras",
+    "group": "cards",
+    "duration": 46,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Mehndi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "chitrakatha",
+    "name": "Chitra Katha",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Tara",
+      "second": "Mihir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "27 November 2028",
+          "time": "11:00 am",
+          "venue": "Turmeric Court"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "27 November 2028",
+          "time": "7:00 pm",
+          "venue": "The Music Room"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "28 November 2028",
+          "time": "6:30 pm",
+          "venue": "Rang Niwas, Jodhpur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "amber",
+    "group": "cards",
+    "duration": 44,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 36,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "ganesh-yatra",
+    "name": "Ganesh Yatra",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ira",
+      "second": "Arnav",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "11 November 2028",
+          "time": "11:00 am",
+          "venue": "Genda Angan"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "11 November 2028",
+          "time": "7:00 pm",
+          "venue": "Raj Sabha"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "12 November 2028",
+          "time": "6:30 pm",
+          "venue": "Shree Ganesh Bagh, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shekhawati",
+    "group": "cards",
+    "duration": 43,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 11
+      },
+      {
+        "title": "Haldi",
+        "start": 11,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 35,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "gulabi-talab",
+    "name": "Gulabi Talab",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Rhea",
+      "second": "Kunal",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "2 March 2028",
+          "time": "11:00 am",
+          "venue": "Lake Promenade"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "2 March 2028",
+          "time": "7:00 pm",
+          "venue": "The Pink Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "3 March 2028",
+          "time": "6:30 pm",
+          "venue": "Pink Lotus Lake, Bhopal"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pinkbagh",
+    "group": "cards",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "varmala",
+    "name": "Varmala",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Vani",
+      "second": "Arjun",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "9 December 2028",
+          "time": "11:00 am",
+          "venue": "Haveli Bagh"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "9 December 2028",
+          "time": "7:00 pm",
+          "venue": "The Rose Court"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "10 December 2028",
+          "time": "6:30 pm",
+          "venue": "Gulab Darbar, Bikaner"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pichola",
+    "group": "cards",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "pranam",
+    "name": "Pranam",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Diya",
+      "second": "Aditya",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "15 April 2028",
+          "time": "11:00 am",
+          "venue": "The Mango Grove"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "15 April 2028",
+          "time": "7:00 pm",
+          "venue": "Champak Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "16 April 2028",
+          "time": "6:30 pm",
+          "venue": "Anand Garden, Surat"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lucknow",
+    "group": "cards",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "shubh-vivah",
+    "name": "Shubh Vivah",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Aditi",
+      "second": "Keshav",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "23 November 2028",
+          "time": "11:00 am",
+          "venue": "Dev Angan"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "23 November 2028",
+          "time": "7:00 pm",
+          "venue": "Swarna Sabha"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "24 November 2028",
+          "time": "6:30 pm",
+          "venue": "Somnath Bhavan, Nashik"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mysore",
+    "group": "cards",
+    "duration": 42,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 34,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "mangal-kalash",
+    "name": "Mangal Kalash",
+    "style": "Wedding cards",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Meera",
+      "second": "Arun",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "24 February 2028",
+          "time": "11:00 am",
+          "venue": "Mango Garden"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "24 February 2028",
+          "time": "7:00 pm",
+          "venue": "Mandapam Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "25 February 2028",
+          "time": "6:30 pm",
+          "venue": "Kamal Mandapam, Madurai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "madurai",
+    "group": "cards",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "kashmiri",
+    "name": "Chinar in Gold",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Inaya",
+      "second": "Aqib",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Henna night",
+          "date": "24 April 2028",
+          "time": "7:30 pm",
+          "venue": "Willow House, Srinagar"
+        },
+        {
+          "id": 0,
+          "event": "Nikah",
+          "date": "25 April 2028",
+          "time": "3:00 pm",
+          "venue": "Chinar Hall, Srinagar"
+        },
+        {
+          "id": 3,
+          "event": "Wazwan dinner",
+          "date": "25 April 2028",
+          "time": "7:00 pm",
+          "venue": "Hazel Garden, Srinagar"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kashmiri",
+    "group": "regional",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Henna night",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Nikah",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Wazwan dinner",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "maithil",
+    "name": "Kohbar Garden",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Maithili",
+      "second": "Kunal",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Parichhan",
+          "date": "5 May 2028",
+          "time": "6:30 pm",
+          "venue": "Mango Grove, Madhubani"
+        },
+        {
+          "id": 0,
+          "event": "Vivah",
+          "date": "5 May 2028",
+          "time": "8:00 pm",
+          "venue": "Kamal Aangan, Madhubani"
+        },
+        {
+          "id": 3,
+          "event": "Kohbar games",
+          "date": "5 May 2028",
+          "time": "11:30 pm",
+          "venue": "Kohbar Ghar, Madhubani"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "maithil",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Parichhan",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Vivah",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Kohbar games",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "khasi",
+    "name": "Shillong in Bloom",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Iba",
+      "second": "Bantei",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Welcome tea",
+          "date": "14 May 2028",
+          "time": "4:00 pm",
+          "venue": "Pear Tree House, Shillong"
+        },
+        {
+          "id": 0,
+          "event": "Church wedding",
+          "date": "15 May 2028",
+          "time": "11:00 am",
+          "venue": "Pine Hill Chapel, Shillong"
+        },
+        {
+          "id": 3,
+          "event": "Reception",
+          "date": "15 May 2028",
+          "time": "1:30 pm",
+          "venue": "Orchid Hall, Shillong"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "khasi",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Welcome tea",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Church wedding",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Reception",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "rajasthani",
+    "name": "Under the Toran",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Padma",
+      "second": "Vikram",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Pithi",
+          "date": "24 May 2028",
+          "time": "10:30 am",
+          "venue": "Champa Niwas, Jaipur"
+        },
+        {
+          "id": 2,
+          "event": "Baraat",
+          "date": "25 May 2028",
+          "time": "6:30 pm",
+          "venue": "Haveli Gate, Jaipur"
+        },
+        {
+          "id": 0,
+          "event": "Pheras",
+          "date": "25 May 2028",
+          "time": "9:00 pm",
+          "venue": "Chandni Haveli, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "rajasthani",
+    "group": "regional",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Pithi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Baraat",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Pheras",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "assamese",
+    "name": "Threads of Assam",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Rimjhim",
+      "second": "Bhaskar",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Juroon",
+          "date": "3 June 2028",
+          "time": "11:00 am",
+          "venue": "Kopou House, Guwahati"
+        },
+        {
+          "id": 2,
+          "event": "Pani Tola",
+          "date": "4 June 2028",
+          "time": "7:30 am",
+          "venue": "Lotus Pond, Guwahati"
+        },
+        {
+          "id": 0,
+          "event": "Biya",
+          "date": "4 June 2028",
+          "time": "7:00 pm",
+          "venue": "Bokul Courtyard, Guwahati"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "assamese",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Juroon",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Pani Tola",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Biya",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "parsi",
+    "name": "Threads of Ivory",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Roxana",
+      "second": "Farhad",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Achu Michu",
+          "date": "14 June 2028",
+          "time": "6:30 pm",
+          "venue": "The Baug Gate, Mumbai"
+        },
+        {
+          "id": 0,
+          "event": "Lagan",
+          "date": "14 June 2028",
+          "time": "7:00 pm",
+          "venue": "Cypress Baug, Mumbai"
+        },
+        {
+          "id": 3,
+          "event": "Lagan nu Bhonu",
+          "date": "14 June 2028",
+          "time": "8:30 pm",
+          "venue": "Cypress Baug, Mumbai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "parsi",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Achu Michu",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Lagan",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Lagan nu Bhonu",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "mappila",
+    "name": "Oppana Evening",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Fathima",
+      "second": "Shahid",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Oppana",
+          "date": "23 June 2028",
+          "time": "7:00 pm",
+          "venue": "Our home, Kozhikode"
+        },
+        {
+          "id": 0,
+          "event": "Nikah",
+          "date": "24 June 2028",
+          "time": "11:00 am",
+          "venue": "Safa Courtyard, Kozhikode"
+        },
+        {
+          "id": 3,
+          "event": "Wedding feast",
+          "date": "24 June 2028",
+          "time": "12:30 pm",
+          "venue": "Safa Hall, Kozhikode"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mappila",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Oppana",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Nikah",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding feast",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "delhi",
+    "name": "A Garden Jaimala",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Aditi",
+      "second": "Rohan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "4 July 2028",
+          "time": "9:00 am",
+          "venue": "The family garden, New Delhi"
+        },
+        {
+          "id": 2,
+          "event": "Jaimala",
+          "date": "4 July 2028",
+          "time": "4:30 pm",
+          "venue": "Amaltas Lawn, New Delhi"
+        },
+        {
+          "id": 0,
+          "event": "Pheras",
+          "date": "4 July 2028",
+          "time": "5:30 pm",
+          "venue": "Amaltas Garden, New Delhi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "delhi",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Jaimala",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Pheras",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "amber-ghodi",
+    "name": "Amber Baraat",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sia",
+      "second": "Arjun",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "25 November 2028",
+          "time": "11:00 am",
+          "venue": "Saffron Terrace"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "25 November 2028",
+          "time": "7:00 pm",
+          "venue": "Sheesh Mahal"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "26 November 2028",
+          "time": "6:30 pm",
+          "venue": "Amber Courtyard, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "amber",
+    "group": "travel",
+    "duration": 42,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 34,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "pichola",
+    "name": "Pichola Swan",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Mira",
+      "second": "Yash",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "17 February 2028",
+          "time": "11:00 am",
+          "venue": "The Lily Pond"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "17 February 2028",
+          "time": "7:00 pm",
+          "venue": "Lake Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "18 February 2028",
+          "time": "6:30 pm",
+          "venue": "Gulab Ghat, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pichola",
+    "group": "travel",
+    "duration": 44,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 36,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "goa-scooter",
+    "name": "Goa Getaway",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anya",
+      "second": "Neil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "13 January 2028",
+          "time": "11:00 am",
+          "venue": "Casa Marigold"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "13 January 2028",
+          "time": "7:00 pm",
+          "venue": "The Harbour"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "14 January 2028",
+          "time": "6:30 pm",
+          "venue": "Casa Azul, Panjim"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "goa-coast",
+    "group": "travel",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "mysore",
+    "name": "Mysore Lights",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Isha",
+      "second": "Kiran",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "2 December 2028",
+          "time": "11:00 am",
+          "venue": "Marigold Hall"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "2 December 2028",
+          "time": "7:00 pm",
+          "venue": "Palace Lawns"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "3 December 2028",
+          "time": "6:30 pm",
+          "venue": "Amba Hall, Mysore"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mysore",
+    "group": "travel",
+    "duration": 45,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "vows",
+    "name": "Lake Vows",
+    "style": "Floral",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anika",
+      "second": "Vir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "19 February 2028",
+          "time": "6:30 pm",
+          "venue": "Jagmandir Island, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "vows",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "mirror",
+    "name": "Mirror Ballroom",
+    "style": "Royal",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Zara",
+      "second": "Aman",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "2 December 2028",
+          "time": "6:30 pm",
+          "venue": "Sheesh Mahal, Amber"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "vows",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "palace",
+    "name": "Palace",
+    "style": "Royal",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Mira",
+      "second": "Aditya",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "12 February 2028",
+          "time": "6:30 pm",
+          "venue": "Rambagh Palace, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "rajwada",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "lotus",
+    "name": "Lotus Lake",
+    "style": "Floral",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ira",
+      "second": "Kabir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "21 October 2028",
+          "time": "6:30 pm",
+          "venue": "The Lotus Court, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lotus",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "santal",
+    "name": "Sal & Song",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Baha",
+      "second": "Babulal",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Sunum Sasang",
+          "date": "13 July 2028",
+          "time": "10:00 am",
+          "venue": "Mahua House, Dumka"
+        },
+        {
+          "id": 0,
+          "event": "Bapla",
+          "date": "14 July 2028",
+          "time": "3:00 pm",
+          "venue": "Sal Grove Courtyard, Dumka"
+        },
+        {
+          "id": 3,
+          "event": "Music & dance",
+          "date": "14 July 2028",
+          "time": "6:30 pm",
+          "venue": "Sal Grove Courtyard, Dumka"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "santal",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Sunum Sasang",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Bapla",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Music & dance",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "kannada",
+    "name": "Dhare",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sahana",
+      "second": "Vinay",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Vara Puje",
+          "date": "24 July 2028",
+          "time": "8:00 am",
+          "venue": "Honne Courtyard, Mysuru"
+        },
+        {
+          "id": 0,
+          "event": "Dhare",
+          "date": "24 July 2028",
+          "time": "10:30 am",
+          "venue": "Honne Mantapa, Mysuru"
+        },
+        {
+          "id": 3,
+          "event": "Wedding lunch",
+          "date": "24 July 2028",
+          "time": "12:30 pm",
+          "venue": "Honne Hall, Mysuru"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kannada",
+    "group": "regional",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Vara Puje",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Dhare",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding lunch",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "jain",
+    "name": "The Sari Knot",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Vidhi",
+      "second": "Naman",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Jaan arrival",
+          "date": "3 August 2028",
+          "time": "9:00 am",
+          "venue": "Jasmine Gate, Vadodara"
+        },
+        {
+          "id": 0,
+          "event": "Lagna Vidhi",
+          "date": "3 August 2028",
+          "time": "10:00 am",
+          "venue": "Pallav Baug, Vadodara"
+        },
+        {
+          "id": 3,
+          "event": "Ashirwad",
+          "date": "3 August 2028",
+          "time": "11:45 am",
+          "venue": "Pallav Baug, Vadodara"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jain",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Jaan arrival",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Lagna Vidhi",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Ashirwad",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "ladakhi",
+    "name": "Turquoise of Leh",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Dolma",
+      "second": "Tsering",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Family gathering",
+          "date": "12 August 2028",
+          "time": "5:00 pm",
+          "venue": "Apricot House, Leh"
+        },
+        {
+          "id": 0,
+          "event": "Bak-ston",
+          "date": "13 August 2028",
+          "time": "2:00 pm",
+          "venue": "Poplar Court, Leh"
+        },
+        {
+          "id": 3,
+          "event": "Pakdon feast",
+          "date": "14 August 2028",
+          "time": "1:00 pm",
+          "venue": "Apricot House, Leh"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "ladakhi",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Family gathering",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Bak-ston",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Pakdon feast",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "syrian",
+    "name": "Minnu & Veil",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Annu",
+      "second": "Joel",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Family gathering",
+          "date": "22 August 2028",
+          "time": "6:30 pm",
+          "venue": "Our home, Kottayam"
+        },
+        {
+          "id": 0,
+          "event": "Holy Matrimony",
+          "date": "23 August 2028",
+          "time": "10:00 am",
+          "venue": "Olive Hill Church, Kottayam"
+        },
+        {
+          "id": 3,
+          "event": "Wedding feast",
+          "date": "23 August 2028",
+          "time": "12:30 pm",
+          "venue": "Olive Hill Hall, Kottayam"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "syrian",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Family gathering",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Holy Matrimony",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding feast",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "gond",
+    "name": "Under Jamun Leaves",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Phoolmati",
+      "second": "Mohan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "1 September 2028",
+          "time": "10:00 am",
+          "venue": "Our home, Mandla"
+        },
+        {
+          "id": 2,
+          "event": "Baraat welcome",
+          "date": "2 September 2028",
+          "time": "4:00 pm",
+          "venue": "Jamun Courtyard, Mandla"
+        },
+        {
+          "id": 0,
+          "event": "Bhanware",
+          "date": "2 September 2028",
+          "time": "5:00 pm",
+          "venue": "Jamun Courtyard, Mandla"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "gond",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Haldi",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Baraat welcome",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Bhanware",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "odia",
+    "name": "Cowrie & Gold",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Lopamudra",
+      "second": "Saswat",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mangan",
+          "date": "11 September 2028",
+          "time": "10:30 am",
+          "venue": "Kusum Terrace, Cuttack"
+        },
+        {
+          "id": 0,
+          "event": "Bibaha",
+          "date": "12 September 2028",
+          "time": "6:00 pm",
+          "venue": "Jasmine Court, Cuttack"
+        },
+        {
+          "id": 3,
+          "event": "Kaudi Khela",
+          "date": "12 September 2028",
+          "time": "9:30 pm",
+          "venue": "Jasmine Court, Cuttack"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "odia",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mangan",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Bibaha",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Kaudi Khela",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "bene",
+    "name": "Flowers for Malida",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Leah",
+      "second": "Eli",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi & Malida",
+          "date": "2 December 2028",
+          "time": "9:00 pm",
+          "venue": "Seaview Hall, Mumbai"
+        },
+        {
+          "id": 0,
+          "event": "Chuppah",
+          "date": "3 December 2028",
+          "time": "4:00 pm",
+          "venue": "Or Gan Synagogue, Mumbai"
+        },
+        {
+          "id": 3,
+          "event": "Reception",
+          "date": "3 December 2028",
+          "time": "7:00 pm",
+          "venue": "Seaview Hall, Mumbai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "bene",
+    "group": "regional",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Mehndi & Malida",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Chuppah",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Reception",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "dal",
+    "name": "Dal Lake",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Noor",
+      "second": "Ayaan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "20 April 2028",
+          "time": "11:00 am",
+          "venue": "Chinar Bagh"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "20 April 2028",
+          "time": "7:00 pm",
+          "venue": "Lotus Deck"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "21 April 2028",
+          "time": "6:30 pm",
+          "venue": "Nishat Garden, Srinagar"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "dal",
+    "group": "travel",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "mandawa",
+    "name": "Mandawa Doli",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Rani",
+      "second": "Kabir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "8 November 2028",
+          "time": "11:00 am",
+          "venue": "Genda Chowk"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "8 November 2028",
+          "time": "7:00 pm",
+          "venue": "Puppet Theatre"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "9 November 2028",
+          "time": "6:30 pm",
+          "venue": "Rang Mahal, Mandawa"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shekhawati",
+    "group": "travel",
+    "duration": 44,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "thar",
+    "name": "Golden Thar",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Nila",
+      "second": "Veer",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "13 December 2028",
+          "time": "11:00 am",
+          "venue": "Dune Camp"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "13 December 2028",
+          "time": "7:00 pm",
+          "venue": "The Sand Palace"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "14 December 2028",
+          "time": "6:30 pm",
+          "venue": "Sonar Haveli, Jaisalmer"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jaisalmer",
+    "group": "travel",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "kumarakom",
+    "name": "Palm Haven",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Meera",
+      "second": "Arun",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "24 January 2028",
+          "time": "11:00 am",
+          "venue": "Palm Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "24 January 2028",
+          "time": "7:00 pm",
+          "venue": "Sunset Pier"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "25 January 2028",
+          "time": "6:30 pm",
+          "venue": "Coconut Grove, Kumarakom"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kumarakom",
+    "group": "travel",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "awadh",
+    "name": "Awadh Garden",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sana",
+      "second": "Rehan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "8 March 2028",
+          "time": "11:00 am",
+          "venue": "Awadh Bagh"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "8 March 2028",
+          "time": "7:00 pm",
+          "venue": "The Ballroom"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "9 March 2028",
+          "time": "6:30 pm",
+          "venue": "Jasmine Court, Lucknow"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lucknow",
+    "group": "travel",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Mehndi",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "chettinad",
+    "name": "Mango Toran",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Priya",
+      "second": "Ravi",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "30 January 2028",
+          "time": "11:00 am",
+          "venue": "Banana Grove"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "30 January 2028",
+          "time": "7:00 pm",
+          "venue": "Thamarai Mahal"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "31 January 2028",
+          "time": "6:30 pm",
+          "venue": "Thamarai House, Karaikudi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "madurai",
+    "group": "travel",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "party",
+    "name": "Confetti",
+    "style": "Playful",
+    "occasion": "Anniversary",
+    "details": {
+      "occasion": "Anniversary",
+      "language": "en",
+      "first": "Aarav",
+      "second": "Riya",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "25",
+      "greeting": "You’re invited",
+      "events": [
+        {
+          "id": 0,
+          "event": "Anniversary",
+          "date": "6 May 2028",
+          "time": "6:30 pm",
+          "venue": "The Pink Parlour, Mumbai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "cake",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "You’re invited",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Anniversary",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "name": "Backwaters",
+    "style": "Scenic",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anjali",
+      "second": "Manu",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "15 January 2028",
+          "time": "6:30 pm",
+          "venue": "Lake View Resort, Kochi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kerala",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "moon",
+    "name": "Moonlight",
+    "style": "Royal",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Noor",
+      "second": "Zayan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "18 November 2028",
+          "time": "6:30 pm",
+          "venue": "The Courtyard, Lucknow"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mehfil",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "style": "Floral",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anya",
+      "second": "Rohan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "11 March 2028",
+          "time": "6:30 pm",
+          "venue": "Gulmohar Garden, Pune"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "gulmohar",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "kumaoni",
+    "name": "Rangwali",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Himadri",
+      "second": "Neeraj",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Suwal Pathai",
+          "date": "1 October 2028",
+          "time": "11:00 am",
+          "venue": "Our home, Nainital"
+        },
+        {
+          "id": 2,
+          "event": "Dhuli Arghya",
+          "date": "2 October 2028",
+          "time": "5:30 pm",
+          "venue": "Buransh Court, Nainital"
+        },
+        {
+          "id": 0,
+          "event": "Pheras",
+          "date": "2 October 2028",
+          "time": "7:00 pm",
+          "venue": "Buransh House, Nainital"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kumaoni",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Suwal Pathai",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Dhuli Arghya",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Pheras",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "kodava",
+    "name": "Kodagu Mangala",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ponnamma",
+      "second": "Aiyappa",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Oorukooduva",
+          "date": "11 October 2028",
+          "time": "10:00 am",
+          "venue": "Wild Pepper Estate, Madikeri"
+        },
+        {
+          "id": 0,
+          "event": "Mangala",
+          "date": "12 October 2028",
+          "time": "11:00 am",
+          "venue": "Wild Pepper Hall, Madikeri"
+        },
+        {
+          "id": 3,
+          "event": "Neeredpa",
+          "date": "12 October 2028",
+          "time": "3:00 pm",
+          "venue": "The estate well, Madikeri"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kodava",
+    "group": "regional",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Oorukooduva",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Mangala",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Neeredpa",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "sindhi",
+    "name": "An Evening of Lada",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Simran",
+      "second": "Sahil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Lada",
+          "date": "20 October 2028",
+          "time": "7:00 pm",
+          "venue": "Ahuja House, Ulhasnagar"
+        },
+        {
+          "id": 2,
+          "event": "Saanth",
+          "date": "21 October 2028",
+          "time": "10:00 am",
+          "venue": "Ahuja House, Ulhasnagar"
+        },
+        {
+          "id": 0,
+          "event": "Pheras",
+          "date": "22 October 2028",
+          "time": "5:30 pm",
+          "venue": "Sindhu Lawns, Ulhasnagar"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "sindhi",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Lada",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Saanth",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Pheras",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "buddhist",
+    "name": "Vihara by Candlelight",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Pradnya",
+      "second": "Milind",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Candle lighting",
+          "date": "1 November 2028",
+          "time": "5:00 pm",
+          "venue": "Samata Vihara, Nagpur"
+        },
+        {
+          "id": 0,
+          "event": "Wedding vows",
+          "date": "1 November 2028",
+          "time": "5:30 pm",
+          "venue": "Samata Vihara, Nagpur"
+        },
+        {
+          "id": 3,
+          "event": "Reception",
+          "date": "1 November 2028",
+          "time": "7:00 pm",
+          "venue": "Maitri Hall, Nagpur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "buddhist",
+    "group": "regional",
+    "duration": 34,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Candle lighting",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding vows",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Reception",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "pandit",
+    "name": "A Shawl of Petals",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sharika",
+      "second": "Aditya",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Devgon",
+          "date": "10 November 2028",
+          "time": "10:00 am",
+          "venue": "Family home, Jammu"
+        },
+        {
+          "id": 0,
+          "event": "Lagan",
+          "date": "11 November 2028",
+          "time": "10:30 am",
+          "venue": "Kesar Courtyard, Jammu"
+        },
+        {
+          "id": 3,
+          "event": "Posh Puza",
+          "date": "11 November 2028",
+          "time": "1:00 pm",
+          "venue": "Kesar Courtyard, Jammu"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pandit",
+    "group": "regional",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Devgon",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Lagan",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Posh Puza",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "kangra",
+    "name": "A Feast in Kangra",
+    "style": "Traditions",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Shivani",
+      "second": "Ankit",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Baraat welcome",
+          "date": "21 November 2028",
+          "time": "9:00 am",
+          "venue": "Tea Garden Gate, Palampur"
+        },
+        {
+          "id": 0,
+          "event": "Wedding ceremony",
+          "date": "21 November 2028",
+          "time": "10:00 am",
+          "venue": "Pine Hollow, Palampur"
+        },
+        {
+          "id": 3,
+          "event": "Kangri Dham",
+          "date": "21 November 2028",
+          "time": "1:00 pm",
+          "venue": "Pine Hollow, Palampur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kangra",
+    "group": "regional",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Baraat welcome",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding ceremony",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Kangri Dham",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "ganga",
+    "name": "Ganga Aarti",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Tara",
+      "second": "Dev",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "23 October 2028",
+          "time": "11:00 am",
+          "venue": "Surya Ghat"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "23 October 2028",
+          "time": "7:00 pm",
+          "venue": "Moonlight Ghat"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "24 October 2028",
+          "time": "6:30 pm",
+          "venue": "Ganga Terrace, Varanasi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "varanasi",
+    "group": "travel",
+    "duration": 46,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "snowfall",
+    "name": "First Snow",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Zoya",
+      "second": "Aman",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "22 December 2028",
+          "time": "11:00 am",
+          "venue": "The Conservatory"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "22 December 2028",
+          "time": "7:00 pm",
+          "venue": "The Chalet"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "23 December 2028",
+          "time": "6:30 pm",
+          "venue": "Cedar House, Shimla"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shimla",
+    "group": "travel",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "kutch",
+    "name": "Kutch Caravan",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Avni",
+      "second": "Neel",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "3 February 2028",
+          "time": "11:00 am",
+          "venue": "The Mirror Court"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "3 February 2028",
+          "time": "7:00 pm",
+          "venue": "Rann Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "4 February 2028",
+          "time": "6:30 pm",
+          "venue": "Kesar Bagh, Bhuj"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kutch",
+    "group": "travel",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Haldi",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "chandni-ride",
+    "name": "Flower Bazaar",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Juhi",
+      "second": "Aadi",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "22 March 2028",
+          "time": "11:00 am",
+          "venue": "Mogra Gali"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "22 March 2028",
+          "time": "7:00 pm",
+          "venue": "Market Square"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "23 March 2028",
+          "time": "6:30 pm",
+          "venue": "Phool Haveli, Delhi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "chandni",
+    "group": "travel",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 23,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 30,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "island",
+    "name": "Island Rose",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Naina",
+      "second": "Om",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "27 February 2028",
+          "time": "11:00 am",
+          "venue": "Lotus Deck"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "27 February 2028",
+          "time": "7:00 pm",
+          "venue": "The Rose Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "28 February 2028",
+          "time": "6:30 pm",
+          "venue": "Lotus Island, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "pichola",
+    "group": "travel",
+    "duration": 43,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 35,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "amber-doli",
+    "name": "Saffron Doli",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Vani",
+      "second": "Rohan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "28 November 2028",
+          "time": "11:00 am",
+          "venue": "Kesar Bagh"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "28 November 2028",
+          "time": "7:00 pm",
+          "venue": "The Painted Court"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "29 November 2028",
+          "time": "6:30 pm",
+          "venue": "Kesar Kothi, Jaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "amber",
+    "group": "travel",
+    "duration": 41,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Mehndi",
+        "start": 10,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 34,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "panjim",
+    "name": "Panjim Drive",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Eva",
+      "second": "Rish",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "27 January 2028",
+          "time": "11:00 am",
+          "venue": "Riverside Villa"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "27 January 2028",
+          "time": "7:00 pm",
+          "venue": "The Azulejo Room"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "28 January 2028",
+          "time": "6:30 pm",
+          "venue": "Casa Rosa, Panjim"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "fontainhas",
+    "group": "travel",
+    "duration": 37,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Haldi",
+        "start": 7,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 23,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 31,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "road",
+    "name": "Getaway",
+    "style": "Playful",
+    "occasion": "Save the date",
+    "details": {
+      "occasion": "Save the date",
+      "language": "en",
+      "first": "Zoya",
+      "second": "Karan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "Save the date",
+      "events": [
+        {
+          "id": 0,
+          "event": "Save the date",
+          "date": "23 December 2028",
+          "time": "6:30 pm",
+          "venue": "Palm Beach, Goa"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "bollywood",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "Save the date",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Save the date",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "bloom",
+    "name": "Marigold",
+    "style": "Traditional",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Diya",
+      "second": "Arjun",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "8 April 2028",
+          "time": "6:30 pm",
+          "venue": "Haveli Gardens, Jodhpur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "haldi",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "sunset",
+    "name": "Afterglow",
+    "style": "Scenic",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Meher",
+      "second": "Dev",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "19 February 2028",
+          "time": "6:30 pm",
+          "venue": "Lake Pichola, Udaipur"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "saanjh",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "letter",
+    "name": "Wildflower",
+    "style": "Floral",
+    "occasion": "Engagement",
+    "details": {
+      "occasion": "Engagement",
+      "language": "en",
+      "first": "Rose",
+      "second": "Eli",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "Celebrating the engagement of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Engagement",
+          "date": "26 August 2028",
+          "time": "6:30 pm",
+          "venue": "The Conservatory, Bengaluru"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "letter",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "Celebrating the engagement of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Engagement",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "mandap",
+    "name": "Mandap",
+    "style": "Traditional",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Kavya",
+      "second": "Rishi",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "25 November 2028",
+          "time": "6:30 pm",
+          "venue": "Mogra Baug, Nashik"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shubh",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "mountain",
+    "name": "Pine Ridge",
+    "style": "Scenic",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Aarya",
+      "second": "Veer",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "7 October 2028",
+          "time": "6:30 pm",
+          "venue": "Pinewood Estate, Shimla"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "himalayan",
+    "group": "originals",
+    "duration": 15,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 5
+      },
+      {
+        "title": "Wedding",
+        "start": 5,
+        "seconds": 5
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 10,
+        "seconds": 5
+      }
+    ]
+  },
+  {
+    "id": "mysore-royale",
+    "name": "Royal Ruby",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anvi",
+      "second": "Vikram",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "5 December 2028",
+          "time": "11:00 am",
+          "venue": "Jasmine Court"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "5 December 2028",
+          "time": "7:00 pm",
+          "venue": "Royal Durbar"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "6 December 2028",
+          "time": "6:30 pm",
+          "venue": "Rajendra Bagh, Mysore"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "mysore",
+    "group": "travel",
+    "duration": 39,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "kashmir",
+    "name": "Kashmir Mist",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Sara",
+      "second": "Zain",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "12 April 2028",
+          "time": "11:00 am",
+          "venue": "Snowdrop Hall"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "12 April 2028",
+          "time": "7:00 pm",
+          "venue": "The Cedar Room"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "13 April 2028",
+          "time": "6:30 pm",
+          "venue": "Lake House, Srinagar"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "dal",
+    "group": "travel",
+    "duration": 44,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Haldi",
+        "start": 9,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 27,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 36,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "peacock",
+    "name": "Peacock Court",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ira",
+      "second": "Vihaan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "20 November 2028",
+          "time": "11:00 am",
+          "venue": "Rang Chowk"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "20 November 2028",
+          "time": "7:00 pm",
+          "venue": "Peacock Pavilion"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "21 November 2028",
+          "time": "6:30 pm",
+          "venue": "Mor Chowk, Mandawa"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shekhawati",
+    "group": "travel",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "sonar",
+    "name": "Sonar Fort",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Nitya",
+      "second": "Kunal",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "11 December 2028",
+          "time": "11:00 am",
+          "venue": "The Sandstone Court"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "11 December 2028",
+          "time": "7:00 pm",
+          "venue": "Moonlight Cinema"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "12 December 2028",
+          "time": "6:30 pm",
+          "venue": "Desert Palace, Jaisalmer"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jaisalmer",
+    "group": "travel",
+    "duration": 36,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "alleppey",
+    "name": "Lotus Ferry",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Anu",
+      "second": "Manu",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "31 January 2028",
+          "time": "11:00 am",
+          "venue": "Lily Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "31 January 2028",
+          "time": "7:00 pm",
+          "venue": "The Festival Ferry"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "1 February 2028",
+          "time": "6:30 pm",
+          "venue": "Water Lily Villa, Alleppey"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kumarakom",
+    "group": "travel",
+    "duration": 40,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "lucknow",
+    "name": "Jasmine Ride",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Inaya",
+      "second": "Aziz",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "18 March 2028",
+          "time": "11:00 am",
+          "venue": "Moti Courtyard"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "18 March 2028",
+          "time": "7:00 pm",
+          "venue": "Ghazal Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "19 March 2028",
+          "time": "6:30 pm",
+          "venue": "Moti Garden, Lucknow"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lucknow",
+    "group": "travel",
+    "duration": 45,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "madurai",
+    "name": "Temple Bells",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Nila",
+      "second": "Karthik",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "17 January 2028",
+          "time": "11:00 am",
+          "venue": "Jasmine Grove"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "17 January 2028",
+          "time": "7:00 pm",
+          "venue": "Lotus Hall"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "18 January 2028",
+          "time": "6:30 pm",
+          "venue": "Meenakshi Vilas, Madurai"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "madurai",
+    "group": "travel",
+    "duration": 46,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Mehndi",
+        "start": 10,
+        "seconds": 9
+      },
+      {
+        "title": "Sangeet",
+        "start": 19,
+        "seconds": 9
+      },
+      {
+        "title": "Wedding",
+        "start": 28,
+        "seconds": 9
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 37,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "kashi",
+    "name": "Kashi Lanterns",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Uma",
+      "second": "Shiv",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "28 October 2028",
+          "time": "11:00 am",
+          "venue": "The River Steps"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "28 October 2028",
+          "time": "7:00 pm",
+          "venue": "Lantern Terrace"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "29 October 2028",
+          "time": "6:30 pm",
+          "venue": "Diyas on the Ghat, Kashi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "varanasi",
+    "group": "travel",
+    "duration": 42,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 9
+      },
+      {
+        "title": "Mehndi",
+        "start": 9,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 17,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 25,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 33,
+        "seconds": 9
+      }
+    ]
+  },
+  {
+    "id": "cedar",
+    "name": "Cedar Lane",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Leah",
+      "second": "Ryan",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "27 December 2028",
+          "time": "11:00 am",
+          "venue": "Forest Lodge"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "27 December 2028",
+          "time": "7:00 pm",
+          "venue": "Cedar Ballroom"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "28 December 2028",
+          "time": "6:30 pm",
+          "venue": "Snowdrop Lodge, Shimla"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "shimla",
+    "group": "travel",
+    "duration": 38,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 16,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 24,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 32,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "bhuj",
+    "name": "Bandhani Beat",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Riya",
+      "second": "Parth",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "21 February 2028",
+          "time": "11:00 am",
+          "venue": "The Loom Room"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "21 February 2028",
+          "time": "7:00 pm",
+          "venue": "Kutch Courtyard"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "22 February 2028",
+          "time": "6:30 pm",
+          "venue": "Bandhani House, Bhuj"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "kutch",
+    "group": "travel",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Mehndi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  },
+  {
+    "id": "gulab",
+    "name": "Gulab Doli",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Pihu",
+      "second": "Raj",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "3 March 2028",
+          "time": "11:00 am",
+          "venue": "Rose Terrace"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "3 March 2028",
+          "time": "7:00 pm",
+          "venue": "Phool Mahal"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "4 March 2028",
+          "time": "6:30 pm",
+          "venue": "Rose Court, Delhi"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "chandni",
+    "group": "travel",
+    "duration": 42,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 10
+      },
+      {
+        "title": "Haldi",
+        "start": 10,
+        "seconds": 8
+      },
+      {
+        "title": "Sangeet",
+        "start": 18,
+        "seconds": 8
+      },
+      {
+        "title": "Wedding",
+        "start": 26,
+        "seconds": 8
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 34,
+        "seconds": 8
+      }
+    ]
+  },
+  {
+    "id": "mehfil-record",
+    "name": "Mehfil on Vinyl",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Zara",
+      "second": "Sahil",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Mehndi",
+          "date": "26 October 2028",
+          "time": "11:00 am",
+          "venue": "The Listening Room"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "26 October 2028",
+          "time": "7:00 pm",
+          "venue": "The Vinyl Club"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "27 October 2028",
+          "time": "6:30 pm",
+          "venue": "Mehfil Club, Lucknow"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "lucknow",
+    "group": "travel",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 7
+      },
+      {
+        "title": "Mehndi",
+        "start": 7,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 14,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 21,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 28,
+        "seconds": 7
+      }
+    ]
+  },
+  {
+    "id": "patang",
+    "name": "Kite Festival",
+    "style": "Story",
+    "occasion": "Wedding",
+    "details": {
+      "occasion": "Wedding",
+      "language": "en",
+      "first": "Ritu",
+      "second": "Vir",
+      "firstFamily": "",
+      "secondFamily": "",
+      "reverse": false,
+      "milestone": "",
+      "greeting": "The wedding of",
+      "events": [
+        {
+          "id": 1,
+          "event": "Haldi",
+          "date": "13 January 2028",
+          "time": "11:00 am",
+          "venue": "Sunrise Rooftop"
+        },
+        {
+          "id": 2,
+          "event": "Sangeet",
+          "date": "13 January 2028",
+          "time": "7:00 pm",
+          "venue": "Kite Terrace"
+        },
+        {
+          "id": 0,
+          "event": "Wedding",
+          "date": "14 January 2028",
+          "time": "6:30 pm",
+          "venue": "Haveli Terrace, Jaisalmer"
+        }
+      ],
+      "message": "We’d love to celebrate with you.",
+      "rsvp": ""
+    },
+    "art": "jaisalmer",
+    "group": "travel",
+    "duration": 35,
+    "scenes": [
+      {
+        "title": "The wedding of",
+        "start": 0,
+        "seconds": 8
+      },
+      {
+        "title": "Haldi",
+        "start": 8,
+        "seconds": 7
+      },
+      {
+        "title": "Sangeet",
+        "start": 15,
+        "seconds": 7
+      },
+      {
+        "title": "Wedding",
+        "start": 22,
+        "seconds": 7
+      },
+      {
+        "title": "We’d love to celebrate with you.",
+        "start": 29,
+        "seconds": 6
+      }
+    ]
+  }
+]

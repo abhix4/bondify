@@ -34,6 +34,21 @@ PDF pages are raster images: they match the canvas, but text is not selectable.
 The form, customization, photos, and current layouts autosave to localStorage and
 are restored when you reload. Undo and redo history stays in memory.
 
+## Illustrated wedding videos
+
+[Watch and compare the 99 invitation films](docs/videos/card-redesign/index.html)
+or [view the printable before-and-after review](docs/videos/card-redesign/review.pdf).
+The [rendering guide](docs/videos/card-redesign/README.md) covers editable artwork,
+individual MP4s, timing, personalization checks and verification.
+
+Choose **Indian traditions** in [the video gallery](http://localhost:3000/videos)
+to see 32 illustrated invitations. Browse by region or community, or search
+for a ceremony. **Use these event names** adds an editable programme while
+keeping your wedding date, time and venue.
+
+Read the [regional research guide and sample programmes](docs/videos/traditions.md).
+Run `npm run test:videos` to check the gallery, scene timing and recording options.
+
 ## Wedding websites
 
 Visit [the gallery](http://localhost:3000/weddings) to compare all 30 wedding designs.
