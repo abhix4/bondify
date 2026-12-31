@@ -1044,7 +1044,7 @@ test("regional editor suggestions add only headings and preserve entered wedding
   }
 });
 
-test("regional posters load only the cover and its sky, and each full film has a unique pair of paintings", async () => {
+test("regional posters load only the regional cover, and each full film has a unique pair of paintings", async () => {
   const assets = new Set();
   const decoded = [];
   mockImages(decoded);
@@ -1052,16 +1052,14 @@ test("regional posters load only the cover and its sky, and each full film has a
     for (const template of traditions) {
       decoded.length = 0;
       await render.loadArtwork(template, true);
-      assert.deepEqual(decoded, [
-        render.artworkPath(template),
-        "/videos/illustrated/videos/stories/" + template.story.inserts.sky + ".webp",
-      ]);
+      assert.deepEqual(decoded, [render.artworkPath(template)]);
+      assert.ok(existsSync("public/videos/illustrated/videos/layers/pavilion.webp"));
       decoded.length = 0;
       const art = await render.loadArtwork(template);
       const pair = [art.cover.src, art.detail.src];
-      const inserts = Object.values(template.story.inserts ?? {}).map(
-        (name) => "/videos/illustrated/videos/stories/" + name + ".webp",
-      );
+      const inserts = Object.entries(template.story.inserts ?? {})
+        .filter(([key]) => key !== "sky")
+        .map(([, name]) => "/videos/illustrated/videos/stories/" + name + ".webp");
       assert.deepEqual(decoded.sort(), [...pair, ...inserts].sort());
       for (const file of inserts) assert.ok(existsSync("public" + file), file);
       assert.equal(art.lake, art.cover);
@@ -1092,10 +1090,17 @@ test("community image scenes keep editable copy and assets when seeking without 
     const timing = timeline(details, 0, template);
     const cover = frameAt(4);
     assert.match(cover, /A &amp; &lt;B&gt;/);
-    assert.match(cover, /<image /);
+    assert.match(cover, /pavilion.webp" x="0" y="0" width="720" height="1280"/);
+    assert.doesNotMatch(cover, /sky.webp/);
+    if (template.id !== "sikh") assert.match(cover, /cover.webp/);
+    const withPhoto = imageFilm({ template, details, art, photos: [{ src: "photo.webp" }] });
+    const closing = withPhoto(timing.startAt(timing.closing) + 3);
+    assert.match(closing, /photo.webp/);
+    assert.doesNotMatch(closing, /cover.webp|pavilion-cast.webp/);
     assert.doesNotMatch(cover, /<canvas|NaN|undefined/);
     for (const [i, event] of details.events.entries()) {
       const shot = frameAt(timing.startAt(i + 1) + 3);
+      assert.match(shot, /pavilion.webp/);
       assert.ok(shot.includes(event.date));
       assert.ok(shot.includes(event.time));
     }

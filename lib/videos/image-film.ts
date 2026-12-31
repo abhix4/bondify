@@ -37,7 +37,7 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
   const timing = timeline(d, photos.length, template);
   const sikh = template.id === "sikh";
   const color = scene.ink;
-  const defaultInk = sikh ? "#78233b" : template.ink;
+  const defaultInk = template.ink;
   const light = (hex: string) =>
     parseInt(hex.slice(1, 3), 16) * 0.3 +
       parseInt(hex.slice(3, 5), 16) * 0.59 +
@@ -52,8 +52,7 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
   const src = (url: string) => assets.get(url) ?? xml(url);
   const image = (url: string, x: number, y: number, w: number, h: number) =>
     `<image href="${src(url)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
-  const background = sikh ? palace : (art.inserts?.sky?.src ?? palace);
-  const base = image(background, 0, 0, 720, 1280);
+  const base = image(palace, 0, 0, 720, 1280);
   return (t: number) => {
     const page = timing.indexAt(t);
     const local = t - timing.startAt(page);
@@ -129,8 +128,10 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
     }
     const manual = event?.setting === "destination" || event?.setting === "original";
     let scenery = "";
-    if (!sikh || manual) {
+    if (photo || !sikh || manual) {
       const painting = (index: number) => {
+        const portrait = photos[index - timing.photosStart];
+        if (portrait) return portrait.src;
         const key = timing.paintingAt(index);
         return (
           (key && art.inserts?.[key]) ||
@@ -138,26 +139,16 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
           art.cover
         ).src;
       };
-      const size = 746 + 22 * Math.sin(t * 0.52);
-      const layer = (url: string) => image(url, 360 - size / 2, 591, size, size);
+      // Keep the artwork inside the columns, clear of the date and carpet.
+      const size = 596 + 12 * Math.sin(t * 0.42);
+      const layer = (url: string) => image(url, 360 - size / 2, 947 - size / 2, size, size);
       const current = painting(page);
       const previous = page ? painting(page - 1) : current;
       const transition = previous !== current && local < 0.75;
-      scenery = `<g mask="url(#wash)">${transition ? layer(previous) : ""}<g opacity="${transition ? ease(local / 0.75) : 1}">${layer(current)}</g></g>`;
+      const reveal = page === 0 ? ease(local / 1.6) : 1;
+      scenery = `<g opacity="${reveal}" mask="url(#portrait)">${transition ? layer(previous) : ""}<g opacity="${transition ? ease(local / 0.75) : 1}">${layer(current)}</g></g>`;
     }
-    if (photo) {
-      actors.push(image(photo.src, 145, 702, 430, 450));
-    } else if (
-      !sikh &&
-      !manual &&
-      ((page > 0 && page < timing.eventsStart) ||
-        (page === timing.eventsStart &&
-          timing.venueAt(page) === "destination" &&
-          !timing.paintingAt(page)))
-    ) {
-      for (const side of [-1, 1])
-        sprite(0, 1, 360 + side * (545 - 368 * arrive), 1270, 296, side === 1);
-    } else if (sikh && !manual) {
+    if (sikh && !manual && !photo) {
       if (event?.event.trim().toLowerCase() === "langar") {
         sprite(1, 1, 360, 1660 - 446 * arrive, 545);
       } else if (
@@ -173,8 +164,15 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
       }
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
-  <defs><style>${css}</style><linearGradient id="fade" x2="0%" y2="100%"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient><mask id="wash"><rect y="590" width="720" height="158" fill="url(#fade)"/><rect y="748" width="720" height="550" fill="white"/></mask></defs>
-  ${base}${scenery}<g opacity="${leave * ease(local / 0.74)}">${actors.join("")}</g><g transform="translate(0 ${sikh ? 0 : -94})" opacity="${leave}">${letter.join("")}</g></svg>`;
+  <defs><style>${css}</style><radialGradient id="edge">
+    <stop offset="0.55" stop-color="white"/>
+    <stop offset="0.78" stop-color="white" stop-opacity="0.65"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="portrait" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280">
+    <ellipse cx="360" cy="947" rx="292" ry="266" fill="url(#edge)"/>
+  </mask></defs>
+  ${base}${scenery}<g opacity="${leave * ease(local / 0.74)}">${actors.join("")}</g><g opacity="${leave}">${letter.join("")}</g></svg>`;
   };
 }
 
@@ -195,10 +193,8 @@ export async function embeddedFilm(scene: Scene, signal: AbortSignal) {
     return data;
   }
   const { art, template } = scene;
-  const urls = new Set<string>([cast]);
-  if (template.id === "sikh") {
-    urls.add(palace);
-  }
+  const urls = new Set<string>([palace]);
+  if (template.id === "sikh") urls.add(cast);
   if (
     template.id !== "sikh" ||
     scene.details.events.some(
