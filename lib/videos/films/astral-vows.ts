@@ -335,8 +335,9 @@ export const astralVows: Film = (s) => {
   const y = low ? 958 + 64 * (1 - smooth(s.local / 3.2)) : 223;
   // Both sides of every cut resolve to the same central compass. The sky never resets.
   const crossing = Math.max(1 - s.enter, s.exit);
-  const visible = 1 - smooth(crossing / 0.32);
-  const travel = smooth((crossing - 0.1) / 0.9);
+  // Contract the dial in place while the words fade, then cross the lettering area.
+  const visible = 1 - smooth((crossing - 0.34) / 0.36);
+  const travel = smooth((crossing - 0.51) / 0.49);
   const z = size + (0.62 - size) * crossing;
   night(p, t);
   if (low) {
@@ -364,6 +365,12 @@ export const astralVows: Film = (s) => {
   waves(p, t);
   p.save();
   p.globalAlpha *= visible;
-  s.text(360, low ? 421 : 704, low ? 1 : 1.05, { layout: "press", ink: "#fff4de", gold: gilt });
+  s.text(360, low ? 421 : 704, low ? 1 : 1.05, {
+    layout: "press",
+    ink: "#fff4de",
+    gold: gilt,
+    advance: 0.45,
+    largeTime: true,
+  });
   p.restore();
 };
