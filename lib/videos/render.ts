@@ -1,3 +1,4 @@
+import { popLayers, popPosters, type PopLayer } from "./films/pop-up";
 import {
   height,
   width,
@@ -21,6 +22,7 @@ import { divider, portrait, seal, quill, transition, type Ornament, type Frame }
 
 type Pen = CanvasRenderingContext2D;
 export type Layer =
+  | PopLayer
   | "honeymoon"
   | "stationCouple"
   | "jadeCard"
@@ -47,6 +49,8 @@ export type Layer =
   | "kalashPot";
 // These cutouts sit on separate planes. Keep the files scoped to their own sets.
 const layersByFilm: Partial<Record<string, Layer[]>> = {
+  "shaadi-pop": [...popLayers],
+  "scooter-post": [...popLayers],
   "hill-road": ["honeymoon"],
   "rose-post": ["jadeCard", "camellias"],
   platform: ["stationCouple"],
@@ -232,11 +236,16 @@ export async function loadArtwork(template: Template, posterOnly = false): Promi
       ? loadImage(illustrationRoot + "/videos/traditions/" + template.art + "-detail.webp")
       : undefined;
   const separateLake =
-    !posterOnly && !template.tradition && hasVenues(template) && template.art !== "vows";
+    !posterOnly &&
+    template.style !== "Pop-up" &&
+    !template.tradition &&
+    hasVenues(template) &&
+    template.art !== "vows";
   const lake = separateLake ? loadImage(illustrationRoot + "/videos/vows.webp") : cover;
   const inserts: NonNullable<Artwork["inserts"]> = {};
   const layers: NonNullable<Artwork["layers"]> = {};
-  for (const key of layersByFilm[template.id] ?? []) {
+  const poster = posterOnly ? popPosters[template.id] : undefined;
+  for (const key of poster ?? layersByFilm[template.id] ?? []) {
     if (
       posterOnly &&
       (key === "letterbox" ||
@@ -342,6 +351,14 @@ export function drawFrame(p: Pen, scene: Scene, t: number) {
       const event = scene.details.events[index - timing.eventsStart];
       shot.eventName = event.event;
       shot.manualArtwork = event.setting === "original" || event.setting === "destination";
+    }
+    if (template.style === "Pop-up") {
+      const d = scene.details;
+      const title =
+        d.occasion === "Anniversary"
+          ? [d.greeting, milestoneText(d)].filter(Boolean).join(" · ")
+          : d.greeting;
+      shot.collage = { scene, title, initials: initial(d.first) + initial(d.second) };
     }
     film(shot);
   } else if (isStreet(template)) {

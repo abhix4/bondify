@@ -84,6 +84,7 @@ const palettes = {
 } satisfies Record<string, Palette>;
 
 const locations = {
+  "popup-lake": "pop-up book faceless cutouts miniature palace lotus",
   "pinky-promise": "pink sky linked hands chooda kaleere lotus pond red dupatta",
   vrindavan: "Radha Krishna Vrindavan lotus peacock feather Pichwai miniature",
   "mor-mahal": "peacock jharokha carved arch Rajasthan vector royal palace",
@@ -1067,9 +1068,43 @@ function makeTemplate(edition: Edition, style: string): Template {
   };
 }
 
+const popUps: Edition[] = [
+  {
+    id: "shaadi-pop",
+    name: "Shaadi Pop",
+    concept: "Palace pop-up book",
+    tags: "Jaipur Indian faceless red gold peacock doors lanterns",
+    location: "popup-lake",
+    palette: "ivory",
+    script: "vintage",
+    motion: "stamp",
+    signOff: "crest",
+    stops: ["Marigold Bagh", "Sheesh Mahal"],
+    pace: [4, 4, 4],
+    sample: ["Mira", "Kabir", "Gulab Mahal, Jaipur", "2028-12-09"],
+    start: "Haldi",
+  },
+  {
+    id: "scooter-post",
+    name: "Scooter Post",
+    concept: "A pop-up travel postcard",
+    tags: "faceless scooter Jaipur travel romantic vintage moonlight",
+    location: "popup-lake",
+    palette: "mist",
+    script: "imperial",
+    motion: "swing",
+    signOff: "signature",
+    stops: ["Palm Court", "The Verandah"],
+    pace: [4, 4, 4],
+    sample: ["Mira", "Kabir", "Palm House, Goa", "2028-12-09"],
+    start: "Haldi",
+  },
+];
+
 export const weddingCards = cards.map((edition) => makeTemplate(edition, "Wedding cards"));
 export const illustrated = illustrations.map((edition) => makeTemplate(edition, "Illustrated"));
 export const stories = [
+  ...popUps.map((edition) => makeTemplate(edition, "Pop-up")),
   ...editions.map((edition) => makeTemplate(edition, "Story")),
   ...weddingCards,
   ...illustrated,

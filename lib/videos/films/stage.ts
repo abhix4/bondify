@@ -1,6 +1,6 @@
 import type { timeline, Template } from "../invitation";
 import type { Cast } from "../stories";
-import type { Artwork, Layer } from "../render";
+import type { Artwork, Layer, Scene } from "../render";
 import { procession } from "../procession";
 import { rickshaw } from "../rickshaw";
 import { flotilla } from "../flotilla";
@@ -33,6 +33,7 @@ export type Stage = {
   t: number;
   local: number;
   eventName?: string;
+  collage?: { scene: Scene; title: string; initials: string };
   manualArtwork?: boolean;
   u: number;
   enter: number;
@@ -46,7 +47,10 @@ export type Stage = {
   ganapati(x: number, y: number, size: number): void;
   layer(name: Layer, x: number, y: number, width: number, angle?: number, mirror?: boolean): void;
   celebration?: "haldi" | "sangeet" | "mehndi";
-  timing: Pick<ReturnType<typeof timeline>, "paintingAt" | "venueAt" | "eventsStart" | "photosStart">;
+  timing: Pick<
+    ReturnType<typeof timeline>,
+    "paintingAt" | "venueAt" | "eventsStart" | "photosStart"
+  >;
   alternateVenue: boolean;
   actor(x: number, y: number, scale: number, distance?: number, role?: Cast): void;
   text(x: number, y: number, scale: number, options?: Lettering): void;
