@@ -24,9 +24,9 @@ const caveatBrush = localFont({
 });
 
 export const metadata = {
-  title: "Marriage Biodata & Wedding Websites | Bondify.art",
+  title: "Marriage Biodata, Wedding Websites & Invitation Videos | Bondify.art",
   description:
-    "Create a marriage biodata PDF or a wedding website with Bondify. Choose a design, share your story, invite guests and collect RSVPs.",
+    "Create a marriage biodata PDF, invitation video or wedding website with Bondify. Choose a design, share your story, invite guests and collect RSVPs.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

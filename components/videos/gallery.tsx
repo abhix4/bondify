@@ -1,70 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, ChevronDown, LoaderCircle, Play, Search } from "lucide-react";
-import { DialogPanel } from "@/components/ui/dialog-panel";
+import { ArrowUpRight, ChevronDown, Play, Search } from "lucide-react";
 import { PageHero } from "@/components/landing/sunshine";
-import {
-  editorPath,
-  gallerySample,
-  occasions,
-  supports,
-  templates,
-  type Occasion,
-  type Template,
-} from "@/lib/videos/invitation";
-import Thumbnail, { useArtwork } from "./thumbnail";
-import Player from "./player";
+import { editorPath, occasions, supports, templates, type Occasion } from "@/lib/videos/invitation";
+import Thumbnail from "./thumbnail";
+import Preview from "./preview";
 import fonts from "../weddings/scripts.module.css";
 import css from "./gallery.module.css";
-import playerCss from "./maker.module.css";
 
 const styles = [...new Set(templates.map((item) => item.style))];
 const regions = ["North", "South", "East", "West", "Northeast", "Central"];
 const traditions = templates.flatMap((item) => item.tradition ?? []);
-
-function PreviewPlayer({ template, occasion }: { template: Template; occasion: Occasion }) {
-  const { art, failed, retry } = useArtwork(template);
-  const scene = useMemo(
-    () => art && { art, template, details: gallerySample(template, occasion) },
-    [template, occasion, art],
-  );
-  return scene ? (
-    <Player scene={scene} autoPlay />
-  ) : failed ? (
-    <button className="app-button is-secondary" onClick={retry}>
-      Retry preview
-    </button>
-  ) : (
-    <LoaderCircle className="animate-spin" aria-label="Loading preview" />
-  );
-}
-function Preview({ template, occasion }: { template: Template; occasion: Occasion }) {
-  return (
-    <DialogPanel
-      className={playerCss.preview}
-      title={template.name}
-      description={
-        template.tradition ? (
-          <>
-            <strong>{template.tradition.label}</strong> · {template.tradition.note}
-          </>
-        ) : (
-          occasion + " · " + (template.story?.concept ?? template.style)
-        )
-      }
-      footer={
-        <Link className="app-button" href={editorPath(template, occasion)}>
-          Use this template <ArrowUpRight size={18} />
-        </Link>
-      }
-    >
-      <PreviewPlayer template={template} occasion={occasion} />
-    </DialogPanel>
-  );
-}
 
 export default function Gallery() {
   const [category, setCategory] = useState<Occasion | "All">("All");

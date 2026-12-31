@@ -1256,6 +1256,7 @@
 }
 .product-switch {
   display: flex;
+  padding-inline: 12px;
   width: fit-content;
   max-width: 100%;
   margin: 0 auto 26px;
@@ -1285,6 +1286,10 @@
     margin-bottom: 18px;
   }
   .product-switch button {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
     font-size: var(--ui-support);
   }
 }

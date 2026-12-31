@@ -37,9 +37,12 @@ export const en = {
   "home.lead": "From introductions",
   "home.title": "to invitations",
   "home.promise":
-    "Share your marriage biodata as a PDF or invite guests and collect RSVPs with a wedding website.",
+    "Share your marriage biodata as a PDF, send a video invitation or collect RSVPs on your wedding website.",
   "home.continueBiodata": "Continue biodata",
   "home.createBiodata": "Create biodata",
+  "home.createVideo": "Create invitation video",
+  "home.videoPitch":
+    "Choose an illustrated wedding invitation, add your names and event details, then share the video with your guests.",
   "home.createWebsite": "Create wedding website",
   "home.savedInBrowser": "Biodata saved in this browser",
   "home.startFresh": "Start fresh",

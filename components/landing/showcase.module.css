@@ -208,3 +208,26 @@ img.paper {
   height: auto;
   object-fit: cover;
 }
+.slide .film {
+  cursor: pointer;
+}
+.film [data-film] {
+  position: absolute;
+  width: 100%;
+  pointer-events: none;
+}
+.play {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--cocoa);
+  color: var(--vanilla);
+  box-shadow: 0 2px 10px #492a1226;
+}
+.film:is(:hover, :focus-visible) .play {
+  background: var(--rust);
+}
