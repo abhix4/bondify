@@ -6,6 +6,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Play, Search } from "lucide-react";
 import { PageHero } from "@/components/landing/sunshine";
 import { editorPath, occasions, supports, templates, type Occasion } from "@/lib/videos/invitation";
+import CommunityFilter from "./community-filter";
 import Thumbnail from "./thumbnail";
 import Preview from "./preview";
 import fonts from "../weddings/scripts.module.css";
@@ -14,47 +15,46 @@ import css from "./gallery.module.css";
 const styles = [...new Set(templates.map((item) => item.style))].filter(
   (style) => style !== "Traditions",
 );
-const regions = ["North", "South", "East", "West", "Northeast", "Central"];
-const traditions = templates
-  .flatMap((item) => item.tradition ?? [])
-  .sort((a, b) => a.label.localeCompare(b.label, "en"));
 
 export default function Gallery() {
   const [category, setCategory] = useState<Occasion | "All">("All");
   const [active, setActive] = useState("");
   const [style, setStyle] = useState("");
-  const [tradition, setTradition] = useState("");
+  const [communities, setCommunities] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const showTraditions =
     category === "All" || templates.some((item) => item.tradition && supports(item, category));
   function selectStyle(value: string) {
     setStyle(value);
-    setTradition("");
+    setCommunities([]);
   }
   function selectOccasion(value: Occasion | "All") {
     setCategory(value);
     if (
       value !== "All" &&
       !templates.some(
-        (item) => supports(item, value) && (tradition ? item.tradition : item.style === style),
+        (item) =>
+          supports(item, value) &&
+          (communities.length ? communities.includes(item.id) : item.style === style),
       )
     )
       selectStyle("");
   }
   const words = query.split(/\s+/);
-  const matches = templates.filter((t) => {
+  const candidates = templates.filter((t) => {
     const keywords = [t.name, t.tags, t.style, ...t.occasions].join(" ").toLowerCase();
     return (
       (category === "All" || supports(t, category)) &&
-      (!style || t.style === style) &&
-      (!tradition ||
-        (tradition === "all" && t.tradition) ||
-        t.tradition?.region === tradition ||
-        t.id === tradition) &&
       words.every((word) => keywords.includes(word))
     );
   });
+  function filterDesigns(ids: string[]) {
+    return candidates.filter((t) =>
+      ids.length ? ids.includes(t.id) : !style || t.style === style,
+    );
+  }
+  const matches = filterDesigns(communities);
   return (
     <div className={fonts.scripts}>
       <PageHero title="Wedding video invitations">
@@ -111,32 +111,14 @@ export default function Gallery() {
               <ChevronDown size={16} />
             </label>
             {showTraditions && (
-              <label className={css.community}>
-                <select
-                  aria-label="Filter by region or community"
-                  value={tradition}
-                  onChange={(event) => {
-                    setTradition(event.target.value);
-                    setStyle("");
-                  }}
-                >
-                  <option value="">All communities</option>
-                  <option value="all">Indian traditions</option>
-                  <optgroup label="Regions">
-                    {regions.map((region) => (
-                      <option key={region}>{region}</option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Communities">
-                    {traditions.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-                <ChevronDown size={16} />
-              </label>
+              <CommunityFilter
+                selected={communities}
+                resultCount={(ids) => filterDesigns(ids).length}
+                onApply={(ids) => {
+                  setCommunities(ids);
+                  if (ids.length) setStyle("");
+                }}
+              />
             )}
           </div>
         </div>

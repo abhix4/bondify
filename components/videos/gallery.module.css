@@ -51,18 +51,13 @@
   position: relative;
   min-width: 0;
 }
-
 .filters label:has(select) {
   flex-shrink: 0;
-}
-.filters .community select {
-  width: 196px;
-  text-overflow: ellipsis;
 }
 .filters .occasion {
   display: none;
 }
-.filters svg {
+.filters label svg {
   position: absolute;
   left: 14px;
   pointer-events: none;
@@ -205,12 +200,11 @@
     grid-template-columns: 1fr 1.2fr;
   }
   .filters label:first-child {
-    grid-column: 1 / -1;
+    grid-area: 1 / 1 / 2 / -1;
   }
-  .filters .community {
-    grid-column: 1 / -1;
+  .filters:has(> button) label:first-child {
+    margin-right: 52px;
   }
-  .filters .community select,
   .filters select {
     text-overflow: ellipsis;
     width: 100%;
