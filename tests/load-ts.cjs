@@ -9,7 +9,16 @@ function loadTs(file, aliases = {}) {
   loaded.filename = filename;
   loaded.paths = module.paths;
   const originalRequire = loaded.require.bind(loaded);
-  loaded.require = (name) => aliases[name] || originalRequire(name);
+  loaded.require = (name) => {
+    if (aliases[name]) return aliases[name];
+    if (name.startsWith(".")) {
+      const local = path.resolve(path.dirname(filename), name);
+      for (const source of [local + ".ts", path.join(local, "index.ts")]) {
+        if (fs.existsSync(source)) return loadTs(source);
+      }
+    }
+    return originalRequire(name);
+  };
   loaded._compile(
     ts.transpileModule(fs.readFileSync(filename, "utf8"), {
       compilerOptions: {

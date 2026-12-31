@@ -8,6 +8,7 @@
     "start": "next start",
     "format": "prettier --write .",
     "test:editor": "node tests/editor.test.cjs",
+    "test:videos": "node tests/videos.test.cjs",
     "test:weddings": "node tests/weddings.test.cjs"
   },
   "dependencies": {
