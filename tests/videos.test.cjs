@@ -1193,3 +1193,55 @@ test("the default Wedding slot uses the main ceremony until renamed", () => {
     assert.match(shot(), /awadhi0.webp/);
   }
 });
+
+test("preview frames follow the display clock without timer drift or catch-up bursts", (t) => {
+  const { playPreview } = loadTs("lib/videos/preview.ts");
+  t.mock.method(performance, "now", () => 1000);
+  let next;
+  global.requestAnimationFrame = (tick) => {
+    assert.equal(next, undefined);
+    next = tick;
+    return 1;
+  };
+  global.cancelAnimationFrame = () => {
+    next = undefined;
+  };
+  t.after(() => {
+    delete global.requestAnimationFrame;
+    delete global.cancelAnimationFrame;
+  });
+  function refresh(ms) {
+    const tick = next;
+    next = undefined;
+    tick(1000 + ms);
+  }
+  for (const [hz, fps] of [[60, 60], [120, 60], [60, 30], [60, 24]]) {
+    const frames = [];
+    const stop = playPreview({ duration: 20, fps }, (time) => frames.push(time));
+    for (let i = 0; i < hz * 10; i++) refresh((1000 * i) / hz);
+    assert.ok(Math.abs(frames.length - 10 * fps) <= 1, hz + " Hz at " + fps + " fps");
+    stop();
+    assert.equal(next, undefined);
+  }
+
+  const frames = [];
+  playPreview({ duration: 6, from: 4, fps: 60 }, (time) => frames.push(time));
+  for (const ms of [0, 1, 750, 1500, 2200]) refresh(ms);
+  assert.deepEqual(frames, [4, 4.75, 5.5, 6]);
+  assert.equal(next, undefined);
+});
+
+test("live preview text stays literal and only the exported XML escapes it", () => {
+  const { imageFilm, imageLayers } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  const template = traditions.find((item) => item.id === "awadhi");
+  const details = gallerySample(template, "Wedding");
+  details.first = 'A & <B> "C"';
+  const scene = { template, details, art: {} };
+  const live = imageLayers(scene);
+  const download = imageFilm(scene);
+  const cover = live(3);
+  assert.equal(cover.at(-1).children[1].children, details.first);
+  assert.match(download(3), /A &amp; &lt;B&gt; &quot;C&quot;/);
+  assert.notEqual(cover[1].attrs.transform, live(4)[1].attrs.transform);
+  assert.deepEqual(cover, live(3));
+});

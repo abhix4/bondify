@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { posterTime, timeline, height, width } from "@/lib/videos/invitation";
 import { drawFrame, type Scene } from "@/lib/videos/render";
 import type { Music } from "@/lib/videos/export";
-import ImageStage from "./image-stage";
+import { playPreview } from "@/lib/videos/preview";
+import ImageStage, { type ShowFrame } from "./image-stage";
 import css from "./maker.module.css";
 
 function clock(time: number) {
@@ -29,32 +30,56 @@ export default function Player({
   demo?: boolean;
   ready?: boolean;
 }) {
-  const { duration } = timeline(scene.details, scene.photos?.length ?? 0, scene.template);
+  const { duration } = useMemo(
+    () => timeline(scene.details, scene.photos?.length ?? 0, scene.template),
+    [scene],
+  );
+  const film = useRef<ShowFrame>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const [time, setTime] = useState(cue);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(autoPlay);
   const [failed, setFailed] = useState(false);
-  const offset = useRef(0);
+  const offset = useRef(cue);
+  const draw = useCallback(
+    (time: number) => {
+      if (film.current) film.current(time);
+      else if (canvas.current) drawFrame(canvas.current.getContext("2d")!, scene, time);
+    },
+    [scene],
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setPlaying(autoPlay);
     setTime(cue);
     offset.current = cue;
   }, [scene, cue, autoPlay]);
+  const pause = useCallback(() => {
+    setPlaying(false);
+    setTime(offset.current);
+  }, []);
   useEffect(() => {
-    if (busy) setPlaying(false);
-  }, [busy]);
+    if (busy && playing) pause();
+  }, [busy, playing, pause]);
+
+  useLayoutEffect(() => {
+    if (!playing) draw(time === 0 && !autoPlay ? posterTime(scene.template) : time);
+  }, [draw, time, scene, ready, playing, autoPlay]);
+
   useEffect(() => {
-    if (scene.template.tradition) return;
-    drawFrame(
-      canvas.current!.getContext("2d")!,
-      scene,
-      time === 0 && !playing && !autoPlay ? posterTime(scene.template) : time,
-    );
-  }, [scene, time, ready, playing, autoPlay]);
-  useEffect(() => {
-    if (!playing) return;
+    if (!playing || busy) return;
+    const element = canvas.current;
+    if (element) {
+      // Limit legacy previews to the displayed pixel size. Downloads still use 720 × 1280.
+      const units = Math.min(
+        width / 9,
+        Math.ceil((element.clientWidth * window.devicePixelRatio) / 9),
+      );
+      if (units > 0 && element.width !== units * 9) {
+        element.width = units * 9;
+        element.height = units * 16;
+      }
+    }
     const track = audio.current!;
     if (music) {
       track.currentTime = offset.current % (track.duration || Infinity);
@@ -63,37 +88,39 @@ export default function Player({
         if (error.name !== "AbortError") setFailed(true);
       });
     }
-    const start = performance.now() - offset.current * 1000;
-    let frame = 0;
-    let last = -1;
-    function tick() {
-      const now = Math.min(duration, (performance.now() - start) / 1000);
-      if (now >= duration || Math.floor(now * 30) !== Math.floor(last * 30)) {
+    // Rendering runs on the display clock. React only refreshes the scrubber
+    // a few times per second and receives the exact playhead when paused.
+    let lastControl = -1;
+    const stop = playPreview(
+      { duration, from: offset.current, fps: scene.template.tradition ? 60 : 30 },
+      (now) => {
         offset.current = now;
-        setTime(now);
+        draw(now);
+        if (now - lastControl >= 0.2 || now === duration) {
+          setTime(now);
+          lastControl = now;
+        }
         if (music && now > duration - 1) track.volume = music.volume * (duration - now);
-        last = now;
-      }
-      if (now < duration) frame = requestAnimationFrame(tick);
-      else setPlaying(false);
-    }
-    tick();
-    const pause = () => {
-      if (document.hidden) setPlaying(false);
+        if (now === duration) setPlaying(false);
+      },
+    );
+    const onVisibility = () => {
+      if (document.hidden) pause();
     };
-    document.addEventListener("visibilitychange", pause);
+    document.addEventListener("visibilitychange", onVisibility);
     return () => {
       track.pause();
-      cancelAnimationFrame(frame);
-      document.removeEventListener("visibilitychange", pause);
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [playing, music, duration]);
+  }, [playing, busy, music, duration, draw, scene, pause]);
 
   const replay = time === duration;
   function toggle() {
+    if (playing) return pause();
     offset.current = replay ? 0 : time;
     setFailed(false);
-    setPlaying(!playing);
+    setPlaying(true);
   }
   function restart() {
     offset.current = 0;
@@ -111,10 +138,7 @@ export default function Player({
       >
         {scene.template.tradition ? (
           <div data-film="" style={{ aspectRatio: "9/16" }}>
-            <ImageStage
-              scene={scene}
-              time={time === 0 && !playing && !autoPlay ? posterTime(scene.template) : time}
-            />
+            <ImageStage scene={scene} ref={film} />
           </div>
         ) : (
           <canvas width={width} height={height} ref={canvas} />
@@ -144,8 +168,8 @@ export default function Player({
           step="0.05"
           value={time}
           onChange={(event) => {
-            setPlaying(false);
-            setTime(event.target.valueAsNumber);
+            offset.current = event.target.valueAsNumber;
+            pause();
           }}
         />
         <span>

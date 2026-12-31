@@ -1,3 +1,4 @@
+import { svg, serialize, type Layer } from "./image-layers";
 import { portraitAssets, portraitScenes } from "./portrait-scenes";
 import { timeline } from "./invitation";
 import type { Scene } from "./render";
@@ -14,12 +15,6 @@ const ease = (n: number) => {
   const x = Math.max(0, Math.min(n, 1));
   return x * x * (3 - 2 * x);
 };
-const xml = (s: string) =>
-  s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
 const scripts = [
   [/[ऀ-ॿ]/, "serif-devanagari"],
   [/[ঀ-৿]/, "serif-bengali"],
@@ -33,7 +28,7 @@ const scripts = [
 
 // The SVG is only a layout container for raster images and editable lettering.
 // All positions are a function of the playhead, including reverse seeks.
-export function imageFilm(scene: Scene, assets = new Map<string, string>(), css = "") {
+export function imageLayers(scene: Scene, assets = new Map<string, string>(), css = "") {
   const { template, details: d, art, photos = [] } = scene;
   const timing = timeline(d, photos.length, template);
   const sikh = template.id === "sikh";
@@ -50,11 +45,36 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
       : defaultInk;
   const font = scene.font === "Modern" ? "modern" : scene.font === "Classic" ? "serif" : "script";
   const main = d.events.find((e) => e.id === 0) ?? d.events[0];
-  const src = (url: string) => assets.get(url) ?? xml(url);
+  const src = (url: string) => assets.get(url) ?? url;
   const image = (url: string, x: number, y: number, w: number, h: number) =>
-    `<image href="${src(url)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+    svg("image", {
+      href: src(url),
+      x,
+      y,
+      width: w,
+      height: h,
+      preserveAspectRatio: "xMidYMid slice",
+    });
   const directed = portraitScenes(scene, timing, image, ease);
-  const base = image(palace, 0, 0, 720, 1280);
+  const style = svg("style", {}, css);
+  const base = directed
+    ? []
+    : [
+        svg("defs", {}, [
+          style,
+          svg("radialGradient", { id: "edge" }, [
+            svg("stop", { offset: 0.55, "stop-color": "white" }),
+            svg("stop", { offset: 0.78, "stop-color": "white", "stop-opacity": 0.65 }),
+            svg("stop", { offset: 1, "stop-color": "white", "stop-opacity": 0 }),
+          ]),
+          svg(
+            "mask",
+            { id: "portrait", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 720, height: 1280 },
+            [svg("ellipse", { cx: 360, cy: 947, rx: 292, ry: 266, fill: "url(#edge)" })],
+          ),
+        ]),
+        image(palace, 0, 0, 720, 1280),
+      ];
   return (t: number) => {
     const page = timing.indexAt(t);
     const local = t - timing.startAt(page);
@@ -63,7 +83,7 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
     const photo = photos[page - timing.photosStart];
     const leave = ending ? 1 : ease((timing.secondsAt(page) - local) / 0.75);
     const arrive = ease((local - 0.22) / 2.24);
-    const letter: string[] = [];
+    const letter: Layer[] = [];
     function line(
       value: string,
       y: number,
@@ -86,7 +106,20 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
       const fit = Math.min(size, (width - spacing * text.length) / Math.max(1, cap));
 
       letter.push(
-        `<text x="360" y="${y + 13 * (1 - a)}" opacity="${a}" fill="${xml(ink)}" font-family="${family},serif" font-size="${Math.max(8, fit)}" letter-spacing="${native ? 0 : spacing}" text-anchor="middle">${xml(text)}</text>`,
+        svg(
+          "text",
+          {
+            x: 360,
+            y: y + 13 * (1 - a),
+            opacity: a,
+            fill: ink,
+            "font-family": family + ",serif",
+            "font-size": Math.max(8, fit),
+            "letter-spacing": native ? 0 : spacing,
+            "text-anchor": "middle",
+          },
+          text,
+        ),
       );
     }
     function block(text: string, y: number, size: number, delay: number) {
@@ -123,17 +156,30 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
     }
     if (directed) {
       const { background, lettering } = directed(page, local);
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280"><style>${css}</style>${background}<g transform="${lettering}" opacity="${leave}">${letter.join("")}</g></svg>`;
+      return [style, ...background, svg("g", { transform: lettering, opacity: leave }, letter)];
     }
-    const actors: string[] = [];
+    const actors: Layer[] = [];
     // Sprite cells retain the native aspect ratio of the supplied artwork.
     function sprite(col: number, row: number, x: number, y: number, w: number, flip = false) {
       actors.push(
-        `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><svg x="${-w / 2}" y="${-w}" width="${w}" height="${w}" overflow="hidden" viewBox="${627 * col} ${627 * row} 627 627"><image href="${src(cast)}" width="1254" height="1254"/></svg></g>`,
+        svg("g", { transform: `translate(${x} ${y}) scale(${flip ? -1 : 1} 1)` }, [
+          svg(
+            "svg",
+            {
+              x: -w / 2,
+              y: -w,
+              width: w,
+              height: w,
+              overflow: "hidden",
+              viewBox: `${627 * col} ${627 * row} 627 627`,
+            },
+            [svg("image", { href: src(cast), width: 1254, height: 1254 })],
+          ),
+        ]),
       );
     }
     const manual = event?.setting === "destination" || event?.setting === "original";
-    let scenery = "";
+    const scenery: Layer[] = [];
     if (photo || !sikh || manual) {
       const painting = (index: number) => {
         const portrait = photos[index - timing.photosStart];
@@ -152,7 +198,12 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
       const previous = page ? painting(page - 1) : current;
       const transition = previous !== current && local < 0.75;
       const reveal = page === 0 ? ease(local / 1.6) : 1;
-      scenery = `<g opacity="${reveal}" mask="url(#portrait)">${transition ? layer(previous) : ""}<g opacity="${transition ? ease(local / 0.75) : 1}">${layer(current)}</g></g>`;
+      scenery.push(
+        svg("g", { opacity: reveal, mask: "url(#portrait)" }, [
+          ...(transition ? [layer(previous)] : []),
+          svg("g", { opacity: transition ? ease(local / 0.75) : 1 }, [layer(current)]),
+        ]),
+      );
     }
     if (sikh && !manual && !photo) {
       if (event?.event.trim().toLowerCase() === "langar") {
@@ -169,17 +220,20 @@ export function imageFilm(scene: Scene, assets = new Map<string, string>(), css 
         sprite(1, 0, 454 + 466 * (1 - ease((local - 0.51) / 2.23)), 1154, 443 * scale);
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
-  <defs><style>${css}</style><radialGradient id="edge">
-    <stop offset="0.55" stop-color="white"/>
-    <stop offset="0.78" stop-color="white" stop-opacity="0.65"/>
-    <stop offset="1" stop-color="white" stop-opacity="0"/>
-  </radialGradient>
-  <mask id="portrait" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1280">
-    <ellipse cx="360" cy="947" rx="292" ry="266" fill="url(#edge)"/>
-  </mask></defs>
-  ${base}${scenery}<g opacity="${leave * ease(local / 0.74)}">${actors.join("")}</g><g opacity="${leave}">${letter.join("")}</g></svg>`;
+    return [
+      ...base,
+      ...scenery,
+      svg("g", { opacity: leave * ease(local / 0.74) }, actors),
+      svg("g", { opacity: leave }, letter),
+    ];
   };
+}
+
+// Only downloads need a stand-alone SVG document. Playback consumes the layers directly.
+export function imageFilm(scene: Scene, assets?: Map<string, string>, css?: string) {
+  const frame = imageLayers(scene, assets, css);
+  return (t: number) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">${frame(t).map(serialize).join("")}</svg>`;
 }
 
 export async function embeddedFilm(scene: Scene, signal: AbortSignal) {

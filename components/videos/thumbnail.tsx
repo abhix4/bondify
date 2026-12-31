@@ -11,7 +11,8 @@ import {
 import { drawFrame, loadArtwork, type Artwork } from "@/lib/videos/render";
 import { loadPortraitArtwork, portraitAssets } from "@/lib/videos/portrait-scenes";
 import "./lettering.css";
-import ImageStage from "./image-stage";
+import { playPreview } from "@/lib/videos/preview";
+import ImageStage, { type ShowFrame } from "./image-stage";
 
 export function useArtwork(template: Template, visible = true, posterOnly = false) {
   const [result, setResult] = useState<{ id: string; art?: Artwork; posterOnly?: boolean }>();
@@ -59,7 +60,7 @@ export default function Thumbnail({
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const images = useRef<HTMLDivElement>(null);
-  const [time, setTime] = useState<number>();
+  const film = useRef<ShowFrame>(null);
   // Large galleries and the maker's scrollable rail only retain nearby painted scenes.
   const [nearby, setNearby] = useState(false);
   useEffect(() => {
@@ -75,8 +76,17 @@ export default function Thumbnail({
     observer.observe(canvas);
     return () => observer.disconnect();
   }, [template.id]);
-  // Keep only the poster's scenery and foregrounds until the viewer plays the film.
-  const { art, failed, poster: still } = useArtwork(template, nearby, !active);
+  // Don't fetch entire films while the pointer is crossing the gallery.
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!nearby || !active || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPlaying(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setPlaying(true), 240);
+    return () => window.clearTimeout(timer);
+  }, [nearby, active]);
+  const { art, failed, poster: still } = useArtwork(template, nearby, !playing);
   const scene = useMemo(
     () => art && { template, art, details: gallerySample(template, occasion) },
     [template, art, occasion],
@@ -84,34 +94,29 @@ export default function Thumbnail({
   useEffect(() => {
     if (!nearby || !scene) return;
     const pen = ref.current?.getContext("2d");
-    const { details } = scene;
     const poster = posterTime(template);
     const show = (value: number) => {
-      if (template.tradition) setTime(value);
+      if (film.current) film.current(value);
       else if (pen) drawFrame(pen, scene, value);
     };
     show(poster);
-    if (still || !active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const { duration } = timeline(details, 0, template);
-    // Wait until the pointer has settled. Only the active card plays, once.
-    const start = performance.now() + 240;
-    let previous = 0;
-    let frame = 0;
-    function animate(now: number) {
-      const t = (now - start) / 1000;
-      if (t >= duration || document.hidden) {
+    if (still || !active || !playing) return;
+    const { duration } = timeline(scene.details, 0, template);
+    const stop = playPreview({ duration, fps: template.tradition ? 60 : 30 }, (t) => {
+      show(t === duration ? poster : t);
+    });
+    const onVisibility = () => {
+      if (document.hidden) {
+        stop();
         show(poster);
-        return;
       }
-      if (now >= start && now - previous >= 1000 / 24) {
-        show(t);
-        previous = now;
-      }
-      frame = requestAnimationFrame(animate);
-    }
-    frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, [active, scene, template, nearby, still]);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [active, playing, scene, template, nearby, still]);
   return (
     <>
       {template.tradition ? (
@@ -120,7 +125,7 @@ export default function Thumbnail({
           ref={images}
           style={{ aspectRatio: "9/16", backgroundColor: template.backdrop }}
         >
-          {scene && <ImageStage scene={scene} time={time ?? posterTime(template)} />}
+          {scene && <ImageStage scene={scene} ref={film} />}
         </div>
       ) : (
         <canvas

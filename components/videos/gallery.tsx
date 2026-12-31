@@ -1,11 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Play, Search } from "lucide-react";
 import { PageHero } from "@/components/landing/sunshine";
-import { editorPath, occasions, supports, templates } from "@/lib/videos/invitation";
+import {
+  editorPath,
+  occasions,
+  supports,
+  templates,
+  type Template,
+  type Occasion,
+} from "@/lib/videos/invitation";
 import Thumbnail from "./thumbnail";
 import Preview from "./preview";
 import fonts from "../weddings/scripts.module.css";
@@ -100,46 +107,13 @@ export default function Gallery() {
                     (label) => query && label.toLowerCase().includes(query),
                   ) ?? template.occasions[0]);
             return (
-              <article key={template.id}>
-                <Dialog.Root>
-                  <Dialog.Trigger
-                    className={css.card}
-                    onPointerEnter={(e) => {
-                      if (e.pointerType === "mouse") setActive(template.id);
-                    }}
-                    onPointerLeave={() => setActive("")}
-                    onFocus={(e) => {
-                      if (e.currentTarget.matches(":focus-visible")) setActive(template.id);
-                    }}
-                    onBlur={() => setActive("")}
-                    onClick={() => setActive("")}
-                    style={{ backgroundColor: template.backdrop }}
-                    aria-label={"Preview " + template.name}
-                  >
-                    <Thumbnail
-                      active={active === template.id}
-                      template={template}
-                      occasion={occasion}
-                    />
-                    <span className={css.play}>
-                      <Play size={17} fill="currentColor" />
-                    </span>
-                  </Dialog.Trigger>
-                  <Preview template={template} occasion={occasion} />
-                </Dialog.Root>
-                <div className={css.caption}>
-                  <div>
-                    <h2>{template.name}</h2>
-                    <p>{template.story?.concept ?? occasion}</p>
-                  </div>
-                  <Link
-                    aria-label={"Customize " + template.name}
-                    href={editorPath(template, occasion)}
-                  >
-                    Customize <ArrowUpRight size={16} />
-                  </Link>
-                </div>
-              </article>
+              <GalleryCard
+                key={template.id}
+                template={template}
+                occasion={occasion}
+                active={active === template.id}
+                setActive={setActive}
+              />
             );
           })}
         </div>
@@ -162,3 +136,52 @@ export default function Gallery() {
     </div>
   );
 }
+
+// Moving between two cards should leave the other previews and dialogs alone.
+const GalleryCard = memo(function GalleryCard({
+  template,
+  occasion,
+  active,
+  setActive,
+}: {
+  template: Template;
+  occasion: Occasion;
+  active: boolean;
+  setActive: (id: string) => void;
+}) {
+  return (
+    <article>
+      <Dialog.Root>
+        <Dialog.Trigger
+          className={css.card}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") setActive(template.id);
+          }}
+          onPointerLeave={() => setActive("")}
+          onFocus={(e) => {
+            if (e.currentTarget.matches(":focus-visible")) setActive(template.id);
+          }}
+          onBlur={() => setActive("")}
+          onClick={() => setActive("")}
+          style={{ backgroundColor: template.backdrop }}
+          aria-label={"Preview " + template.name}
+        >
+          <Thumbnail active={active} template={template} occasion={occasion} />
+          <span className={css.play}>
+            <Play size={17} fill="currentColor" />
+          </span>
+        </Dialog.Trigger>
+        <Preview template={template} occasion={occasion} />
+      </Dialog.Root>
+      <div className={css.caption}>
+        <div>
+          <h2>{template.name}</h2>
+          <p>{template.story?.concept ?? occasion}</p>
+        </div>
+        <Link aria-label={"Customize " + template.name} href={editorPath(template, occasion)}>
+          Customize <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </article>
+  );
+});

@@ -1,3 +1,4 @@
+import { svg, type Layer } from "./image-layers";
 import type { Artwork, Scene } from "./render";
 import { translate, type timeline } from "./invitation";
 import { accentLayer, accents, sequences } from "./portrait-direction";
@@ -33,7 +34,7 @@ export async function loadPortraitArtwork(id: string, posterOnly: boolean): Prom
   return { cover: images[0], lake: images[0], detail: images[1], portraits: images };
 }
 
-type ImageLayer = (url: string, x: number, y: number, w: number, h: number) => string;
+type ImageLayer = (url: string, x: number, y: number, w: number, h: number) => Layer;
 type Timing = ReturnType<typeof timeline>;
 
 export function portraitScenes(
@@ -93,36 +94,63 @@ export function portraitScenes(
       // Zoom about the subject, with lettering on a separate, steady plane.
       const painting = layer(id + index, 0, 0, 720, 1280);
       const foreground =
-        cue && !closing && scene.art.portraits?.length !== 1 ? accentLayer(cue, local, layer) : "";
+        cue && !closing && scene.art.portraits?.length !== 1 ? accentLayer(cue, local, layer) : [];
       // Keep the painting mounted as petals enter and leave the frame.
-      return `<g transform="translate(360 860) scale(${scale}) translate(-360 -860)">${painting}<g>${foreground}</g></g>`;
+      return [
+        svg("g", { transform: `translate(360 860) scale(${scale}) translate(-360 -860)` }, [
+          painting,
+          svg("g", {}, foreground),
+        ]),
+      ];
     }
     const scale = cover || swinging ? 1 : 1 + 0.034 * (index === 2 ? progress : 1 - progress);
-    let art = layer(
-      swinging ? "garden" : id + index,
-      360 * (1 - scale),
-      755 * (1 - scale),
-      720 * scale,
-      1280 * scale,
-    );
+    const art = [
+      layer(
+        swinging ? "garden" : id + index,
+        360 * (1 - scale),
+        755 * (1 - scale),
+        720 * scale,
+        1280 * scale,
+      ),
+    ];
     if (photo) {
       // Use the actual uploaded portrait, with a narrow paper edge.
-      art += `<g transform="rotate(-3 360 888)"><rect x="74" y="546" width="572" height="686" fill="#fffaf1"/>${image(photo.src, 88, 560, 544, 658)}</g>`;
+      art.push(
+        svg("g", { transform: "rotate(-3 360 888)" }, [
+          svg("rect", { x: 74, y: 546, width: 572, height: 686, fill: "#fffaf1" }),
+          image(photo.src, 88, 560, 544, 658),
+        ]),
+      );
     } else if (swinging) {
       // A single damped pendulum. The seat and both occupants travel as one.
       const angle = 3.1 * Math.cos(local * 1.76) * Math.exp(-0.42 * local);
-      art += `<g transform="rotate(${angle} 360 0)">`;
-      for (const x of [109, 611]) art += layer("jasmine", x - 52, -8, 104, 269);
-      art += layer("swing", 22, 248, 676, 1014) + "</g>";
+      art.push(
+        svg("g", { transform: `rotate(${angle} 360 0)` }, [
+          ...[109, 611].map((x) => layer("jasmine", x - 52, -8, 104, 269)),
+          layer("swing", 22, 248, 676, 1014),
+        ]),
+      );
     } else if (id === "bengali" && page === 0) {
       const part = ease((local - 0.32) / 2.15);
       for (const side of [-1, 1]) {
         const x = 360 + side * (140 + 515 * part);
-        art += `<g transform="translate(${x} ${1310 + 165 * part}) rotate(${side * (39 * part - 10)})">${layer("betel", -425, -850, 850)}</g>`;
+        art.push(
+          svg(
+            "g",
+            {
+              transform: `translate(${x} ${1310 + 165 * part}) rotate(${side * (39 * part - 10)})`,
+            },
+            [layer("betel", -425, -850, 850)],
+          ),
+        );
       }
     } else if (id === "goan" && (cover || index === 3)) {
       const move = ease(local / 2.6);
-      art += `<g transform="translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})">${layer("branch", -32, -32, 204)}</g>`;
+      art.push(
+        svg("g", { transform: `translate(720 0) scale(-1 1) rotate(${-6 + 9 * move})` }, [
+          layer("branch", -32, -32, 204),
+        ]),
+      );
     }
     if (!photo && ((id === "bengali" && index === 2) || (id === "goan" && index === 3))) {
       for (const [x, delay] of [
@@ -132,7 +160,13 @@ export function portraitScenes(
       ]) {
         const fall = ease((local - delay) / 4.1);
         const drift = 42 * Math.sin(fall * 6);
-        art += `<g transform="translate(${x + drift} ${-105 + 1500 * fall}) rotate(${fall * 245})">${layer("petals", -49, -49, 98)}</g>`;
+        art.push(
+          svg(
+            "g",
+            { transform: `translate(${x + drift} ${-105 + 1500 * fall}) rotate(${fall * 245})` },
+            [layer("petals", -49, -49, 98)],
+          ),
+        );
       }
     }
     return art;
@@ -156,7 +190,7 @@ export function portraitScenes(
     const background =
       blend === 1
         ? current
-        : paint(page - 1, timing.secondsAt(page - 1)) + `<g opacity="${blend}">${current}</g>`;
+        : [...paint(page - 1, timing.secondsAt(page - 1)), svg("g", { opacity: blend }, current)];
     return { background, lettering };
   };
 }

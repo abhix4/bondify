@@ -1,3 +1,5 @@
+import { svg, type Layer } from "./image-layers";
+
 // Each row follows the cover and then the three named ceremonies in the
 // community programme. Coordinates refer to the 720 x 1280 illustration.
 type Point = [x: number, y: number];
@@ -65,15 +67,19 @@ export function accents(sequence: Sequence) {
   return [...names];
 }
 
-type Sprite = (name: string, x: number, y: number, size: number) => string;
+type Sprite = (name: string, x: number, y: number, size: number) => Layer;
 
 // The accents share the camera transform with the painting. Derive all motion
 // from local time so paused frames, backwards seeks and exports agree.
 export function accentLayer(cue: Accent, t: number, sprite: Sprite) {
-  let art = "";
+  const art: Layer[] = [];
   function place(name: string, x: number, y: number, size: number, angle: number, opacity: number) {
     if (opacity <= 0) return;
-    art += `<g transform="translate(${x} ${y}) rotate(${angle})" opacity="${opacity}">${sprite(name, -size / 2, -size / 2, size)}</g>`;
+    art.push(
+      svg("g", { transform: `translate(${x} ${y}) rotate(${angle})`, opacity }, [
+        sprite(name, -size / 2, -size / 2, size),
+      ]),
+    );
   }
 
   if (typeof cue !== "string") {
