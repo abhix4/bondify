@@ -16,6 +16,12 @@ The original community paintings in [the illustrated collection](../../public/vi
 - Compose one continuous portrait environment. Leave naturally quiet space for live type. Avoid split backgrounds, oval insets, and a repeated pavilion. Keep names, dates and locations editable.
 - Use WebP image layers for the artwork and the shared image renderer for previews and downloads. Keep canvas out of community films. Anchor the moving elements to the setting and hold the type still while guests read.
 
+## Preparing a portrait sequence
+
+Keep four 9:16 WebPs in [portraits](../../public/videos/portraits/) for each portrait film. The file ending in `0` is its cover. Files `1` through `3` follow the named ceremonies in the [community programme](../../lib/videos/traditions/). Check this order whenever a programme changes. The preview follows ceremony names even when a couple rearranges events.
+
+Set the type position, camera travel and foreground motion for each painting in [portrait-direction.ts](../../lib/videos/portrait-direction.ts). Use the 720 × 1280 frame for coordinates. For example, the Lucknow candle flames follow the lamps in the Mehndi painting, and the golden rice in Talambralu falls from the bride’s hand. The Bengali, Tamil and Goan films have separate choreography in [portrait-scenes.ts](../../lib/videos/portrait-scenes.ts). Phulkari Morning uses the pavilion and cast in [image-film.ts](../../lib/videos/image-film.ts).
+
 ## Review before delivery
 
 Compare the original to the opening, each event, and the closing at phone size. Check long names, two-line venues, user photos, manual scene choices and reverse seeks. Watch the motion through transitions. Verify the carousel, editor, exported MP4 and any matching posters in public/landing. Reject a scene if the character style changes between shots.

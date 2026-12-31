@@ -1,7 +1,9 @@
 import type { Artwork, Scene } from "./render";
-import type { timeline } from "./invitation";
+import { translate, type timeline } from "./invitation";
+import { accentLayer, accents, sequences } from "./portrait-direction";
 
-const props = {
+const props: Record<string, string[]> = {
+  ...Object.fromEntries(Object.entries(sequences).map(([id, sequence]) => [id, accents(sequence)])),
   bengali: ["betel", "petals"],
   tamil: ["garden", "swing", "jasmine"],
   goan: ["branch", "petals"],
@@ -10,7 +12,7 @@ const asset = (name: string) => "/videos/portraits/" + name + ".webp";
 
 export function portraitAssets(id: string) {
   if (!Object.hasOwn(props, id)) return [];
-  return [0, 1, 2, 3].map((i) => asset(id + i)).concat(props[id as keyof typeof props].map(asset));
+  return [0, 1, 2, 3].map((i) => asset(id + i)).concat(props[id].map(asset));
 }
 
 // Gallery cards need only the opening composition. Decode all ceremony
@@ -42,7 +44,8 @@ export function portraitScenes(
 ) {
   const { template, details, photos = [] } = scene;
   const id = template.id;
-  if (!portraitAssets(id).length) return;
+  if (!Object.hasOwn(props, id)) return;
+  const sequence = sequences[id];
   const programme = template.tradition!.programme;
   // Follow the named ceremony when users reorder or delete events.
   function shot(page: number) {
@@ -52,7 +55,18 @@ export function portraitScenes(
     const index = programme.findIndex(
       (item) => item.event.toLowerCase() === event.event.trim().toLowerCase(),
     );
-    return index < 0 ? 0 : index + 1;
+    if (index >= 0) return index + 1;
+    // The blank editor starts with a generic Wedding slot, before the couple
+    // adds their community programme or names a specific ceremony.
+    if (
+      sequence &&
+      event.id === 0 &&
+      details.occasion === "Wedding" &&
+      event.event.trim().toLowerCase() === translate("Wedding", details.language).toLowerCase()
+    ) {
+      return programme.findIndex((item) => item.main) + 1;
+    }
+    return 0;
   }
   const layer = (name: string, x: number, y: number, w: number, h = w) =>
     image(asset(name), x, y, w, h);
@@ -67,6 +81,22 @@ export function portraitScenes(
       index === 1 &&
       !photo &&
       details.events[page - timing.eventsStart]?.setting !== "destination";
+    const cut = sequence?.[index];
+    if (cut && !photo) {
+      const [, travel, cue] = cut;
+      const closing = page === timing.closing;
+      const scale =
+        1 +
+        (closing
+          ? 0.065 * progress
+          : (Math.abs(travel) * (travel > 0 ? progress : 1 - progress)) / 100);
+      // Zoom about the subject, with lettering on a separate, steady plane.
+      const painting = layer(id + index, 0, 0, 720, 1280);
+      const foreground =
+        cue && !closing && scene.art.portraits?.length !== 1 ? accentLayer(cue, local, layer) : "";
+      // Keep the painting mounted as petals enter and leave the frame.
+      return `<g transform="translate(360 860) scale(${scale}) translate(-360 -860)">${painting}<g>${foreground}</g></g>`;
+    }
     const scale = cover || swinging ? 1 : 1 + 0.034 * (index === 2 ? progress : 1 - progress);
     let art = layer(
       swinging ? "garden" : id + index,
@@ -111,9 +141,15 @@ export function portraitScenes(
     const index = shot(page);
     // Clear the topor on the Bengali cover, the chapel cross and the swing canopy.
     const cover = index === 0;
-    const x = cover && id === "bengali" ? 351 : 360;
-    const y = cover ? (id === "goan" ? -140 : id === "tamil" ? -44 : 6) : -68;
-    const size = cover && id === "bengali" ? 0.72 : cover && id === "goan" ? 0.81 : 0.87;
+    const x = sequence?.[index][3] ?? (cover && id === "bengali" ? 351 : 360);
+    let y = cover ? (id === "goan" ? -140 : id === "tamil" ? -44 : 6) : -68;
+    let size = cover && id === "bengali" ? 0.72 : cover && id === "goan" ? 0.81 : 0.87;
+    if (sequence) {
+      const baseline = photos[page - timing.photosStart] ? 495 : sequence[index][0];
+      // Reserve a little more room for the second line of long venues.
+      size = Math.min(0.94, (baseline - 85) / (page === 0 ? 454 : 397));
+      y = baseline - size * (page === 0 ? 666 : 638);
+    }
     const lettering = `translate(${x} ${y}) scale(${size}) translate(-360 0)`;
     const current = paint(page, local);
     const blend = page ? ease(local / 0.84) : 1;
