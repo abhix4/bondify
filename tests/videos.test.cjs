@@ -1090,35 +1090,31 @@ test("community image scenes keep editable copy and assets when seeking without 
     const timing = timeline(details, 0, template);
     const cover = frameAt(4);
     assert.match(cover, /A &amp; &lt;B&gt;/);
-    const portrait = template.id !== "sikh";
-    if (portrait) {
-      assert.ok(cover.includes("/portraits/" + template.id + "0.webp"));
-      assert.doesNotMatch(cover, /pavilion|<mask/);
-    } else assert.match(cover, /pavilion.webp" x="0" y="0" width="720" height="1280"/);
-    assert.doesNotMatch(cover, /sky.webp/);
+
+    assert.ok(cover.includes("/portraits/stage/pair-" + template.id + ".webp"));
+    assert.doesNotMatch(cover, /pavilion|<mask|sky.webp/);
+    assert.notEqual(frameAt(1), cover);
     const withPhoto = imageFilm({ template, details, art, photos: [{ src: "photo.webp" }] });
     const closing = withPhoto(timing.startAt(timing.closing) + 3);
     assert.match(closing, /photo.webp/);
-    assert.doesNotMatch(closing, /cover.webp|pavilion-cast.webp/);
+    assert.doesNotMatch(closing, /cover.webp|pavilion-cast.webp|stage\/pair-/);
     assert.doesNotMatch(cover, /<canvas|NaN|undefined/);
     for (const [i, event] of details.events.entries()) {
       const shot = frameAt(timing.startAt(i + 1) + 3);
-      if (portrait) {
-        const key = template.id === "tamil" && i === 0 ? "swing" : template.id + (i + 1);
-        assert.ok(shot.includes("/portraits/" + key + ".webp"));
-        assert.doesNotMatch(shot, /pavilion|<mask/);
-      } else assert.match(shot, /pavilion.webp/);
+
+      const key =
+        template.id === "sikh"
+          ? "stage/milni" + (i + 1)
+          : template.id === "tamil" && i === 0
+            ? "swing"
+            : template.id + (i + 1);
+      assert.ok(shot.includes("/portraits/" + key + ".webp"), key);
+      assert.doesNotMatch(shot, /pavilion|<mask|NaN|undefined/);
+      if (template.id !== "sikh") assert.match(shot, /clip-path="url\(#scallop\)"/);
       assert.ok(shot.includes(event.date));
       assert.ok(shot.includes(event.time));
     }
     assert.equal(frameAt(4), cover);
-    if (template.id === "sikh") {
-      assert.ok(cover.includes("pavilion-cast.webp"));
-      assert.ok(!cover.includes("cover.webp"));
-      assert.notEqual(frameAt(1), cover);
-      details.events[0].setting = "destination";
-      assert.match(frameAt(timing.startAt(1) + 3), /detail.webp/);
-    }
   }
 });
 
@@ -1127,39 +1123,47 @@ test("portrait artwork follows the ceremony after reordering and respects venue 
   const { portraitAssets } = loadTs("lib/videos/portrait-scenes.ts");
   for (const template of traditions) {
     const { id } = template;
-    if (id === "sikh") continue;
+
     const details = gallerySample(template, "Wedding");
     details.events.reverse();
     const timing = timeline(details, 0, template);
     const shot = () => imageFilm({ template, details, art: {} })(timing.startAt(1) + 3);
-    assert.ok(shot().includes(id + "3.webp"));
+    assert.ok(shot().includes(id === "sikh" ? "milni3.webp" : id + "3.webp"));
     for (const url of portraitAssets(id)) {
       const metadata = await require("sharp")("public" + url).metadata();
       assert.equal(metadata.format, "webp");
-      if (url.includes("/" + id)) assert.ok(Math.abs(metadata.width / metadata.height - 9 / 16) < 0.02);
+      if (url.startsWith("/videos/portraits/" + id))
+        assert.ok(Math.abs(metadata.width / metadata.height - 9 / 16) < 0.02);
     }
     details.events[0].setting = "original";
-    assert.ok(shot().includes(id + "0.webp"));
+    assert.ok(shot().includes(id === "sikh" ? "/traditions/sikh.webp" : id + "0.webp"));
     details.events[0].setting = "destination";
-    assert.ok(shot().includes(id + "1.webp"));
+    assert.ok(shot().includes(id === "sikh" ? "/traditions/sikh-detail.webp" : id + "1.webp"));
   }
 });
 
 test("community posters need only the cover and full playback declares every image", async () => {
   const { imageFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
   const { loadPortraitArtwork, portraitAssets } = loadTs("lib/videos/portrait-scenes.ts");
-  const { sequences } = loadTs("lib/videos/portrait-direction.ts");
+  const { stages } = loadTs("lib/videos/community-stage.ts");
+  assert.deepEqual(new Set(Object.keys(stages)), new Set(traditions.map((t) => t.id)));
   const decoded = [];
   mockImages(decoded);
   try {
-    for (const id of Object.keys(sequences)) {
+    for (const id of Object.keys(stages)) {
       const template = traditions.find((item) => item.id === id);
       const details = gallerySample(template, "Wedding");
       decoded.length = 0;
       const poster = await loadPortraitArtwork(id, true);
       const cover = imageFilm({ template, details, art: poster })(posterTime(template));
-      assert.deepEqual(decoded, ["/videos/portraits/" + id + "0.webp"]);
-      assert.deepEqual([...cover.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), decoded);
+      assert.deepEqual(decoded, portraitAssets(id, true));
+      assert.ok(decoded.length <= 8);
+      assert.ok(decoded.includes("/videos/portraits/stage/pair-" + id + ".webp"));
+      assert.deepEqual(
+        new Set([...cover.matchAll(/href="([^"]+)"/g)].map((m) => m[1])),
+        new Set(decoded),
+        id,
+      );
       decoded.length = 0;
       const art = await loadPortraitArtwork(id, false);
       assert.deepEqual(decoded, portraitAssets(id));
@@ -1167,17 +1171,80 @@ test("community posters need only the cover and full playback declares every ima
       const timing = timeline(details, 0, template);
       const used = new Set();
       for (let page = 0; page <= timing.closing; page++) {
-        for (const t of [0.4, 2, 4]) {
+        for (const t of [0, 0.4, 2, 4, timing.secondsAt(page) - 0.18]) {
           const markup = frame(timing.startAt(page) + t);
-          for (const [, src] of markup.matchAll(/href="([^"]+)"/g)) used.add(src);
+          for (const [, src] of markup.matchAll(/href="([^"#]+)"/g)) used.add(src);
           assert.doesNotMatch(markup, /NaN|undefined|pavilion|<canvas/);
         }
+      }
+      for (const setting of ["original", "destination"]) {
+        details.events[0].setting = setting;
+        const markup = frame(timing.startAt(1) + 2);
+        for (const [, src] of markup.matchAll(/href="([^"#]+)"/g)) used.add(src);
       }
       assert.deepEqual(used, new Set(decoded), id);
     }
   } finally {
     delete global.document;
     delete global.Image;
+  }
+});
+
+test("each community pop-up opens, folds and reveals the next page on the same clock", () => {
+  const { imageFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  for (const template of traditions) {
+    const details = gallerySample(template, "Wedding");
+    details.firstFamily = "Prakash & Anjali";
+    const photos = [{ src: "one.jpg" }, { src: "two.jpg" }];
+    const timing = timeline(details, photos.length, template);
+    const frame = imageFilm({ template, details, art: {}, photos });
+    const family = timing.startAt(1);
+    const reveal = frame(family);
+    assert.match(reveal, /popDoors.webp|#bloom/);
+    assert.doesNotMatch(frame(family + 1.5), /popDoors.webp|#bloom/);
+    assert.match(frame(family + 2), /Prakash &amp; Anjali/);
+    assert.match(frame(timing.startAt(timing.photosStart) + 2), /one.jpg/);
+    assert.match(frame(timing.duration), /two.jpg/);
+    assert.equal(frame(family), reveal);
+  }
+});
+
+test("community downloads embed all layers, fonts and uploaded photos in the SVG", async (t) => {
+  const { embeddedFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  const before = global.FileReader;
+  t.after(() => {
+    if (before) global.FileReader = before;
+    else delete global.FileReader;
+  });
+  global.FileReader = class {
+    readAsDataURL(blob) {
+      this.result = "data:" + blob.type + ";base64,AAAA";
+      this.onload();
+    }
+  };
+  t.mock.method(global, "fetch", async (url) => {
+    if (url !== "blob:wedding") assert.ok(existsSync("public" + url), url);
+    return {
+      ok: true,
+      blob: async () => ({ type: url.endsWith(".woff2") ? "font/woff2" : "image/webp" }),
+    };
+  });
+  for (const template of traditions) {
+    const details = gallerySample(template, "Wedding");
+    details.first = "वसुंधरा";
+    const timing = timeline(details, 1, template);
+    const frame = await embeddedFilm(
+      { template, details, art: {}, photos: [{ src: "blob:wedding" }] },
+      new AbortController().signal,
+    );
+    for (let page = 0; page <= timing.closing; page++) {
+      for (const offset of [0, 2]) {
+        const svg = frame(timing.startAt(page) + offset);
+        assert.match(svg, /data:font\/woff2/);
+        assert.match(svg, /data:image\/webp/);
+        assert.doesNotMatch(svg, /href="(?!data:|#)|NaN|undefined/);
+      }
+    }
   }
 });
 
