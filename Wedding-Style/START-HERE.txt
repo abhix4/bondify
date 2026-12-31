@@ -1,0 +1,5 @@
+Place this Wedding-Style folder at the root of the project containing your invitation templates. Keep it outside the public website assets. Open that project in Codex and paste the following request.
+
+Read Wedding-Style/Wedding-Redesign-Codex.md and execute it across all my existing wedding invitation videos. View the two reference PNGs first, inspect the layered SVG and sample the motion clip. Use these files only as style references. Keep the scenes, people, wording and audio of each original. Start by rendering and reviewing one difficult scene, fix any remaining realism, then continue through the collection and return the comparisons and final renders.
+
+The reference clip is silent so it can guide motion without affecting your soundtrack. The sample event details are there only to show type size and layout.

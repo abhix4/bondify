@@ -45,7 +45,7 @@ The source examples and default gallery films are silent. No source audio sync p
 
 ## Reproduce from the repository root
 
-Use the project dependencies, Google Chrome with AVC encoding, Node, FFmpeg and FFprobe. The browser harness transpiles the project modules and serves local fonts in memory. It calls the application's `recordInvitation` function. It needs no running web server. Playwright can live in a separate temporary folder. The optional three-panel comparison in `proof.cjs` uses the supplied local reference at `Wedding-Style/reference/portrait.png`. The film renderer uses only the committed images.
+Use the project dependencies, Google Chrome with AVC encoding, Node, FFmpeg and FFprobe. The browser harness transpiles the project modules and serves local fonts in memory. It calls the application's `recordInvitation` function. It needs no running web server. Playwright can live in a separate temporary folder. The three-panel comparison in `proof.cjs` uses the [supplied portrait](../../../Wedding-Style/reference/portrait.png). The film renderer uses only the committed images.
 
 ```sh
 npm install --prefix /tmp/invite-render --no-save playwright@1.63.0
@@ -56,7 +56,7 @@ node "$d/assets.cjs"
 node "$d/render.cjs" source kankotri
 JOBS=2 node "$d/render.cjs" collection
 node "$d/render.cjs" personal haldi-noon
-if [ -f Wedding-Style/reference/portrait.png ]; then node "$d/proof.cjs"; fi
+node "$d/proof.cjs"
 node "$d/verify.cjs" personal haldi-noon
 node "$d/verify.cjs"
 node "$d/continuity.cjs"
