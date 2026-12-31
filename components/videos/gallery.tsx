@@ -5,56 +5,45 @@ import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowUpRight, ChevronDown, Play, Search } from "lucide-react";
 import { PageHero } from "@/components/landing/sunshine";
-import { editorPath, occasions, supports, templates, type Occasion } from "@/lib/videos/invitation";
-import CommunityFilter from "./community-filter";
+import { editorPath, occasions, supports, templates } from "@/lib/videos/invitation";
 import Thumbnail from "./thumbnail";
 import Preview from "./preview";
 import fonts from "../weddings/scripts.module.css";
 import css from "./gallery.module.css";
+
+const categories = ["All", ...occasions, "Communities"] as const;
+type Category = (typeof categories)[number];
 
 const styles = [...new Set(templates.map((item) => item.style))].filter(
   (style) => style !== "Traditions",
 );
 
 export default function Gallery() {
-  const [category, setCategory] = useState<Occasion | "All">("All");
+  const [category, setCategory] = useState<Category>("All");
   const [active, setActive] = useState("");
   const [style, setStyle] = useState("");
-  const [communities, setCommunities] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
-  const showTraditions =
-    category === "All" || templates.some((item) => item.tradition && supports(item, category));
-  function selectStyle(value: string) {
-    setStyle(value);
-    setCommunities([]);
-  }
-  function selectOccasion(value: Occasion | "All") {
+  function selectCategory(value: Category) {
     setCategory(value);
     if (
-      value !== "All" &&
-      !templates.some(
-        (item) =>
-          supports(item, value) &&
-          (communities.length ? communities.includes(item.id) : item.style === style),
-      )
-    )
-      selectStyle("");
+      value === "Communities" ||
+      (style &&
+        value !== "All" &&
+        !templates.some((item) => item.style === style && supports(item, value)))
+    ) {
+      setStyle("");
+    }
   }
   const words = query.split(/\s+/);
-  const candidates = templates.filter((t) => {
+  const matches = templates.filter((t) => {
+    if (category === "Communities") {
+      if (!t.tradition) return false;
+    } else if (category !== "All" && !supports(t, category)) return false;
+    if (style && t.style !== style) return false;
     const keywords = [t.name, t.tags, t.style, ...t.occasions].join(" ").toLowerCase();
-    return (
-      (category === "All" || supports(t, category)) &&
-      words.every((word) => keywords.includes(word))
-    );
+    return words.every((word) => keywords.includes(word));
   });
-  function filterDesigns(ids: string[]) {
-    return candidates.filter((t) =>
-      ids.length ? ids.includes(t.id) : !style || t.style === style,
-    );
-  }
-  const matches = filterDesigns(communities);
   return (
     <div className={fonts.scripts}>
       <PageHero title="Wedding video invitations">
@@ -62,12 +51,12 @@ export default function Gallery() {
       </PageHero>
       <section className={css.gallery} aria-label="Video templates">
         <div className={css.tools}>
-          <div className={css.categories} role="group" aria-label="Occasion">
-            {(["All", ...occasions] as const).map((label) => (
+          <div className={css.categories} role="group" aria-label="Video category">
+            {categories.map((label) => (
               <button
                 key={label}
                 aria-pressed={category === label}
-                onClick={() => selectOccasion(label)}
+                onClick={() => selectCategory(label)}
               >
                 {label}
               </button>
@@ -79,29 +68,19 @@ export default function Gallery() {
               <input
                 type="search"
                 aria-label="Search templates"
-                placeholder="Search designs or rituals"
+                placeholder="Search designs"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-            </label>
-            <label className={css.occasion}>
-              <select
-                aria-label="Filter by occasion"
-                value={category}
-                onChange={(e) => selectOccasion(e.target.value as Occasion | "All")}
-              >
-                <option value="All">All occasions</option>
-                {occasions.map((label) => (
-                  <option key={label}>{label}</option>
-                ))}
-              </select>
-              <ChevronDown size={16} />
             </label>
             <label>
               <select
                 aria-label="Filter by style"
                 value={style}
-                onChange={(e) => selectStyle(e.target.value)}
+                onChange={(e) => {
+                  setStyle(e.target.value);
+                  if (category === "Communities") setCategory("All");
+                }}
               >
                 <option value="">All styles</option>
                 {styles.map((label) => (
@@ -110,22 +89,12 @@ export default function Gallery() {
               </select>
               <ChevronDown size={16} />
             </label>
-            {showTraditions && (
-              <CommunityFilter
-                selected={communities}
-                resultCount={(ids) => filterDesigns(ids).length}
-                onApply={(ids) => {
-                  setCommunities(ids);
-                  if (ids.length) setStyle("");
-                }}
-              />
-            )}
           </div>
         </div>
         <div className={css.grid}>
           {matches.map((template) => {
             const occasion =
-              category !== "All"
+              category !== "All" && category !== "Communities"
                 ? category
                 : (template.occasions.find(
                     (label) => query && label.toLowerCase().includes(query),
@@ -181,7 +150,7 @@ export default function Gallery() {
               className="app-button"
               onClick={() => {
                 setCategory("All");
-                selectStyle("");
+                setStyle("");
                 setSearch("");
               }}
             >

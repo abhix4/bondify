@@ -15,13 +15,11 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 22px;
-  flex-wrap: nowrap;
 }
 .categories {
   flex: none;
   gap: 4px;
-  overflow: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
   max-width: 100%;
   padding: 4px 0;
 }
@@ -53,9 +51,6 @@
 }
 .filters label:has(select) {
   flex-shrink: 0;
-}
-.filters .occasion {
-  display: none;
 }
 .filters label svg {
   position: absolute;
@@ -159,20 +154,18 @@
 .empty h2 {
   margin-bottom: 18px;
 }
-@media (min-width: 1181px) and (max-width: 1340px) {
+@media (min-width: 1081px) and (max-width: 1340px) {
   .categories button {
-    padding-inline: 8px;
+    padding-inline: 7px;
   }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1080px) {
   .tools {
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
     margin-bottom: 16px;
   }
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .filters {
     width: 100%;
   }
@@ -182,11 +175,10 @@
   .filters input {
     width: 100%;
   }
-  .categories {
-    display: none;
-  }
-  .filters .occasion {
-    display: flex;
+}
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 810px) {
@@ -195,23 +187,35 @@
   }
 }
 @media (max-width: 780px) {
-  .filters {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
+  .categories {
+    display: block;
+    text-align: center;
+    text-wrap: balance;
   }
-  .filters label:first-child {
-    grid-area: 1 / 1 / 2 / -1;
-  }
-  .filters:has(> button) label:first-child {
-    margin-right: 52px;
-  }
-  .filters select {
-    text-overflow: ellipsis;
-    width: 100%;
+  .categories button {
+    font-size: var(--ui-support);
+    padding-inline: clamp(5px, 2vw, 12px);
   }
   .filters input,
   .filters select {
     font-size: 1rem;
+  }
+  .filters label:has(select) {
+    max-width: 40%;
+  }
+  .filters select {
+    padding-inline: 12px 30px;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+}
+@media (max-width: 350px) {
+  .filters input {
+    padding-inline: 35px 4px;
+  }
+  .categories button {
+    font-size: var(--ui-caption);
+    padding-inline: 4px;
   }
 }
 @media (max-width: 540px) {
