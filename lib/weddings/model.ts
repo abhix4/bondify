@@ -71,7 +71,7 @@ const interactive = {
     art: "/weddings/goa.webp",
     ink: "#07594d",
     paper: "#fff7df",
-    font: "fraunces",
+    font: "shrikhand",
     heading: "fraunces",
     opening: "interactive",
   },
@@ -319,7 +319,7 @@ export function emptyInvitation(theme: Theme): Invitation {
     closing: "We can’t wait to celebrate with you.",
     ceremony: { name: "Wedding", time: "", venue: "", note: "" },
     events: [],
-    order: isEdition(theme) ? defaultOrder(theme) ?? [...sections] : [...layouts[theme]],
+    order: isEdition(theme) ? (defaultOrder(theme) ?? [...sections]) : [...layouts[theme]],
   };
 }
 // Example weekends only. None of these defaults enter a draft or a published invitation.
@@ -628,7 +628,10 @@ export function example(theme: Theme): Invitation {
     pheras: ["Join us by the river.", "Would you like to share a boat to the ghat?"],
     udaipur: ["See you across the lake.", "Can we reserve a place for you on the ferry?"],
     genda: ["There’ll be jalebis for everyone.", "Any food allergies we should know about?"],
-    romance: ["Meet us in the rose garden.", "Is there a favourite flower we can put at your table?"],
+    romance: [
+      "Meet us in the rose garden.",
+      "Is there a favourite flower we can put at your table?",
+    ],
   }[theme];
   return {
     ...emptyInvitation(theme),

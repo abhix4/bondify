@@ -24,6 +24,7 @@ import {
   type Theme,
 } from "@/lib/weddings/model";
 import css from "./guest.module.css";
+import album from "./album.module.css";
 
 const spring = { type: "spring", stiffness: 310, damping: 30 } as const;
 
@@ -335,11 +336,15 @@ export function Itinerary({ data, editing }: { data: Invitation; editing: boolea
 export function Album({ data, editing }: { data: Invitation; editing: boolean }) {
   const { photos, theme } = data;
   const words = actions[data.language || "en"];
+  const title = copy(data.language).headings.gallery;
+  const forward = data.language === "ur" ? -1 : 1;
   const finish = treatments[theme][1];
   const layout = data.looks?.gallery;
+  const folio = theme === "editorial" && layout?.columns == null;
   const grid =
     layout?.columns ??
     (theme === "editorial" || theme === "bollywood" ? Math.min(photos.length, 3) : undefined);
+  const triptych = photos.length === 3 && ["arches", "prints", "garden"].includes(finish);
   const [position, setPosition] = useState(0);
   const [direction, setDirection] = useState(1);
   const modal = useRef<HTMLDialogElement>(null);
@@ -349,15 +354,15 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
   const multiple = photos.length > 1;
   const distance = useMotionValue(0);
   const tilt = useTransform(distance, [-110, 0, 110], [-9, 0, 9]);
-  const caption =
+  const memory =
     data.order.includes("story") && !data.looks?.storyText?.hidden
-      ? data.milestones?.find((item) => item.photo === index)?.text
+      ? data.milestones?.find((item) => item.photo === index && item.text.trim())
       : undefined;
-  const label = caption || words.photo + " " + (index + 1);
+  const label = memory?.text || words.photo + " " + (index + 1);
 
   function move(delta: number) {
     if (!delta) return;
-    setDirection(Math.sign(delta));
+    setDirection(Math.sign(delta) * forward);
     setPosition((index + photos.length + delta) % photos.length);
   }
   function show(i: number) {
@@ -375,14 +380,14 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
     },
     onDragEnd: (_: unknown, info: PanInfo) => {
       if (Math.abs(info.offset.x) > 45 || Math.abs(info.velocity.x) > 320)
-        move(info.offset.x < 0 ? 1 : -1);
+        move(info.offset.x < 0 ? forward : -forward);
       requestAnimationFrame(() => {
         dragging.current = false;
       });
     },
   };
   const controls = multiple && (
-    <div className={css.controls}>
+    <div className={album.controls}>
       <motion.button
         type="button"
         whileTap={reduced ? {} : { scale: 0.88 }}
@@ -390,9 +395,9 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
         aria-label={words.previous}
         data-photo-action="previous"
       >
-        <ArrowLeft size={20} />
+        <ArrowLeft size={22} strokeWidth={1.4} />
       </motion.button>
-      <span aria-live="polite">
+      <span aria-live="polite" aria-atomic="true" dir="ltr">
         {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
       </span>
       <motion.button
@@ -402,7 +407,7 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
         aria-label={words.next}
         data-photo-action="next"
       >
-        <ArrowRight size={20} />
+        <ArrowRight size={22} strokeWidth={1.4} />
       </motion.button>
     </div>
   );
@@ -411,10 +416,11 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
   const turn = finish === "prints" ? 7 : 0;
   return (
     <div
-      className={css.album}
+      className={css.album + " " + album.page}
       data-album={theme}
       data-finish={finish}
       data-custom={layout?.columns != null}
+      data-count={photos.length}
       style={
         {
           "--corner": layout?.radius == null ? undefined : layout.radius + "%",
@@ -424,25 +430,22 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
       inert={editing}
       onKeyDown={(event) => {
         if (!multiple || (grid && !modal.current?.open)) return;
-        const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+        const delta =
+          event.key === "ArrowLeft" ? -forward : event.key === "ArrowRight" ? forward : 0;
         if (!delta) return;
         event.preventDefault();
         move(delta);
-        const target = event.target;
-        if (target instanceof HTMLButtonElement && target.hasAttribute("aria-current")) {
-          const next = (index + photos.length + delta) % photos.length;
-          target.parentElement?.querySelectorAll("button")[next]?.focus({ preventScroll: true });
-        }
       }}
     >
       {grid ? (
-        <div className={css.grid}>
+        <div className={folio ? album.folio : css.grid + " " + album.sheet} data-columns={grid}>
           {photos.map((src, i) => (
             <button
               type="button"
               key={i}
               onClick={() => show(i)}
               data-enlarge={i + 1}
+              aria-haspopup="dialog"
               aria-label={words.enlarge + " " + String(i + 1).padStart(2, "0")}
             >
               <img src={src} alt="" loading="lazy" />
@@ -452,14 +455,15 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
         </div>
       ) : (
         <>
-          <div className={css.stage}>
+          <div className={album.spread} data-triptych={triptych}>
             <motion.button
               type="button"
-              className={css.mount}
+              className={css.mount + " " + album.lead}
               {...dragProps}
               style={finish === "prints" ? { x: distance, rotate: tilt } : undefined}
               onClick={() => show(index)}
               data-enlarge={index + 1}
+              aria-haspopup="dialog"
               aria-label={words.enlarge + " " + (index + 1)}
             >
               <span className={css.frame}>
@@ -490,27 +494,26 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
                   />
                 </AnimatePresence>
               </span>
-              <span className={css.expand}>
-                <Maximize2 size={16} />
+              <span className={css.expand + " " + album.expand}>
+                <Maximize2 size={17} strokeWidth={1.7} />
               </span>
             </motion.button>
             {multiple && (
-              <div
-                className={css.strip}
-                role="group"
-                aria-label={copy(data.language).headings.gallery}
-              >
-                {photos.map((src, i) => (
-                  <button
-                    type="button"
-                    key={i}
-                    aria-label={words.photo + " " + (i + 1)}
-                    aria-current={index === i}
-                    onClick={() => move(i - index)}
-                  >
-                    <img alt="" draggable={false} loading="lazy" src={src} />
-                  </button>
-                ))}
+              <div className={album.companions} role="group" aria-label={title}>
+                {/* The other prints move through fixed slots so focus survives a page turn. */}
+                {photos.slice(1).map((_, slot) => {
+                  const i = (index + slot + 1) % photos.length;
+                  return (
+                    <button
+                      type="button"
+                      key={slot}
+                      aria-label={words.photo + " " + (i + 1)}
+                      onClick={() => move(slot + 1)}
+                    >
+                      <img key={i} alt="" draggable={false} loading="lazy" src={photos[i]} />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -518,15 +521,15 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
         </>
       )}
       <dialog
-        className={css.viewer}
+        className={css.viewer + " " + album.viewer}
         ref={modal}
-        aria-label={copy(data.language).headings.gallery}
+        aria-label={title}
         onClick={(e) => {
           if (e.target === e.currentTarget) modal.current?.close();
         }}
       >
         <button type="button" aria-label={words.close} onClick={() => modal.current?.close()}>
-          <X />
+          <X strokeWidth={1.5} />
         </button>
         <motion.img
           key={index}
@@ -539,7 +542,12 @@ export function Album({ data, editing }: { data: Invitation; editing: boolean })
           animate={{ opacity: 1, x: 0 }}
           transition={reduced ? { duration: 0 } : spring}
         />
-        {caption && <p dir="auto">{caption}</p>}
+        {memory && (
+          <p key={"caption-" + index} dir="auto">
+            {memory.when && <span dir="auto">{memory.when}</span>}
+            {memory.text}
+          </p>
+        )}
         {controls}
       </dialog>
     </div>

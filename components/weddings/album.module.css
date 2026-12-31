@@ -1,0 +1,409 @@
+/* The print sizes depend on the available page, including the editor's narrow preview. */
+.page[data-album][data-finish] {
+  max-width: 980px;
+}
+.page:not(:has(.folio)) {
+  container-type: inline-size;
+}
+.page[data-album] button:focus-visible,
+.page[data-album] button[data-enlarge]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.page button img {
+  object-position: 50% 40%;
+}
+.sheet[data-columns="1"] {
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+/* An opening plate and a pair of details. In the wide edition the heading and
+   the second print share the left column of the magazine's existing grid. */
+.folio {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 7cqw;
+}
+.folio button {
+  min-width: 0;
+  align-self: start;
+}
+.folio img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--corner, 0);
+}
+.folio button:nth-child(odd) img {
+  aspect-ratio: 1.5;
+}
+.folio button:first-child {
+  grid-column: 1/-1;
+}
+.folio button:only-child img {
+  aspect-ratio: auto;
+  max-height: min(130cqw, 720px);
+}
+.folio button:nth-child(odd):not(:first-child) {
+  margin-block-start: 12cqw;
+}
+@container (width < 760px) {
+  .folio button:nth-child(even):last-child {
+    grid-column: 1/-1;
+    width: 54%;
+    justify-self: end;
+  }
+}
+.folio small {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin-top: 0.7em;
+  color: var(--rubric);
+  font:
+    500 11px/1.2 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.folio small::after {
+  content: "";
+  height: 1px;
+  width: 3em;
+  background: currentColor;
+}
+@container (min-width: 760px) {
+  .page[data-album="editorial"]:has(.folio),
+  .page[data-album="editorial"] .folio {
+    display: contents;
+  }
+  .folio button:first-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .folio button:nth-child(even) {
+    grid-column: 1;
+    width: 75%;
+    justify-self: center;
+    margin-block: 3cqw;
+  }
+  .folio button:nth-child(2) {
+    grid-row: 2 / span 2;
+  }
+  .folio button:nth-child(odd):not(:first-child) {
+    width: 68%;
+    grid-column: 2;
+    margin: 2cqw 0;
+    justify-self: end;
+  }
+  .folio button:nth-child(even):last-child:not(:nth-child(2)) {
+    grid-column: 1/-1;
+    width: 63%;
+  }
+  .folio button:nth-child(even):last-child:not(:nth-child(2)) img {
+    aspect-ratio: 1.65;
+  }
+}
+
+.spread {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(24px, 5cqw, 38px);
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+}
+.spread .lead {
+  z-index: 1;
+  cursor: zoom-in;
+}
+.lead .expand {
+  background: transparent;
+  filter: drop-shadow(0 1px 3px #000);
+}
+.companions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(100%, 680px);
+  gap: clamp(7px, 3cqw, 24px);
+}
+.companions button {
+  flex: 0 1 min(37%, 160px);
+  min-width: 0;
+  min-height: 44px;
+  position: relative;
+  aspect-ratio: 5/4;
+  border-radius: var(--corner, 0);
+}
+.companions img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.page[data-finish="studio"] .companions button {
+  aspect-ratio: 4/5;
+}
+.page[data-finish="landscape"] .companions button {
+  flex-basis: 40%;
+  aspect-ratio: 1.45;
+}
+.page[data-album="noor"] .spread img {
+  filter: grayscale(1);
+}
+.page[data-finish="arches"] .companions button {
+  flex-basis: min(31%, 119px);
+  aspect-ratio: 4/5;
+  border-radius: var(--corner, 50% 50% 0 0 / 42% 42% 0 0);
+  padding: 3px;
+  border: 1px solid var(--rule);
+}
+.page[data-finish="garden"] .companions button {
+  aspect-ratio: 1;
+  border-radius: var(--corner, 50%);
+}
+.page:is([data-finish="prints"], [data-album="palmgrove"]) .companions {
+  gap: clamp(3px, 1.6cqw, 12px);
+  margin-block: -6cqw 2cqw;
+}
+.page:is([data-finish="prints"], [data-album="palmgrove"]) .companions button {
+  padding: clamp(3px, 1.3cqw, 9px);
+  padding-bottom: clamp(8px, 3cqw, 18px);
+  background: #fffdf6;
+  box-shadow:
+    0 1px 3px #251d121f,
+    0 9px 20px -5px #26180338;
+  border-radius: var(--corner, 0);
+  aspect-ratio: 0.9;
+  rotate: -6deg;
+}
+.page:is([data-finish="prints"], [data-album="palmgrove"]) .companions button:nth-child(even) {
+  rotate: 6deg;
+}
+.page[data-album="gulmohar"] .spread .companions button {
+  border-radius: var(--corner, 48% 48% 0 0);
+  rotate: 0deg;
+}
+
+/* Two prints face one another. Three make an arcade, a loose stack of
+   keepsakes or an asymmetric pair of studies beside the principal portrait. */
+@container (width < 540px) {
+  .page[data-count="2"]:is(
+      [data-finish="arches"],
+      [data-finish="studio"],
+      [data-finish="garden"],
+      [data-finish="prints"]
+    )
+    .spread {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 4cqw;
+  }
+  .page[data-count="2"] .companions button {
+    flex-basis: 90%;
+  }
+  .page[data-finish="landscape"][data-count="3"] .companions button:last-child {
+    flex-basis: 53%;
+  }
+}
+@container (min-width: 540px) {
+  .page:is([data-count="2"], [data-count="3"]) .spread {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    max-width: 890px;
+  }
+  .page:is([data-count="2"], [data-count="3"]) .companions {
+    flex-direction: column;
+  }
+  .page:is([data-count="2"], [data-count="3"]) .companions button {
+    flex: none;
+    width: 100%;
+  }
+  .page[data-count="3"] .spread[data-triptych="false"] .companions button:first-child {
+    width: 74%;
+    align-self: start;
+  }
+  .page[data-count="3"][data-finish="studio"] .companions button:last-child {
+    aspect-ratio: 1.36;
+  }
+  .page .spread[data-triptych="true"] {
+    grid-template-columns: 1fr 1.68fr 1fr;
+  }
+  .spread[data-triptych="true"] .companions {
+    display: contents;
+  }
+  .spread[data-triptych="true"] .companions button:first-child {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .page[data-finish="arches"] .spread[data-triptych="true"] {
+    align-items: end;
+  }
+  .page[data-count="3"]:is([data-finish="prints"], [data-album="palmgrove"]) .spread {
+    gap: 0;
+    padding-block: 3cqw;
+  }
+  .page[data-count="3"]:is([data-finish="prints"], [data-album="palmgrove"])
+    .spread
+    .companions
+    button {
+    align-self: start;
+    width: 116%;
+  }
+  .page[data-count="3"]:is([data-finish="prints"], [data-album="palmgrove"])
+    .spread
+    .companions
+    button:last-child {
+    align-self: end;
+  }
+}
+
+/* A continuous strip of film. Keep custom column counts intact. */
+.page[data-finish="film"] .companions {
+  background: #1b201e;
+  border-block: 5px dashed var(--paper);
+  outline: 5px solid #1b201e;
+  gap: 6px;
+  padding: 7px;
+}
+.page[data-finish="film"] .companions button:has(img) {
+  flex-grow: 1;
+  border: none;
+  padding: 0;
+}
+.page[data-finish="film"] .companions button:not(:focus-visible) {
+  outline-color: transparent;
+}
+.page[data-finish="film"][data-custom="false"] .sheet {
+  display: flex;
+  flex-wrap: wrap;
+}
+.page[data-finish="film"] .sheet button {
+  flex: 1 1 25%;
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.page[data-finish="film"] .sheet button img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.page[data-finish="film"][data-custom="false"] .sheet button:nth-child(3n) {
+  flex-grow: 5;
+}
+.page[data-finish="film"][data-custom="false"] .sheet button:nth-child(3n) img {
+  aspect-ratio: 1.2;
+}
+.page[data-finish="film"][data-custom="false"] .sheet button:nth-child(4):last-child img {
+  aspect-ratio: 2;
+}
+
+/* Small folio marks, with a full-size touch target on either side. */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(18px, 4cqw, 38px) auto 0;
+  gap: 14px;
+  font:
+    500 12px/1.4 "DM Sans",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.controls span {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.controls span::before,
+.controls span::after {
+  content: "";
+  height: 1px;
+  width: clamp(16px, 6cqw, 65px);
+  background: var(--rule);
+}
+.controls:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+.page .viewer[open] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0;
+  padding: calc(58px + env(safe-area-inset-top)) 4% calc(16px + env(safe-area-inset-bottom));
+  background: #100f0ef7;
+}
+.page .viewer > button {
+  inset: calc(8px + env(safe-area-inset-top)) 2% auto auto;
+  border: 0;
+}
+.page .viewer[open] img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.page .viewer[open] p {
+  margin-top: 16px;
+  max-height: 20dvh;
+  color: inherit;
+  font:
+    400 clamp(18px, 2.5vw, 23px)/1.35 var(--scripts),
+    "Instrument Serif",
+    Georgia,
+    serif;
+  max-width: 32em;
+  text-align: center;
+}
+.viewer p span {
+  display: block;
+  margin-bottom: 0.55em;
+  font:
+    400 13px/1.4 var(--scripts),
+    "DM Sans",
+    sans-serif;
+  color: #e3d3b3;
+}
+.viewer .controls {
+  margin-top: 12px;
+}
+
+@media (hover: hover) {
+  .lead .expand {
+    opacity: 0;
+  }
+  .lead:is(:focus-visible, :hover) .expand {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([inert]) .companions img {
+    animation: develop 0.55s ease-out;
+  }
+  .companions button,
+  .controls button,
+  .folio img {
+    transition: scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .companions button:is(:focus-visible, :hover),
+  .folio button:is(:focus-visible, :hover) img {
+    scale: 1.025;
+  }
+  .controls button:hover {
+    scale: 1.15;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.45;
+  }
+}

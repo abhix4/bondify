@@ -1,5 +1,7 @@
 # Indian wedding collection
 
+[Compare the three updated phone designs](screens/website-comparison.jpg) or [view their desktop layouts](screens/website-desktop.jpg). The gallery opens with The Himalayan Wedding, Goa Calling and Modern Mandap. The photo album adapts to the template and the number of photos. Guests can select a print, swipe or use the arrow keys to turn the page. Escape closes the viewer and returns focus to the selected print.
+
 The [eleven-page lookbook](lookbook.pdf) pairs each desktop cover with its celebration schedule and phone design. The images work offline. Select a row to open that design in the local app on port 3000.
 
 Start the app with `npm run dev`, then [browse all 33 designs](http://localhost:3000/weddings). Choose **Watercolour** for the three painted invitations, **New collection** for the eighteen newest designs or **Interactive** for the eighteen with a tap or drag opening. Open a name below to try its motion, switch between the phone and desktop views on a larger screen, or choose **Use design**. The preview has sample events and a disabled submit button. Editing starts with an empty draft or the four details you chose to preview.
@@ -38,8 +40,8 @@ Names and details in this preview stay in tab session storage. Opening **Use des
 | [The Bollywood Premiere](http://localhost:3000/weddings/preview/bollywood) | Open the ticket, then tap the fan on the stub to keep a miniature poster. | [390](screens/bollywood-390.jpg) | [1440](screens/bollywood-1440.jpg) | [MP4](motion/bollywood.mp4) |
 | [The Love Letter](http://localhost:3000/weddings/preview/letter) | Lift the sealed flap, then tap the postage stamp for the keepsake. | [390](screens/letter-390.jpg) | [1440](screens/letter-1440.jpg) | [MP4](motion/letter.mp4) |
 | [Haldi & Marigold](http://localhost:3000/weddings/preview/haldi) | Strings of marigolds fall above scalloped paper and two peacocks. | [390](screens/haldi-390.jpg) | [1440](screens/haldi-1440.jpg) | [MP4](motion/haldi.mp4) |
-| [The Himalayan Wedding](http://localhost:3000/weddings/preview/himalayan) | Mountain mist gives way to layers of pine forest. | [390](screens/himalayan-390.jpg) | [1440](screens/himalayan-1440.jpg) | [MP4](motion/himalayan.mp4) |
-| [Modern Mandap](http://localhost:3000/weddings/preview/mandap) | Four fine strokes draw a canopy over a typographic invitation. | [390](screens/mandap-390.jpg) | [1440](screens/mandap-1440.jpg) | [MP4](motion/mandap.mp4) |
+| [The Himalayan Wedding](http://localhost:3000/weddings/preview/himalayan) | The couple stands in a meadow below the first light on the peaks. | [390](screens/website-comparison.jpg) | [1440](screens/website-desktop.jpg) | [Earlier version](motion/himalayan.mp4) |
+| [Modern Mandap](http://localhost:3000/weddings/preview/mandap) | A floral pavilion and peacock frame the ivory invitation. | [390](screens/website-comparison.jpg) | [1440](screens/website-desktop.jpg) | [Earlier version](motion/mandap.mp4) |
 | [Pichwai](http://localhost:3000/weddings/preview/lotus) | Painted lotuses and paired herons emerge from a green pond. | [390](screens/lotus-390.jpg) | [1440](screens/lotus-1440.jpg) | [MP4](motion/lotus.mp4) |
 | [Our Story](http://localhost:3000/weddings/preview/storybook) | Swipe the taped print to turn through the photographs, then follow the handwritten timeline. | [390](screens/storybook-390.jpg) | [1440](screens/storybook-1440.jpg) | [MP4](motion/storybook.mp4) |
 | [Saanjh](http://localhost:3000/weddings/preview/saanjh) | Tap the moon on the dial to light the stars over the lake. | [390](screens/saanjh-390.jpg) | [1440](screens/saanjh-1440.jpg) | [MP4](motion/saanjh.mp4) |
@@ -48,7 +50,7 @@ Names and details in this preview stay in tab session storage. Opening **Use des
 | [Filmy Shaadi](http://localhost:3000/weddings/preview/filmy) | Slide the cinema ticket to unveil a scooter poster. | [390](screens/filmy-390.jpg) | [1440](screens/filmy-1440.jpg) | [MP4](motion/filmy.mp4) |
 | [Noor](http://localhost:3000/weddings/preview/noor) | Part the monochrome print and swipe through a pair of portraits. | [390](screens/noor-390.jpg) | [1440](screens/noor-1440.jpg) | [MP4](motion/noor.mp4) |
 | [Mayil](http://localhost:3000/weddings/preview/mayil) | Turn the rangoli to reveal an engraved peacock. | [390](screens/mayil-390.jpg) | [1440](screens/mayil-1440.jpg) | [MP4](motion/mayil.mp4) |
-| [Goa Calling](http://localhost:3000/weddings/preview/goa) | Send the boarding pass flying over a sunlit postcard. | [390](screens/goa-390.jpg) | [1440](screens/goa-1440.jpg) | [MP4](motion/goa.mp4) |
+| [Goa Calling](http://localhost:3000/weddings/preview/goa) | Open the boarding pass to reveal a coastal travel poster. | [390](screens/website-comparison.jpg) | [1440](screens/website-desktop.jpg) | [Earlier version](motion/goa.mp4) |
 | [Blue Sangeet](http://localhost:3000/weddings/preview/sangeet) | Open a blue-ink envelope to join the dancers. | [390](screens/sangeet-390.jpg) | [1440](screens/sangeet-1440.jpg) | [MP4](motion/sangeet.mp4) |
 | [Shaadi Express](http://localhost:3000/weddings/preview/baraat) | Unfold a pink print with a hand-drawn wedding auto. | [390](screens/baraat-390.jpg) | [1440](screens/baraat-1440.jpg) | [MP4](motion/baraat.mp4) |
 | [Pichwai Garden](http://localhost:3000/weddings/preview/pichwai) | Part the garden doors to meet two peacocks. | [390](screens/pichwai-390.jpg) | [1440](screens/pichwai-1440.jpg) | [MP4](motion/pichwai.mp4) |

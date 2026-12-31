@@ -45,7 +45,6 @@
 }
 .gulab,
 .mayil,
-.goa,
 .noor,
 .shikara,
 .filmy {
@@ -136,60 +135,6 @@
   translate: -50%;
   transform-origin: 50% 100%;
 }
-.goa {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: min(12cqw, 82px) 8%;
-  color: var(--wine);
-  background-image: url(/weddings/fibre.svg);
-}
-.goa:before,
-.goa:after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(5.8cqw, 34px);
-  background: repeating-linear-gradient(
-    90deg,
-    #dd552f 0 min(5cqw, 30px),
-    transparent 0 min(10cqw, 60px)
-  );
-  mask: radial-gradient(circle at 50% 0, black 60%, transparent 62%) 0 0 / min(5cqw, 30px)
-    min(3cqw, 19px) repeat-x;
-}
-.goa:after {
-  top: auto;
-  bottom: 0;
-  rotate: 180deg;
-}
-.goa .title [data-layer="names"] {
-  font-size: min(15.8cqw, 128px);
-  letter-spacing: -0.066em;
-  line-height: 1;
-  margin: 0.3em auto 0.14em;
-}
-.goa .title [data-layer="names"] i,
-.goa .title [data-layer="names"] span:last-child {
-  display: inline;
-  color: #bf461e;
-}
-.goa .title [data-layer="names"] i {
-  font-size: 0.72em;
-}
-.postcard {
-  width: min(86%, 475px);
-  rotate: -5deg;
-  background: #fffdf7;
-  padding: min(2.3cqw, 16px);
-  box-shadow:
-    0 4px 10px #5d39052b,
-    0 1px 1px #713d1d30;
-  margin: min(6cqw, 42px) auto;
-  position: relative;
-}
-.postcard img,
 .screen img {
   width: 100%;
   height: auto;
@@ -197,15 +142,6 @@
   object-fit: cover;
   object-position: center 83%;
   margin: 0;
-}
-.sun {
-  position: absolute;
-  top: -13%;
-  right: -13%;
-  width: 32%;
-  background: var(--paper);
-  color: #bf461e;
-  border-radius: 50%;
 }
 .shikara {
   padding: min(16cqw, 93px) 9% min(62cqw, 390px);
@@ -386,7 +322,6 @@
   line-height: 1.15;
 }
 @container (min-width:760px) {
-  .goa,
   .filmy > div {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -394,21 +329,17 @@
     padding: 7%;
     column-gap: 3%;
   }
-  .goa .title,
+
   .filmy .title {
     align-self: end;
   }
-  .goa .when {
-    align-self: start;
-    margin-top: 30px;
-  }
-  .postcard,
+
   .screen {
     grid-column: 2;
     grid-row: 1/-1;
     align-self: center;
   }
-  .postcard img,
+
   .screen,
   .screen img {
     aspect-ratio: 0.8;
@@ -426,12 +357,10 @@
   .filmy .when {
     align-self: start;
   }
-  .filmy .title [data-layer="names"],
-  .goa .title [data-layer="names"] {
+  .filmy .title [data-layer="names"] {
     font-size: min(10cqw, 124px);
   }
-  .filmy[data-size="medium"] .title [data-layer="names"],
-  .goa[data-size="medium"] .title [data-layer="names"] {
+  .filmy[data-size="medium"] .title [data-layer="names"] {
     font-size: 7cqw;
   }
   .shikara {
@@ -461,12 +390,6 @@
   [data-live="true"] .when {
     animation-delay: 0.26s;
   }
-  [data-live="true"] .postcard {
-    rotate: calc(-5deg + var(--travel, 0) * 12deg);
-  }
-  [data-live="true"] .sun {
-    rotate: calc(var(--travel, 0) * 145deg);
-  }
   [data-live="true"] .plumes {
     animation: fan 1.32s cubic-bezier(0.2, 0.74, 0.23, 1) both;
     scale: calc(1 + var(--travel, 0) * 0.14);
@@ -495,11 +418,9 @@
 .escort,
 .brass,
 .starfall,
-.bloom,
 .flowers,
 .geese,
-.plumes,
-.sun {
+.plumes {
   pointer-events: none;
 }
 .escort,
@@ -544,51 +465,6 @@
 }
 .plumes {
   width: min(89%, 560px);
-}
-.goa {
-  background-image:
-    url(/weddings/fibre.svg), radial-gradient(ellipse at 23% 100%, #ffc77138, transparent 68%);
-}
-.bloom {
-  position: absolute;
-  bottom: -10%;
-  left: -14%;
-  width: 34%;
-  rotate: -18deg;
-  transform-origin: 65% 65%;
-}
-.postcard {
-  box-shadow:
-    0 20px 33px -12px #18382c49,
-    0 3px 5px #1e533028;
-}
-.postcard::before {
-  content: "";
-  position: absolute;
-  width: 40%;
-  aspect-ratio: 4;
-  background: #d8bd8c96;
-  top: 0;
-  left: 50%;
-  translate: -50% -50%;
-  rotate: 9deg;
-  clip-path: polygon(
-    0 2%,
-    100% 0%,
-    98% 12%,
-    100% 23%,
-    97% 32%,
-    100% 53%,
-    98% 62%,
-    100% 83%,
-    98% 100%,
-    0 100%,
-    3% 80%,
-    0 70%,
-    1% 48%,
-    0 32%,
-    2% 15%
-  );
 }
 .starfall {
   position: absolute;
@@ -654,16 +530,6 @@
     padding-top: 85px;
     padding-bottom: 348px;
   }
-  .frond {
-    position: absolute;
-    bottom: -2%;
-    left: -2%;
-    width: min(21%, 345px);
-    aspect-ratio: 218/232;
-    scale: 1 -1;
-    background: url(/weddings/print/frond.svg) center/contain no-repeat;
-    z-index: -1;
-  }
   .geese {
     top: 36%;
     right: 12%;
@@ -706,9 +572,6 @@
   [data-live="true"] .escort {
     animation: engrave 1.6s cubic-bezier(0.25, 0.54, 0.3, 1);
     transform: translateY(calc(19% * var(--travel, 0)));
-  }
-  [data-live="true"] .bloom {
-    rotate: calc(-18deg - 36deg * var(--travel, 0));
   }
   [data-live="true"] .noor:before {
     animation: frame 1.42s ease-out both;
@@ -814,17 +677,11 @@
   .mayil .title [data-layer="greeting"] {
     max-width: 17em;
   }
-  .goa .when {
-    margin-top: 12px;
-  }
   .gulab .title [data-layer="greeting"] {
     margin-top: 4cqw;
   }
 }
 @container (min-width:760px) {
-  .goa {
-    min-height: min(72cqw, 860px);
-  }
   .filmy {
     min-height: min(72cqw, 920px);
   }
@@ -833,27 +690,6 @@
   }
 }
 
-/* The postmark lifts the printed invitation out of the Goa postcard. */
-.postcard .sunStamp {
-  position: absolute;
-  inset: -13% -13% auto auto;
-  width: 32%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  cursor: pointer;
-  z-index: 2;
-}
-.sunStamp::after {
-  content: "";
-  position: absolute;
-  inset: 2%;
-  border-radius: inherit;
-  border: 1px dashed #b73d17;
-}
-.postcard .sunStamp:focus-visible {
-  outline: 2px solid #8f3518;
-  outline-offset: 4px;
-}
 /* Reveal the portrait under the silver print. Leave the names above the vignette. */
 .noor button[data-optics="colour"] {
   z-index: -2;
@@ -933,8 +769,7 @@
     scale: calc(1 + 0.1 * var(--travel, 0));
     translate: 0 calc(4% * var(--travel, 0));
   }
-  .postcard .sun,
-  .sunStamp,
+
   .shikara .dal::before,
   .shikara .range,
   .shikara .boat,
@@ -944,8 +779,5 @@
       color 0.8s ease,
       translate 0.8s ease,
       scale 0.6s ease;
-  }
-  .postcard:has(.sunStamp:is(:hover, :focus-visible)) :is(.sun, .sunStamp) {
-    scale: 1.08;
   }
 }
