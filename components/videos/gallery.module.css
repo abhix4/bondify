@@ -15,9 +15,10 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 22px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .categories {
+  flex: none;
   gap: 4px;
   overflow: auto;
   scrollbar-width: thin;
@@ -40,6 +41,7 @@
   color: var(--vanilla);
 }
 .filters {
+  min-width: 0;
   gap: 8px;
 }
 .filters label {
@@ -48,6 +50,14 @@
   background: var(--vanilla);
   position: relative;
   min-width: 0;
+}
+
+.filters label:has(select) {
+  flex-shrink: 0;
+}
+.filters .community select {
+  width: 196px;
+  text-overflow: ellipsis;
 }
 .filters .occasion {
   display: none;
@@ -154,11 +164,20 @@
 .empty h2 {
   margin-bottom: 18px;
 }
+@media (min-width: 1181px) and (max-width: 1340px) {
+  .categories button {
+    padding-inline: 8px;
+  }
+}
 @media (max-width: 1180px) {
   .tools {
     gap: 8px;
     margin-bottom: 16px;
   }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .filters {
     width: 100%;
   }
@@ -168,11 +187,6 @@
   .filters input {
     width: 100%;
   }
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 900px) {
   .categories {
     display: none;
   }
@@ -185,21 +199,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 540px) {
+@media (max-width: 780px) {
   .filters {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 1.2fr;
   }
   .filters label:first-child {
-    grid-column: span 2;
+    grid-column: 1 / -1;
   }
+  .filters .community {
+    grid-column: 1 / -1;
+  }
+  .filters .community select,
   .filters select {
+    text-overflow: ellipsis;
     width: 100%;
   }
   .filters input,
   .filters select {
     font-size: 1rem;
   }
+}
+@media (max-width: 540px) {
   .card {
     aspect-ratio: 2/3;
   }
@@ -226,91 +247,5 @@
   }
   .caption p {
     font-size: var(--ui-caption);
-  }
-}
-
-.traditions,
-.regions,
-.traditions label {
-  display: flex;
-  align-items: center;
-}
-
-.traditions {
-  gap: 10px;
-  margin: 0 0 24px;
-  padding: 11px 14px;
-  border-block: 1px solid var(--edge, #e1bc84);
-  justify-content: space-between;
-  flex-wrap: wrap;
-  font-size: var(--ui-support);
-}
-
-.regions {
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.regions button {
-  min-height: 38px;
-  border-radius: 40px;
-  padding: 0 13px;
-  font-weight: 500;
-}
-
-.regions button:first-child {
-  font-weight: 650;
-  color: var(--rust);
-}
-
-.regions button:hover {
-  background: var(--honey);
-}
-
-.regions button[aria-pressed="true"] {
-  background: var(--cocoa);
-  color: var(--vanilla);
-}
-
-.traditions label {
-  position: relative;
-}
-
-.traditions select {
-  appearance: none;
-  padding: 0 34px 0 15px;
-  background: var(--vanilla);
-  border: 1px solid var(--border);
-  min-height: 40px;
-  width: 100%;
-  border-radius: 30px;
-  cursor: pointer;
-}
-
-.traditions svg {
-  pointer-events: none;
-  position: absolute;
-  right: 12px;
-}
-
-@media (max-width: 1000px) {
-  .traditions {
-    padding: 10px 0;
-  }
-  .traditions label {
-    flex: 1;
-  }
-}
-
-@media (max-width: 540px) {
-  .traditions {
-    margin-bottom: 16px;
-  }
-  .regions button {
-    padding: 0 10px;
-    min-height: 36px;
-  }
-  .traditions select {
-    font-size: 1rem;
   }
 }

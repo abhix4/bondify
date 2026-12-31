@@ -6,7 +6,7 @@ See the [community illustration guide](illustration-style.md) for the original s
 
 ## Finding and editing a design
 
-In the [video gallery](http://localhost:3000/videos), select **Indian traditions** or a region. The community list narrows with the region. Search accepts combinations such as “Punjab Anand”, “Kerala Christian” or “Mumbai Malida”. Open a preview for a short note on the family custom.
+In the [video gallery](http://localhost:3000/videos), open **All communities** to select **Indian traditions**, a region or a specific community. Search accepts combinations such as “Punjab Anand”, “Kerala Christian” or “Mumbai Malida”. Open a preview for a short note on the family custom.
 
 Choose **Customize** and **Use these event names** to add the sample programme to a wedding. The editor keeps the date, time and venue you entered for the wedding. It leaves the other event details blank. Choose the cover or companion illustration under **Event setting** to change a scene. Rename, move or remove events to suit your family. The editor also accepts your own greeting, photos, family names, RSVP line and optional audio.
 

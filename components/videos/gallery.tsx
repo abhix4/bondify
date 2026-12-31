@@ -11,29 +11,35 @@ import Preview from "./preview";
 import fonts from "../weddings/scripts.module.css";
 import css from "./gallery.module.css";
 
-const styles = [...new Set(templates.map((item) => item.style))];
+const styles = [...new Set(templates.map((item) => item.style))].filter(
+  (style) => style !== "Traditions",
+);
 const regions = ["North", "South", "East", "West", "Northeast", "Central"];
-const traditions = templates.flatMap((item) => item.tradition ?? []);
+const traditions = templates
+  .flatMap((item) => item.tradition ?? [])
+  .sort((a, b) => a.label.localeCompare(b.label, "en"));
 
 export default function Gallery() {
   const [category, setCategory] = useState<Occasion | "All">("All");
   const [active, setActive] = useState("");
   const [style, setStyle] = useState("");
-  const [region, setRegion] = useState("");
   const [tradition, setTradition] = useState("");
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
-  const regional = style === "Traditions";
   const showTraditions =
     category === "All" || templates.some((item) => item.tradition && supports(item, category));
   function selectStyle(value: string) {
     setStyle(value);
-    setRegion("");
     setTradition("");
   }
   function selectOccasion(value: Occasion | "All") {
     setCategory(value);
-    if (value !== "All" && !templates.some((item) => item.style === style && supports(item, value)))
+    if (
+      value !== "All" &&
+      !templates.some(
+        (item) => supports(item, value) && (tradition ? item.tradition : item.style === style),
+      )
+    )
       selectStyle("");
   }
   const words = query.split(/\s+/);
@@ -42,8 +48,10 @@ export default function Gallery() {
     return (
       (category === "All" || supports(t, category)) &&
       (!style || t.style === style) &&
-      (!region || t.tradition?.region === region) &&
-      (!tradition || t.id === tradition) &&
+      (!tradition ||
+        (tradition === "all" && t.tradition) ||
+        t.tradition?.region === tradition ||
+        t.id === tradition) &&
       words.every((word) => keywords.includes(word))
     );
   });
@@ -96,61 +104,42 @@ export default function Gallery() {
                 onChange={(e) => selectStyle(e.target.value)}
               >
                 <option value="">All styles</option>
-                {styles
-                  .filter((label) => label !== "Traditions" || showTraditions)
-                  .map((label) => (
-                    <option key={label}>{label}</option>
-                  ))}
+                {styles.map((label) => (
+                  <option key={label}>{label}</option>
+                ))}
               </select>
               <ChevronDown size={16} />
             </label>
-          </div>
-        </div>
-        {showTraditions && (
-          <div className={css.traditions}>
-            <div className={css.regions} role="group" aria-label="Wedding traditions by region">
-              <button
-                aria-pressed={regional && !region}
-                onClick={() => selectStyle(regional && !region && !tradition ? "" : "Traditions")}
-              >
-                Indian traditions
-              </button>
-              {regions.map((label) => (
-                <button
-                  key={label}
-                  aria-pressed={region === label}
-                  onClick={() => {
-                    selectStyle("Traditions");
-                    setRegion(region === label ? "" : label);
+            {showTraditions && (
+              <label className={css.community}>
+                <select
+                  aria-label="Filter by region or community"
+                  value={tradition}
+                  onChange={(event) => {
+                    setTradition(event.target.value);
+                    setStyle("");
                   }}
                 >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <label>
-              <select
-                aria-label="Filter by tradition"
-                value={tradition}
-                onChange={(event) => {
-                  setTradition(event.target.value);
-                  setStyle("Traditions");
-                }}
-              >
-                <option value="">All communities</option>
-                {traditions
-                  .filter((item) => !region || item.region === region)
-                  .sort((a, b) => a.label.localeCompare(b.label, "en"))
-                  .map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-              </select>
-              <ChevronDown size={16} />
-            </label>
+                  <option value="">All communities</option>
+                  <option value="all">Indian traditions</option>
+                  <optgroup label="Regions">
+                    {regions.map((region) => (
+                      <option key={region}>{region}</option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Communities">
+                    {traditions.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+                <ChevronDown size={16} />
+              </label>
+            )}
           </div>
-        )}
+        </div>
         <div className={css.grid}>
           {matches.map((template) => {
             const occasion =
