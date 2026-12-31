@@ -531,7 +531,7 @@ function drawnImages(scene, time) {
       canvas: { width, height },
       globalAlpha: 1,
       drawImage(image, ...rect) {
-        draws.push({ image, rect });
+        draws.push({ image, rect, opacity: this.globalAlpha });
       },
       measureText: (text) => ({ width: text.length * 10 }),
       createLinearGradient: () => gradient,
@@ -542,6 +542,29 @@ function drawnImages(scene, time) {
   render.drawFrame(pen, scene, time);
   return draws;
 }
+
+test("regional artwork dissolves on a change and holds the camera on a shared painting", () => {
+  const template = traditions.find((item) => item.id === "sikh");
+  const details = gallerySample(template, "Wedding");
+  const cover = { naturalWidth: 1080, naturalHeight: 1080 };
+  const detail = { ...cover };
+  const scene = { template, details, art: { cover, detail, lake: cover } };
+  const cut = timeline(details, 0, template).startAt(1);
+  const at = (offset) => drawnImages(scene, cut + offset);
+  const middle = at(0.34);
+  assert.equal(middle.length, 2);
+  assert.equal(middle[0].image, cover);
+  assert.equal(middle[1].image, detail);
+  assert.ok(Math.abs(middle[1].opacity - 0.5) < 1e-6);
+  assert.deepEqual(at(0.8).map((draw) => draw.image), [detail]);
+  assert.deepEqual(at(0.34), middle, "seeking backwards must reproduce the same blend");
+
+  details.events[0].setting = "original";
+  assert.equal(at(0.34).length, 1);
+  const before = at(-0.001)[0].rect;
+  const after = at(0.001)[0].rect;
+  assert.ok(before.every((value, i) => Math.abs(value - after[i]) < 0.1));
+});
 
 test("Raj Kankotri opens once and turns to the correct illustrated ceremony", () => {
   const template = templates.find((item) => item.id === "kankotri");

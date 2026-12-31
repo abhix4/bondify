@@ -29,12 +29,13 @@ function flames(p: Pen, t: number, y: number, xs: number[], h: number) {
 }
 
 function shimmer(p: Pen, t: number, x: number, y: number, w: number, h: number) {
+  const opacity = p.globalAlpha;
   for (let i = 0; i < 32; i++) {
     const phase = t * 1.2 + i * 5.38;
     const dx = x + ((i * 73) % w) + 3 * sin(phase);
     const dy = y + ((i * 29) % h) + 0.6 * sin(t * 2.1 + i);
     p.fillStyle = "#fff8c6";
-    p.globalAlpha = 0.26 + 0.24 * cos(phase);
+    p.globalAlpha = opacity * (0.26 + 0.24 * cos(phase));
     p.beginPath();
     p.ellipse(dx, dy, 4 + 3 * sin(phase), 0.64, 0, 0, 2 * PI);
     p.fill();
@@ -45,6 +46,7 @@ function shimmer(p: Pen, t: number, x: number, y: number, w: number, h: number) 
 // the grains pass both ways, with independent release times.
 function rice(p: Pen, t: number, turmeric: boolean) {
   p.fillStyle = turmeric ? "#ffce32" : "#fffce1";
+  const opacity = p.globalAlpha;
   for (let i = 1; i < 42; i++) {
     const u = (i * 0.075 + t * 0.73) % 1;
     const side = i % 2 ? 1 : -1;
@@ -54,7 +56,7 @@ function rice(p: Pen, t: number, turmeric: boolean) {
     const y = turmeric
       ? 97 + u * u * (36 + sin(i * 3.8) * 14)
       : 194 + 17 * cos(i) - 370 * u * (1 - u);
-    p.globalAlpha = Math.min(1, 3 * sin(PI * u));
+    p.globalAlpha = opacity * Math.min(1, 3 * sin(PI * u));
     p.beginPath();
     p.ellipse(x, y, 2.7, 1.1, i + u * 4, 0, 2 * PI);
     p.fill();
@@ -62,12 +64,13 @@ function rice(p: Pen, t: number, turmeric: boolean) {
 }
 
 function scatter(p: Pen, t: number, shawl: boolean) {
+  const opacity = p.globalAlpha;
   for (let i = 0; i < 12; i++) {
     const u = (i * 0.381 + t * (0.26 + 0.15 * sin(i))) % 1;
     const x =
       (shawl ? (i % 2 ? 246 : 165) + u * 65 * sin(i) : (i * 59) % 420) + 10 * sin(5 * u + i);
     const y = shawl ? 72 + u * u * (44 + 17 * sin(i)) : 420 * u;
-    p.globalAlpha = 0.86 * sin(PI * u);
+    p.globalAlpha = opacity * 0.86 * sin(PI * u);
     p.fillStyle = ["#f92c66", "#fff3c8", "#faa114", "#ff7b59"][i % 4];
     p.beginPath();
     p.ellipse(x, y, 4.1, 1.65 + 1.4 * sin(i + u * 12), i + u * 5, 0, PI * 2);

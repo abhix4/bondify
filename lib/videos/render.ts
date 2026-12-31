@@ -442,17 +442,19 @@ function drawPage(
   const space = template.story && !venue ? 498 : id === "bloom" ? 478 : id === "moon" ? 492 : 534;
   const exit =
     words || street || index === closing ? 0 : clamp((local - sceneSeconds + 0.58) / 0.58) ** 2;
-  const motion = template.story?.motion;
+  const motion = template.tradition ? "glow" : template.story?.motion;
   const signing = id === "post-delivered" && index === 0;
   let penTip: { x: number; y: number; opacity: number } | undefined;
   const reveal = (delay = 0) =>
-    signing
-      ? clamp((local - 2.22 - delay * 1.76) / 0.755)
-      : words
-        ? ease((local - 0.32 - delay * 2.3) / (motion === "stamp" ? 0.72 : 1.58))
-        : street
-          ? 1
-          : ease((local + (index === 0 ? 1.05 : 0) - delay) / 1.15);
+    template.tradition
+      ? ease((local - (index ? 0.18 : 0) - delay * 0.78) / 1.02)
+      : signing
+        ? clamp((local - 2.22 - delay * 1.76) / 0.755)
+        : words
+          ? ease((local - 0.32 - delay * 2.3) / (motion === "stamp" ? 0.72 : 1.58))
+          : street
+            ? 1
+            : ease((local + (index === 0 ? 1.05 : 0) - delay) / 1.15);
   const fade = p.globalAlpha * (1 - exit);
   const names = [d.first, d.second].filter(Boolean).join(" & ");
   const splitNames = names.length > 23 && !!d.first && !!d.second;
@@ -586,7 +588,9 @@ function drawPage(
       complex && size > 80 ? 0.83 : 1,
     );
     const remaining = 1 - visible;
-    const zoom = scale * (motion === "stamp" ? 1 + 0.26 * remaining : 1 - 0.055 * remaining);
+    const zoom = template.tradition
+      ? scale
+      : scale * (motion === "stamp" ? 1 + 0.26 * remaining : 1 - 0.055 * remaining);
     const align = index < photosStart && layout !== "inline" ? words?.align : undefined;
     const edge = align === "left" ? -1 : align === "right" ? 1 : 0;
     const dx = edge && !x ? (edge * Math.max(0, space - measured * scale)) / 2 : 0;
@@ -758,7 +762,8 @@ function drawPage(
         tilt: cursive ? -0.073 : 0,
       };
       line(d.first, { ...row, ...longName(d.first), x: -stagger, y: -101, delay: 0.08 });
-      line("&", { face: "fashion", italic: true, size: 53, y: 0, color: gold, delay: 0.28 });
+      if (template.tradition) rule(0, true);
+      else line("&", { face: "fashion", italic: true, size: 53, y: 0, color: gold, delay: 0.28 });
       line(d.second, { ...row, ...longName(d.second), x: stagger, y: 102, delay: 0.52 });
       coverDate(222, 0.81);
     } else if (layout === "press") {
@@ -821,7 +826,30 @@ function drawPage(
     line(d.secondFamily, { face: "classic", size: 42, y: 183, delay: 0.56, wrap: true });
   } else if (index < photosStart) {
     const event = d.events[index - eventsStart];
-    if (layout === "press") {
+    if (template.tradition) {
+      // Reserve separate lines for the date, time and two-line addresses.
+      const script = display === "calligraphy";
+      line(event.event, {
+        face: display,
+        size: script ? 126 : 97,
+        italic: slant,
+        y: -158,
+        wrap: true,
+        maxHeight: 133,
+      });
+      rule(-53);
+      line(event.date, { face: "book", size: 55, y: 23, delay: 0.22 });
+      caption(event.time, 94, 0.33);
+      line(event.venue, {
+        face: "classic",
+        size: 44,
+        italic: true,
+        y: event.time ? 179 : 135,
+        wrap: true,
+        maxHeight: 93,
+        delay: 0.48,
+      });
+    } else if (layout === "press") {
       // A typeset programme. Keep the day, time and address on distinct lines.
       headline(event.event, -161, 94, 0.03, true);
       line(event.date, { face: "book", size: 52, tracking: 1.5, y: -37, delay: 0.18 });
