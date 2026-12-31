@@ -194,7 +194,7 @@ test("the closing seal follows name order and keeps Indic clusters intact", () =
   );
 });
 
-test("all templates render personal details and the optional portrait only in their scenes", () => {
+test("each template renders personal details and portraits in the right scenes", () => {
   const empty = blankDetails("Wedding");
   const details = invitationText({
     ...empty,
@@ -212,10 +212,11 @@ test("all templates render personal details and the optional portrait only in th
     const { startAt, duration } = timeline(details, 1, template);
     const cover = frame(template, details, posterTime(template), [portrait]);
     assert.ok(cover.text.includes("रीमा"));
-    assert.deepEqual(cover.photos, []);
+    const popUp = template.style === "Pop-up";
+    assert.deepEqual(cover.photos, popUp ? [portrait] : []);
     const event = frame(template, details, startAt(1) + 2, [portrait]);
     assert.deepEqual(event.text.sort(), ["Sangeet", date, "Jaipur"].sort(), template.id);
-    assert.deepEqual(event.photos, []);
+    assert.deepEqual(event.photos, popUp ? [portrait] : []);
     assert.deepEqual(frame(template, details, startAt(2) + 2, [portrait]), {
       text: ["रीमा & Dev", "See you there"],
       photos: [portrait],
@@ -396,11 +397,11 @@ test("explicit venue lines and long signatures survive each invitation layout", 
 test("each new invitation has its own director and every chapter is seekable", () => {
   const films = [...stories, ...traditions];
   const ids = films.map((s) => s.id).sort();
-  assert.equal(stories.length, 51);
+  assert.equal(stories.length, 53);
   assert.equal(traditions.length, 32);
   assert.equal(illustrated.length, 9);
   assert.equal(weddingCards.length, 12);
-  assert.equal(templates.length, 99);
+  assert.equal(templates.length, 101);
   assert.deepEqual(Object.keys(programs.films).sort(), ids);
   assert.equal(new Set(Object.values(programs.films)).size, ids.length);
   assert.equal(new Set(films.map((t) => t.story.concept)).size, ids.length);
@@ -862,6 +863,40 @@ function mockImages(decoded) {
   };
 }
 
+test("pop-up figures enter independently and uploads replace the sample couple", async () => {
+  const decoded = [];
+  mockImages(decoded);
+  try {
+    for (const template of templates.filter((entry) => entry.style === "Pop-up")) {
+      const details = gallerySample(template, "Wedding");
+      const timing = timeline(details, 0, template);
+      assert.equal(timing.duration, 20);
+      const poster = await render.loadArtwork(template, true);
+      const { layers } = await render.loadArtwork(template);
+      const couple = template.id === "shaadi-pop" ? "popJoy" : "popRide";
+      const at = (time, photos = []) => frame(template, details, time, photos, layers);
+      assert.ok(poster.layers[couple]);
+      assert.ok(!poster.layers.popHaldi);
+      assert.ok(!at(0.11).foregrounds.includes(layers[couple]));
+      assert.ok(at(2).foregrounds.includes(layers[couple]));
+      assert.ok(at(6).foregrounds.includes(layers.popHaldi));
+      assert.ok(at(10).foregrounds.includes(layers.popSangeet));
+      assert.ok(at(14).foregrounds.includes(layers.popVows));
+      assert.deepEqual(at(2).foregrounds, at(posterTime(template)).foregrounds);
+      const uploads = [0, 1].map(() => ({ naturalWidth: 900, naturalHeight: 1200 }));
+      for (const time of [2, 6, 10, 14, 18, 24]) {
+        const page = at(time, uploads);
+        assert.equal(page.photos.length, 1);
+        for (const key of ["popJoy", "popRide", "popVows", "popHaldi", "popSangeet"])
+          assert.ok(!page.foregrounds.includes(layers[key]), key);
+      }
+    }
+  } finally {
+    delete global.document;
+    delete global.Image;
+  }
+});
+
 test("all invitation images preserve the source dimensions and transparent layers", async () => {
   const decoded = [];
   mockImages(decoded);
@@ -898,7 +933,7 @@ test("all invitation images preserve the source dimensions and transparent layer
         if (before.hasAlpha) assert.ok(after.hasAlpha, src);
       }
     }
-    assert.equal(checked.size, 163);
+    assert.equal(checked.size, 181);
   } finally {
     delete global.document;
     delete global.Image;

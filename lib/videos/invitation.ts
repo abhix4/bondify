@@ -245,6 +245,7 @@ const originals: Template[] = [
 // Keep the two original processions and shorter invitations easy to find alongside the new films.
 const earlier = stories.filter((story) => story.style === "Story");
 export const templates = [
+  ...stories.filter((story) => story.style === "Pop-up"),
   ...traditions.slice(0, 4),
   ...illustrated,
   ...weddingCards.slice(0, 4),
