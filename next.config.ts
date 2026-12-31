@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Link previews use invitation artwork. Video illustrations are served as static files.
+  outputFileTracingExcludes: {
+    "/w/*/card": ["./public/videos/**/*"],
+  },
   outputFileTracingIncludes: {
     "/w/*/card": [
       "./public/fonts/collection/*.woff2",
