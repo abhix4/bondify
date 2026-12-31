@@ -32,18 +32,21 @@ export type Stage = {
   p: CanvasRenderingContext2D;
   t: number;
   local: number;
+  eventName?: string;
+  manualArtwork?: boolean;
   u: number;
   enter: number;
   exit: number;
   index: number;
   kind: "cover" | "family" | "event" | "photo" | "closing";
   picture: Picture;
+  sky?(drift: number): void;
   // Tracking shots can see an adjacent venue before the title changes.
   venue(x: number, y: number, w: number, h: number, fx?: number, fy?: number, page?: number): void;
   ganapati(x: number, y: number, size: number): void;
   layer(name: Layer, x: number, y: number, width: number, angle?: number, mirror?: boolean): void;
   celebration?: "haldi" | "sangeet" | "mehndi";
-  timing: Pick<ReturnType<typeof timeline>, "paintingAt" | "venueAt">;
+  timing: Pick<ReturnType<typeof timeline>, "paintingAt" | "venueAt" | "eventsStart" | "photosStart">;
   alternateVenue: boolean;
   actor(x: number, y: number, scale: number, distance?: number, role?: Cast): void;
   text(x: number, y: number, scale: number, options?: Lettering): void;
@@ -66,6 +69,35 @@ function crop(p: Pen, art: HTMLImageElement): Picture {
       sh = h / scale;
     p.drawImage(art, (aw - sw) * unit(fx), (ah - sh) * unit(fy), sw, sh, x, y, w, h);
   };
+}
+
+// Feather the upper wash once per decoded image. Export canvases may be
+// opaque, so do the alpha compositing on a separate transparent surface.
+const washes = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+function skyWash(image: HTMLImageElement) {
+  const cached = washes.get(image);
+  if (cached) return cached;
+  const canvas = document.createElement("canvas");
+  canvas.width = 760;
+  canvas.height = 680;
+  const p = canvas.getContext("2d")!;
+  p.drawImage(image, 0, 0, 760, (760 * image.naturalHeight) / image.naturalWidth);
+  p.globalCompositeOperation = "destination-in";
+  const mask = p.createRadialGradient(380, 240, 180, 380, 240, 440);
+  mask.addColorStop(0, "#fff");
+  mask.addColorStop(0.56, "#fff");
+  mask.addColorStop(0.7, "#ffffffdc");
+  mask.addColorStop(0.86, "#ffffff44");
+  mask.addColorStop(1, "#ffffff00");
+  p.fillStyle = mask;
+  p.save();
+  p.translate(380, 240);
+  p.scale(1.98, 1);
+  p.translate(-380, -240);
+  p.fillRect(0, 0, 760, 680);
+  p.restore();
+  washes.set(image, canvas);
+  return canvas;
 }
 
 export function stage(
@@ -139,6 +171,9 @@ export function stage(
     index,
     kind,
     picture,
+    sky(drift) {
+      if (art.inserts?.sky) p.drawImage(skyWash(art.inserts.sky), -20 + drift, 0);
+    },
     venue,
     celebration: current.celebration,
     timing,

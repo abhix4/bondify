@@ -134,8 +134,14 @@ const keywords: Record<Cast, string> = {
   houseboat: "houseboat boat",
 };
 
-export type Insert = "ganapati" | "haldi" | "sangeet" | "mehndi" | "wedding";
+export type Insert = "sky" | "ganapati" | "haldi" | "sangeet" | "mehndi" | "wedding";
 type InsertArt =
+  | "haldi-noon"
+  | "pinkbagh"
+  | "pinky-promise"
+  | "vrindavan"
+  | "pushpanjali"
+  | "raj-bagh"
   | "promise-dance"
   | "haveli-wedding"
   | "pushpanjali-dance"

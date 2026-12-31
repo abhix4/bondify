@@ -531,7 +531,7 @@ function drawnImages(scene, time) {
       canvas: { width, height },
       globalAlpha: 1,
       drawImage(image, ...rect) {
-        draws.push({ image, rect });
+        draws.push({ image, rect, opacity: this.globalAlpha });
       },
       measureText: (text) => ({ width: text.length * 10 }),
       createLinearGradient: () => gradient,
@@ -542,6 +542,46 @@ function drawnImages(scene, time) {
   render.drawFrame(pen, scene, time);
   return draws;
 }
+
+test("Sikh pavilion uses animated figures by default and respects manual scene choices", () => {
+  const template = traditions.find((item) => item.id === "sikh");
+  const details = gallerySample(template, "Wedding");
+  const cover = { naturalWidth: 1080, naturalHeight: 1080 };
+  const detail = { ...cover };
+  const scene = { template, details, art: { cover, detail, lake: cover } };
+  const timing = timeline(details, 0, template);
+  for (let i = 0; i <= timing.closing; i++) {
+    assert.deepEqual(drawnImages(scene, timing.startAt(i) + 3), []);
+  }
+  const time = timing.startAt(1) + 3;
+  for (const [setting, image] of [["original", cover], ["destination", detail]]) {
+    details.events[0].setting = setting;
+    assert.deepEqual(drawnImages(scene, time).map((draw) => draw.image), [image]);
+  }
+});
+
+test("regional artwork dissolves on a change and holds the camera on a shared painting", () => {
+  const template = traditions.find((item) => item.id === "bengali");
+  const details = gallerySample(template, "Wedding");
+  const cover = { naturalWidth: 1080, naturalHeight: 1080 };
+  const detail = { ...cover };
+  const scene = { template, details, art: { cover, detail, lake: cover } };
+  const cut = timeline(details, 0, template).startAt(1);
+  const at = (offset) => drawnImages(scene, cut + offset);
+  const middle = at(0.34);
+  assert.equal(middle.length, 2);
+  assert.equal(middle[0].image, cover);
+  assert.equal(middle[1].image, detail);
+  assert.ok(Math.abs(middle[1].opacity - 0.5) < 1e-6);
+  assert.deepEqual(at(0.8).map((draw) => draw.image), [detail]);
+  assert.deepEqual(at(0.34), middle, "seeking backwards must reproduce the same blend");
+
+  details.events[0].setting = "original";
+  assert.equal(at(0.34).length, 1);
+  const before = at(-0.001)[0].rect;
+  const after = at(0.001)[0].rect;
+  assert.ok(before.every((value, i) => Math.abs(value - after[i]) < 0.1));
+});
 
 test("Raj Kankotri opens once and turns to the correct illustrated ceremony", () => {
   const template = templates.find((item) => item.id === "kankotri");
@@ -1004,7 +1044,7 @@ test("regional editor suggestions add only headings and preserve entered wedding
   }
 });
 
-test("regional posters load only the cover, and each full film has a unique pair of paintings", async () => {
+test("regional posters load only the cover and its sky, and each full film has a unique pair of paintings", async () => {
   const assets = new Set();
   const decoded = [];
   mockImages(decoded);
@@ -1012,7 +1052,10 @@ test("regional posters load only the cover, and each full film has a unique pair
     for (const template of traditions) {
       decoded.length = 0;
       await render.loadArtwork(template, true);
-      assert.deepEqual(decoded, [render.artworkPath(template)]);
+      assert.deepEqual(decoded, [
+        render.artworkPath(template),
+        "/videos/illustrated/videos/stories/" + template.story.inserts.sky + ".webp",
+      ]);
       decoded.length = 0;
       const art = await render.loadArtwork(template);
       const pair = [art.cover.src, art.detail.src];
@@ -1032,5 +1075,37 @@ test("regional posters load only the cover, and each full film has a unique pair
   } finally {
     delete global.document;
     delete global.Image;
+  }
+});
+
+test("community image scenes keep editable copy and assets when seeking without a drawing context", () => {
+  const { imageFilm } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  for (const template of traditions) {
+    const details = gallerySample(template, "Wedding");
+    details.first = "A & <B>";
+    const art = {
+      cover: { src: "cover.webp" },
+      detail: { src: "detail.webp" },
+      inserts: { sky: { src: "sky.webp" } },
+    };
+    const frameAt = imageFilm({ template, details, art });
+    const timing = timeline(details, 0, template);
+    const cover = frameAt(4);
+    assert.match(cover, /A &amp; &lt;B&gt;/);
+    assert.match(cover, /<image /);
+    assert.doesNotMatch(cover, /<canvas|NaN|undefined/);
+    for (const [i, event] of details.events.entries()) {
+      const shot = frameAt(timing.startAt(i + 1) + 3);
+      assert.ok(shot.includes(event.date));
+      assert.ok(shot.includes(event.time));
+    }
+    assert.equal(frameAt(4), cover);
+    if (template.id === "sikh") {
+      assert.ok(cover.includes("pavilion-cast.webp"));
+      assert.ok(!cover.includes("cover.webp"));
+      assert.notEqual(frameAt(1), cover);
+      details.events[0].setting = "destination";
+      assert.match(frameAt(timing.startAt(1) + 3), /detail.webp/);
+    }
   }
 });

@@ -8,7 +8,7 @@ import { north } from "./north";
 import { south } from "./south";
 import { west } from "./west";
 
-export type Mount = "arch" | "oval" | "folio" | "scallop" | "fresco" | "cameo";
+type Sky = NonNullable<NonNullable<Story["inserts"]>["sky"]>;
 type Stock = {
   paper: string;
   ink: string;
@@ -17,9 +17,9 @@ type Stock = {
   backdrop: string;
 };
 type Direction = {
-  mount: Mount;
+  canopy: Sky;
   stock: Stock;
-  // Individual camera travel, in pixels, across the mounted painting.
+  // Individual camera travel, in pixels, across the ceremony painting.
   travel: number;
   layout: "stack" | "duet" | "press" | "script";
   type: Story["type"];
@@ -55,51 +55,51 @@ const type = {
 
 function direct(
   stock: Stock,
-  mount: Mount,
+  canopy: Sky,
   face: keyof typeof type,
   layout: Direction["layout"],
   motion: Story["motion"],
   travel: number,
   pace: Story["pace"],
 ): Direction {
-  return { stock, mount, type: type[face], layout, motion, travel, pace };
+  return { stock, canopy, type: type[face], layout, motion, travel, pace };
 }
 
-// The plate, typography and travel are chosen together, so crops favour the subjects.
+// The sky, typography and travel are chosen together, so crops favour the subjects.
 // Keep this order independent of the geographical groupings in the research notes.
 export const directions: Record<string, Direction> = {
-  bengali: direct(vermilion, "folio", "book", "press", "part", 18, [7, 7, 6]),
-  sikh: direct(cloud, "arch", "copperplate", "script", "write", -14, [8, 7, 7]),
-  tamil: direct(pine, "scallop", "roman", "duet", "swing", 11, [8, 8, 6]),
-  awadhi: direct(fig, "arch", "silk", "stack", "glow", -23, [8, 8, 7]),
-  goan: direct(cloud, "fresco", "display", "duet", "drift", 27, [7, 7, 6]),
-  telugu: direct(sky, "folio", "silk", "press", "glow", -10, [7, 8, 7]),
-  marathi: direct(malabar, "cameo", "copperplate", "stack", "write", 14, [8, 7, 6]),
-  meitei: direct(lotus, "arch", "book", "duet", "drift", -8, [7, 8, 6]),
-  gujarati: direct(fig, "oval", "folk", "stack", "spin", 29, [7, 7, 7]),
-  malayali: direct(malabar, "fresco", "book", "press", "glow", -20, [8, 7, 7]),
-  kashmiri: direct(jade, "scallop", "silk", "duet", "part", 12, [7, 8, 6]),
-  maithil: direct(ruby, "folio", "roman", "stack", "stamp", -11, [7, 7, 6]),
-  khasi: direct(lilac, "oval", "copperplate", "script", "drift", 19, [8, 7, 7]),
-  rajasthani: direct(sky, "scallop", "book", "press", "glow", -15, [8, 8, 7]),
-  assamese: direct(vermilion, "fresco", "silk", "stack", "write", 21, [8, 7, 6]),
-  parsi: direct(lake, "cameo", "display", "press", "part", -18, [7, 7, 7]),
-  mappila: direct(lake, "arch", "copperplate", "duet", "swing", 22, [8, 8, 6]),
-  delhi: direct(lotus, "oval", "silk", "script", "write", -19, [8, 7, 7]),
-  santal: direct(sand, "folio", "folk", "duet", "drift", 25, [7, 7, 6]),
-  kannada: direct(pine, "cameo", "book", "press", "glow", -16, [8, 8, 7]),
-  jain: direct(lotus, "scallop", "display", "stack", "fold", 17, [7, 8, 7]),
-  ladakhi: direct(sky, "fresco", "roman", "press", "part", -13, [8, 8, 6]),
-  syrian: direct(cloud, "cameo", "book", "script", "write", 15, [7, 7, 7]),
-  gond: direct(sand, "arch", "folk", "press", "stamp", -12, [7, 7, 6]),
-  odia: direct(ruby, "folio", "book", "duet", "drift", 9, [8, 7, 7]),
-  bene: direct(cloud, "arch", "display", "press", "part", 16, [7, 8, 6]),
-  kumaoni: direct(vermilion, "scallop", "roman", "duet", "swing", -17, [8, 7, 6]),
-  kodava: direct(jade, "oval", "book", "press", "glow", 8, [8, 8, 6]),
-  sindhi: direct(sky, "cameo", "folk", "stack", "swing", -24, [7, 7, 7]),
-  buddhist: direct(cloud, "folio", "roman", "stack", "drift", 13, [7, 7, 6]),
-  pandit: direct(ruby, "fresco", "copperplate", "script", "write", -21, [8, 7, 7]),
-  kangra: direct(malabar, "arch", "display", "stack", "drift", 24, [8, 7, 6]),
+  bengali: direct(vermilion, "haldi-noon-wedding", "book", "press", "part", 18, [7, 7, 6]),
+  sikh: direct(cloud, "pinky-promise", "copperplate", "script", "write", -14, [8, 7, 7]),
+  tamil: direct(pine, "haldi-noon-sangeet", "roman", "duet", "swing", 11, [8, 8, 6]),
+  awadhi: direct(fig, "haldi-noon-sangeet", "silk", "stack", "glow", -23, [8, 8, 7]),
+  goan: direct(cloud, "vrindavan", "display", "duet", "drift", 27, [7, 7, 6]),
+  telugu: direct(sky, "pushpanjali-night", "silk", "press", "glow", -10, [7, 8, 7]),
+  marathi: direct(malabar, "haldi-noon-wedding", "copperplate", "stack", "write", 14, [8, 7, 6]),
+  meitei: direct(lotus, "pinkbagh", "book", "duet", "drift", -8, [7, 8, 6]),
+  gujarati: direct(fig, "promise-night", "folk", "stack", "spin", 29, [7, 7, 7]),
+  malayali: direct(malabar, "pushpanjali-day", "book", "press", "glow", -20, [8, 7, 7]),
+  kashmiri: direct(jade, "pinky-promise", "silk", "duet", "part", 12, [7, 8, 6]),
+  maithil: direct(ruby, "haldi-noon-sangeet", "roman", "stack", "stamp", -11, [7, 7, 6]),
+  khasi: direct(lilac, "pinky-promise", "copperplate", "script", "drift", 19, [8, 7, 7]),
+  rajasthani: direct(sky, "pushpanjali-night", "book", "press", "glow", -15, [8, 8, 7]),
+  assamese: direct(vermilion, "haldi-noon", "silk", "stack", "write", 21, [8, 7, 6]),
+  parsi: direct(lake, "haldi-noon-sangeet", "display", "press", "part", -18, [7, 7, 7]),
+  mappila: direct(lake, "promise-night", "copperplate", "duet", "swing", 22, [8, 8, 6]),
+  delhi: direct(lotus, "pushpanjali", "silk", "script", "write", -19, [8, 7, 7]),
+  santal: direct(sand, "raj-bagh", "folk", "duet", "drift", 25, [7, 7, 6]),
+  kannada: direct(pine, "pushpanjali-night", "book", "press", "glow", -16, [8, 8, 7]),
+  jain: direct(lotus, "pinkbagh", "display", "stack", "fold", 17, [7, 8, 7]),
+  ladakhi: direct(sky, "promise-night", "roman", "press", "part", -13, [8, 8, 6]),
+  syrian: direct(cloud, "vrindavan", "book", "script", "write", 15, [7, 7, 7]),
+  gond: direct(sand, "haldi-noon", "folk", "press", "stamp", -12, [7, 7, 6]),
+  odia: direct(ruby, "haldi-noon-sangeet", "book", "duet", "drift", 9, [8, 7, 7]),
+  bene: direct(cloud, "vrindavan", "display", "press", "part", 16, [7, 8, 6]),
+  kumaoni: direct(vermilion, "haldi-noon-wedding", "roman", "duet", "swing", -17, [8, 7, 6]),
+  kodava: direct(jade, "haldi-noon-mehndi", "book", "press", "glow", 8, [8, 8, 6]),
+  sindhi: direct(sky, "pushpanjali-night", "folk", "stack", "swing", -24, [7, 7, 7]),
+  buddhist: direct(cloud, "pinky-promise", "roman", "stack", "drift", 13, [7, 7, 6]),
+  pandit: direct(ruby, "promise-night", "copperplate", "script", "write", -21, [8, 7, 7]),
+  kangra: direct(malabar, "haldi-noon-mehndi", "display", "stack", "drift", 24, [8, 7, 6]),
 };
 
 const all = [...central, ...east, ...hills, ...north, ...south, ...west];
@@ -129,7 +129,10 @@ function makeTemplate(tradition: Tradition, index: number): Template {
     tradition,
     story: {
       concept: label,
-      inserts: programme.some((item) => item.artwork === "haldi") ? { haldi: "haldi" } : undefined,
+      inserts: {
+        sky: directions[id].canopy,
+        ...(programme.some((item) => item.artwork === "haldi") ? { haldi: "haldi" as const } : {}),
+      },
       type,
       palette: stock,
       night: false,
@@ -142,5 +145,8 @@ function makeTemplate(tradition: Tradition, index: number): Template {
 }
 
 export const traditions = Object.keys(directions).map((id, index) =>
-  makeTemplate(all.find((tradition) => tradition.id === id)!, index),
+  makeTemplate(
+    all.find((tradition) => tradition.id === id)!,
+    index,
+  ),
 );
