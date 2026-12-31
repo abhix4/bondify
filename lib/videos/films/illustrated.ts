@@ -1,4 +1,5 @@
 import type { Film, Stage } from "./stage";
+import { indigoPress } from "./indigo-press";
 import { bead, daisy, foil, jewel, oval, thread } from "../stationery";
 
 type Pen = CanvasRenderingContext2D;
@@ -662,6 +663,7 @@ export const illustratedFilms: Record<string, Film> = {
   "pinky-promise": promise,
   vrindavan,
   "mor-mahal": peacock,
+  "indigo-press": indigoPress,
   sandstone: haveli,
   pushpanjali,
   "rose-post": letter,
