@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 556 802" width="2224" height="3208">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#ae7b29"/>
+      <stop offset=".18" stop-color="#eccb74"/>
+      <stop offset=".34" stop-color="#be9032"/>
+      <stop offset=".58" stop-color="#e3b953"/>
+      <stop offset=".78" stop-color="#ae7d26"/>
+      <stop offset=".92" stop-color="#e9c568"/>
+      <stop offset="1" stop-color="#bf9139"/>
+    </linearGradient>
+    <pattern id="threads" patternUnits="userSpaceOnUse" width="3" height="4">
+      <path stroke="#fff8bf" stroke-width=".65" d="M.5 0v4M2 1v2"/>
+      <path stroke="#855824" stroke-width=".45" d="M1 0v4"/>
+    </pattern>
+    <pattern id="peaks" patternUnits="userSpaceOnUse" x="8" y="27" width="36" height="13">
+      <path fill="#c59a43" d="M0 0h36v2H26v2h-2v2h-2v2h-2v2h-1v2h-2v-2h-1V8h-2V6h-2V4h-2V2H0Z"/>
+      <path fill="#fff9dd" d="M15 3l3 4 3-4Z"/>
+      <path fill="#3d6651" d="M0 2l2 3-2 3M36 2l-2 3 2 3"/>
+    </pattern>
+    <g id="band">
+      <path fill="#315540" d="M8 7h540v1H8ZM8 23h540v2H8Z"/>
+      <path fill="url(#gold)" d="M8 10h540v11H8ZM8 4h540v1H8Z"/>
+      <path fill="url(#threads)" opacity=".65" d="M8 10h540v11H8Z"/>
+      <path fill="url(#peaks)" d="M8 27h540v13H8Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#band"/>
+  <use xlink:href="#band" transform="translate(0 802) scale(1 -1)"/>
+</svg>

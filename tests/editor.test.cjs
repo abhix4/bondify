@@ -493,6 +493,27 @@ const { exampleScene, exampleFor } = loadTs("lib/example-biodata.ts", {
 });
 const stationery = model.defaultCustomization;
 
+test("minimal designs keep ornaments in the margins and honour custom headings", () => {
+  for (const name of ["bagru", "kolam", "kantha", "kasavu"]) {
+    const design = catalog.templates.find((entry) => entry.name === name);
+    assert.equal(design.style, "Simple");
+    const { data, photos } = exampleFor(name, true);
+    const { nodes } = exampleScene(name, true).pages[0];
+    assert.deepEqual(
+      nodes.filter((n) => n.kind === "image" && n.locked).map((n) => n.src),
+      [design.border],
+      name,
+    );
+    assert.ok(!nodes.some((n) => n.id === "header"), name);
+    for (const label of nodes.filter((n) => n.id.endsWith(":label")))
+      assert.equal(label.printedText, label.text, name + " wraps " + label.text);
+
+    const headerText = "With our blessings";
+    const page = buildScene(data, { ...stationery, headerText }, name, photos).pages[0];
+    assert.equal(page.nodes.find((n) => n.id === "header").text, headerText, name);
+  }
+});
+
 test("every sample defaults to a centered name without a portrait", () => {
   assert.equal(new Set(catalog.templates.map((t) => t.name)).size, catalog.templates.length);
   for (const {

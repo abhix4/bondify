@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 556 802" width="2224" height="3208">
+  <defs>
+    <!-- A closed line winds around four dots. The second pass sits between them. -->
+    <g id="loop">
+      <path fill="none" stroke="#324f7e" stroke-width="1.75"
+            d="M-5-16C-12-23-1-33 5-26Q10-21 5-16L-16 5C-23 12-33 1-26-5Q-21-10-16-5L5 16C12 23 1 33-5 26Q-10 21-5 16L16-5C23-12 33-1 26 5Q21 10 16 5Z"/>
+      <g fill="#b5772a">
+        <circle cy="-21" r="2.2"/>
+        <circle cx="21" r="2"/>
+        <circle cy="21" r="2.1"/>
+        <circle cx="-21" r="2.25"/>
+      </g>
+    </g>
+    <g id="corner" transform="translate(34 34)">
+      <use xlink:href="#loop"/>
+      <use xlink:href="#loop" transform="rotate(45) scale(.97)"/>
+      <circle r="3.1" fill="#324f7e"/>
+      <path stroke="#b5772a" fill="none" stroke-width="1.1" d="M27-14h43M-14 27v43"/>
+      <path fill="#324f7e" d="M38-17l6 3-6 3-6-3ZM-17 38l3 6 3-6-3-6Z"/>
+    </g>
+  </defs>
+  <path fill="none" stroke="#324f7e" stroke-width="1.1" d="M34 62v678M522 62v678M62 34h432M62 768h432"/>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="translate(556) scale(-1 1)"/>
+  <use xlink:href="#corner" transform="translate(0 802) scale(1 -1)"/>
+  <use xlink:href="#corner" transform="translate(556 802) scale(-1)"/>
+</svg>

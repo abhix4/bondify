@@ -259,7 +259,8 @@ export function stationeryPages(
     header = "";
   }
   const headerId = longHeader ? "default-title" : "header";
-  const caption = person ? header || "MARRIAGE BIODATA" : "";
+  const defaultCaption = middle || design.minimal ? "" : "MARRIAGE BIODATA";
+  const caption = person ? header || defaultCaption : "";
   const info = caption
     ? type(headerId, caption, headX, headW, header ? 13 : 9.5, ink, {
         ...center,
@@ -297,7 +298,7 @@ export function stationeryPages(
       }),
     );
   }
-  const showCaption = promoted && info && (!middle || header);
+  const showCaption = promoted && info;
   const captionHeight = showCaption ? info.height + 9 : 0;
   const titleHeight = name.height + captionHeight;
   if (headMargin) y += Math.max(0, (photoH - titleHeight) / 2);
@@ -357,6 +358,10 @@ export function stationeryPages(
       const side = (band - length) / 2 - 13;
       function flourish(id: string, start: number, end: number, reverse = false) {
         if (end - start < 30) return;
+        if (design.minimal) {
+          rule(id, start, mid, end - start, 0.3);
+          return;
+        }
         rule(id, start + (reverse ? 0 : 22), mid, end - start - 22, 0.4);
         page.nodes.push({
           id: id + ":tip",

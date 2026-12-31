@@ -1,6 +1,14 @@
 # Illustrated biodata stationery
 
-The built-in image generator produced the original artwork in `public/invitation/atelier/` from the shared prompt and the individual briefs below. The printable assets use WebP. The three small SVG ornaments are drawn separately so section headings can move with the text. Udaipur and Pichwai retain their original illustrations.
+## Simple stationery
+
+Four designs in the Simple filter use original SVG linework in `public/invitation/atelier/`. Bagru pairs a block-print flower with a small matching sprig at the foot. Kolam loops indigo lines around dots at the corners. Kantha uses running stitches in opposite corners. Kasavu frames the page with two narrow woven gold bands.
+
+Set `minimal: true` in `lib/templates.ts` to use plain section rules and omit the automatic caption above a person's name. A custom heading still appears. The SVG view box covers the area inside the 20-point print margin. Keep the template's `bounds` clear of artwork on every page.
+
+## Illustrated borders
+
+The built-in image generator produced the WebP artwork in `public/invitation/atelier/` from the shared prompt and the individual briefs below. The three small SVG ornaments are drawn separately so section headings can move with the text. Udaipur and Pichwai retain their original illustrations.
 
 ## Shared prompt
 

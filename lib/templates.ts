@@ -18,6 +18,7 @@ export type Template = {
   type?: "script" | "serif" | "sans";
   displayFace?: "Italiana" | "Bodoni Moda" | "Instrument Serif";
   paper?: string;
+  minimal?: boolean;
 
   artwork?: string;
   model?: "rohan";
@@ -56,6 +57,19 @@ export const templates: Template[] = [
     paper: "#fffffd",
   },
   {
+    name: "bagru",
+    title: "Bagru",
+    style: "Simple",
+    border: "/invitation/atelier/bagru.svg",
+    minimal: true,
+    displayFace: "Instrument Serif",
+    ink: "#923b29",
+    paper: "#fffbf2",
+    layout: "ledger",
+    frame: "circle",
+    bounds: [111, 755, 88],
+  },
+  {
     name: "pichwai",
     title: "Pichwai",
     style: "Floral",
@@ -76,6 +90,20 @@ export const templates: Template[] = [
     layout: "classic",
     frame: "arch",
     bounds: [100, 659, 74],
+    model: "rohan",
+  },
+  {
+    name: "kolam",
+    title: "Kolam",
+    style: "Simple",
+    border: "/invitation/atelier/kolam.svg",
+    minimal: true,
+    displayFace: "Bodoni Moda",
+    ink: "#263e69",
+    paper: "#fafbff",
+    layout: "medallion",
+    frame: "arch",
+    bounds: [78, 764, 84],
     model: "rohan",
   },
   {
@@ -105,6 +133,33 @@ export const templates: Template[] = [
     frame: "square",
     bounds: [111, 687, 96],
     paper: "#fffdf6",
+  },
+  {
+    name: "kantha",
+    title: "Kantha",
+    style: "Simple",
+    border: "/invitation/atelier/kantha.svg",
+    minimal: true,
+    type: "script",
+    ink: "#883049",
+    paper: "#fff9f7",
+    layout: "classic",
+    frame: "oval",
+    bounds: [88, 754, 90],
+  },
+  {
+    name: "kasavu",
+    title: "Kasavu",
+    style: "Simple",
+    border: "/invitation/atelier/kasavu.svg",
+    minimal: true,
+    displayFace: "Italiana",
+    ink: "#234f40",
+    paper: "#fffdf4",
+    layout: "folio",
+    frame: "square",
+    bounds: [75, 757, 66],
+    model: "rohan",
   },
   {
     name: "basic",
