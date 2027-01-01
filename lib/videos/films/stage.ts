@@ -10,6 +10,9 @@ import { festivities } from "../festivities";
 import { dressLocation } from "./celebrations";
 
 export type Lettering = {
+  // Start lettering under a moving foreground instead of waiting for it to clear.
+  advance?: number;
+  largeTime?: boolean;
   monogram?: number;
   dateSign?: { x: number; y: number };
   layout?: "stack" | "inline" | "diagonal" | "compact" | "duet" | "press" | "script";
@@ -46,7 +49,10 @@ export type Stage = {
   ganapati(x: number, y: number, size: number): void;
   layer(name: Layer, x: number, y: number, width: number, angle?: number, mirror?: boolean): void;
   celebration?: "haldi" | "sangeet" | "mehndi";
-  timing: Pick<ReturnType<typeof timeline>, "paintingAt" | "venueAt" | "eventsStart" | "photosStart">;
+  timing: Pick<
+    ReturnType<typeof timeline>,
+    "paintingAt" | "venueAt" | "eventsStart" | "photosStart"
+  >;
   alternateVenue: boolean;
   actor(x: number, y: number, scale: number, distance?: number, role?: Cast): void;
   text(x: number, y: number, scale: number, options?: Lettering): void;
