@@ -33,6 +33,7 @@ export default function Site({ children, home = false }: { children: ReactNode; 
             </div>
             <div>
               <strong>{t("footer.support")}</strong>
+              <Link href="/purchases">{t("shop.purchases")}</Link>
               <Link href="/pricing">{t("footer.pricing")}</Link>
               <Link href="/refund-policy">{t("footer.refund")}</Link>
             </div>

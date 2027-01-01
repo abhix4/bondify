@@ -1,6 +1,16 @@
 import type { Messages } from "./en";
 
 export const mr: Messages = {
+  "shop.checkout": "सुरक्षित पेमेंट",
+  "shop.website": "प्रकाशनापासून १२ महिन्यांसाठी एक वेबसाइट. आपोआप नूतनीकरण नाही.",
+  "shop.download": "एकदाच खरेदी करा. वैयक्तिक वापरासाठी पुन्हा बदल आणि डाउनलोड करा.",
+  "shop.email": "पावतीसाठी ईमेल",
+  "shop.recovery": "पेमेंट केले आहे? ईमेल पडताळा",
+  "shop.purchases": "माझी खरेदी",
+  "shop.check": "पेमेंट तपासा",
+  "shop.pay": "पेमेंट करा",
+  "shop.owned": "खरेदी केले",
+  "shop.free": "मोफत",
   "common.close": "बंद करा",
   "common.cancel": "रद्द करा",
   "common.back": "मागे",
@@ -172,8 +182,7 @@ export const mr: Messages = {
 
   "import.title": "बायोडाटा PDF आयात करा",
   "import.reviewTitle": "तुमचे तपशील तपासा",
-  "import.description":
-    "सध्याची बायोडाटा PDF निवडा. काहीही बदलण्यापूर्वी तुम्ही तपशील तपासाल.",
+  "import.description": "सध्याची बायोडाटा PDF निवडा. काहीही बदलण्यापूर्वी तुम्ही तपशील तपासाल.",
   "import.reviewDescription": "प्रत्येक मूल्य तपासा आणि बायोडाटामध्ये जोडण्यासाठी क्षेत्रे निवडा.",
   "import.button": "PDF आयात करा",
   "import.choose": "PDF निवडा",
@@ -438,9 +447,11 @@ export const mr: Messages = {
   "import.dropHint": "किंवा ते येथे ड्रॅग करून सोडा",
   "import.limit": "जास्तीत जास्त 10 पृष्ठे आणि 20 MB",
   "import.changeFile": "फाइल बदला",
-  "import.privacy": "फाइल तुमच्या ब्राउझरमध्येच राहते. स्कॅन केलेल्या पृष्ठांसाठी स्पष्ट इंग्रजी मजकूर सर्वोत्तम काम करतो.",
+  "import.privacy":
+    "फाइल तुमच्या ब्राउझरमध्येच राहते. स्कॅन केलेल्या पृष्ठांसाठी स्पष्ट इंग्रजी मजकूर सर्वोत्तम काम करतो.",
   "import.reviewFields": "फील्ड तपासा",
   "import.selectNew": "नवीन फील्ड निवडा",
   "import.clearSelection": "निवड साफ करा",
-  "import.existingNote": "सध्याची मूल्ये डीफॉल्टनुसार वगळली जातात. फील्डचे सध्याचे मूल्य बदलण्यासाठी ते निवडा.",
+  "import.existingNote":
+    "सध्याची मूल्ये डीफॉल्टनुसार वगळली जातात. फील्डचे सध्याचे मूल्य बदलण्यासाठी ते निवडा.",
 };

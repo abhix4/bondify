@@ -1,6 +1,7 @@
 import {
   height,
   width,
+  artworkPath,
   isStreet,
   hasVenues,
   timeline,
@@ -75,6 +76,7 @@ export type Artwork = {
   layers?: Partial<Record<Layer, HTMLImageElement>>;
 };
 export type Scene = {
+  originals?: Record<string, string>;
   template: Template;
   art: Artwork;
   details: Details;
@@ -207,22 +209,17 @@ function lake(p: Pen, art: HTMLImageElement, _id: string, t: number) {
 }
 
 const illustrationRoot = "/videos/illustrated";
-export function artworkPath(template: Template) {
-  const folder = template.tradition
-    ? "/videos/traditions/"
-    : template.story
-      ? "/videos/stories/"
-      : isStreet(template) || template.art === "vows" || template.art === "cake"
-        ? "/videos/"
-        : "/weddings/collection/";
-  return illustrationRoot + folder + template.art + ".webp";
-}
+export { artworkPath } from "./invitation";
 
-export async function loadArtwork(template: Template, posterOnly = false): Promise<Artwork> {
+export async function loadArtwork(
+  template: Template,
+  posterOnly = false,
+  originals?: Record<string, string>,
+): Promise<Artwork> {
   const pending: Promise<void>[] = [];
   function loadImage(src: string) {
     const asset = new Image();
-    asset.src = src;
+    asset.src = originals?.[src] ?? src;
     pending.push(asset.decode());
     return asset;
   }

@@ -1,5 +1,7 @@
 "use client";
 
+import { Price, useShop } from "@/components/store/shop";
+import { delivered } from "@/components/store/client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -19,7 +21,7 @@ import {
   type Font,
   type Occasion,
 } from "@/lib/videos/invitation";
-import { loadLettering } from "@/lib/videos/render";
+import { loadArtwork, loadLettering } from "@/lib/videos/render";
 import { recordInvitation, type Music } from "@/lib/videos/export";
 import Player from "./player";
 import Thumbnail, { useArtwork } from "./thumbnail";
@@ -37,6 +39,7 @@ export default function VideoMaker({
   initialId: string;
   occasion: Occasion;
 }) {
+  const { unlock } = useShop();
   const [id, setId] = useState(initialId);
   const template = templates.find((t) => t.id === id)!;
   const { art, failed, retry } = useArtwork(template);
@@ -118,11 +121,21 @@ export default function VideoMaker({
     if (!scene || demo || ready !== details || reading || recording.current) return;
     const controller = new AbortController();
     recording.current = controller;
-    setOutput({ progress: 0 });
     try {
-      const file = await recordInvitation(scene, music, controller.signal, (progress) =>
-        setOutput({ progress }),
+      const grant = await unlock({ key: "video:" + id });
+      if (!grant || controller.signal.aborted) return;
+      setOutput({ progress: 0 });
+      const cleanArt =
+        grant.assets && !template.tradition
+          ? await loadArtwork(template, false, grant.assets)
+          : scene.art;
+      const file = await recordInvitation(
+        { ...scene, art: cleanArt, originals: grant.assets },
+        music,
+        controller.signal,
+        (progress) => setOutput({ progress }),
       );
+      if (!controller.signal.aborted) delivered(grant.order);
       if (!controller.signal.aborted)
         setOutput({
           url: URL.createObjectURL(file),
@@ -159,7 +172,7 @@ export default function VideoMaker({
           disabled={!scene || ready !== details || reading || !!output}
         >
           <Clapperboard size={18} />
-          Create video
+          Create video <Price compact sku={"video:" + id} />
         </button>
       </header>
       <div className={css.workspace} data-tab={tab}>
@@ -194,7 +207,7 @@ export default function VideoMaker({
                       <Check size={16} strokeWidth={3} />
                     </i>
                   )}
-                  {item.name}
+                  {item.name} <Price compact sku={"video:" + item.id} />
                 </button>
               ))}
           </div>
@@ -309,7 +322,7 @@ export default function VideoMaker({
                 }}
               >
                 <Clapperboard size={18} />
-                Create video
+                Create video <Price compact sku={"video:" + id} />
               </button>
             }
           >

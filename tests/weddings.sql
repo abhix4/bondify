@@ -13,7 +13,7 @@ begin
   then raise exception 'unexpected client privileges'; end if;
   insert into auth.users(id) values(owner);
   insert into public.weddings(id,owner_id,revision,slug,title,invitation)
-    values(wedding,owner,gen_random_uuid(),address,'Sample','{"order":["rsvp"]}');
+    values(wedding,owner,gen_random_uuid(),address,'Sample','{"theme":"goa","order":["rsvp"]}');
   if public.wedding_reply(address,submission,'Guest',true,3,'') <> 'ok'
      then raise exception 'reply failed'; end if;
   perform public.wedding_reply(address,submission,'Guest',true,3,'');
@@ -21,17 +21,17 @@ begin
      then raise exception 'reply was duplicated'; end if;
   begin
     insert into public.weddings(id,owner_id,revision,slug,title,invitation)
-      values(gen_random_uuid(),owner,gen_random_uuid(),address,'Other','{}');
+      values(gen_random_uuid(),owner,gen_random_uuid(),address,'Other','{"theme":"goa"}');
     raise exception 'duplicate slug accepted';
   exception when unique_violation then null;
   end;
-  update public.weddings set invitation='{"order":["rsvp"],"rsvpLimit":2}' where id=wedding;
+  update public.weddings set invitation='{"theme":"goa","order":["rsvp"],"rsvpLimit":2}' where id=wedding;
   if public.wedding_reply(address,gen_random_uuid(),'Guest',true,3,'') <> 'limit'
      then raise exception 'party limit ignored'; end if;
   update public.weddings set published=false where id=wedding;
   if public.wedding_reply(address,gen_random_uuid(),'Guest',false,0,'') <> 'closed'
      then raise exception 'offline invitation accepted a reply'; end if;
-  update public.weddings set published=true, invitation='{"order":[]}' where id=wedding;
+  update public.weddings set published=true, invitation='{"theme":"goa","order":[]}' where id=wedding;
   if public.wedding_reply(address,gen_random_uuid(),'Guest',false,0,'') <> 'closed'
      then raise exception 'disabled form accepted a reply'; end if;
   delete from public.weddings where id=wedding;

@@ -1,3 +1,4 @@
+import { enabled, price, siteAccess } from "../store/access";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import sharp from "sharp";
 import {
@@ -53,7 +54,7 @@ export async function body(request: Request, limit = 4096000) {
   });
 }
 
-type Owner = { db: SupabaseClient; user: string };
+type Owner = { db: SupabaseClient; user: string; email?: string };
 export async function owner(request: Request): Promise<Owner> {
   const token = request.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1];
   if (!token) throw new Problem("Please sign in.", 401);
@@ -61,10 +62,12 @@ export async function owner(request: Request): Promise<Owner> {
   const { data, error } = await db.auth.getUser(token);
   if (error || !data.user?.email_confirmed_at)
     throw new Problem("Verify your email to continue.", 401);
-  return { db, user: data.user.id };
+  return { db, user: data.user.id, email: data.user.email };
 }
 
-export const summary = "id,slug,title,published,revision";
+export const summary = enabled()
+  ? "id,slug,title,published,revision,access_until"
+  : "id,slug,title,published,revision";
 export async function owned({ db, user }: Owner, id: string) {
   if (!idSchema.safeParse(id).success) throw new Problem("Invalid invitation.");
   const result = await db
@@ -75,7 +78,7 @@ export async function owned({ db, user }: Owner, id: string) {
     .maybeSingle();
   if (result.error) throw result.error;
   if (!result.data) throw new Problem("Invitation not found for this account.", 404);
-  return result.data as Website & { invitation: Invitation };
+  return result.data as Website & { invitation: Invitation; free_theme?: string };
 }
 
 export async function publicInvitation(slug: string) {
@@ -83,12 +86,12 @@ export async function publicInvitation(slug: string) {
   const db = database();
   const { data, error } = await db
     .from("weddings")
-    .select("invitation")
+    .select(enabled() ? "invitation,access_until" : "invitation")
     .eq("slug", slug)
     .eq("published", true)
-    .maybeSingle();
+    .maybeSingle<{ invitation: Invitation; access_until?: string }>();
   if (error) throw error;
-  if (!data) return null;
+  if (!data || (data.access_until && Date.parse(data.access_until) <= Date.now())) return null;
   const invitation = guestView(data.invitation);
   const paths = photoPaths(invitation);
   if (!paths.length) return invitation;
@@ -152,6 +155,11 @@ export async function publish(context: Owner, draft: Draft) {
     409,
   );
   if (previous && (previous.revision !== draft.revision || previous.slug !== slug)) throw conflict;
+  if (enabled() && previous?.free_theme !== invitation.theme) {
+    const sku = "website:" + invitation.theme;
+    if ((await price(db, sku)) > 0 && !(await siteAccess(db, user, id, sku)))
+      throw new Problem("Please purchase this theme for this website.", 402);
+  }
   const revision = crypto.randomUUID();
   const paths: string[] = [];
   try {

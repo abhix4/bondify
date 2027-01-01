@@ -1,6 +1,16 @@
 import type { Messages } from "./en";
 
 export const te: Messages = {
+  "shop.checkout": "సురక్షిత చెల్లింపు",
+  "shop.website": "ప్రచురణ నుండి 12 నెలలకు ఒక వెబ్‌సైట్. స్వయంచాలక పునరుద్ధరణ లేదు.",
+  "shop.download": "ఒకసారి కొనండి. వ్యక్తిగత వినియోగం కోసం మళ్లీ సవరించి డౌన్‌లోడ్ చేయండి.",
+  "shop.email": "రసీదు కోసం ఇమెయిల్",
+  "shop.recovery": "ఇప్పటికే చెల్లించారా? ఇమెయిల్ ధృవీకరించండి",
+  "shop.purchases": "నా కొనుగోళ్లు",
+  "shop.check": "చెల్లింపు తనిఖీ",
+  "shop.pay": "చెల్లించండి",
+  "shop.owned": "కొన్నది",
+  "shop.free": "ఉచితం",
   "common.close": "మూసివేయండి",
   "common.cancel": "రద్దు",
   "common.back": "వెనుకకు",
@@ -65,8 +75,7 @@ export const te: Messages = {
   "home.weddingWebsites": "పెళ్లి వెబ్‌సైట్లు",
   "home.marriageBiodata": "వివాహ బయోడేటా",
   "home.howItWorks": "ఇది ఎలా పనిచేస్తుంది",
-  "home.weddingWebsitesText":
-    "మీ కథ మరియు వేడుకలు జోడించి, అతిథుల RSVP కోసం ఒక లింక్ పంచుకోండి.",
+  "home.weddingWebsitesText": "మీ కథ మరియు వేడుకలు జోడించి, అతిథుల RSVP కోసం ఒక లింక్ పంచుకోండి.",
   "home.previewWebsite": "వెబ్‌సైట్ చూడండి",
   "home.myInvitations": "నా ఆహ్వానాలు",
   "home.myInvitationsText": "డ్రాఫ్ట్ తెరవండి లేదా అతిథుల సమాధానాలు చూడండి.",
@@ -173,7 +182,8 @@ export const te: Messages = {
   "import.reviewTitle": "మీ వివరాలు సమీక్షించండి",
   "import.description":
     "ప్రస్తుత బయోడేటా PDF ఎంచుకోండి. ఏదైనా మార్చే ముందు మీరు వివరాలు సమీక్షిస్తారు.",
-  "import.reviewDescription": "ప్రతి విలువను తనిఖీ చేసి, బయోడేటాలో జోడించాల్సిన ఫీల్డ్‌లను ఎంచుకోండి.",
+  "import.reviewDescription":
+    "ప్రతి విలువను తనిఖీ చేసి, బయోడేటాలో జోడించాల్సిన ఫీల్డ్‌లను ఎంచుకోండి.",
   "import.button": "PDF దిగుమతి",
   "import.choose": "PDF ఎంచుకోండి",
   "import.chooseOne": "ఒకసారి ఒక PDF మాత్రమే ఎంచుకోండి.",
@@ -437,9 +447,11 @@ export const te: Messages = {
   "import.dropHint": "లేదా దాన్ని ఇక్కడ లాగి వదలండి",
   "import.limit": "గరిష్ఠంగా 10 పేజీలు మరియు 20 MB",
   "import.changeFile": "ఫైల్ మార్చండి",
-  "import.privacy": "ఫైల్ మీ బ్రౌజర్‌లోనే ఉంటుంది. స్కాన్ చేసిన పేజీల కోసం స్పష్టమైన ఇంగ్లీష్ వచనం ఉత్తమంగా పనిచేస్తుంది.",
+  "import.privacy":
+    "ఫైల్ మీ బ్రౌజర్‌లోనే ఉంటుంది. స్కాన్ చేసిన పేజీల కోసం స్పష్టమైన ఇంగ్లీష్ వచనం ఉత్తమంగా పనిచేస్తుంది.",
   "import.reviewFields": "ఫీల్డ్‌లు సమీక్షించండి",
   "import.selectNew": "కొత్త ఫీల్డ్‌లు ఎంచుకోండి",
   "import.clearSelection": "ఎంపిక క్లియర్ చేయండి",
-  "import.existingNote": "ఉన్న విలువలు డిఫాల్ట్‌గా వదిలివేయబడతాయి. ప్రస్తుత విలువను భర్తీ చేయడానికి ఫీల్డ్‌ను ఎంచుకోండి.",
+  "import.existingNote":
+    "ఉన్న విలువలు డిఫాల్ట్‌గా వదిలివేయబడతాయి. ప్రస్తుత విలువను భర్తీ చేయడానికి ఫీల్డ్‌ను ఎంచుకోండి.",
 };

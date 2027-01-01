@@ -1,6 +1,16 @@
 import type { Messages } from "./en";
 
 export const gu: Messages = {
+  "shop.checkout": "સુરક્ષિત ચુકવણી",
+  "shop.website": "પ્રકાશનથી ૧૨ મહિના માટે એક વેબસાઇટ. આપમેળે નવીકરણ નહીં થાય.",
+  "shop.download": "એકવાર ખરીદો. વ્યક્તિગત ઉપયોગ માટે ફરી ફેરફાર અને ડાઉનલોડ કરો.",
+  "shop.email": "રસીદ માટે ઇમેઇલ",
+  "shop.recovery": "ચુકવણી થઈ ગઈ છે? ઇમેઇલ ચકાસો",
+  "shop.purchases": "મારી ખરીદી",
+  "shop.check": "ચુકવણી તપાસો",
+  "shop.pay": "ચૂકવો",
+  "shop.owned": "ખરીદેલું",
+  "shop.free": "મફત",
   "common.close": "બંધ કરો",
   "common.cancel": "રદ કરો",
   "common.back": "પાછળ",
@@ -172,8 +182,7 @@ export const gu: Messages = {
 
   "import.title": "બાયોડેટા PDF આયાત કરો",
   "import.reviewTitle": "તમારી વિગતો તપાસો",
-  "import.description":
-    "હાલની બાયોડેટા PDF પસંદ કરો. કંઈપણ બદલતા પહેલા તમે વિગતો તપાસશો.",
+  "import.description": "હાલની બાયોડેટા PDF પસંદ કરો. કંઈપણ બદલતા પહેલા તમે વિગતો તપાસશો.",
   "import.reviewDescription": "દરેક મૂલ્ય તપાસો અને બાયોડેટામાં ઉમેરવા માટે ખાનાં પસંદ કરો.",
   "import.button": "PDF આયાત કરો",
   "import.choose": "PDF પસંદ કરો",
@@ -438,9 +447,11 @@ export const gu: Messages = {
   "import.dropHint": "અથવા તેને અહીં ખેંચીને મૂકો",
   "import.limit": "વધુમાં વધુ 10 પૃષ્ઠ અને 20 MB",
   "import.changeFile": "ફાઇલ બદલો",
-  "import.privacy": "ફાઇલ તમારા બ્રાઉઝરમાં જ રહે છે. સ્કેન કરેલા પૃષ્ઠો માટે સ્પષ્ટ અંગ્રેજી ટેક્સ્ટ શ્રેષ્ઠ કામ કરે છે.",
+  "import.privacy":
+    "ફાઇલ તમારા બ્રાઉઝરમાં જ રહે છે. સ્કેન કરેલા પૃષ્ઠો માટે સ્પષ્ટ અંગ્રેજી ટેક્સ્ટ શ્રેષ્ઠ કામ કરે છે.",
   "import.reviewFields": "ખેતરોની સમીક્ષા કરો",
   "import.selectNew": "નવા ખેતરો પસંદ કરો",
   "import.clearSelection": "પસંદગી સાફ કરો",
-  "import.existingNote": "હાલના મૂલ્યો ડિફૉલ્ટ રૂપે છોડી દેવામાં આવે છે. હાલનું મૂલ્ય બદલવા માટે કોઈ ખેતર પસંદ કરો.",
+  "import.existingNote":
+    "હાલના મૂલ્યો ડિફૉલ્ટ રૂપે છોડી દેવામાં આવે છે. હાલનું મૂલ્ય બદલવા માટે કોઈ ખેતર પસંદ કરો.",
 };

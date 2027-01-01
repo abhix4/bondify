@@ -238,6 +238,10 @@ export function imageFilm(scene: Scene, assets?: Map<string, string>, css?: stri
 export async function embeddedFilm(scene: Scene, signal: AbortSignal) {
   const cache = new Map<string, string>();
   async function embed(url: string) {
+    if (scene.originals?.[url]) {
+      cache.set(url, scene.originals[url]);
+      return scene.originals[url];
+    }
     if (url.startsWith("data:")) return url;
     const res = await fetch(url, { signal });
     if (!res.ok) throw new Error("Unable to load invitation artwork.");

@@ -1,3 +1,4 @@
+import { StoreProvider } from "@/components/store/shop";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./sunshine.css";
@@ -34,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${outfit.variable} ${caveatBrush.variable}`}>
       <body className="antialiased">
         <LocaleProvider>
-          {children}
+          <StoreProvider>{children}</StoreProvider>
           <Toaster mobileOffset={{ bottom: "calc(76px + env(safe-area-inset-bottom))" }} />
         </LocaleProvider>
       </body>

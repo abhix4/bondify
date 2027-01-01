@@ -283,21 +283,29 @@ export default function Dashboard() {
             .sort((a, b) => Number(b.id === published) - Number(a.id === published))
             .map((site) => {
               const pending = drafts?.find((item) => item.id === site.id);
+              const expired = site.access_until && Date.parse(site.access_until) <= Date.now();
+              const live = site.published && !expired;
               return (
                 <article className="ui-enter" key={site.id}>
                   <p>
-                    {site.published ? "Published" : "Offline"}
+                    {expired ? "Hosting expired" : live ? "Published" : "Offline"}
+                    {!expired &&
+                      site.access_until &&
+                      " · Hosting until " +
+                        new Date(site.access_until).toLocaleDateString("en-IN", {
+                          timeZone: "Asia/Kolkata",
+                        })}
                     {pending && " · Unpublished edits on this device"}
                   </p>
                   <h2>{site.title}</h2>
-                  {site.published && <Share site={site} />}
+                  {live && <Share site={site} />}
                   <Replies id={site.id} />
                   <div className={css.buttons}>
                     <Link
                       className={`app-button ${css.action}`}
                       href={"/weddings/create?id=" + site.id}
                     >
-                      {site.published ? "Edit" : "Edit & republish"}
+                      {live ? "Edit" : "Edit & republish"}
                     </Link>
                     {pending && (
                       <ConfirmAction
@@ -308,7 +316,7 @@ export default function Dashboard() {
                         run={() => discard(site.id)}
                       />
                     )}
-                    {site.published && (
+                    {live && (
                       <ConfirmAction
                         label="Unpublish"
                         question="Take this invitation offline?"

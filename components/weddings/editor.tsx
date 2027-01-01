@@ -1,4 +1,7 @@
 "use client";
+import { active as hasAccess, type Order } from "@/lib/store/model";
+import { store } from "../store/client";
+import { Price, useShop } from "@/components/store/shop";
 import { readDetails, withDetails } from "@/lib/weddings/try-on";
 
 import { useEffect, useRef, useState } from "react";
@@ -34,6 +37,7 @@ function Publish({
   close: () => void;
 }) {
   const session = useAccount();
+  const { unlock } = useShop();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [address, setAddress] = useState(draft.slug || suggestedSlug(draft.invitation));
@@ -42,6 +46,15 @@ function Publish({
     setBusy(true);
     setError("");
     try {
+      const grant = await unlock({
+        key: "website:" + draft.invitation.theme,
+        site: draft.id,
+        slug: address,
+      });
+      if (!grant) {
+        setBusy(false);
+        return;
+      }
       await ownerRequest<Website>("", "POST", { ...draft, slug: address });
       await removeDraft(draft.id).catch(() => {});
       window.location.assign("/weddings/dashboard?published=" + draft.id);
@@ -52,7 +65,7 @@ function Publish({
   }
   return (
     <Dialog.Root
-      open
+      open={!busy}
       onOpenChange={(open) => {
         if (!open && !busy) close();
       }}
@@ -104,6 +117,7 @@ function Publish({
               onClick={publish}
             >
               {busy ? "Publishing…" : draft.revision ? "Publish changes" : "Publish website"}
+              <Price compact sku={"website:" + draft.invitation.theme} />
             </button>
           </>
         ) : (
@@ -145,10 +159,33 @@ export default function Editor({ id, theme }: { id?: string; theme?: string }) {
       }
       if (!idSchema.safeParse(id).success) throw new Error("Invalid invitation.");
       const local = await readDraft(id).catch(() => undefined);
-      const source = local || (await ownerRequest<Draft>("/" + id));
+      // A paid site can be recovered on a new device before its first publication.
+      let source = local;
+      if (!source) {
+        try {
+          source = await ownerRequest<Draft>("/" + id);
+        } catch (error) {
+          if (!theme || key !== theme) throw error;
+          const { orders } = await store<{ orders: Order[] }>("history");
+          if (
+            !orders.some(
+              (o) =>
+                o.site === id && o.sku === "website:" + theme && !o.delivered_at && hasAccess(o),
+            )
+          )
+            throw error;
+          source = { id, slug: "", revision: null, invitation: emptyInvitation(key) };
+        }
+      }
       if (active) {
         setDraft(source);
-        setStatus(local ? "Saved on this device" : "Loaded from your account");
+        setStatus(
+          local
+            ? "Saved on this device"
+            : source.revision
+              ? "Loaded from your account"
+              : "Purchase restored. Re-enter details or open the original device.",
+        );
       }
     }
     start().catch((error) => {

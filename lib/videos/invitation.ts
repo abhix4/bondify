@@ -273,6 +273,17 @@ export function editorPath(template: Template, occasion: Occasion) {
 
 export const width = 720;
 export const height = 1280;
+export function artworkPath(template: Template) {
+  const folder = template.tradition
+    ? "/videos/traditions/"
+    : template.story
+      ? "/videos/stories/"
+      : isStreet(template) || template.art === "vows" || template.art === "cake"
+        ? "/videos/"
+        : "/weddings/collection/";
+  return "/videos/illustrated" + folder + template.art + ".webp";
+}
+
 export function isStreet(template: Template) {
   return template.id === "jaipur" || template.id === "jodhpur";
 }

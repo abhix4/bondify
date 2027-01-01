@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { existsSync } = require("node:fs");
+const assetFile = (url) => (existsSync("vault" + url) ? "vault" + url : "public" + url);
 const loadTs = require("./load-ts.cjs");
 
 const { stories, weddingCards, illustrated } = loadTs("lib/videos/stories.ts");
@@ -208,7 +209,7 @@ test("all templates render personal details and the optional portrait only in th
   assert.ok(existsSync("public" + soundtrack));
   assert.equal(timeline(details, 1).duration, 15);
   for (const template of templates) {
-    assert.ok(existsSync("public" + render.artworkPath(template)));
+    assert.ok(existsSync(assetFile(render.artworkPath(template))));
     const { startAt, duration } = timeline(details, 1, template);
     const cover = frame(template, details, posterTime(template), [portrait]);
     assert.ok(cover.text.includes("रीमा"));
@@ -554,9 +555,15 @@ test("Sikh pavilion uses animated figures by default and respects manual scene c
     assert.deepEqual(drawnImages(scene, timing.startAt(i) + 3), []);
   }
   const time = timing.startAt(1) + 3;
-  for (const [setting, image] of [["original", cover], ["destination", detail]]) {
+  for (const [setting, image] of [
+    ["original", cover],
+    ["destination", detail],
+  ]) {
     details.events[0].setting = setting;
-    assert.deepEqual(drawnImages(scene, time).map((draw) => draw.image), [image]);
+    assert.deepEqual(
+      drawnImages(scene, time).map((draw) => draw.image),
+      [image],
+    );
   }
 });
 
@@ -573,7 +580,10 @@ test("regional artwork dissolves on a change and holds the camera on a shared pa
   assert.equal(middle[0].image, cover);
   assert.equal(middle[1].image, detail);
   assert.ok(Math.abs(middle[1].opacity - 0.5) < 1e-6);
-  assert.deepEqual(at(0.8).map((draw) => draw.image), [detail]);
+  assert.deepEqual(
+    at(0.8).map((draw) => draw.image),
+    [detail],
+  );
   assert.deepEqual(at(0.34), middle, "seeking backwards must reproduce the same blend");
 
   details.events[0].setting = "original";
@@ -618,7 +628,7 @@ test("Goa Getaway tracks both venues behind one scooter through a change of scen
   const details = gallerySample(template, "Wedding");
   const timing = timeline(details, 0, template);
   const panorama = async (path) => {
-    const meta = await require("sharp")("public" + path).metadata();
+    const meta = await require("sharp")(assetFile(path)).metadata();
     assert.ok(Math.abs(meta.height - (meta.width * 9) / 16) <= 2, path);
     return { naturalWidth: meta.width, naturalHeight: meta.height };
   };
@@ -658,7 +668,7 @@ for (const id of ["tulsi-aangan", "haldi-noon", "agni-pheras"]) {
   test(id + " keeps its portrait paintings intact across automatic scene changes", async () => {
     const template = templates.find((item) => item.id === id);
     const portrait = async (path) => {
-      const { width: w, height: h } = await require("sharp")("public" + path).metadata();
+      const { width: w, height: h } = await require("sharp")(assetFile(path)).metadata();
       assert.ok(Math.abs(w / h - width / height) < 0.001, path);
       return { naturalWidth: w, naturalHeight: h };
     };
@@ -776,7 +786,10 @@ test("wedding card artwork follows the event and yields to an explicit setting",
   for (const template of weddingCards) {
     assert.equal(template.style, "Wedding cards");
     for (const file of Object.values(template.story.inserts ?? {}))
-      assert.ok(existsSync("public/videos/illustrated/videos/stories/" + file + ".webp"), file);
+      assert.ok(
+        existsSync(assetFile("/videos/illustrated/videos/stories/" + file + ".webp")),
+        file,
+      );
   }
   const miniature = weddingCards.find((t) => t.id === "chitrakatha");
   const own = { ...gallerySample(miniature, "Wedding"), firstFamily: "Mehta family" };
@@ -814,7 +827,10 @@ test("the illustrated collection has nine distinct covers and follows the chosen
       const name = inserts[ceremony];
       assert.equal(timing.paintingAt(index + 1), name ? ceremony : undefined, template.id);
       if (name)
-        assert.ok(existsSync("public/videos/illustrated/videos/stories/" + name + ".webp"), name);
+        assert.ok(
+          existsSync(assetFile("/videos/illustrated/videos/stories/" + name + ".webp")),
+          name,
+        );
       details.events[index].setting = "original";
       assert.equal(timing.paintingAt(index + 1), undefined);
       assert.equal(timing.venueAt(index + 1), null);
@@ -890,8 +906,10 @@ test("all invitation images preserve the source dimensions and transparent layer
         const original = src
           .replace("/videos/illustrated/", "public/")
           .replace("/cake.webp", "/cake.svg");
-        const before = await sharp(original).metadata();
-        const after = await sharp("public" + src).metadata();
+        const before = await sharp(
+          existsSync(original) ? original : original.replace("public/", "art-sources/"),
+        ).metadata();
+        const after = await sharp(assetFile(src)).metadata();
         assert.equal(after.format, "webp", src);
         assert.equal(after.width, before.width, src);
         assert.equal(after.height, before.height, src);
@@ -946,7 +964,7 @@ test("gallery stills load their foregrounds and skip other ceremony paintings", 
       }
       if (weddingCards.includes(template)) assert.ok(Object.keys(full.layers).length, template.id);
       for (const image of Object.values(full.layers))
-        assert.ok(existsSync("public" + image.src), image.src);
+        assert.ok(existsSync(assetFile(image.src)), image.src);
       for (const [key, name] of Object.entries(template.story.inserts ?? {}))
         assert.equal(full.inserts[key].src, "/videos/illustrated/videos/stories/" + name + ".webp");
     }
@@ -1061,12 +1079,12 @@ test("regional posters load only the regional cover, and each full film has a un
         .filter(([key]) => key !== "sky")
         .map(([, name]) => "/videos/illustrated/videos/stories/" + name + ".webp");
       assert.deepEqual(decoded.sort(), [...pair, ...inserts].sort());
-      for (const file of inserts) assert.ok(existsSync("public" + file), file);
+      for (const file of inserts) assert.ok(existsSync(assetFile(file)), file);
       assert.equal(art.lake, art.cover);
       for (const file of pair) {
         assert.ok(!assets.has(file), file);
         assets.add(file);
-        const { width, height } = await require("sharp")("public" + file).metadata();
+        const { width, height } = await require("sharp")(assetFile(file)).metadata();
         assert.ok(width >= 720 && Math.abs(width / height - 1) < 0.03, file);
       }
     }
@@ -1130,7 +1148,7 @@ test("portrait artwork follows the ceremony after reordering and respects venue 
     const shot = () => imageFilm({ template, details, art: {} })(timing.startAt(1) + 3);
     assert.ok(shot().includes(id === "sikh" ? "milni3.webp" : id + "3.webp"));
     for (const url of portraitAssets(id)) {
-      const metadata = await require("sharp")("public" + url).metadata();
+      const metadata = await require("sharp")(assetFile(url)).metadata();
       assert.equal(metadata.format, "webp");
       if (url.startsWith("/videos/portraits/" + id))
         assert.ok(Math.abs(metadata.width / metadata.height - 9 / 16) < 0.02);
@@ -1223,7 +1241,7 @@ test("community downloads embed all layers, fonts and uploaded photos in the SVG
     }
   };
   t.mock.method(global, "fetch", async (url) => {
-    if (url !== "blob:wedding") assert.ok(existsSync("public" + url), url);
+    if (url !== "blob:wedding") assert.ok(existsSync(assetFile(url)), url);
     return {
       ok: true,
       blob: async () => ({ type: url.endsWith(".woff2") ? "font/woff2" : "image/webp" }),
@@ -1282,7 +1300,12 @@ test("preview frames follow the display clock without timer drift or catch-up bu
     next = undefined;
     tick(1000 + ms);
   }
-  for (const [hz, fps] of [[60, 60], [120, 60], [60, 30], [60, 24]]) {
+  for (const [hz, fps] of [
+    [60, 60],
+    [120, 60],
+    [60, 30],
+    [60, 24],
+  ]) {
     const frames = [];
     const stop = playPreview({ duration: 20, fps }, (time) => frames.push(time));
     for (let i = 0; i < hz * 10; i++) refresh((1000 * i) / hz);
@@ -1299,7 +1322,9 @@ test("preview frames follow the display clock without timer drift or catch-up bu
 });
 
 test("live preview text stays literal and only the exported XML escapes it", () => {
-  const { imageFilm, imageLayers } = loadTs("lib/videos/image-film.ts", { "./invitation": invitation });
+  const { imageFilm, imageLayers } = loadTs("lib/videos/image-film.ts", {
+    "./invitation": invitation,
+  });
   const template = traditions.find((item) => item.id === "awadhi");
   const details = gallerySample(template, "Wedding");
   details.first = 'A & <B> "C"';

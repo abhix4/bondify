@@ -1,5 +1,7 @@
 "use client";
 
+import { useShop } from "@/components/store/shop";
+import { delivered } from "@/components/store/client";
 import { DialogPanel } from "@/components/ui/dialog-panel";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Clapperboard, Download, Globe, FileText } from "lucide-react";
@@ -16,6 +18,7 @@ function FreshStart() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  const { unlock } = useShop();
   async function download() {
     setBusy(true);
     setError("");
@@ -30,7 +33,10 @@ function FreshStart() {
         draft.layouts[draft.template],
       );
       const { downloadBiodata } = await import("@/lib/export-biodata");
-      await downloadBiodata(scene);
+      const grant = await unlock({ key: "biodata:" + draft.template });
+      if (!grant) return;
+      await downloadBiodata(scene, undefined, grant.assets);
+      delivered(grant.order);
     } catch {
       setError(t("home.downloadFailed"));
     } finally {
@@ -51,6 +57,7 @@ function FreshStart() {
   }
   return (
     <Dialog.Root
+      modal={!busy}
       onOpenChange={(open) => {
         if (open) {
           setError("");
@@ -86,8 +93,7 @@ function FreshStart() {
           disabled={busy || !snapshot}
           onClick={download}
         >
-          <Download size={16} />{" "}
-          {busy ? t("home.preparingPdf") : t("home.downloadCurrentPdf")}
+          <Download size={16} /> {busy ? t("home.preparingPdf") : t("home.downloadCurrentPdf")}
         </button>
         {error && <p role="alert">{error}</p>}
       </DialogPanel>
