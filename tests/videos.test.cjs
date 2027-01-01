@@ -396,11 +396,10 @@ test("explicit venue lines and long signatures survive each invitation layout", 
 test("each new invitation has its own director and every chapter is seekable", () => {
   const films = [...stories, ...traditions];
   const ids = films.map((s) => s.id).sort();
-  assert.equal(stories.length, 51);
+  assert.equal(stories.length, 30 + weddingCards.length + illustrated.length);
   assert.equal(traditions.length, 32);
-  assert.equal(illustrated.length, 9);
   assert.equal(weddingCards.length, 12);
-  assert.equal(templates.length, 99);
+  assert.equal(templates.length, 16 + films.length);
   assert.deepEqual(Object.keys(programs.films).sort(), ids);
   assert.equal(new Set(Object.values(programs.films)).size, ids.length);
   assert.equal(new Set(films.map((t) => t.story.concept)).size, ids.length);
@@ -799,8 +798,12 @@ test("wedding card artwork follows the event and yields to an explicit setting",
   assert.equal(edited.paintingAt(4), "haldi");
 });
 
-test("the illustrated collection has nine distinct covers and follows the chosen ceremony", () => {
-  assert.equal(new Set(illustrated.map(render.artworkPath)).size, 9);
+test("the illustrated collection has distinct covers and follows the chosen ceremony", () => {
+  const { illustratedFilms } = loadTs("lib/videos/films/illustrated.ts", {
+    "../stationery": stationery,
+  });
+  assert.deepEqual(illustrated.map((item) => item.id).sort(), Object.keys(illustratedFilms).sort());
+  assert.equal(new Set(illustrated.map(render.artworkPath)).size, illustrated.length);
   assert.deepEqual(
     templates.filter((item) => item.style === "Illustrated"),
     illustrated,
@@ -819,6 +822,22 @@ test("the illustrated collection has nine distinct covers and follows the chosen
       assert.equal(timing.paintingAt(index + 1), undefined);
       assert.equal(timing.venueAt(index + 1), null);
     }
+  }
+});
+
+test("illustrated events switch to the selected lake and back to their own scenery", () => {
+  for (const template of illustrated) {
+    const details = gallerySample(template, "Wedding");
+    const cover = { naturalWidth: 1080, naturalHeight: 1440 };
+    const lake = { ...cover };
+    const scene = { template, details, art: { cover, lake } };
+    const time = timeline(details, 0, template).startAt(1) + 3;
+    const showsLake = () => drawnImages(scene, time).some((draw) => draw.image === lake);
+    assert.equal(showsLake(), false, template.id);
+    details.events[0].setting = "vows";
+    assert.equal(showsLake(), true, template.id);
+    details.events[0].setting = "auto";
+    assert.equal(showsLake(), false, template.id);
   }
 });
 

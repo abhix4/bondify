@@ -197,7 +197,9 @@ function isComplete(row, fname) {
 
 async function run() {
   const browser = await chromium.launch({
-    channel: "chrome",
+    ...(process.env.CHROME_PATH
+      ? { executablePath: process.env.CHROME_PATH }
+      : { channel: "chrome" }),
     args: [
       "--disable-gpu",
       "--disable-background-timer-throttling",
@@ -211,24 +213,29 @@ async function run() {
     // Its archived opening was painted on the lotus garden background.
     const timingAndContent = (row) =>
       row.id === "kankotri" && row.art === "lotusbagh" ? { ...row, art: "raj-bagh" } : row;
-    if (mode !== "before")
-      require("node:assert/strict").deepEqual(
-        data.map(timingAndContent),
-        JSON.parse(fs.readFileSync(path.join(out, "inventory.json"), "utf8")).map(timingAndContent),
-      );
+    // Keep comparing every archived invitation, even as new films join the gallery.
+    const snapshot = mode === "before" ? data : require("./inventory.json");
+    const archived = new Set(snapshot.map((row) => row.id));
+    const original = data.filter((row) => archived.has(row.id));
+    require("node:assert/strict").deepEqual(
+      original.map(timingAndContent),
+      snapshot.map(timingAndContent),
+    );
     if (mode === "before")
       fs.writeFileSync(path.join(out, "inventory.json"), JSON.stringify(data, null, 2) + "\n");
+    const candidates = mode === "compare" ? original : data;
     for (const choice of picks)
-      if (!data.some((t) => t.id === choice || t.group === choice))
+      if (!candidates.some((t) => t.id === choice || t.group === choice))
         throw Error("Unknown selection " + choice);
-    const selected = data.filter(
+    const selected = candidates.filter(
       (t) => !picks.length || picks.includes(t.id) || picks.includes(t.group),
     );
     if (mode === "personal" && selected.length !== 1)
       throw Error("Select a single invitation for the personalisation check");
     const manifest = process.env.READY ? require("./images/manifest.json") : undefined;
     const todo = selected.filter((t) => {
-      if (manifest && !manifest[t.id].every((src) => fs.existsSync("public" + src))) return false;
+      if (manifest?.[t.id] && !manifest[t.id].every((src) => fs.existsSync("public" + src)))
+        return false;
       if (!process.env.RESUME || !["videos", "collection"].includes(mode)) return true;
       if (
         mode === "collection" &&
@@ -239,7 +246,7 @@ async function run() {
         return true;
       const video = "videos/" + t.id + ".mp4";
       const target = path.join(out, video);
-      if (manifest && fs.existsSync(target)) {
+      if (manifest?.[t.id] && fs.existsSync(target)) {
         const timestamp = fs.statSync(target).mtimeMs;
         if (manifest[t.id].some((src) => fs.statSync("public" + src).mtimeMs > timestamp))
           return true;
