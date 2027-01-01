@@ -1,5 +1,6 @@
 import type { Film, Stage } from "./stage";
 import { bead, daisy, foil, jewel, oval, thread } from "../stationery";
+import { astralVows } from "./astral-vows";
 
 type Pen = CanvasRenderingContext2D;
 type Paint = string | CanvasGradient;
@@ -666,6 +667,7 @@ export const illustratedFilms: Record<string, Film> = {
   pushpanjali,
   "rose-post": letter,
   "hill-road": roadTrip,
+  "astral-vows": astralVows,
   platform: express,
   "rangoli-dance": dance,
 };

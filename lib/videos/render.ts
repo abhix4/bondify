@@ -338,10 +338,12 @@ export function drawFrame(p: Pen, scene: Scene, t: number) {
       drawPage(p, scene, t, timing, index, options);
       p.restore();
     });
-    if (template.tradition && shot.kind === "event") {
+    if (shot.kind === "event") {
       const event = scene.details.events[index - timing.eventsStart];
       shot.eventName = event.event;
-      shot.manualArtwork = event.setting === "original" || event.setting === "destination";
+      shot.manualArtwork = template.tradition
+        ? event.setting === "original" || event.setting === "destination"
+        : !!event.setting && event.setting !== "auto";
     }
     film(shot);
   } else if (isStreet(template)) {
@@ -458,7 +460,10 @@ function drawPage(
       : signing
         ? clamp((local - 2.22 - delay * 1.76) / 0.755)
         : words
-          ? ease((local - 0.32 - delay * 2.3) / (motion === "stamp" ? 0.72 : 1.58))
+          ? ease(
+              (local + (words.advance ?? 0) - 0.32 - delay * 2.3) /
+                (motion === "stamp" ? 0.72 : 1.58),
+            )
           : street
             ? 1
             : ease((local + (index === 0 ? 1.05 : 0) - delay) / 1.15);
@@ -860,7 +865,9 @@ function drawPage(
       // A typeset programme. Keep the day, time and address on distinct lines.
       headline(event.event, -161, 94, 0.03, true);
       line(event.date, { face: "book", size: 52, tracking: 1.5, y: -37, delay: 0.18 });
-      caption(event.time, 37, 0.35);
+      if (words?.largeTime) {
+        line(event.time.toUpperCase(), { face: "book", size: 38, tracking: 2, y: 37, delay: 0.35 });
+      } else caption(event.time, 37, 0.35);
       rule(98);
       line(event.venue, {
         face: "classic",
