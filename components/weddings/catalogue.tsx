@@ -1,5 +1,6 @@
 "use client";
 
+import { Price } from "@/components/store/shop";
 import { useEffect, useLayoutEffect, useState, useRef, type CSSProperties } from "react";
 import { PageHero } from "../landing/sunshine";
 import dynamic from "next/dynamic";
@@ -315,7 +316,9 @@ export default function Catalogue() {
                     }}
                     onPointerLeave={() => setHover(null)}
                   >
-                    <h2>{design.name}</h2>
+                    <h2>
+                      {design.name} <Price sku={"website:" + key} />
+                    </h2>
                   </Link>
                   <Link
                     className={css.use}

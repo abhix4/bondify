@@ -4,6 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const loadTs = require("./load-ts.cjs");
 
+const artFile = (url) =>
+  fs.existsSync(path.join("vault", url)) ? path.join("vault", url) : path.join("public", url);
 const catalog = loadTs("lib/templates.ts");
 const dependencies = {
   "./templates": catalog,
@@ -435,7 +437,7 @@ test("new illustrated templates include printable artwork and respect a chosen h
   for (const name of ["jharokha", "kamal", "genda"]) {
     const { artwork, border, ink } = catalog.templates.find((entry) => entry.name === name);
     const frame = artwork || border;
-    assert.ok(fs.existsSync(path.join("public", frame)), name);
+    assert.ok(fs.existsSync(artFile(frame)), name);
     const makePages = (headerColor) =>
       buildScene(empty, { ...model.defaultCustomization, headerColor }, name, ["portrait", "photo"])
         .pages;
@@ -522,7 +524,7 @@ test("every sample defaults to a centered name without a portrait", () => {
     border,
     bounds: [top, bottom],
   } of catalog.templates) {
-    if (artwork || border) assert.ok(fs.existsSync(path.join("public", artwork || border)), name);
+    if (artwork || border) assert.ok(fs.existsSync(artFile(artwork || border)), name);
     assert.deepEqual(exampleFor(name).photos, []);
     const scene = exampleScene(name);
     assert.equal(scene.pages.length, 1, name);
@@ -700,7 +702,7 @@ test("border artwork leaves each template's printable rectangle clear", async ()
     if (!src) continue;
     const width = Math.round(PAGE_WIDTH) - 2 * inset;
     const height = Math.round(PAGE_HEIGHT) - 2 * inset;
-    const pixels = await sharp(path.join("public", src))
+    const pixels = await sharp(artFile(src))
       .resize(width, height, { fit: "fill" })
       .flatten({ background: "#fff" })
       .removeAlpha()

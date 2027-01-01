@@ -1,5 +1,7 @@
 "use client";
 
+import { useShop } from "../store/shop";
+import { artworkPath } from "@/lib/videos/invitation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   gallerySample,
@@ -15,6 +17,10 @@ import { playPreview } from "@/lib/videos/preview";
 import ImageStage, { type ShowFrame } from "./image-stage";
 
 export function useArtwork(template: Template, visible = true, posterOnly = false) {
+  const { data } = useShop();
+  const sku = "video:" + template.id;
+  const item = data?.items.find((t) => t.key === sku);
+  const proof = item?.customCover && item.price ? "/api/store/preview/edition/" + sku : undefined;
   const [result, setResult] = useState<{ id: string; art?: Artwork; posterOnly?: boolean }>();
   const [attempt, retry] = useState(0);
   useEffect(() => {
@@ -25,7 +31,7 @@ export function useArtwork(template: Template, visible = true, posterOnly = fals
     let active = true;
     const artwork = portraitAssets(template.id).length
       ? loadPortraitArtwork(template.id, posterOnly)
-      : loadArtwork(template, posterOnly);
+      : loadArtwork(template, posterOnly, proof ? { [artworkPath(template)]: proof } : undefined);
     artwork
       .then((art) => {
         if (active) setResult({ id: template.id, art, posterOnly });
@@ -36,7 +42,7 @@ export function useArtwork(template: Template, visible = true, posterOnly = fals
     return () => {
       active = false;
     };
-  }, [template, attempt, visible, posterOnly]);
+  }, [template, attempt, visible, posterOnly, proof]);
   const current = result?.id === template.id ? result : undefined;
   return {
     art: current?.art,

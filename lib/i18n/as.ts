@@ -1,6 +1,16 @@
 import type { Messages } from "./en";
 
 export const as: Messages = {
+  "shop.checkout": "সুৰক্ষিত পৰিশোধ",
+  "shop.website": "প্ৰকাশৰ পৰা ১২ মাহৰ বাবে এটা ৱেবছাইট। স্বয়ংক্ৰিয় নবীকৰণ নহয়।",
+  "shop.download": "এবাৰ কিনক। ব্যক্তিগত ব্যৱহাৰৰ বাবে পুনৰ সম্পাদনা আৰু ডাউনলোড কৰক।",
+  "shop.email": "ৰচিদৰ ইমেইল",
+  "shop.recovery": "ইতিমধ্যে পৰিশোধ কৰিছে? ইমেইল পৰীক্ষা কৰক",
+  "shop.purchases": "মোৰ ক্ৰয়",
+  "shop.check": "পৰিশোধ পৰীক্ষা কৰক",
+  "shop.pay": "পৰিশোধ কৰক",
+  "shop.owned": "ক্ৰয় কৰা হৈছে",
+  "shop.free": "বিনামূলীয়া",
   "common.close": "বন্ধ কৰক",
   "common.cancel": "বাতিল কৰক",
   "common.back": "পিছলৈ",
@@ -171,8 +181,7 @@ export const as: Messages = {
 
   "import.title": "বায়'ডাটা PDF আমদানি",
   "import.reviewTitle": "আপোনাৰ তথ্য পৰীক্ষা কৰক",
-  "import.description":
-    "বৰ্তমানৰ বায়'ডাটা PDF বাছক। কিবা সলনি কৰাৰ আগতে তথ্য পৰীক্ষা কৰিব।",
+  "import.description": "বৰ্তমানৰ বায়'ডাটা PDF বাছক। কিবা সলনি কৰাৰ আগতে তথ্য পৰীক্ষা কৰিব।",
   "import.reviewDescription": "প্ৰতিটো মান পৰীক্ষা কৰি, বায়'ডাটাত যোগ কৰিবলগীয়া ক্ষেত্ৰবোৰ বাছক।",
   "import.button": "PDF আমদানি",
   "import.choose": "PDF বাছক",
@@ -437,9 +446,11 @@ export const as: Messages = {
   "import.dropHint": "বা ইয়াক ইয়াত টানি এৰি দিয়ক",
   "import.limit": "সৰ্বাধিক 10 পৃষ্ঠা আৰু 20 MB",
   "import.changeFile": "ফাইল সলনি কৰক",
-  "import.privacy": "ফাইলটো আপোনাৰ ব্ৰাউজাৰতেই থাকে। স্কেন কৰা পৃষ্ঠাৰ বাবে স্পষ্ট ইংৰাজী লিখনী সৰ্বোত্তম কাম কৰে।",
+  "import.privacy":
+    "ফাইলটো আপোনাৰ ব্ৰাউজাৰতেই থাকে। স্কেন কৰা পৃষ্ঠাৰ বাবে স্পষ্ট ইংৰাজী লিখনী সৰ্বোত্তম কাম কৰে।",
   "import.reviewFields": "ক্ষেত্ৰসমূহ পৰীক্ষা কৰক",
   "import.selectNew": "নতুন ক্ষেত্ৰ বাছক",
   "import.clearSelection": "বাছনি মচক",
-  "import.existingNote": "বিদ্যমান মানবোৰ ডিফল্টভাৱে বাদ দিয়া হয়। বৰ্তমান মান সলনি কৰিবলৈ এটা ক্ষেত্ৰ বাছক।",
+  "import.existingNote":
+    "বিদ্যমান মানবোৰ ডিফল্টভাৱে বাদ দিয়া হয়। বৰ্তমান মান সলনি কৰিবলৈ এটা ক্ষেত্ৰ বাছক।",
 };

@@ -1,5 +1,6 @@
 "use client";
 
+import { Price } from "@/components/store/shop";
 import { memo, useState } from "react";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -175,7 +176,9 @@ const GalleryCard = memo(function GalleryCard({
       </Dialog.Root>
       <div className={css.caption}>
         <div>
-          <h2>{template.name}</h2>
+          <h2>
+            {template.name} <Price sku={"video:" + template.id} />
+          </h2>
           <p>{template.story?.concept ?? occasion}</p>
         </div>
         <Link aria-label={"Customize " + template.name} href={editorPath(template, occasion)}>

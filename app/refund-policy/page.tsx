@@ -23,13 +23,16 @@ export default function RefundPolicy() {
           <h2>Paid (Premium) Templates</h2>
 
           <p>
-            Premium templates on Bondify are digital products delivered instantly after purchase.
-            These include downloadable and previewable PDF-based marriage biodata templates.
+            A confirmed payment unlocks the selected biodata or video template for personal use, or
+            one wedding website with the selected theme. Paid website hosting lasts 12 months from
+            first publication. You can retry a download without paying again.
           </p>
 
           <p>
             Because of the nature of digital content, refunds are generally not provided once a
-            template has been accessed or downloaded.
+            template has been accessed, downloaded or published. A full refund ends access to that
+            purchase and unpublishes any site using it. Contact us before requesting a refund if you
+            need help saving your RSVP records.
           </p>
         </section>
 

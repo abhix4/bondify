@@ -34,6 +34,13 @@ PDF pages are raster images: they match the canvas, but text is not selectable.
 The form, customization, photos, and current layouts autosave to localStorage and
 are restored when you reload. Undo and redo history stays in memory.
 
+## Template pricing and purchases
+
+See [Set up the template store](docs/template-payments.md) for the Supabase migration,
+Razorpay checkout and webhook configuration, receipt delivery and rollout checks.
+Templates start free. Administrators manage prices and orders at `/admin`.
+Guest buyers can restore purchases with an email code at `/purchases`.
+
 ## Illustrated wedding videos
 
 [Watch and compare the 99 invitation films](docs/videos/card-redesign/index.html)

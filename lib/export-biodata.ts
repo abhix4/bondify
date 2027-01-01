@@ -60,8 +60,19 @@ export async function exportBiodata(scene: Scene): Promise<Blob> {
   }
 }
 
-export async function downloadBiodata(scene: Scene, filename = "biodata.pdf") {
-  const blob = await exportBiodata(scene);
+export async function downloadBiodata(
+  scene: Scene,
+  filename = "biodata.pdf",
+  assets?: Record<string, string>,
+) {
+  // Resolve only this export's purchased originals, never mutate the local draft.
+  const pages = assets
+    ? scene.pages.map((page) => ({
+        ...page,
+        nodes: page.nodes.map((n) => (n.src && assets[n.src] ? { ...n, src: assets[n.src] } : n)),
+      }))
+    : scene.pages;
+  const blob = await exportBiodata({ ...scene, pages });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

@@ -6,7 +6,7 @@ import css from "./studio.module.css";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 let client: SupabaseClient | undefined;
-function auth() {
+export function auth() {
   if (!url || !key) return null;
   client ??= createClient(url, key);
   return client.auth;
@@ -55,8 +55,7 @@ export function Login() {
   if (!url || !key)
     return (
       <p className={css.notice}>
-        Publishing isn’t configured here yet. You can design, save and preview invitations in this
-        browser.
+        Email sign-in isn’t configured here yet. You can still preview designs in this browser.
       </p>
     );
   return (

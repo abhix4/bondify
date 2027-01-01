@@ -1,4 +1,5 @@
 "use client";
+import { Price } from "@/components/store/shop";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
   SelectedLayerAtom,
@@ -71,15 +72,15 @@ export default function Templates({
               {saved.includes(temp.name) && (
                 <Heart size={13} aria-hidden="true" className="fill-primary text-primary" />
               )}
-              <span className={styles.templateTitle}>{templateNames[temp.name]}</span>
+              <span className={styles.templateTitle}>
+                {templateNames[temp.name]} <Price sku={"biodata:" + temp.name} />
+              </span>
             </div>
             <button
               type="button"
               aria-label={t("template.use", { name: templateNames[temp.name] })}
               aria-pressed={temp.name === template.name}
-              aria-description={
-                saved.includes(temp.name) ? t("template.savedDesign") : undefined
-              }
+              aria-description={saved.includes(temp.name) ? t("template.savedDesign") : undefined}
               onClick={() => {
                 if (temp.name === template.name) return;
                 setTemplate({ name: temp.name });

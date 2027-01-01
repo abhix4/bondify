@@ -1,4 +1,14 @@
 export const en = {
+  "shop.checkout": "Secure checkout",
+  "shop.website": "One website for 12 months from publication. No automatic renewal.",
+  "shop.download": "One-time purchase. Edit and export this design again for personal use.",
+  "shop.email": "Receipt email",
+  "shop.recovery": "Already paid? Verify your email in",
+  "shop.purchases": "My purchases",
+  "shop.check": "Check payment",
+  "shop.pay": "Pay",
+  "shop.owned": "Purchased",
+  "shop.free": "Free",
   "common.close": "Close",
   "common.cancel": "Cancel",
   "common.back": "Back",
@@ -53,7 +63,8 @@ export const en = {
   "home.deleteStartFresh": "Delete & start fresh",
   "home.downloadCurrentPdf": "Download current PDF",
   "home.preparingPdf": "Preparing PDF…",
-  "home.downloadFailed": "The download failed. You can keep this draft and try again in the editor.",
+  "home.downloadFailed":
+    "The download failed. You can keep this draft and try again in the editor.",
   "home.draftChanged":
     "The draft has changed. Close this window and check the latest version first.",
   "home.clearFailed": "Unable to clear the draft. Check your browser storage settings.",
@@ -70,12 +81,12 @@ export const en = {
   "home.myInvitationsText": "Open a draft or check guest replies.",
   "home.importPdf": "Import biodata PDF",
   "home.importPdfText": "Reuse your details in a new design.",
-  "home.biodataText": "Choose a design, add your details and photo, then download a free PDF.",
+  "home.biodataText": "Choose a design, add your details and photo, then download your PDF.",
   "home.ribbon": "Your story   ✳   Your family   ✳   Your wedding   ✳   ",
   "home.questions": "Common questions",
   "home.q1": "Do I need an account to get started?",
   "home.a1":
-    "You can design both without signing up. Download your biodata as a free PDF or verify your email when you’re ready to publish your wedding website.",
+    "You can design both without signing up. Choose a free or paid biodata design or verify your email when you’re ready to publish your wedding website.",
   "home.q2": "What can I include on my wedding website?",
   "home.a2":
     "Add your story, photos, ceremony details and other celebrations. You can also share travel tips, accommodation options and contact information.",
@@ -436,13 +447,14 @@ export const en = {
   "import.dropHint": "or drag and drop it here",
   "import.limit": "Up to 10 pages and 20 MB",
   "import.changeFile": "Change file",
-  "import.privacy": "The file stays in your browser. For scanned pages, clear English text works best.",
+  "import.privacy":
+    "The file stays in your browser. For scanned pages, clear English text works best.",
   "import.reviewFields": "Review fields",
   "import.selectNew": "Select new fields",
   "import.clearSelection": "Clear selection",
-  "import.existingNote": "Existing values are skipped by default. Check a field to replace its current value.",
+  "import.existingNote":
+    "Existing values are skipped by default. Check a field to replace its current value.",
 } as const;
 
 export type MessageKey = keyof typeof en;
 export type Messages = Record<MessageKey, string>;
-

@@ -1,5 +1,6 @@
 "use client";
 
+import { Price } from "@/components/store/shop";
 import { ArrowUpRight, ZoomIn } from "lucide-react";
 import Link from "next/link";
 import {
@@ -51,7 +52,7 @@ export function WeddingCard({ design }: { design: Design }) {
           aria-label={`${t("template.createWebsite")} ${title}`}
           href={"/weddings/create?theme=" + name}
         >
-          {title} <ArrowUpRight size={18} />
+          {title} <Price sku={"website:" + name} /> <ArrowUpRight size={18} />
         </Link>
       </div>
     </div>
@@ -106,7 +107,7 @@ export function DesignCard({ design, withPhoto, href, save, onPreview, catalogue
           href={href}
           aria-label={catalogue ? undefined : `${t("template.createBiodata")} ${title}`}
         >
-          {title} <ArrowUpRight size={18} />
+          {title} <Price sku={"biodata:" + name} /> <ArrowUpRight size={18} />
         </Link>
         {save}
       </div>

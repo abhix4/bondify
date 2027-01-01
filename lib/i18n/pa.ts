@@ -1,6 +1,16 @@
 import type { Messages } from "./en";
 
 export const pa: Messages = {
+  "shop.checkout": "ਸੁਰੱਖਿਅਤ ਭੁਗਤਾਨ",
+  "shop.website": "ਪ੍ਰਕਾਸ਼ਨ ਤੋਂ 12 ਮਹੀਨਿਆਂ ਲਈ ਇੱਕ ਵੈੱਬਸਾਈਟ। ਆਪਣੇ ਆਪ ਨਵੀਨੀਕਰਨ ਨਹੀਂ ਹੋਵੇਗਾ।",
+  "shop.download": "ਇੱਕ ਵਾਰ ਖਰੀਦੋ। ਨਿੱਜੀ ਵਰਤੋਂ ਲਈ ਮੁੜ ਸੋਧੋ ਅਤੇ ਡਾਊਨਲੋਡ ਕਰੋ।",
+  "shop.email": "ਰਸੀਦ ਲਈ ਈਮੇਲ",
+  "shop.recovery": "ਪਹਿਲਾਂ ਭੁਗਤਾਨ ਕੀਤਾ ਹੈ? ਈਮੇਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+  "shop.purchases": "ਮੇਰੀ ਖਰੀਦਦਾਰੀ",
+  "shop.check": "ਭੁਗਤਾਨ ਜਾਂਚੋ",
+  "shop.pay": "ਭੁਗਤਾਨ ਕਰੋ",
+  "shop.owned": "ਖਰੀਦਿਆ",
+  "shop.free": "ਮੁਫ਼ਤ",
   "common.close": "ਬੰਦ ਕਰੋ",
   "common.cancel": "ਰੱਦ ਕਰੋ",
   "common.back": "ਪਿੱਛੇ",
@@ -55,7 +65,8 @@ export const pa: Messages = {
   "home.deleteStartFresh": "ਮਿਟਾਓ ਅਤੇ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
   "home.downloadCurrentPdf": "ਮੌਜੂਦਾ PDF ਡਾਊਨਲੋਡ ਕਰੋ",
   "home.preparingPdf": "PDF ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ…",
-  "home.downloadFailed": "ਡਾਊਨਲੋਡ ਅਸਫਲ ਹੋਇਆ। ਤੁਸੀਂ ਇਹ ਡਰਾਫ਼ਟ ਰੱਖ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।",
+  "home.downloadFailed":
+    "ਡਾਊਨਲੋਡ ਅਸਫਲ ਹੋਇਆ। ਤੁਸੀਂ ਇਹ ਡਰਾਫ਼ਟ ਰੱਖ ਕੇ ਐਡੀਟਰ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।",
   "home.draftChanged": "ਡਰਾਫ਼ਟ ਬਦਲ ਗਿਆ ਹੈ। ਇਹ ਵਿੰਡੋ ਬੰਦ ਕਰੋ ਅਤੇ ਪਹਿਲਾਂ ਨਵੀਨਤਮ ਸੰਸਕਰਣ ਵੇਖੋ।",
   "home.clearFailed": "ਡਰਾਫ਼ਟ ਸਾਫ਼ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਬ੍ਰਾਊਜ਼ਰ ਸਟੋਰੇਜ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।",
   "home.browserBlocked": "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਨੇ ਡਰਾਫ਼ਟ ਤੱਕ ਪਹੁੰਚ ਰੋਕ ਦਿੱਤੀ ਹੈ।",
@@ -171,8 +182,7 @@ export const pa: Messages = {
 
   "import.title": "ਬਾਇਓਡਾਟਾ PDF ਆਯਾਤ ਕਰੋ",
   "import.reviewTitle": "ਆਪਣੇ ਵੇਰਵੇ ਵੇਖੋ",
-  "import.description":
-    "ਮੌਜੂਦਾ ਬਾਇਓਡਾਟਾ PDF ਚੁਣੋ। ਕੁਝ ਵੀ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਵੇਰਵੇ ਵੇਖੋਗੇ।",
+  "import.description": "ਮੌਜੂਦਾ ਬਾਇਓਡਾਟਾ PDF ਚੁਣੋ। ਕੁਝ ਵੀ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਵੇਰਵੇ ਵੇਖੋਗੇ।",
   "import.reviewDescription": "ਹਰ ਮੁੱਲ ਵੇਖੋ ਅਤੇ ਬਾਇਓਡਾਟਾ ਵਿੱਚ ਜੋੜਨ ਲਈ ਖੇਤਰ ਚੁਣੋ।",
   "import.button": "PDF ਆਯਾਤ ਕਰੋ",
   "import.choose": "PDF ਚੁਣੋ",
@@ -437,9 +447,11 @@ export const pa: Messages = {
   "import.dropHint": "ਜਾਂ ਇਸਨੂੰ ਇੱਥੇ ਖਿੱਚ ਕੇ ਛੱਡੋ",
   "import.limit": "ਵੱਧ ਤੋਂ ਵੱਧ 10 ਪੰਨੇ ਅਤੇ 20 MB",
   "import.changeFile": "ਫ਼ਾਈਲ ਬਦਲੋ",
-  "import.privacy": "ਫ਼ਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਸਕੈਨ ਕੀਤੇ ਪੰਨਿਆਂ ਲਈ ਸਾਫ਼ ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਸਭ ਤੋਂ ਵਧੀਆ ਕੰਮ ਕਰਦਾ ਹੈ।",
+  "import.privacy":
+    "ਫ਼ਾਈਲ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਰਹਿੰਦੀ ਹੈ। ਸਕੈਨ ਕੀਤੇ ਪੰਨਿਆਂ ਲਈ ਸਾਫ਼ ਅੰਗਰੇਜ਼ੀ ਟੈਕਸਟ ਸਭ ਤੋਂ ਵਧੀਆ ਕੰਮ ਕਰਦਾ ਹੈ।",
   "import.reviewFields": "ਖੇਤਰਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ",
   "import.selectNew": "ਨਵੇਂ ਖੇਤਰ ਚੁਣੋ",
   "import.clearSelection": "ਚੋਣ ਸਾਫ਼ ਕਰੋ",
-  "import.existingNote": "ਮੌਜੂਦਾ ਮੁੱਲ ਡਿਫ਼ਾਲਟ ਰੂਪ ਵਿੱਚ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਮੌਜੂਦਾ ਮੁੱਲ ਬਦਲਣ ਲਈ ਕੋਈ ਖੇਤਰ ਚੁਣੋ।",
+  "import.existingNote":
+    "ਮੌਜੂਦਾ ਮੁੱਲ ਡਿਫ਼ਾਲਟ ਰੂਪ ਵਿੱਚ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਮੌਜੂਦਾ ਮੁੱਲ ਬਦਲਣ ਲਈ ਕੋਈ ਖੇਤਰ ਚੁਣੋ।",
 };

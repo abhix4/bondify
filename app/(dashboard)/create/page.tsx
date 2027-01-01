@@ -1,5 +1,7 @@
 "use client";
 
+import { Price, useShop } from "@/components/store/shop";
+import { delivered } from "@/components/store/client";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
@@ -239,19 +241,22 @@ function Workspace() {
     go(section.id, index < 0 ? "heading" : `${section.id}-value-${index}`);
   }
 
+  const { unlock } = useShop();
   const downloadPdf = async (sample = false) => {
     if (downloading) return;
     setDownloading(true);
     try {
+      const grant = sample ? {} : await unlock({ key: "biodata:" + selectedDesign });
+      if (!grant) return;
       const { downloadBiodata } = await import("@/lib/export-biodata");
       await downloadBiodata(
         sample ? preview : scene,
         sample ? "sample-biodata.pdf" : "biodata.pdf",
+        grant.assets,
       );
+      delivered(grant.order);
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : t("create.exportError"),
-      );
+      toast.error(error instanceof Error ? error.message : t("create.exportError"));
     } finally {
       setDownloading(false);
     }
@@ -267,6 +272,7 @@ function Workspace() {
     >
       {downloading ? <LoaderCircle size={16} className="animate-spin" /> : <Download size={16} />}
       <span>{downloading ? t("common.preparing") : t("create.downloadPdf")}</span>
+      <Price compact sku={"biodata:" + selectedDesign} />
     </button>
   );
   const downloadButton = !example ? (
@@ -403,9 +409,7 @@ function Workspace() {
                 </h2>
                 {details && (
                   <p>
-                    {settings.emptyFields === "omit"
-                      ? t("steps.leaveBlank")
-                      : t("steps.showEmpty")}
+                    {settings.emptyFields === "omit" ? t("steps.leaveBlank") : t("steps.showEmpty")}
                   </p>
                 )}
               </div>
